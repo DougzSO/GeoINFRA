@@ -10,6 +10,8 @@
   const fitBrazilButton = document.getElementById("map-fit-brazil");
   const fitPipelinesButton = document.getElementById("map-fit-pipelines");
   const fullscreenButton = document.getElementById("map-fullscreen");
+  const anpWellsToggle = document.getElementById("layer-anp-wells");
+  const anpWellsStatus = document.getElementById("anp-wells-status");
 
   const setStatus = (message) => {
     if (statusElement) statusElement.textContent = message;
@@ -262,6 +264,212 @@
     observer.observe(mapElement);
   }
   window.setTimeout(() => map.invalidateSize(true), 300);
+  // ANP public wells: default WMS is the image fallback; WFS draws colored points at every zoom.
+  const initializeAnpWells = () => {
+    if (!anpWellsToggle) return;
+
+    const ANP_TYPE_NAME = "BD_ANP:POCOS_SIRGAS";
+    const ANP_WFS_URL = "https://gishub.anp.gov.br/geoserver/BD_ANP/ows";
+    const WMS_ENDPOINT = "https://gishub.anp.gov.br/geoserver/ows";
+    const MAX_FEATURES = 5000;
+    const STATUS_OPTIONS = [
+      { value: "PRODUZINDO", color: "#0F8B8D" },
+      { value: "INJETANDO", color: "#7C3AED" },
+      { value: "PRODUZINDO E INJETANDO", color: "#D97706" },
+      { value: "FECHADO", color: "#64748B" },
+      { value: "ABANDONADO PERMANENTEMENTE", color: "#DC2626" }
+    ];
+    const STATUS_COLORS = Object.fromEntries(
+      STATUS_OPTIONS.map((item) => [item.value, item.color])
+    );
+    const statusSelect = document.getElementById("anp-status-select");
+    const normalizeText = (value) => String(value ?? "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .trim().toUpperCase();
+    const selectedStatus = () => normalizeText(statusSelect?.value || "");
+    const quoteCql = (value) => `'${String(value).replace(/'/g, "''")}'`;
+    const statusCql = () => {
+      const value = selectedStatus();
+      return value ? `SITUACAO = ${quoteCql(value)}` : "";
+    };
+    const setAccessibleStatus = (message) => {
+      if (anpWellsStatus) anpWellsStatus.textContent = message;
+    };
+
+    // Use ANP's published WMS style; do not send a custom SLD_BODY.
+    const wmsOptions = {
+      layers: "BD_ANP:Pocos_Publicos",
+      styles: "",
+      format: "image/png",
+      transparent: true,
+      version: "1.1.1",
+      opacity: 0.86,
+      attribution: 'Poços de E&amp;P: <a href="https://geomaps.anp.gov.br/" target="_blank" rel="noopener">ANP</a>'
+    };
+    if (statusCql()) wmsOptions.CQL_FILTER = statusCql();
+    const wellWms = L.tileLayer.wms(WMS_ENDPOINT, wmsOptions);
+
+    const popup = (properties = {}) => {
+      const rows = [
+        ["Cadastro ANP", properties.CADASTRO],
+        ["Operador", properties.OPERADOR],
+        ["Campo", properties.CAMPO],
+        ["Bacia", properties.BACIA],
+        ["Estado", properties.ESTADO],
+        ["Situação", properties.SITUACAO],
+        ["Tipo", properties.TIPO],
+        ["Categoria", properties.CATEGORIA],
+        ["Ambiente", properties.TERRA_MAR]
+      ];
+      const body = rows.map(([label, value]) =>
+        `<div class="pipeline-popup-row"><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`
+      ).join("");
+      return `<div class="pipeline-popup"><strong>${escapeHTML(properties.POCO || "Poço ANP")}</strong><dl>${body}</dl><small>Fonte: ANP · Shapefile de Poços. Ativo de E&amp;P; não comprova fonte de CO₂ ou aptidão para injeção.</small></div>`;
+    };
+
+    const canvasRenderer = L.canvas({ padding: 0.5 });
+    const pointLayer = L.geoJSON(null, {
+      renderer: canvasRenderer,
+      pointToLayer: (feature, latlng) => {
+        const status = normalizeText(feature?.properties?.SITUACAO);
+        const color = STATUS_COLORS[status] || "#94A3B8";
+        return L.circleMarker(latlng, {
+          renderer: canvasRenderer,
+          radius: 4.7,
+          color: "#FFFFFF",
+          weight: 1,
+          fillColor: color,
+          fillOpacity: 0.98
+        });
+      },
+      onEachFeature: (feature, layer) => {
+        layer.bindPopup(popup(feature.properties), { maxWidth: 360 });
+      }
+    });
+
+    let requestTimer = null;
+    let requestController = null;
+    let requestSequence = 0;
+
+    const removePointFeatures = () => {
+      if (map.hasLayer(pointLayer)) map.removeLayer(pointLayer);
+      pointLayer.clearLayers();
+    };
+    const refreshWms = () => {
+      const filter = statusCql();
+      if (filter) {
+        wellWms.setParams({ CQL_FILTER: filter });
+      } else if (wellWms.wmsParams.CQL_FILTER) {
+        delete wellWms.wmsParams.CQL_FILTER;
+        wellWms.redraw();
+      }
+    };
+
+    const loadViewport = async () => {
+      if (!anpWellsToggle.checked) return;
+      if (!map.hasLayer(wellWms)) wellWms.addTo(map);
+      if (requestController) requestController.abort();
+      requestController = new AbortController();
+      const currentRequest = ++requestSequence;
+      const bounds = map.getBounds();
+      const params = new URLSearchParams({
+        service: "WFS",
+        version: "1.0.0",
+        request: "GetFeature",
+        typeName: ANP_TYPE_NAME,
+        outputFormat: "application/json",
+        srsName: "EPSG:4326",
+        maxFeatures: String(MAX_FEATURES),
+        bbox: [
+          bounds.getWest(), bounds.getSouth(),
+          bounds.getEast(), bounds.getNorth(), "EPSG:4326"
+        ].join(",")
+      });
+
+      setAccessibleStatus("Consultando poços ANP na área visível...");
+      try {
+        const response = await fetch(`${ANP_WFS_URL}?${params.toString()}`, {
+          mode: "cors",
+          credentials: "omit",
+          headers: { Accept: "application/json" },
+          signal: requestController.signal
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        if (payload.exceptions || payload.ExceptionReport || !Array.isArray(payload.features)) {
+          throw new Error("Resposta WFS sem coleção GeoJSON válida.");
+        }
+        if (currentRequest !== requestSequence) return;
+
+        const status = selectedStatus();
+        const publicFeatures = payload.features.filter((feature) => {
+          const properties = feature?.properties || {};
+          const isPublic = normalizeText(properties.TITULARIDA) === "PUBLICO";
+          const matchesStatus = !status || normalizeText(properties.SITUACAO) === status;
+          return feature?.geometry && isPublic && matchesStatus;
+        });
+
+        removePointFeatures();
+        pointLayer.addData({ type: "FeatureCollection", features: publicFeatures });
+        if (anpWellsToggle.checked && publicFeatures.length) pointLayer.addTo(map);
+        wellWms.setOpacity(0.34);
+
+        const capped = payload.features.length >= MAX_FEATURES;
+        setAccessibleStatus(
+          publicFeatures.length
+            ? `${publicFeatures.length.toLocaleString("pt-BR")} poços públicos visíveis nesta área.` +
+              (capped ? " Limite de consulta atingido; aproxime o mapa para detalhar." : "")
+            : "Nenhum poço público retornado nesta área; o WMS ANP permanece ativo."
+        );
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        removePointFeatures();
+        wellWms.setOpacity(0.9);
+        if (anpWellsToggle.checked && !map.hasLayer(wellWms)) wellWms.addTo(map);
+        setAccessibleStatus("WFS indisponível nesta consulta; mantendo a camada visual WMS da ANP.");
+        console.warn("GeoINFRA · consulta WFS ANP falhou:", error);
+      }
+    };
+
+    const scheduleLoad = () => {
+      if (requestTimer) window.clearTimeout(requestTimer);
+      requestTimer = window.setTimeout(loadViewport, 350);
+    };
+
+    statusSelect?.addEventListener("change", () => {
+      requestSequence += 1;
+      if (requestController) requestController.abort();
+      refreshWms();
+      removePointFeatures();
+      scheduleLoad();
+    });
+
+    anpWellsToggle.addEventListener("change", () => {
+      if (anpWellsToggle.checked) {
+        wellWms.addTo(map);
+        scheduleLoad();
+      } else {
+        if (map.hasLayer(wellWms)) map.removeLayer(wellWms);
+        removePointFeatures();
+        requestSequence += 1;
+        if (requestController) requestController.abort();
+        setAccessibleStatus("Camada ANP desativada.");
+      }
+    });
+
+    if (anpWellsToggle.checked) {
+      wellWms.addTo(map);
+      scheduleLoad();
+    }
+    map.on("moveend", scheduleLoad);
+    map.on("zoomend", scheduleLoad);
+    wellWms.on("tileerror", () => {
+      setAccessibleStatus("WMS ANP indisponível; verificando pontos via WFS.");
+      console.warn("GeoINFRA · erro ao carregar tiles WMS ANP.");
+    });
+  };
+
   loadEpeFeatures();
+  initializeAnpWells();
 })();
 

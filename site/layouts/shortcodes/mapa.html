@@ -2,7 +2,7 @@
   <aside class="map-sidebar" aria-label="Controles do mapa">
     <div class="map-sidebar-kicker">CAMADAS E CONTROLES</div>
     <h2>Infraestrutura</h2>
-    <p class="map-sidebar-intro">Explore a primeira camada conectada ao serviço geográfico da EPE. As demais modalidades serão adicionadas após auditoria das fontes.</p>
+    <p class="map-sidebar-intro">Explore as camadas geográficas conectadas e filtre a infraestrutura por categoria ou situação.</p>
 
     <div class="map-control-group">
       <div class="map-control-heading">DUTOVIÁRIO</div>
@@ -21,6 +21,30 @@
       </select>
     </div>
 
+    <div class="map-control-group" id="anp-wells-control">
+      <div class="map-control-heading">POÇOS · ANP</div>
+      <label class="map-layer-toggle" for="layer-anp-wells">
+        <input id="layer-anp-wells" type="checkbox" checked>
+        <span class="layer-symbol layer-well" aria-hidden="true"></span>
+        <span class="map-layer-copy">
+          <strong>Poços públicos</strong>
+          <small>ANP · camada pública de E&amp;P</small>
+        </span>
+      </label>
+      <div class="anp-status-filter">
+        <label class="map-filter-label" for="anp-status-select">Situação dos poços</label>
+        <select id="anp-status-select" class="map-select anp-status-select">
+          <option value="">Todas as situações</option>
+          <option value="PRODUZINDO">Produzindo</option>
+          <option value="INJETANDO">Injetando</option>
+          <option value="PRODUZINDO E INJETANDO">Produzindo e injetando</option>
+          <option value="FECHADO">Fechado</option>
+          <option value="ABANDONADO PERMANENTEMENTE">Abandonado permanentemente</option>
+        </select>
+      </div>
+      <small class="anp-layer-note">Ativos de E&amp;P; não indicam, isoladamente, fonte ou destino de CO₂.</small>
+      <small id="anp-wells-status" class="anp-layer-status" role="status" aria-live="polite">Carregando poços públicos da ANP...</small>
+    </div>
     <div class="map-control-group">
       <div class="map-control-heading">CENÁRIOS LOCAIS</div>
       <label class="map-layer-toggle" for="layer-local-scenarios">
@@ -64,7 +88,8 @@
       <span><i class="legend-line legend-planned"></i> Previsto</span>
       <span><i class="legend-line legend-indicative"></i> Indicativo</span>
       <span><i class="legend-line legend-authorized"></i> Autorizado</span>
+      <span><i class="legend-well"></i> Poços ANP · cores por situação</span>
     </div>
-    <div class="map-stage-bottom"><span>BASE CARTOGRÁFICA: OPENSTREETMAP</span><span>DADOS TEMÁTICOS: EPE / DPG / SPG / GÁS NATURAL</span></div>
+    <div class="map-stage-bottom"><span>BASE CARTOGRÁFICA: OPENSTREETMAP</span><span>DADOS TEMÁTICOS: EPE · ANP</span></div>
   </div>
 </div>
