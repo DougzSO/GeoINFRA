@@ -1,7 +1,11 @@
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="GeoINFRA - página inicial">
-      <img class="brand-logo" src="{{ "images/geoinfra-network.png" | relURL }}" alt="" width="48" height="35" decoding="async">
+      <picture class="brand-picture">
+        <source srcset="{{ "images/geoinfra-network.webp" | relURL }}" type="image/webp">
+        <img class="brand-logo" src="{{ "images/geoinfra-network.png" | relURL }}"
+             alt="" width="48" height="35" decoding="async">
+      </picture>
       <span class="brand-copy"><strong>GeoINFRA</strong><small>GEOLOGÍSTICA CO₂</small></span>
     </a>
     <nav class="main-nav" aria-label="Navegação principal">

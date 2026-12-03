@@ -110,3 +110,29 @@ a{color:inherit;text-decoration:none}
     max-width: 100%;
   }
 }
+
+
+/* GEOINFRA PHASE 6.3 — responsive WebP logo */
+.brand-picture {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f7fbfc;
+}
+.brand-picture .brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 2px;
+}
+@media (max-width: 600px) {
+  .brand-picture { width: 42px; height: 33px; }
+}

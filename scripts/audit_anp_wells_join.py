@@ -178,7 +178,6 @@ def compare_values(
         if normalized:
             csv_index.setdefault(normalized, []).append(index)
 
-    comparisons: list[dict[str, Any]] = []
     matched = 0
     one_to_one = 0
     one_to_many = 0

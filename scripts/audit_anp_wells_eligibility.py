@@ -200,10 +200,9 @@ def main() -> int:
     )
 
     titularidade = fields.get("TITULARIDA", {})
-    normalized_titles = {
-        normalize_value(item["value"]): item["count"]
-        for item in titularidade.get("values", [])
-    }
+    normalized_titles: Counter[str] = Counter()
+    for item in titularidade.get("values", []):
+        normalized_titles[normalize_value(item["value"])] += int(item["count"])
     known_public = normalized_titles.get("PUBLICO", 0)
     known_confidential = normalized_titles.get("CONFIDENCIAL", 0)
     unknown_title_count = (
@@ -248,10 +247,14 @@ def main() -> int:
         },
         "limitations": [
             "No records were joined, transformed, filtered, or published.",
-            "CADASTRO is treated as a candidate permanent asset key based on ANP metadata; uniqueness is measured here.",
-            "POCO-to-Nome_poço_anp is a normalized name match, not a permanent-ID join.",
-            "The TITULARIDA DBF field's equivalence to TITULARIDADE must be confirmed before filtering or publication.",
-            "No well was classified as a CO2 source, sink, producer, or injector by this audit.",
+            ("CADASTRO is treated as a candidate permanent asset key "
+             "based on ANP metadata; uniqueness is measured here."),
+            ("POCO-to-Nome_poço_anp is a normalized name match, "
+             "not a permanent-ID join."),
+            ("The TITULARIDA DBF field's equivalence to TITULARIDADE "
+             "must be confirmed before filtering or publication."),
+            ("No well was classified as a CO2 source, sink, producer, "
+             "or injector by this audit."),
         ],
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)

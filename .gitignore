@@ -75,3 +75,15 @@ expand_geoinfra_site.ps1
 # Local GeoINFRA maintenance installer
 /apply_geoinfra_asset_discovery.py
 /polish_geoinfra_phase6.py
+
+# Local installers and root-level Hugo output
+/apply_geoinfra_phase6_3.py
+/README_PHASE6_3.md
+/public/
+
+# Local GeoINFRA maintenance utility
+/polish_geoinfra_anp_map_v2.py
+/README_GEONFRA_ANP_MAP_POLISH_V2.md
+/advance_geoinfra_phase6_3.py
+/repair_geoinfra_anp_layer.py
+/README_ANP_MAP_FIX.md

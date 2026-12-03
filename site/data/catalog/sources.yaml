@@ -93,3 +93,33 @@ sources:
       baixado. A camada não deve ser interpretada como inventário exclusivo de
       poços produtores, nem como identificação automática de fontes ou sumidouros
       de CO2. Verificar condições de reutilização antes de redistribuir cópias.
+  - id: anp-pocos-sirgas
+    title: "Poços de exploração e produção"
+    agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    short_name: ANP
+    modality: energetico
+    service_type: "GeoServer WFS / WMS"
+    endpoint: "https://gishub.anp.gov.br/geoserver/BD_ANP/ows"
+    portal_url: "https://geomaps.anp.gov.br/"
+    status: discovered
+    status_label: "Camada pública integrada ao mapa; WFS consultado em todas as escalas"
+    priority: P0
+    geometry: "Point"
+    crs: "EPSG:4674 (SIRGAS 2000); solicitar EPSG:4326 para GeoJSON"
+    formats:
+      - "Shapefile (shape-zip)"
+      - "GeoJSON (WFS; validar disponibilidade no navegador)"
+    last_checked: "2026-12-03"
+    notes: >-
+      Camada BD_ANP:POCOS_SIRGAS. O Shapefile completo recebido continha 31.348
+      pontos, com 30.742 registros marcados como Público/Publico e 606 como
+      Confidencial após normalização Unicode do campo DBF TITULARIDA, forma
+      truncada compatível com o limite de nomes de campos DBF para TITULARIDADE.
+      O mapa usa WMS BD_ANP:Pocos_Publicos com o estilo público original da ANP,
+      sem envio de SLD_BODY personalizado. O WFS BD_ANP:POCOS_SIRGAS é consultado
+      em todas as escalas. A titularidade pública é filtrada no cliente após a
+      resposta WFS; os pontos são coloridos conforme a situação operacional.
+      O dropdown oferece todas as situações e as cinco classes destacadas.
+      A filtragem no cliente controla a exibição, mas não substitui controle de
+      acesso no serviço. Poços de E&P não são automaticamente fontes de CO2 ou
+      locais adequados à injeção. Atualização mensal segundo metadados ANP.
