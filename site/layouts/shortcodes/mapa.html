@@ -1,0 +1,20 @@
+<div class="map-workspace">
+  <aside class="map-sidebar">
+    <div class="map-sidebar-kicker">CAMADAS E CONTROLES</div>
+    <h2>Infraestrutura</h2>
+    <p class="map-sidebar-intro">O mapa está preparado para receber as camadas oficiais após a verificação dos serviços e metadados.</p>
+    <div class="map-layer-list">
+      <div class="map-layer-item"><span class="layer-symbol layer-pipe"></span><span><strong>Dutoviario</strong><small>Integração prioritária</small></span><em>EM PREPARACAO</em></div>
+      <div class="map-layer-item"><span class="layer-symbol layer-road"></span><span><strong>Rodoviario</strong><small>Malha e conectividade</small></span><em>PLANEJADO</em></div>
+      <div class="map-layer-item"><span class="layer-symbol layer-rail"></span><span><strong>Ferroviario</strong><small>Linhas e terminais</small></span><em>PLANEJADO</em></div>
+      <div class="map-layer-item"><span class="layer-symbol layer-water"></span><span><strong>Aquaviario</strong><small>Hidrovias e portos</small></span><em>PLANEJADO</em></div>
+    </div>
+    <div class="map-sidebar-note"><strong>Estado dos dados</strong><p id="map-status">Aguardando inicialização da base cartográfica.</p></div>
+    <a class="map-catalog-link" href="{{ "dados-geoespaciais/" | relURL }}">Consultar catálogo de fontes <span>↗</span></a>
+  </aside>
+  <div class="map-stage">
+    <div class="map-stage-top"><span>VISUALIZAÇÃO GEOGRÁFICA</span><span>BRASIL · EXTENSAO NACIONAL</span></div>
+    <div id="geoinfra-map" class="geoinfra-map" role="application" aria-label="Mapa interativo do Brasil"></div>
+    <div class="map-stage-bottom"><span>BASE CARTOGRAFICA: OPENSTREETMAP</span><span>CAMADAS TEMÁTICAS: A CONECTAR</span></div>
+  </div>
+</div>

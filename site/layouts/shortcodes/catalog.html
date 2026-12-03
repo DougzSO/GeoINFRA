@@ -1,0 +1,16 @@
+{{- $catalogFile := index hugo.Data.catalog "sources" -}}
+{{- $sources := index $catalogFile "sources" -}}
+<div class="catalog-toolbar">
+  <label class="search-box"><span aria-hidden="true">⌕</span><input id="source-search" type="search" placeholder="Buscar instituição, camada ou modalidade..." aria-label="Buscar fontes"></label>
+  <span class="catalog-count">{{ len $sources }} REGISTROS INICIAIS</span>
+</div>
+<div class="source-grid" id="source-grid">
+  {{ range $sources }}
+  <article class="source-card" data-source-card data-search="{{ lower (printf "%s %s %s %s" .title .agency .modality .service_type) }}">
+    <div class="source-card-top"><span class="agency-mark">{{ if in .agency "EPE" }}EPE{{ else if in .agency "ANP" }}ANP{{ else }}INFRA{{ end }}</span><span class="status-pill">{{ .status_label | default "A classificar" }}</span></div>
+    <div class="source-card-content"><span class="source-modality">{{ .modality | upper }} · {{ .priority }}</span><h3>{{ .title }}</h3><p>{{ .agency }}</p><div class="source-type">{{ .service_type }}</div></div>
+    <div class="source-card-bottom"><a href="{{ .endpoint }}" target="_blank" rel="noopener noreferrer">Acessar fonte <span>↗</span></a><span class="source-id">{{ .id }}</span></div>
+  </article>
+  {{ end }}
+</div>
+<p class="no-results" id="no-results" hidden>Nenhuma fonte encontrada para esse termo.</p>

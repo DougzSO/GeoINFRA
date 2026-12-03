@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <div class="eyebrow"><span class="pulse"></span> {{ .Params.kicker | default "MÓDULO GEOINFRA" }}</div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lead }}<p class="page-lead">{{ . }}</p>{{ else }}<p class="page-lead">{{ .Description }}</p>{{ end }}
+    <div class="page-hero-meta">
+      <span>{{ .Params.status | default "EM ESTRUTURACAO" }}</span>
+      <span>GEOINFRA / {{ .Section | upper }}</span>
+    </div>
+  </div>
+</section>
+<section class="section page-section">
+  <div class="container page-container">
+    <article class="prose">
+      {{ .Content }}
+    </article>
+    {{ if .Params.mapPage }}
+      <div class="map-disclaimer">O mapa apresenta somente a base cartográfica. Nenhuma infraestrutura esta sendo representada como dado validado nesta versão.</div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,37 @@
+baseURL = "https://dougzso.github.io/GeoINFRA/"
+locale = "pt-BR"
+defaultContentLanguage = "pt-br"
+defaultContentLanguageInSubdir = false
+title = "GeoINFRA | GeoLogística CO₂"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+  description = "Plataforma de pesquisa, dados geoespaciais e modelagem logística multimodal para transporte de CO₂."
+  repository = "https://github.com/DougzSO/GeoINFRA"
+  projectStatus = "Protótipo em desenvolvimento"
+
+[[menus.main]]
+  name = "Visão geral"
+  url = "/"
+  weight = 10
+
+[[menus.main]]
+  name = "Explorar mapa"
+  url = "/explorar/"
+  weight = 20
+
+[[menus.main]]
+  name = "Catálogo"
+  url = "/dados-geoespaciais/"
+  weight = 30
+
+[[menus.main]]
+  name = "Metodologia"
+  url = "/métodologia/"
+  weight = 40
+
+[[menus.main]]
+  name = "GitHub"
+  url = "https://github.com/DougzSO/GeoINFRA"
+  weight = 50

@@ -1,0 +1,62 @@
+sources:
+  - id: epe-gasodutos-transporte
+    title: "Gasodutos de transporte"
+    agency: "Empresa de Pesquisa Energética (EPE)"
+    short_name: EPE
+    modality: dutoviario
+    service_type: "ArcGIS MapServer Layer"
+    endpoint: "https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55"
+    portal_url: "https://gisepeprd2.epe.gov.br/webmapepe/"
+    status: discovered
+    status_label: "Em investigação"
+    priority: P0
+    geometry: "LineString (a confirmar por consulta)"
+    crs: "EPSG:4674 (a confirmar por consulta)"
+    formats:
+      - JSON
+      - "GeoJSON (a confirmar por consulta)"
+    last_checked: "2026-12-02"
+    notes: >-
+      Candidato prioritário para reproduzir os testes com a equipe. Confirmar
+      disponibilidade, campos, CRS, paginação, cobertura, data de referência,
+      licença e significado operacional dos atributos antes de usar.
+
+  - id: anp-geomaps
+    title: "GeoMaps — dados geográficos de petróleo e gás"
+    agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    short_name: ANP
+    modality: energetico
+    service_type: "Geoportal (serviços específicos a identificar)"
+    endpoint: "https://geomaps.anp.gov.br/"
+    portal_url: "https://geomaps.anp.gov.br/"
+    status: discovered
+    status_label: "Em investigação"
+    priority: P0
+    geometry: null
+    crs: null
+    formats: []
+    last_checked: "2026-12-02"
+    notes: >-
+      Portal indicado pela equipe. Identificar serviços subjacentes, camadas,
+      operações de consulta e condições de uso; não assumir que o portal inteiro
+      corresponda a uma API única.
+
+  - id: infrasa-geoportal
+    title: "Geoportal de infraestrutura de transportes"
+    agency: "Infra S.A."
+    short_name: INFRA
+    modality: multimodal
+    service_type: "ArcGIS REST (serviços a selecionar)"
+    endpoint: "https://geoportal.infrasa.gov.br/"
+    portal_url: "https://geoportal.infrasa.gov.br/"
+    status: discovered
+    status_label: "Em investigação"
+    priority: P1
+    geometry: null
+    crs: null
+    formats: []
+    last_checked: "2026-12-02"
+    notes: >-
+      Índice candidato para descobrir camadas rodoviárias, ferroviárias,
+      aquaviárias e outras. Registrar cada serviço ou camada individualmente
+      depois de identificar o endpoint específico e validar os metadados.

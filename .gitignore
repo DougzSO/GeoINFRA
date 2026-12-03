@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Geospatial data: keep directories, not bulk/raw datasets
+# Commit only small, documented samples in data/samples/.
+data/raw/**
+!data/raw/.gitkeep
+data/interim/**
+!data/interim/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+
+# Hugo
+site/public/
+site/resources/_gen/
+.hugo_build.lock
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+# One-off local bootstrap/repair helpers (do not publish)
+bootstrap_geoinfra.ps1
+repair_geoinfra.ps1
+finalize_geoinfra_setup.ps1
+expand_geoinfra_site.ps1
+# Local GeoINFRA maintenance scripts
+*_geoinfra*.ps1
