@@ -18,23 +18,23 @@
 <section class="section modules-section" id="modulos">
   <div class="container">
     <div class="section-heading">
-      <div><div class="eyebrow eyebrow-dark">AMBIENTE DE TRABALHO</div><h2>Explore os modulos</h2></div>
+      <div><div class="eyebrow eyebrow-dark">AMBIENTE DE TRABALHO</div><h2>Explore os módulos</h2></div>
       <p>Uma estrutura modular que conecta dados de infraestrutura, propriedades dos fluidos e métodos de análise logística.</p>
     </div>
     {{ $modules := slice
       (dict "number" "01" "icon" "🧪" "title" "Fluidos & especificações" "text" "Composição, contaminantes, fase, pressão, temperatura e condições de transporte." "tag" "PROPRIEDADES" "url" "fluidos/")
-      (dict "number" "02" "icon" "🛢️" "title" "Infraestrutura dutoviária" "text" "Gasodutos, carbodutos, instalações, terminais e possibilidades de requalificação." "tag" "FOCO INICIAL" "url" "dutoviário/")
+      (dict "number" "02" "icon" "🛢️" "title" "Infraestrutura dutoviária" "text" "Gasodutos, carbodutos, instalações, terminais e possibilidades de requalificação." "tag" "FOCO INICIAL" "url" "dutoviario/")
       (dict "number" "03" "icon" "🚚" "title" "Alternativas multimodais" "text" "Alternativas rodoviárias, ferroviárias e aquaviárias para comparação." "tag" "MODAIS" "url" "multimodal/")
       (dict "number" "04" "icon" "🗺️" "title" "Dados geoespaciais" "text" "Fontes públicas, serviços geográficos, camadas, metadados e downloads." "tag" "CATALOGO" "url" "dados-geoespaciais/")
-      (dict "number" "05" "icon" "🧭" "title" "Rotas & restrições" "text" "Redes, conectividade, origens, destinos e restrições técnicas e territoriais." "tag" "MODELAGEM" "url" "rotas-restrições/")
-      (dict "number" "06" "icon" "◈" "title" "Custos & cenários" "text" "Premissas de CAPEX e OPEX, simulação e comparação de alternativas." "tag" "ANALISE" "url" "custos-cenários/")
+      (dict "number" "05" "icon" "🧭" "title" "Rotas & restrições" "text" "Redes, conectividade, origens, destinos e restrições técnicas e territoriais." "tag" "MODELAGEM" "url" "rotas-restricoes/")
+      (dict "number" "06" "icon" "◈" "title" "Custos & cenários" "text" "Premissas de CAPEX e OPEX, simulação e comparação de alternativas." "tag" "ANALISE" "url" "custos-cenarios/")
     }}
     <div class="module-grid">
       {{ range $modules }}
       <a class="module-card module-card-link" href="{{ .url | relURL }}">
         <div class="module-top"><span class="module-number">{{ .number }}</span><span class="module-icon" aria-hidden="true">{{ .icon }}</span></div>
         <div class="module-body"><span class="module-tag">{{ .tag }}</span><h3>{{ .title }}</h3><p>{{ .text }}</p></div>
-        <div class="module-bottom"><span>ABRIR MODULO</span><span class="module-arrow">↗</span></div>
+        <div class="module-bottom"><span>ABRIR MÓDULO</span><span class="module-arrow">↗</span></div>
       </a>
       {{ end }}
     </div>
@@ -77,7 +77,7 @@
 
 <section class="section method-section" id="métodologia">
   <div class="container method-layout">
-    <div><div class="eyebrow">ABORDAGEM DE DESENVOLVIMENTO</div><h2>Da descoberta<br>à decisão.</h2><p class="method-intro">A plataforma evolui em etapas verificáveis, mantendo dados, métodos e premissas documentados.</p><a class="method-link" href="{{ "métodologia/" | relURL }}">Conhecer a métodologia ↗</a></div>
+    <div><div class="eyebrow">ABORDAGEM DE DESENVOLVIMENTO</div><h2>Da descoberta<br>à decisão.</h2><p class="method-intro">A plataforma evolui em etapas verificáveis, mantendo dados, métodos e premissas documentados.</p><a class="method-link" href="{{ "metodologia/" | relURL }}">Conhecer a metodologia ↗</a></div>
     <div class="method-steps">
       <div class="method-step"><span>01</span><div><h3>Inventariar</h3><p>Descobrir fontes públicas e documentar serviços, atributos, cobertura, CRS e licenças.</p></div><b>ATUAL</b></div>
       <div class="method-step"><span>02</span><div><h3>Caracterizar</h3><p>Organizar parâmetros de fluidos, modais, infraestrutura e restrições.</p></div><b>PLANEJADO</b></div>

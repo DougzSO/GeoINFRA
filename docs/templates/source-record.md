@@ -1,31 +1,31 @@
-# Ficha de fonte geoespacial â€” [NOME]
+# Ficha de fonte geoespacial — [NOME]
 
 - **ID:** [id-estavel]
-- **InstituiÃ§Ã£o:** [instituiÃ§Ã£o]
+- **Instituição:** [instituição]
 - **URL oficial:** [url]
 - **Endpoint:** [endpoint]
-- **Modal/domÃ­nio:** [rodoviÃ¡rio/ferroviÃ¡rio/aquaviÃ¡rio/dutoviÃ¡rio/aeroviÃ¡rio/energÃ©tico/outro]
-- **Tipo de serviÃ§o:** [ArcGIS REST/WFS/WMS/API/download/outro]
-- **Geometria:** [Point/LineString/Polygon/mista/nÃ£o verificado]
-- **CRS:** [EPSG:XXXX/nÃ£o verificado]
+- **Modal/domínio:** [rodoviário/ferroviário/aquaviário/dutoviário/aeroviário/energético/outro]
+- **Tipo de serviço:** [ArcGIS REST/WFS/WMS/API/download/outro]
+- **Geometria:** [Point/LineString/Polygon/mista/não verificado]
+- **CRS:** [EPSG:XXXX/não verificado]
 - **Formato(s):** [GeoJSON/JSON/GPKG/SHP/GDB/outro]
 - **Atributos relevantes:** [lista]
-- **Cobertura espacial:** [descriÃ§Ã£o]
-- **Data de referÃªncia da base:** [data/nÃ£o informada]
+- **Cobertura espacial:** [descrição]
+- **Data de referência da base:** [data/não informada]
 - **Data de consulta:** [AAAA-MM-DD]
-- **LicenÃ§a/termos:** [licenÃ§a/link/nÃ£o avaliado]
+- **Licença/termos:** [licença/link/não avaliado]
 - **Status:** [discovered/accessible/tested/validated/unavailable/restricted]
-- **LimitaÃ§Ãµes:** [lista]
-- **ResponsÃ¡vel pela avaliaÃ§Ã£o:** [nome/equipe]
+- **Limitações:** [lista]
+- **Responsável pela avaliação:** [nome/equipe]
 
 ## Testes realizados
 
-[RequisiÃ§Ã£o, parÃ¢metros, resposta, paginaÃ§Ã£o, contagem e evidÃªncias.]
+[Requisição, parâmetros, resposta, paginação, contagem e evidências.]
 
-## AdequaÃ§Ã£o ao caso de uso
+## Adequação ao caso de uso
 
-[O que a fonte permite analisar e o que nÃ£o permite concluir.]
+[O que a fonte permite analisar e o que não permite concluir.]
 
-## PrÃ³ximas aÃ§Ãµes
+## Próximas ações
 
-[PendÃªncias verificÃ¡veis.]
+[Pendências verificáveis.]

@@ -1,20 +1,58 @@
 <div class="map-workspace">
-  <aside class="map-sidebar">
+  <aside class="map-sidebar" aria-label="Controles do mapa">
     <div class="map-sidebar-kicker">CAMADAS E CONTROLES</div>
     <h2>Infraestrutura</h2>
-    <p class="map-sidebar-intro">O mapa está preparado para receber as camadas oficiais após a verificação dos serviços e metadados.</p>
-    <div class="map-layer-list">
-      <div class="map-layer-item"><span class="layer-symbol layer-pipe"></span><span><strong>Dutoviario</strong><small>Integração prioritária</small></span><em>EM PREPARACAO</em></div>
-      <div class="map-layer-item"><span class="layer-symbol layer-road"></span><span><strong>Rodoviario</strong><small>Malha e conectividade</small></span><em>PLANEJADO</em></div>
-      <div class="map-layer-item"><span class="layer-symbol layer-rail"></span><span><strong>Ferroviario</strong><small>Linhas e terminais</small></span><em>PLANEJADO</em></div>
-      <div class="map-layer-item"><span class="layer-symbol layer-water"></span><span><strong>Aquaviario</strong><small>Hidrovias e portos</small></span><em>PLANEJADO</em></div>
+    <p class="map-sidebar-intro">Explore a primeira camada conectada ao serviço geográfico da EPE. As demais modalidades serão adicionadas após auditoria das fontes.</p>
+
+    <div class="map-control-group">
+      <div class="map-control-heading">DUTOVIÁRIO</div>
+      <label class="map-layer-toggle" for="layer-epe-pipelines">
+        <input id="layer-epe-pipelines" type="checkbox" checked>
+        <span class="layer-symbol layer-pipe"></span>
+        <span class="map-layer-copy"><strong>Gasodutos de transporte</strong><small>EPE · WEBMAP · camada 55</small></span>
+      </label>
+      <label class="map-filter-label" for="pipeline-category">Categoria da infraestrutura</label>
+      <select id="pipeline-category" class="map-select">
+        <option value="">Todas as categorias</option>
+        <option value="Existente">Existente</option>
+        <option value="Previsto">Previsto</option>
+        <option value="Indicativo">Indicativo</option>
+        <option value="Autorizado">Autorizado</option>
+      </select>
     </div>
-    <div class="map-sidebar-note"><strong>Estado dos dados</strong><p id="map-status">Aguardando inicialização da base cartográfica.</p></div>
-    <a class="map-catalog-link" href="{{ "dados-geoespaciais/" | relURL }}">Consultar catálogo de fontes <span>↗</span></a>
+
+    <div class="map-control-group map-planned-group">
+      <div class="map-control-heading">OUTROS MODAIS</div>
+      <div class="map-planned-item"><span class="layer-symbol layer-road"></span><span><strong>Rodoviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>
+      <div class="map-planned-item"><span class="layer-symbol layer-rail"></span><span><strong>Ferroviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>
+      <div class="map-planned-item"><span class="layer-symbol layer-water"></span><span><strong>Aquaviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>
+    </div>
+
+    <div class="map-actions">
+      <button type="button" id="map-fit-brazil" class="map-action-button">Enquadrar Brasil</button>
+      <button type="button" id="map-fit-pipelines" class="map-action-button map-action-secondary">Enquadrar gasodutos</button>
+    </div>
+
+    <div class="map-sidebar-note" aria-live="polite">
+      <strong>Estado da camada</strong>
+      <p id="map-status">Inicializando mapa e consultando os metadados da EPE...</p>
+    </div>
+    <a class="map-catalog-link" href="{{ "dados-geoespaciais/" | relURL }}">Consultar ficha da fonte <span>↗</span></a>
   </aside>
+
   <div class="map-stage">
-    <div class="map-stage-top"><span>VISUALIZAÇÃO GEOGRÁFICA</span><span>BRASIL · EXTENSAO NACIONAL</span></div>
-    <div id="geoinfra-map" class="geoinfra-map" role="application" aria-label="Mapa interativo do Brasil"></div>
-    <div class="map-stage-bottom"><span>BASE CARTOGRAFICA: OPENSTREETMAP</span><span>CAMADAS TEMÁTICAS: A CONECTAR</span></div>
+    <div class="map-stage-top"><span>VISUALIZAÇÃO GEOGRÁFICA</span><span>BRASIL · SIRGAS 2000 / EPSG:4674</span></div>
+    <div class="map-toolbar">
+      <span><i class="map-live-indicator"></i> CAMADA EPE · CONSULTA AO SERVIÇO DE ORIGEM</span>
+      <button type="button" id="map-fullscreen" class="map-fullscreen-button">Expandir mapa ⛶</button>
+    </div>
+    <div id="geoinfra-map" class="geoinfra-map" role="application" aria-label="Mapa interativo de infraestrutura do Brasil" tabindex="0"></div>
+    <div class="map-legend" aria-label="Legenda das categorias de gasodutos">
+      <span><i class="legend-line legend-existing"></i> Existente</span>
+      <span><i class="legend-line legend-planned"></i> Previsto</span>
+      <span><i class="legend-line legend-indicative"></i> Indicativo</span>
+      <span><i class="legend-line legend-authorized"></i> Autorizado</span>
+    </div>
+    <div class="map-stage-bottom"><span>BASE CARTOGRÁFICA: OPENSTREETMAP</span><span>DADOS TEMÁTICOS: EPE / DPG / SPG / GÁS NATURAL</span></div>
   </div>
 </div>

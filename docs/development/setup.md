@@ -1,6 +1,6 @@
 # Ambiente de desenvolvimento
 
-## VerificaÃ§Ã£o inicial (PowerShell)
+## Verificação inicial (PowerShell)
 
 ```powershell
 git --version
@@ -8,7 +8,7 @@ py --version
 hugo version
 ```
 
-## Ambiente virtual e dependÃªncias
+## Ambiente virtual e dependências
 
 ```powershell
 py -3.11 -m venv .venv
@@ -23,7 +23,7 @@ Para habilitar bibliotecas geoespaciais opcionais:
 python -m pip install -e ".[dev,geo]"
 ```
 
-## Comandos de verificaÃ§Ã£o
+## Comandos de verificação
 
 ```powershell
 python -m geoinfra.cli --validate-catalog
@@ -46,4 +46,4 @@ Dentro de `site/`:
 hugo --gc --minify
 ```
 
-O resultado serÃ¡ gerado em `site/public/`, que Ã© ignorado pelo Git.
+O resultado será gerado em `site/public/`, que é ignorado pelo Git.

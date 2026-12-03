@@ -2,21 +2,21 @@
 
 ## Fluxo de trabalho
 
-- Use a branch `main` apenas para versÃµes estÃ¡veis e publicÃ¡veis.
-- Desenvolva alteraÃ§Ãµes em branches curtas, por exemplo `feat/catalog-validation` ou `docs/research-plan`.
-- Prefira commits no padrÃ£o Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `build:`.
-- Abra Pull Requests quando houver colaboraÃ§Ã£o com outros integrantes do projeto.
+- Use a branch `main` apenas para versões estáveis e publicáveis.
+- Desenvolva alterações em branches curtas, por exemplo `feat/catalog-validation` ou `docs/research-plan`.
+- Prefira commits no padrão Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `build:`.
+- Abra Pull Requests quando houver colaboração com outros integrantes do projeto.
 
-## PadrÃµes Python
+## Padrões Python
 
-- Compatibilidade mÃ­nima: Python 3.11.
-- Use type hints em funÃ§Ãµes pÃºblicas.
-- Mantenha mÃ³dulos pequenos, com responsabilidades explÃ­citas.
+- Compatibilidade mínima: Python 3.11.
+- Use type hints em funções públicas.
+- Mantenha módulos pequenos, com responsabilidades explícitas.
 - Formate e verifique com Ruff.
 - Inclua testes para comportamento novo ou alterado.
-- NÃ£o inclua caminhos absolutos da mÃ¡quina local no cÃ³digo.
+- Não inclua caminhos absolutos da máquina local no código.
 
-Antes de enviar alteraÃ§Ãµes:
+Antes de enviar alterações:
 
 ```powershell
 python -m ruff check .
@@ -27,13 +27,13 @@ python -m geoinfra.cli --validate-catalog
 ## Dados geoespaciais
 
 - Registre a URL original e a data de consulta.
-- Preserve os dados de origem; nÃ£o sobrescreva arquivos brutos.
-- Documente CRS, geometria, campos, unidades, licenÃ§a e limitaÃ§Ãµes.
-- Use `data/samples/` somente para amostras pequenas e redistribuÃ­veis.
-- NÃ£o publique credenciais, dados restritos ou arquivos sem autorizaÃ§Ã£o.
+- Preserve os dados de origem; não sobrescreva arquivos brutos.
+- Documente CRS, geometria, campos, unidades, licença e limitações.
+- Use `data/samples/` somente para amostras pequenas e redistribuíveis.
+- Não publique credenciais, dados restritos ou arquivos sem autorização.
 
 ## Portal
 
-- O cÃ³digo Hugo fica em `site/`.
+- O código Hugo fica em `site/`.
 - Teste localmente com `hugo server` dentro de `site/`.
-- NÃ£o versione `site/public/`; o GitHub Actions gera essa pasta durante a publicaÃ§Ã£o.
+- Não versione `site/public/`; o GitHub Actions gera essa pasta durante a publicação.

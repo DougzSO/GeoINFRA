@@ -1,54 +1,54 @@
-# Plano de pesquisa â€” logÃ­stica multimodal de COâ‚‚
+# Plano de pesquisa — logística multimodal de CO₂
 
 ## Contexto
 
-O projeto busca desenvolver mÃ©todos para modelar e comparar alternativas logÃ­sticas multimodais de transporte de fluidos, com estimativas de rotas, restriÃ§Ãµes tÃ©cnicas e operacionais, CAPEX, OPEX e cenÃ¡rios. O foco inicial informado pela equipe Ã© o transporte de COâ‚‚ com contaminantes, em fase gasosa ou densa, priorizando a investigaÃ§Ã£o de alternativas dutoviÃ¡rias (carbodutos).
+O projeto busca desenvolver métodos para modelar e comparar alternativas logísticas multimodais de transporte de fluidos, com estimativas de rotas, restrições técnicas e operacionais, CAPEX, OPEX e cenários. O foco inicial informado pela equipe é o transporte de CO₂ com contaminantes, em fase gasosa ou densa, priorizando a investigação de alternativas dutoviárias (carbodutos).
 
 ## Objetivos de pesquisa
 
-1. Mapear infraestrutura existente e fontes pÃºblicas georreferenciadas.
-2. Identificar parÃ¢metros tÃ©cnicos relevantes dos fluidos e dos modais.
-3. Definir baselines de custos de implantaÃ§Ã£o e operaÃ§Ã£o.
-4. Estabelecer mÃ©todos de roteamento considerando restriÃ§Ãµes e infraestrutura existente.
-5. Comparar cenÃ¡rios e sinergias entre modais.
-6. Integrar mÃ©todos em MVP validado em cenÃ¡rios representativos.
+1. Mapear infraestrutura existente e fontes públicas georreferenciadas.
+2. Identificar parâmetros técnicos relevantes dos fluidos e dos modais.
+3. Definir baselines de custos de implantação e operação.
+4. Estabelecer métodos de roteamento considerando restrições e infraestrutura existente.
+5. Comparar cenários e sinergias entre modais.
+6. Integrar métodos em MVP validado em cenários representativos.
 
 ## Escopo inicial
 
-- COâ‚‚ com contaminantes.
-- Fase gasosa e fase densa, sem pressupor que uma configuraÃ§Ã£o seja adequada antes da anÃ¡lise tÃ©cnica.
+- CO₂ com contaminantes.
+- Fase gasosa e fase densa, sem pressupor que uma configuração seja adequada antes da análise técnica.
 - Carbodutos como alternativa inicial.
-- Gasodutos existentes como infraestrutura candidata a estudo de requalificaÃ§Ã£o, nÃ£o como ativos automaticamente compatÃ­veis.
-- Alternativas rodoviÃ¡rias, ferroviÃ¡rias e aquaviÃ¡rias como modalidades de comparaÃ§Ã£o.
+- Gasodutos existentes como infraestrutura candidata a estudo de requalificação, não como ativos automaticamente compatíveis.
+- Alternativas rodoviárias, ferroviárias e aquaviárias como modalidades de comparação.
 
 ## Linhas de trabalho
 
 ### A. Dados geoespaciais
 
-Inventariar serviÃ§os e dados da EPE, ANP e demais Ã³rgÃ£os; avaliar geometria, CRS, atributos, completude, atualidade, cobertura, licenÃ§a e acesso programÃ¡tico.
+Inventariar serviços e dados da EPE, ANP e demais órgãos; avaliar geometria, CRS, atributos, completude, atualidade, cobertura, licença e acesso programático.
 
-### B. ParÃ¢metros tÃ©cnicos
+### B. Parâmetros técnicos
 
-Definir composiÃ§Ã£o e contaminantes do COâ‚‚, condiÃ§Ãµes termodinÃ¢micas, vazÃ£o, pressÃ£o, temperatura, materiais, requisitos de seguranÃ§a e critÃ©rios operacionais. Validar referÃªncias com especialistas e normas aplicÃ¡veis.
+Definir composição e contaminantes do CO₂, condições termodinâmicas, vazão, pressão, temperatura, materiais, requisitos de segurança e critérios operacionais. Validar referências com especialistas e normas aplicáveis.
 
 ### C. Rotas e redes
 
-Representar redes existentes e potenciais, origens/destinos, conectividade, restriÃ§Ãµes territoriais, ambientais e operacionais. Distinguir distÃ¢ncia geomÃ©trica de rota operacionalmente viÃ¡vel.
+Representar redes existentes e potenciais, origens/destinos, conectividade, restrições territoriais, ambientais e operacionais. Distinguir distância geométrica de rota operacionalmente viável.
 
 ### D. Economia
 
-Construir baseline documentado para CAPEX e OPEX de cada modal, com unidades, ano-base, moeda, fonte, premissas e anÃ¡lise de sensibilidade.
+Construir baseline documentado para CAPEX e OPEX de cada modal, com unidades, ano-base, moeda, fonte, premissas e análise de sensibilidade.
 
-### E. CenÃ¡rios e MVP
+### E. Cenários e MVP
 
-Comparar alternativas sob premissas explÃ­citas de volume, distÃ¢ncia, fase do fluido, infraestrutura disponÃ­vel, restriÃ§Ãµes, custos e incertezas.
+Comparar alternativas sob premissas explícitas de volume, distância, fase do fluido, infraestrutura disponível, restrições, custos e incertezas.
 
-## QuestÃµes a fechar com a equipe
+## Questões a fechar com a equipe
 
-- Quais contaminantes e faixas de composiÃ§Ã£o serÃ£o considerados?
-- Quais vazÃµes, distÃ¢ncias e condiÃ§Ãµes de contorno serÃ£o usadas nos primeiros casos?
-- Quais origens e destinos representam cenÃ¡rios iniciais?
-- O que serÃ¡ considerado baseline para carbodutos novos e requalificaÃ§Ã£o de dutos existentes?
-- Quais critÃ©rios de seguranÃ§a, ambientais e regulatÃ³rios entram no roteamento?
-- Qual Ã© a granularidade espacial necessÃ¡ria?
-- Qual resultado mÃ­nimo caracteriza o MVP?
+- Quais contaminantes e faixas de composição serão considerados?
+- Quais vazões, distâncias e condições de contorno serão usadas nos primeiros casos?
+- Quais origens e destinos representam cenários iniciais?
+- O que será considerado baseline para carbodutos novos e requalificação de dutos existentes?
+- Quais critérios de segurança, ambientais e regulatórios entram no roteamento?
+- Qual é a granularidade espacial necessária?
+- Qual resultado mínimo caracteriza o MVP?

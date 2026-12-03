@@ -8,19 +8,22 @@ sources:
     endpoint: "https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55"
     portal_url: "https://gisepeprd2.epe.gov.br/webmapepe/"
     status: discovered
-    status_label: "Em investigação"
+    status_label: "Metadados consultados; teste local pendente"
     priority: P0
     geometry: "LineString (a confirmar por consulta)"
     crs: "EPSG:4674 (a confirmar por consulta)"
     formats:
       - JSON
       - "GeoJSON (a confirmar por consulta)"
-    last_checked: "2026-12-02"
+    last_checked: "2026-12-03"
     notes: >-
-      Candidato prioritário para reproduzir os testes com a equipe. Confirmar
-      disponibilidade, campos, CRS, paginação, cobertura, data de referência,
-      licença e significado operacional dos atributos antes de usar.
-
+      Metadados do serviço consultados em 2026-12-03. A camada declara geometria
+      Polyline, EPSG:4674, formatos JSON/GeoJSON/PBF e limite de 2000 registros
+      por consulta. Campos publicados incluem nome, categoria, diâmetro,
+      extensão, municípios de origem/destino, fonte, pressão máxima de operação
+      e transportadora. A consulta de feições, semântica operacional, data de
+      referência e condições de reutilização ainda precisam de verificação local.
+      Atribuição indicada: EPE/DPG/SPG/Gás Natural.
   - id: anp-geomaps
     title: "GeoMaps — dados geográficos de petróleo e gás"
     agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"

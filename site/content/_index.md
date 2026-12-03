@@ -1,6 +1,6 @@
 ---
 title: "GeoINFRA"
-description: "Dados, infraestrutura e inteligÃªncia logÃ­stica para COâ‚‚."
+description: "Dados, infraestrutura e inteligência logística para CO₂."
 ---
 
-O GeoINFRA reÃºne pesquisa, dados geoespaciais e mÃ©todos para explorar alternativas logÃ­sticas multimodais de transporte de fluidos, com foco inicial em COâ‚‚ com contaminantes.
+O GeoINFRA reúne pesquisa, dados geoespaciais e métodos para explorar alternativas logísticas multimodais de transporte de fluidos, com foco inicial em CO₂ com contaminantes.

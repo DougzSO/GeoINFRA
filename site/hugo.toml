@@ -28,7 +28,7 @@ enableRobotsTXT = true
 
 [[menus.main]]
   name = "Metodologia"
-  url = "/métodologia/"
+  url = "/metodologia/"
   weight = 40
 
 [[menus.main]]

@@ -1,23 +1,23 @@
-# ReuniÃ£o â€” GeoINFRA
+# Reunião — GeoINFRA
 
 - **Data:** [AAAA-MM-DD]
 - **Participantes:** [nomes]
 - **Objetivo:** [objetivo]
 
-## DecisÃµes
+## Decisões
 
-- [decisÃ£o, responsÃ¡vel e justificativa]
+- [decisão, responsável e justificativa]
 
 ## Requisitos e premissas
 
 - [item]
 
-## PendÃªncias
+## Pendências
 
-| AÃ§Ã£o | ResponsÃ¡vel | Prazo | Status |
+| Ação | Responsável | Prazo | Status |
 |---|---|---|---|
 | | | | |
 
-## PrÃ³xima reuniÃ£o
+## Próxima reunião
 
 [Data/tema, se definido.]

@@ -1,37 +1,37 @@
-# PadrÃ£o do catÃ¡logo geoespacial
+# Padrão do catálogo geoespacial
 
-O catÃ¡logo canÃ´nico estÃ¡ em `site/data/catalog/sources.yaml`. Cada registro descreve uma fonte ou serviÃ§o; camadas distintas da mesma instituiÃ§Ã£o podem ter registros separados.
+O catálogo canônico está em `site/data/catalog/sources.yaml`. Cada registro descreve uma fonte ou serviço; camadas distintas da mesma instituição podem ter registros separados.
 
-## Campos mÃ­nimos
+## Campos mínimos
 
-| Campo | DescriÃ§Ã£o |
+| Campo | Descrição |
 |---|---|
-| `id` | Identificador estÃ¡vel, minÃºsculo e sem espaÃ§os. |
-| `title` | Nome legÃ­vel da fonte/camada. |
-| `agency` | InstituiÃ§Ã£o responsÃ¡vel ou mantenedora declarada. |
-| `modality` | Modal ou domÃ­nio de infraestrutura. |
-| `service_type` | Tipo de serviÃ§o: ArcGIS REST, WFS, WMS, API REST, download etc. |
-| `endpoint` | URL de acesso ao serviÃ§o ou pÃ¡gina oficial. |
-| `status` | Estado da avaliaÃ§Ã£o. |
-| `priority` | Prioridade de investigaÃ§Ã£o. |
-| `last_checked` | Data da Ãºltima verificaÃ§Ã£o, no formato AAAA-MM-DD. |
-| `notes` | ObservaÃ§Ãµes e limitaÃ§Ãµes conhecidas. |
+| `id` | Identificador estável, minúsculo e sem espaços. |
+| `title` | Nome legível da fonte/camada. |
+| `agency` | Instituição responsável ou mantenedora declarada. |
+| `modality` | Modal ou domínio de infraestrutura. |
+| `service_type` | Tipo de serviço: ArcGIS REST, WFS, WMS, API REST, download etc. |
+| `endpoint` | URL de acesso ao serviço ou página oficial. |
+| `status` | Estado da avaliação. |
+| `priority` | Prioridade de investigação. |
+| `last_checked` | Data da última verificação, no formato AAAA-MM-DD. |
+| `notes` | Observações e limitações conhecidas. |
 
 ## Estados padronizados
 
 - `discovered`: descoberta, ainda sem teste de acesso.
-- `accessible`: endpoint acessÃ­vel, sem avaliaÃ§Ã£o de conteÃºdo concluÃ­da.
-- `tested`: consulta e estrutura testadas de forma reproduzÃ­vel.
-- `validated`: conteÃºdo, metadados e adequaÃ§Ã£o ao uso pretendido avaliados.
-- `unavailable`: indisponÃ­vel na Ãºltima verificaÃ§Ã£o.
-- `restricted`: hÃ¡ restriÃ§Ãµes de acesso, licenÃ§a ou redistribuiÃ§Ã£o.
+- `accessible`: endpoint acessível, sem avaliação de conteúdo concluída.
+- `tested`: consulta e estrutura testadas de forma reproduzível.
+- `validated`: conteúdo, metadados e adequação ao uso pretendido avaliados.
+- `unavailable`: indisponível na última verificação.
+- `restricted`: há restrições de acesso, licença ou redistribuição.
 
-O estado `validated` nÃ£o significa automaticamente que a infraestrutura seja apropriada para transportar COâ‚‚. A adequaÃ§Ã£o de engenharia exige critÃ©rios especÃ­ficos de fluido, material, pressÃ£o, integridade, operaÃ§Ã£o e regulamentaÃ§Ã£o.
+O estado `validated` não significa automaticamente que a infraestrutura seja apropriada para transportar CO₂. A adequação de engenharia exige critérios específicos de fluido, material, pressão, integridade, operação e regulamentação.
 
 ## Regras
 
-- NÃ£o inventar metadados ausentes: usar `null` ou registrar a lacuna em `notes`.
-- Distinguir data da consulta de data de referÃªncia/atualizaÃ§Ã£o da base.
-- Registrar CRS e tipo geomÃ©trico quando efetivamente verificados.
-- Informar a licenÃ§a ou indicar `not_assessed` atÃ© que seja investigada.
-- NÃ£o espelhar arquivos de terceiros sem verificar direitos de redistribuiÃ§Ã£o.
+- Não inventar metadados ausentes: usar `null` ou registrar a lacuna em `notes`.
+- Distinguir data da consulta de data de referência/atualização da base.
+- Registrar CRS e tipo geométrico quando efetivamente verificados.
+- Informar a licença ou indicar `not_assessed` até que seja investigada.
+- Não espelhar arquivos de terceiros sem verificar direitos de redistribuição.

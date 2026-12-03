@@ -10,9 +10,9 @@
     </div>
   </div>
 </section>
-<section class="section page-section">
-  <div class="container page-container">
-    <article class="prose">
+<section class="section page-section{{ if .Params.mapPage }} page-section-map{{ end }}">
+  <div class="container page-container{{ if .Params.mapPage }} page-container-map{{ end }}">
+    <article class="prose{{ if .Params.mapPage }} prose-map{{ end }}">
       {{ .Content }}
     </article>
     {{ if .Params.mapPage }}

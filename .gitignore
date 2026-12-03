@@ -48,3 +48,12 @@ finalize_geoinfra_setup.ps1
 expand_geoinfra_site.ps1
 # Local GeoINFRA maintenance scripts
 *_geoinfra*.ps1
+
+# Local exploratory samples (review licensing before publishing)
+/data/samples/_local/
+
+# Local one-shot maintenance utility
+/apply_geoinfra_phase2.py
+
+# Local one-shot repair utility
+/finalize_geoinfra_phase2.py
