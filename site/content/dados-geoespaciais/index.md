@@ -39,3 +39,25 @@ Cada fonte deve ter identificador estável, instituição responsável, título 
 - **Integrada:** ingestão reproduzível e documentada no projeto.
 
 A mudança de status deve ter evidência registrada. O catálogo e a página pública não devem afirmar que uma fonte foi validada apenas porque o portal abre no navegador.
+
+<!-- GEOINFRA PHASE 3: SOURCE AUDIT STATUS -->
+
+## Estado da auditoria das fontes
+
+| Fonte | Evidência existente | Estado atual | Próxima ação |
+|---|---|---|---|
+| EPE — gasodutos de transporte | Metadados consultados; 129 feições observadas na consulta/visualização exploratória; amostra local de 25 feições | Integrada ao mapa para exploração | Completar auditoria de qualidade, atualização, semântica e reutilização |
+| ANP — GeoMapsANP | Portal identificado; testes iniciais da equipe mencionados no escopo | Candidata, não homologada | Obter endpoint/camada exata usada por Diogo e reproduzir o teste |
+| INFRA S.A. — Geoportal | Diretório ArcGIS REST identificado com serviços multimodais | Candidata, não homologada | Auditar serviço e camada individual, produtor original e data de referência |
+| DNIT, ANTT e ANTAQ | Instituições e conjuntos de dados prioritários identificados | Pesquisa pendente por camada | Registrar endpoint/download, cobertura, CRS, atributos e termos de uso |
+
+## Critério de classificação
+
+- **Identificada:** portal, arquivo ou serviço foi localizado.
+- **Metadados consultados:** propriedades declaradas pelo publicador foram examinadas.
+- **Acesso testado:** uma requisição reproduzível retornou resposta válida.
+- **Integrada ao mapa:** geometrias foram representadas na aplicação.
+- **Auditada:** qualidade, semântica, atualização, proveniência e condições de uso foram avaliadas.
+- **Apta ao modelo:** atributos e qualidade atendem aos requisitos de um uso específico, após aprovação técnica.
+
+Esses estados não são equivalentes. Uma camada pode estar integrada ao mapa e ainda não estar apta ao cálculo de rotas ou ao dimensionamento de infraestrutura.

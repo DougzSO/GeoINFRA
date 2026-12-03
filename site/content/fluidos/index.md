@@ -36,3 +36,29 @@ Nesta etapa, o portal registra as categorias de informação que deverão ser es
 A seleção de normas, artigos e propriedades deve ser registrada com edição, escopo e fonte. A ISO 27913:2024 é uma referência a avaliar para sistemas de transporte dutoviário de CO₂. A escolha de equações de estado, correlações e limites de impureza depende da composição e dos cenários aprovados pela equipe.
 
 **Regra de modelagem:** nenhum valor numérico deve ser tratado como requisito do projeto sem fonte rastreável e aprovação metodológica.
+
+<!-- GEOINFRA PHASE 3: FLUID PARAMETER REGISTER -->
+
+## Registro de parâmetros para os baselines
+
+A próxima tarefa é transformar as categorias acima em um registro de parâmetros com unidade, fonte, intervalo de validade e estado de aprovação. Nenhum valor será assumido como baseline antes de validação pela equipe.
+
+| Parâmetro | Unidade/representação esperada | Por que é necessário | Situação |
+|---|---|---|---|
+| Fração molar de CO₂ | % mol ou fração molar | Definir a composição da corrente | A definir |
+| Contaminantes individuais | % mol ou ppm, conforme componente | Avaliar propriedades, corrosão e envelope de fase | A definir |
+| Pressão de entrada/saída | bar ou MPa, explicitando unidade | Condições de contorno e energia de compressão | A definir |
+| Temperatura de entrada/saída | °C ou K, explicitando escala | Propriedades e estabilidade de fase | A definir |
+| Vazão de projeto | kg/s, t/h ou unidade aprovada | Dimensionamento e comparação | A definir |
+| Perfil de demanda | Série temporal e unidade | Utilização e operação dos modais | A definir |
+| Propriedades calculadas | Densidade, viscosidade, fator de compressibilidade etc. | Cálculo hidráulico e comparação de fases | Método a selecionar |
+
+**Regra de rastreabilidade:** cada valor deverá apontar para uma fonte, edição, página/tabela ou endpoint, composição a que se aplica, faixa de validade e responsável pela aprovação.
+
+## Decisões técnicas ainda necessárias
+
+- Definir uma ou mais composições de referência para CO₂ contaminado.
+- Definir se a fase gasosa e a fase densa serão baselines independentes ou condições alternativas do mesmo cenário.
+- Selecionar equação de estado e método de propriedades para as misturas aprovadas.
+- Definir como serão tratadas água e impurezas que possam alterar corrosão, formação de fases ou comportamento operacional.
+- Definir vazão, pressão, temperatura, origem, destino e horizonte dos cenários representativos.

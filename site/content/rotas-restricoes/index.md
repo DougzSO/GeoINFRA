@@ -37,3 +37,27 @@ A conectividade entre modais deve ser explícita: uma rodovia que passa próxima
 A escolha entre Dijkstra, A*, caminhos k-mais-curtos ou formulações de otimização dependerá do objetivo, da estrutura da rede e dos custos de aresta. Distância geométrica, custo monetário, tempo e penalidades não devem ser misturados sem definição explícita das unidades e da função objetivo.
 
 **Nesta versão:** não há algoritmo de roteamento implementado. A página registra os requisitos a serem transformados em especificação com a equipe.
+
+<!-- GEOINFRA PHASE 3: ROUTING DATA CONTRACT -->
+
+## Contrato mínimo de dados para a rede
+
+Antes de escolher o algoritmo de roteamento, será necessário definir o contrato de dados de nós, segmentos, conexões e restrições.
+
+| Elemento | Campos mínimos a especificar | Validação necessária |
+|---|---|---|
+| Nó | ID estável, tipo, geometria, fonte e modalidade | Unicidade e existência física/operacional |
+| Segmento | ID, nó inicial/final, geometria, comprimento e atributos modais | Continuidade, direção e topologia |
+| Conexão intermodal | Nós conectados, tipo de transferência e evidência | Acesso real, terminal e capacidade de transferência |
+| Restrição | Tipo, valor, unidade, escopo, período e fonte | Regra verificável e tratamento de ausências |
+| Custo de aresta | Métrica, unidade, componentes e versão da premissa | Consistência dimensional e não duplicidade |
+
+## Casos de teste que deverão existir
+
+- Trechos desconectados não podem formar uma rota contínua.
+- Uma conexão intermodal não pode surgir apenas porque duas linhas se cruzam no mapa.
+- Segmentos com restrição incompatível devem ser excluídos ou penalizados conforme regra aprovada.
+- Distância e custo acumulado devem ser reproduzíveis em uma rota de referência.
+- Toda rota calculada deve permitir rastrear as fontes e as restrições aplicadas.
+
+**Ainda não há roteamento operacional nesta versão.** A implementação de Dijkstra, A* ou algoritmos k-mais-curtos será decidida após o modelo de rede e a função objetivo serem especificados.

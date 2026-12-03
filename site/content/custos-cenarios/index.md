@@ -40,3 +40,31 @@ O primeiro conjunto de cenários deverá priorizar o transporte dutoviário de C
 As incertezas podem envolver demanda, distância, custos unitários, energia, disponibilidade, prazo de implantação e fatores de operação. A escolha entre cenários determinísticos, análise de sensibilidade, Monte Carlo ou outras técnicas deve ser justificada pelo tipo e pela qualidade dos dados.
 
 **Regra:** não publicar valores de CAPEX/OPEX como benchmarks do projeto sem referência verificável, ano-base e escopo comparável.
+
+<!-- GEOINFRA PHASE 3: ECONOMIC DATA CONTRACT -->
+
+## Registro mínimo de premissas econômicas
+
+Cada item de custo precisa ser comparável e rastreável. O valor isolado, sem ano-base, unidade, região e fronteira de escopo, não deve ser utilizado como benchmark.
+
+| Campo | Requisito de registro |
+|---|---|
+| Identificação | ID, descrição do componente e modal |
+| Valor e unidade | Valor original, unidade física e moeda |
+| Referência temporal | Ano-base, data de publicação e horizonte |
+| Escopo | Capacidade, distância, vazão, localização e fronteiras incluídas |
+| Fonte | Documento, tabela/página, URL e instituição |
+| Normalização | Índice, taxa de câmbio, inflação e data de conversão, quando aplicável |
+| Incerteza | Faixa, distribuição ou justificativa para valor pontual |
+| Aplicabilidade | Condições em que o parâmetro pode ser utilizado |
+
+## Perguntas econômicas prioritárias
+
+- A comparação será expressa em custo por tonelada transportada, por tonelada-quilômetro ou outra unidade funcional?
+- Qual horizonte de implantação e operação será considerado?
+- Como serão tratados utilização da capacidade, sazonalidade e crescimento de demanda?
+- Quais itens de terminais, armazenamento, compressão, bombeamento e transbordo entram em cada alternativa?
+- Como serão normalizados valores de diferentes regiões, moedas e anos-base?
+- A equipe pretende comparar custo nivelado, valor presente, custo anual equivalente ou mais de uma métrica?
+
+**Estado:** estrutura de dados definida em nível conceitual; valores de CAPEX/OPEX e método de normalização ainda pendentes de fontes e aprovação.

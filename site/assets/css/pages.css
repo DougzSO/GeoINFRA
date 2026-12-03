@@ -66,4 +66,132 @@
 .map-load-error { min-height: 100%; display: grid; place-items: center; padding: 28px; color: #193447; text-align: center; font: 600 14px var(--sans); background: #e8eff1; }
 .map-stage { min-width: 0; }
 .map-sidebar { gap: 0; }
+/* GEOINFRA PHASE 3 — ACCESSIBILITY, STATUS AND RESPONSIVE LEGEND */
+/* High-contrast status panel inside the dark map sidebar. */
+.map-sidebar-note {
+  margin-top: 22px;
+  padding: 16px 17px;
+  border: 1px solid #b9d0d8;
+  border-radius: 10px;
+  background: #f2f8fa;
+  color: #173447;
+  box-shadow: 0 5px 18px rgba(0, 10, 20, .12);
+  min-width: 0;
+}
+.map-sidebar-note strong {
+  display: block;
+  margin: 0 0 8px;
+  color: #102c40;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: .01em;
+}
+.map-sidebar-note p,
+.map-sidebar-note #map-status {
+  margin: 0;
+  color: #29495b;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.map-sidebar-note #map-status:empty::before {
+  content: "Aguardando informações da camada.";
+  color: #526c79;
+}
 
+/* A larger, readable legend below the map, with distinct category swatches. */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 12px 0 4px;
+  padding: 14px 14px;
+  border: 1px solid #d3e0e5;
+  border-radius: 10px;
+  background: #f7fafb;
+  color: #18384a;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #dce7eb;
+  border-radius: 7px;
+  background: #fff;
+  color: #18384a;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.legend-line {
+  display: inline-block;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 0;
+  border-top-width: 4px;
+  border-top-style: solid;
+  border-radius: 3px;
+}
+.map-stage-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 12px 3px 2px;
+  color: #526d7b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.map-sidebar-note a,
+.map-sidebar-note button,
+.map-legend a {
+  color: #075e78;
+}
+.map-sidebar :focus-visible,
+.map-stage :focus-visible {
+  outline: 3px solid #f0b45b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .map-sidebar-note { margin-top: 18px; }
+  .map-legend { gap: 9px; padding: 12px; }
+  .map-legend span { font-size: 12.5px; }
+}
+@media (max-width: 620px) {
+  .map-sidebar-note {
+    padding: 14px;
+    border-radius: 8px;
+  }
+  .map-sidebar-note strong { font-size: 13px; }
+  .map-sidebar-note p,
+  .map-sidebar-note #map-status { font-size: 12px; }
+  .map-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+  .map-legend span {
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 8px;
+    gap: 7px;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .legend-line { flex-basis: 25px; width: 25px; }
+  .map-stage-bottom { font-size: 9px; }
+}
+@media (max-width: 360px) {
+  .map-legend { grid-template-columns: 1fr; }
+}

@@ -57,3 +57,6 @@ expand_geoinfra_site.ps1
 
 # Local one-shot repair utility
 /finalize_geoinfra_phase2.py
+
+# Local GeoINFRA maintenance utility
+/advance_geoinfra_phase3.py

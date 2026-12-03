@@ -48,3 +48,29 @@ O GeoMaps da ANP é outra fonte prioritária para identificar campos, dutos, ins
 5. Lista de informações que exigem consulta a operadores ou fontes não públicas.
 
 **Critério de cautela:** dados geográficos públicos servem para triagem e planejamento preliminar; não substituem dados de engenharia, integridade ou autorização dos operadores.
+
+<!-- GEOINFRA PHASE 3: FIRST EPE INTEGRATION RESULT -->
+
+## Primeira integração exploratória — EPE, camada 55
+
+Em 03/12/2026, a consulta exploratória local e a visualização no portal foram concluídas para a camada de gasodutos de transporte do WEBMAP EPE.
+
+| Evidência | Resultado observado |
+|---|---|
+| Serviço | ArcGIS REST — MapServer, camada 55 |
+| Total informado/retornado na consulta local | 129 feições |
+| Amostra independente baixada | 25 feições GeoJSON |
+| Geometria declarada pelo serviço | Polyline |
+| CRS declarado | EPSG:4674 — SIRGAS 2000 |
+| Visualização web | Linhas exibidas no explorador GeoINFRA |
+| Interação | Zoom, arraste e consulta visual disponíveis |
+
+Este resultado comprova a integração cartográfica exploratória, não a homologação técnica da base para dimensionamento. A camada descreve gasodutos de transporte de gás natural; não demonstra compatibilidade, integridade, capacidade disponível ou aptidão para CO₂.
+
+### Lacunas para completar a ficha do ativo
+
+- Confirmar a data de referência, periodicidade e histórico de atualização da camada.
+- Conferir significado, unidade, nulidade e consistência dos atributos.
+- Avaliar completude geométrica, continuidade, duplicidade e topologia.
+- Confirmar condições de uso, atribuição e eventual redistribuição de amostras.
+- Identificar quais atributos de engenharia não estão disponíveis publicamente e precisarão de outras fontes.

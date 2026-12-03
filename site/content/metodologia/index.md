@@ -48,3 +48,21 @@ O catálogo público deve refletir o estado real da investigação. Alterações
 ## Estado atual
 
 A estrutura inicial do repositório e do portal foi criada. O catálogo contém três fontes candidatas; a validação estrutural do YAML e os testes iniciais do pacote Python estão aprovados. A próxima tarefa técnica é reproduzir a consulta a uma camada da EPE e registrar a evidência na ficha da fonte.
+
+<!-- GEOINFRA PHASE 3: PROJECT CHECKPOINT -->
+
+## Estado de desenvolvimento — 03/12/2026
+
+| Marco | Entrega | Estado |
+|---|---|---|
+| M1 — Fundação | Repositório, documentação inicial, pacote Python, Hugo e GitHub Pages | Concluído |
+| M2 — Primeiro explorador | Mapa Leaflet ampliado, navegação, zoom, camada EPE e consulta de atributos | Protótipo funcional; auditoria técnica em andamento |
+| M3 — Catálogo multimodal | Auditoria individual das fontes ANP, INFRA S.A., DNIT, ANTT e ANTAQ | Pendente |
+| M4 — Baselines técnicos | Composições de CO₂, fases, condições operacionais e parâmetros dos modais | Pendente de definição com a equipe |
+| M5 — Rede e rotas | Modelo topológico, conexões intermodais, restrições e algoritmos | Pendente de especificação |
+| M6 — Custos e cenários | Base técnico-econômica, normalização e análise de incerteza | Pendente de fontes e premissas |
+| M7 — MVP integrado | Simulação, comparação e validação com cenários representativos | Futuro |
+
+## Critério de avanço entre marcos
+
+Um marco só deve ser considerado concluído quando possuir evidência verificável: código e testes para funcionalidades, metadados e requisições reproduzíveis para fontes, referências para parâmetros e casos de validação para algoritmos. Uma tela ou camada visual não substitui a validação dos dados ou do método.
