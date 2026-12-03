@@ -1,19 +1,37 @@
 <section class="scenario-builder" id="scenario-builder" aria-labelledby="scenario-builder-title">
   <div class="scenario-builder-heading">
-    <div><span class="eyebrow">WORKSPACE · RASCUNHO LOCAL</span><h2 id="scenario-builder-title">Definir cenário logístico</h2></div>
-    <span class="status-chip">Sem cálculos</span>
+    <div><span class="eyebrow">WORKSPACE · CENÁRIOS LOCAIS</span><h2 id="scenario-builder-title">Definir cenário logístico</h2></div>
+    <span class="status-chip">Rascunho · sem simulação</span>
   </div>
+  <p class="scenario-storage-notice">Os cenários e registros de execução ficam armazenados neste navegador (IndexedDB). Não são enviados ao servidor nem sincronizados entre computadores. Exporte os JSONs para compartilhar e manter cópias de segurança.</p>
   <form id="scenario-form">
     <div class="scenario-form-grid">
       <label>Nome do cenário<input name="title" required maxlength="120" placeholder="Ex.: Transporte entre fonte A e destino B"></label>
       <label>Área de estudo<input name="study_area" placeholder="Região, estado ou corredor"></label>
-      <label>Origem<input name="origin" required placeholder="Instalação ou município de origem"></label>
-      <label>Destino<input name="destination" required placeholder="Instalação ou município de destino"></label>
+      <label>Origem<input name="origin" id="scenario-origin-label" required placeholder="Instalação ou município de origem"></label>
+      <label>Destino<input name="destination" id="scenario-destination-label" required placeholder="Instalação ou município de destino"></label>
       <label>Fase do CO₂<select name="phase"><option value="unspecified">A definir</option><option value="gas">Gasosa</option><option value="dense">Densa</option><option value="liquid">Líquida</option></select></label>
       <label>Vazão<input name="flow_rate" type="number" min="0" step="any" placeholder="A definir"></label>
       <label>Unidade da vazão<select name="flow_unit"><option value="t/year">t/ano</option><option value="t/day">t/dia</option><option value="kg/s">kg/s</option><option value="t/hour">t/hora</option></select></label>
       <label>Ano de referência<input name="reference_year" type="number" min="1900" max="2100" placeholder="A definir"></label>
     </div>
+
+    <fieldset class="scenario-location-fieldset">
+      <legend>Localização geográfica de origem e destino</legend>
+      <p class="scenario-field-help">Escolha qual ponto deseja definir e clique no mapa. As coordenadas serão registradas em latitude/longitude (EPSG:4326). A seleção não faz geocodificação, snap à infraestrutura ou validação de acesso ao ativo.</p>
+      <div class="scenario-location-targets">
+        <label><input type="radio" name="location_target" value="origin" checked> Definir origem</label>
+        <label><input type="radio" name="location_target" value="destination"> Definir destino</label>
+        <label class="scenario-picker-epe-toggle"><input type="checkbox" id="scenario-picker-epe-toggle"> Mostrar gasodutos EPE</label>
+      </div>
+      <p id="scenario-picker-epe-status" class="scenario-picker-epe-status" role="status">Mapa-base pronto. A camada EPE é opcional.</p>
+      <div id="scenario-location-map" class="scenario-location-map" role="application" aria-label="Mapa para selecionar coordenadas da origem e destino" tabindex="0"></div>
+      <div class="scenario-coordinate-summary">
+        <div><strong>Origem</strong><span id="scenario-origin-coordinate">Não selecionada</span><input type="hidden" id="scenario-origin-lat"><input type="hidden" id="scenario-origin-lng"><button type="button" class="scenario-text-button" data-clear-coordinate="origin">Limpar origem</button></div>
+        <div><strong>Destino</strong><span id="scenario-destination-coordinate">Não selecionado</span><input type="hidden" id="scenario-destination-lat"><input type="hidden" id="scenario-destination-lng"><button type="button" class="scenario-text-button" data-clear-coordinate="destination">Limpar destino</button></div>
+      </div>
+    </fieldset>
+
     <fieldset><legend>Modais candidatos</legend><div class="scenario-mode-options">
       <label><input type="checkbox" name="mode" value="pipeline"> Dutoviário</label>
       <label><input type="checkbox" name="mode" value="road"> Rodoviário</label>
@@ -22,9 +40,32 @@
     </div></fieldset>
     <label>Composição / contaminantes (anotações preliminares)<textarea name="composition_note" rows="3" placeholder="Registre componentes a investigar. Não informe estimativas sem fonte."></textarea></label>
     <label>Restrições e observações (uma por linha)<textarea name="constraints" rows="3" placeholder="Ex.: faixa de pressão a investigar; restrição de acesso; necessidade de terminal"></textarea></label>
-    <div class="scenario-form-actions"><button type="submit" class="scenario-primary-button">Gerar rascunho JSON</button><button type="button" id="scenario-download" class="scenario-secondary-button" disabled>Baixar JSON</button><button type="reset" class="scenario-secondary-button">Limpar</button></div>
+    <div class="scenario-form-actions">
+      <button type="submit" class="scenario-primary-button">Gerar / atualizar JSON</button>
+      <button type="button" id="scenario-save" class="scenario-secondary-button" disabled>Salvar na biblioteca local</button>
+      <button type="button" id="scenario-download" class="scenario-secondary-button" disabled>Baixar JSON</button>
+      <button type="reset" class="scenario-secondary-button">Novo / limpar formulário</button>
+    </div>
   </form>
   <p id="scenario-feedback" class="scenario-feedback" role="status" aria-live="polite">Preencha os campos conhecidos. Campos ainda não pesquisados podem permanecer vazios.</p>
-  <details class="scenario-preview"><summary>Visualizar estrutura JSON</summary><pre id="scenario-json-preview">O rascunho será exibido aqui.</pre></details>
+
+  <section class="scenario-library" aria-labelledby="scenario-library-title">
+    <div class="scenario-subsection-heading"><div><h3 id="scenario-library-title">Biblioteca local de cenários</h3><p>Salvar, carregar, duplicar, arquivar, importar e exportar rascunhos neste navegador.</p></div><span id="scenario-library-count" class="scenario-count">0 cenários</span></div>
+    <div class="scenario-library-toolbar">
+      <label class="scenario-search-label">Filtrar biblioteca<input id="scenario-library-search" type="search" placeholder="Buscar por nome, área ou ID"></label>
+      <button type="button" id="scenario-import-trigger" class="scenario-secondary-button">Importar JSON</button>
+      <input type="file" id="scenario-import-file" accept="application/json,.json" hidden>
+      <button type="button" id="scenario-refresh-library" class="scenario-secondary-button">Atualizar lista</button>
+    </div>
+    <div id="scenario-library-list" class="scenario-library-list"><p class="scenario-empty-state">A biblioteca local será carregada ao abrir esta página.</p></div>
+  </section>
+
+  <section class="scenario-runs" aria-labelledby="scenario-runs-title">
+    <div class="scenario-subsection-heading"><div><h3 id="scenario-runs-title">Registros de execução</h3><p>Estruturas para documentar futuras execuções. Criar um registro não executa roteamento nem calcula indicadores.</p></div></div>
+    <button type="button" id="scenario-create-run" class="scenario-secondary-button" disabled>Preparar registro de execução</button>
+    <div id="scenario-run-feedback" class="scenario-feedback" role="status" aria-live="polite">Salve ou carregue um cenário para preparar um registro.</div>
+    <div id="scenario-run-list" class="scenario-run-list"><p class="scenario-empty-state">Nenhum registro de execução neste navegador.</p></div>
+  </section>
+
+  <details class="scenario-preview"><summary>Visualizar estrutura JSON do cenário</summary><pre id="scenario-json-preview">O rascunho será exibido aqui.</pre></details>
 </section>
-<script src="{{ "js/scenario-builder.js" | relURL }}" defer></script>

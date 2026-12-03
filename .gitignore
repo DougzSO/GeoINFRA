@@ -63,3 +63,11 @@ expand_geoinfra_site.ps1
 
 # Local maintenance helper (do not commit)
 /advance_geoinfra_foundations.py
+
+# Local browser exports and run outputs
+/data/scenarios/local/
+/data/runs/local/
+/advance_geoinfra_phase5.py
+/advance_geoinfra_phase5_v2.py
+/advance_geoinfra_phase5_v3.py
+/advance_geoinfra_phase5_v4.py

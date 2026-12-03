@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 from typing import Any
@@ -16,10 +17,13 @@ ALLOWED_MODES = {"pipeline", "road", "rail", "waterway"}
 def load_scenario(path: Path) -> dict[str, Any]:
     """Load one UTF-8 YAML scenario and require a mapping at the top level."""
     try:
-        with path.open("r", encoding="utf-8-sig") as stream:
-            payload = yaml.safe_load(stream)
-    except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
-        raise ValueError(f"Could not read scenario YAML at {path}: {exc}") from exc
+        content = path.read_text(encoding="utf-8-sig")
+        if path.suffix.lower() == ".json":
+            payload = json.loads(content)
+        else:
+            payload = yaml.safe_load(content)
+    except (OSError, UnicodeDecodeError, yaml.YAMLError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Could not read scenario file at {path}: {exc}") from exc
     if not isinstance(payload, dict):
         raise ValueError("Scenario YAML must contain a mapping at the top level.")
     return payload
@@ -122,6 +126,42 @@ def validate_scenario(payload: dict[str, Any]) -> list[str]:
         endpoint = payload.get(field, {})
         if not isinstance(endpoint, dict):
             errors.append(f"{field} must be a mapping.")
+            continue
+
+        coordinates = endpoint.get("coordinates")
+        if coordinates is None:
+            continue
+        if not isinstance(coordinates, dict):
+            errors.append(f"{field}.coordinates must be an object or null.")
+            continue
+
+        latitude = coordinates.get("latitude")
+        longitude = coordinates.get("longitude")
+        crs = coordinates.get("crs")
+        invalid_latitude = (
+            isinstance(latitude, bool)
+            or not isinstance(latitude, (int, float))
+            or not math.isfinite(float(latitude))
+            or not -90 <= float(latitude) <= 90
+        )
+        invalid_longitude = (
+            isinstance(longitude, bool)
+            or not isinstance(longitude, (int, float))
+            or not math.isfinite(float(longitude))
+            or not -180 <= float(longitude) <= 180
+        )
+        if invalid_latitude:
+            errors.append(
+                f"{field}.coordinates.latitude must be finite and "
+                "between -90 and 90."
+            )
+        if invalid_longitude:
+            errors.append(
+                f"{field}.coordinates.longitude must be finite and "
+                "between -180 and 180."
+            )
+        if crs != "EPSG:4326":
+            errors.append(f"{field}.coordinates.crs must be EPSG:4326.")
 
     evidence = payload.get("evidence", [])
     if not isinstance(evidence, list):

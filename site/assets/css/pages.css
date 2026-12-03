@@ -221,3 +221,158 @@
 .scenario-preview pre{max-height:420px;overflow:auto;padding:1rem;border-radius:10px;background:#0b263d;color:#e9f4f5;font: .82rem/1.55 "DM Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:680px){.scenario-form-grid{grid-template-columns:1fr}.scenario-builder-heading{align-items:flex-start;flex-direction:column}.scenario-form-actions button{flex:1 1 100%}}
 
+/* GEOINFRA PHASE 5 — local scenario workspace and endpoint picker */
+.scenario-storage-notice {
+  margin: 0 0 1.2rem;
+  padding: .9rem 1rem;
+  border: 1px solid #c8dce3;
+  border-radius: 10px;
+  background: #f0f7f9;
+  color: #29495b;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.scenario-location-fieldset { margin-block: 1.25rem; }
+.scenario-field-help { max-width: 78ch; color: #526d7b; font-size: .9rem; }
+.scenario-location-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.2rem;
+  align-items: center;
+  margin: .8rem 0;
+}
+.scenario-location-targets label { display: inline-flex; gap: .45rem; align-items: center; }
+.scenario-picker-epe-status, .map-scenario-status {
+  min-height: 1.5rem;
+  color: #29495b;
+  font-size: .85rem;
+}
+.scenario-location-map {
+  width: 100%;
+  min-height: 390px;
+  height: clamp(360px, 48vh, 620px);
+  border: 1px solid #cbd8de;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e8eef1;
+  isolation: isolate;
+}
+.scenario-coordinate-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: .9rem;
+}
+.scenario-coordinate-summary > div {
+  display: grid;
+  gap: .25rem;
+  padding: .8rem;
+  border: 1px solid #dce5e9;
+  border-radius: 9px;
+  background: #f7fafb;
+  color: #19384a;
+}
+.scenario-coordinate-summary span { overflow-wrap: anywhere; font-size: .9rem; }
+.scenario-text-button {
+  justify-self: start;
+  padding: .25rem 0;
+  border: 0;
+  background: transparent;
+  color: #126b82;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.scenario-library, .scenario-runs { margin-top: 2rem; }
+.scenario-subsection-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .85rem;
+}
+.scenario-subsection-heading h3 { margin: 0; color: #142f40; }
+.scenario-subsection-heading p { margin: .25rem 0 0; color: #637984; font-size: .9rem; }
+.scenario-count, .scenario-state-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  background: #e8f1f4;
+  color: #29495b;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.scenario-library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .7rem;
+  margin-bottom: .8rem;
+}
+.scenario-search-label { flex: 1 1 230px; }
+.scenario-library-list, .scenario-run-list { display: grid; gap: .65rem; }
+.scenario-library-card, .scenario-run-card {
+  padding: .9rem 1rem;
+  border: 1px solid #dce5e9;
+  border-radius: 10px;
+  background: #fff;
+  color: #19384a;
+}
+.scenario-library-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.scenario-library-card p, .scenario-run-card p {
+  margin: .4rem 0 .7rem;
+  color: #637984;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
+}
+.scenario-card-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.scenario-mini-button {
+  min-height: 34px;
+  padding: .35rem .65rem;
+  border: 1px solid #b9cbd2;
+  border-radius: 7px;
+  background: #f6fafb;
+  color: #183b4c;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.scenario-mini-button:hover { background: #e7f1f4; }
+.scenario-empty-state, .scenario-list-summary {
+  padding: .85rem 1rem;
+  border-radius: 9px;
+  background: #f3f7f8;
+  color: #526d7b;
+  font-size: .88rem;
+}
+.scenario-preview { margin-top: 1.2rem; }
+.scenario-preview pre {
+  max-height: 420px;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 9px;
+  background: #0b263d;
+  color: #e8f1f4;
+  font-size: .82rem;
+}
+.scenario-builder button:focus-visible,
+.scenario-builder input:focus-visible,
+.scenario-builder select:focus-visible,
+.scenario-builder textarea:focus-visible {
+  outline: 3px solid #53d0cb;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .scenario-location-map { height: 52vh; min-height: 320px; }
+  .scenario-coordinate-summary { grid-template-columns: 1fr; }
+  .scenario-subsection-heading { display: block; }
+  .scenario-count { margin-top: .5rem; }
+  .scenario-library-toolbar > button { flex: 1 1 auto; }
+}
+

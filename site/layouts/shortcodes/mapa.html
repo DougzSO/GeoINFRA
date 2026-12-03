@@ -21,6 +21,18 @@
       </select>
     </div>
 
+    <div class="map-control-group">
+      <div class="map-control-heading">CENÁRIOS LOCAIS</div>
+      <label class="map-layer-toggle" for="layer-local-scenarios">
+        <input id="layer-local-scenarios" type="checkbox">
+        <span class="layer-symbol" style="background:#4778c7"></span>
+        <span class="map-layer-copy"><strong>Pontos de cenário local</strong><small>Mostra apenas um cenário selecionado</small></span>
+      </label>
+      <label class="map-filter-label" for="local-scenario-select">Cenário a visualizar</label>
+      <select id="local-scenario-select" class="map-select"><option value="">Carregando biblioteca...</option></select>
+      <p id="map-scenario-status" class="map-scenario-status" aria-live="polite">Ative para visualizar pontos de cenários salvos neste navegador.</p>
+      <a class="map-catalog-link" href="{{ "cenarios/" | relURL }}">Abrir construtor de cenários <span>↗</span></a>
+    </div>
     <div class="map-control-group map-planned-group">
       <div class="map-control-heading">OUTROS MODAIS</div>
       <div class="map-planned-item"><span class="layer-symbol layer-road"></span><span><strong>Rodoviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>

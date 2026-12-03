@@ -4,6 +4,7 @@ description = "Registre cenários logísticos como rascunhos estruturados, com p
 kicker = "MÓDULO 07 · DEFINIÇÃO DE CENÁRIOS"
 lead = "Organize origem, destino, corrente de CO₂, vazão e modais candidatos sem antecipar cálculos ou valores não validados."
 status = "FERRAMENTA DE RASCUNHO · SEM SIMULAÇÃO"
+scenarioPage = true
 +++
 
 O construtor registra uma definição inicial de cenário e permite exportá-la em JSON. Ele **não calcula rotas, viabilidade física, CAPEX, OPEX ou desempenho**. Esses resultados dependerão de parâmetros, fontes e métodos validados.
