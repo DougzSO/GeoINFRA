@@ -17,3 +17,96 @@ a{color:inherit;text-decoration:none}
 .closing-section{background:#53d0cb;color:#062333;padding:58px 0}.closing-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.closing-section .eyebrow{color:#145b68}.closing-section h2{font-size:clamp(30px,4vw,46px);line-height:1.13;letter-spacing:-.05em;margin:12px 0 0}.closing-section h2 span{color:#135a69}.button-light{background:#09283a;color:#fff;white-space:nowrap}.site-footer{background:#061725;color:#d9e5e9;padding:35px 0 20px}.footer-inner{display:flex;justify-content:space-between;gap:30px}.footer-brand{font-size:16px;font-weight:800;letter-spacing:.05em}.footer-brand span{font-weight:500;color:#86a0ad}.footer-inner p{font-size:10px;color:#7f99a8;margin:6px 0}.footer-meta{display:flex;flex-direction:column;align-items:end;gap:5px;font-size:10px;color:#819aa7}.footer-meta a{color:var(--cyan)}.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:25px;padding-top:15px;font-size:9px;color:#6f8998}
 @media(max-width:850px){.main-nav{gap:15px}.main-nav a{font-size:11px}.nav-cta{display:none}.hero{min-height:560px}.orbit-one{right:-230px}.orbit-two{right:-150px}.module-grid,.source-grid{grid-template-columns:repeat(2,1fr)}.method-layout{gap:40px}}
 @media(max-width:600px){.container{width:min(100% - 32px,1160px)}.site-header{height:66px}.main-nav{gap:12px}.main-nav a{font-size:10px}.main-nav a:nth-child(3){display:none}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:8px}.hero{min-height:560px}.hero-content{padding-top:60px;padding-bottom:50px}.hero h1{font-size:55px}.hero-lead{font-size:14px}.hero-coordinate{display:none}.hero-footnote{font-size:8px;margin-top:48px}.section{padding:68px 0}.section-heading{display:block;margin-bottom:25px}.section-heading>p{margin-top:14px}.module-grid,.source-grid{grid-template-columns:1fr}.module-card{min-height:220px}.catalog-toolbar{align-items:flex-start;flex-direction:column}.search-box{width:100%}.catalog-count{align-self:flex-end}.method-layout{grid-template-columns:1fr;gap:35px}.method-layout h2{font-size:44px}.method-step{grid-template-columns:30px 1fr}.method-step b{grid-column:2}.closing-inner,.footer-inner{align-items:flex-start;flex-direction:column}.footer-meta{align-items:flex-start}.button-light{white-space:normal}}
+
+/* GEOINFRA NETWORK IDENTITY */
+.brand-logo {
+  display: block;
+  width: 48px;
+  height: 36px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  padding: 2px;
+  border-radius: 8px;
+  background: #f8fbfc;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+.map-promo-visual {
+  display: grid;
+  place-items: center;
+  background: #f6fafb;
+  border: 1px solid #d9e5e9;
+}
+.map-promo-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 8px;
+}
+@media (max-width: 600px) {
+  .brand-logo {
+    width: 40px;
+    height: 30px;
+  }
+  .map-promo-illustration {
+    padding: 4px;
+  }
+}
+
+/* GEOINFRA RESPONSIVE HOME ILLUSTRATION — NO CROP */
+.map-promo-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 523 / 381;
+  overflow: visible;
+  padding: clamp(0.5rem, 1.4vw, 1rem);
+  box-sizing: border-box;
+}
+
+.map-promo-illustration {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto !important;
+  max-height: min(58vh, 440px);
+  object-fit: contain !important;
+  object-position: center center;
+  padding: 0 !important;
+  margin: 0 auto;
+}
+
+.brand-logo {
+  object-fit: contain !important;
+  object-position: center;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .map-promo-visual {
+    width: 100%;
+    aspect-ratio: 523 / 381;
+    padding: 0.5rem;
+  }
+
+  .map-promo-illustration {
+    width: 100%;
+    height: auto !important;
+    max-height: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-promo-visual {
+    padding: 0.25rem;
+  }
+
+  .map-promo-illustration {
+    width: 100%;
+    max-width: 100%;
+  }
+}

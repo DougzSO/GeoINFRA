@@ -63,3 +63,33 @@ sources:
       Índice candidato para descobrir camadas rodoviárias, ferroviárias,
       aquaviárias e outras. Registrar cada serviço ou camada individualmente
       depois de identificar o endpoint específico e validar os metadados.
+
+  - id: anp-pocos-sirgas-wfs
+    title: "Poços de exploração e produção — shapefile georreferenciado"
+    agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    short_name: ANP
+    modality: energetico
+    service_type: "GeoServer WFS — GetFeature / SHAPE-ZIP"
+    endpoint: "https://gishub.anp.gov.br/geoserver/BD_ANP/ows"
+    portal_url: "https://geomaps.anp.gov.br/"
+    status: discovered
+    status_label: "Metadados oficiais consultados; amostra local pendente"
+    priority: P0
+    geometry: "Ponto (confirmar após inspeção do shapefile)"
+    crs: "SIRGAS (código EPSG a confirmar no arquivo .prj)"
+    formats:
+      - SHAPE-ZIP
+    last_checked: "2026-12-03"
+    layer_name: "BD_ANP:POCOS_SIRGAS"
+    max_features_documented: 40000
+    update_frequency: monthly
+    related_status_dataset: "Situação de Poços — 1939 a 2026"
+    notes: >-
+      Metadados oficiais da ANP descrevem informações georreferenciadas de poços
+      de E&P, disponibilizadas por WFS em SHAPE-ZIP, com atualização mensal e
+      origem na Superintendência de Dados Técnicos (SDT). A URL de referência
+      documenta maxFeatures=40000. A geometria, o CRS exato, os campos, a
+      completude e a semântica dos registros devem ser confirmados no arquivo
+      baixado. A camada não deve ser interpretada como inventário exclusivo de
+      poços produtores, nem como identificação automática de fontes ou sumidouros
+      de CO2. Verificar condições de reutilização antes de redistribuir cópias.

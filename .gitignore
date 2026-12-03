@@ -71,3 +71,7 @@ expand_geoinfra_site.ps1
 /advance_geoinfra_phase5_v2.py
 /advance_geoinfra_phase5_v3.py
 /advance_geoinfra_phase5_v4.py
+
+# Local GeoINFRA maintenance installer
+/apply_geoinfra_asset_discovery.py
+/polish_geoinfra_phase6.py
