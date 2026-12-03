@@ -1,0 +1,25 @@
+schema_version: "1.0"
+scenario_id: "scenario-to-be-defined"
+title: "Cenário a definir"
+status: draft
+description: "Template vazio. Preencher somente após definir premissas com evidências."
+study_area: null
+reference_year: null
+fluid:
+  name: "Corrente de CO2 a caracterizar"
+  phase: unspecified
+  composition_basis: mole_fraction
+  components: []
+  flow_rate:
+    value: null
+    unit: "t/year"
+origin:
+  label: ""
+  node_id: null
+destination:
+  label: ""
+  node_id: null
+candidate_modes: []
+constraints: []
+assumptions: []
+evidence: []

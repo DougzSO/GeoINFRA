@@ -60,3 +60,6 @@ expand_geoinfra_site.ps1
 
 # Local GeoINFRA maintenance utility
 /advance_geoinfra_phase3.py
+
+# Local maintenance helper (do not commit)
+/advance_geoinfra_foundations.py

@@ -55,3 +55,13 @@ GeoINFRA is a research and software project for geospatial infrastructure discov
 - Do not include credentials, tokens, private data, large raw datasets, or local virtual environments.
 - Before proposing a commit, run tests, Ruff, and a Hugo production build.
 - Summarize changed files and validation results at the end of each task.
+
+## Scenario, network, and parameter contracts
+
+- Keep incomplete scenarios in `draft`; never invent missing physical or economic inputs.
+- Require traceable evidence, units, reference year, geography, and technology for parameters used in calculations.
+- Treat `src/geoinfra/network.py` as a generic graph utility only; it is not a GIS topology builder or engineering route validator.
+- Do not infer network connectivity from geometric proximity alone.
+- The static scenario builder exports draft JSON only; it does not calculate routes, feasibility, CAPEX, or OPEX.
+- Preserve the distinction between structural validation and technical/engineering validation.
+

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/scenario.schema.json",
+  "title": "GeoINFRA Scenario Draft",
+  "type": "object",
+  "required": ["schema_version", "scenario_id", "title", "status", "fluid", "origin", "destination", "candidate_modes", "evidence"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "ready_for_evaluation", "archived"]},
+    "description": {"type": ["string", "null"]},
+    "study_area": {"type": ["string", "null"]},
+    "reference_year": {"type": ["integer", "null"]},
+    "fluid": {
+      "type": "object",
+      "required": ["phase", "components", "flow_rate"],
+      "properties": {
+        "name": {"type": "string"},
+        "phase": {"enum": ["unspecified", "gas", "dense", "liquid"]},
+        "composition_basis": {"enum": ["mole_fraction", "mass_fraction", "unspecified"]},
+        "components": {"type": "array", "items": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}, "fraction": {"type": ["number", "null"], "minimum": 0, "maximum": 1}, "source_id": {"type": ["string", "null"]}}}},
+        "flow_rate": {"type": "object", "required": ["value", "unit"], "properties": {"value": {"type": ["number", "null"], "exclusiveMinimum": 0}, "unit": {"type": "string"}}}
+      }
+    },
+    "origin": {"type": "object", "properties": {"label": {"type": "string"}, "node_id": {"type": ["string", "null"]}}},
+    "destination": {"type": "object", "properties": {"label": {"type": "string"}, "node_id": {"type": ["string", "null"]}}},
+    "candidate_modes": {"type": "array", "items": {"enum": ["pipeline", "road", "rail", "waterway"]}},
+    "constraints": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["source_id"], "properties": {"source_id": {"type": "string"}, "title": {"type": "string"}, "url": {"type": "string"}, "accessed_on": {"type": "string"}}}}
+  }
+}

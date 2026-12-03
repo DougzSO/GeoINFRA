@@ -195,3 +195,29 @@
 @media (max-width: 360px) {
   .map-legend { grid-template-columns: 1fr; }
 }
+
+/* GEOINFRA_PHASE4_SCENARIO_BUILDER */
+.scenario-builder{margin:2rem 0;padding:clamp(1rem,2.5vw,2rem);background:#fff;border:1px solid #dce5e9;border-radius:18px;box-shadow:0 12px 32px rgba(7,26,43,.06);color:#142536}
+.scenario-builder-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.scenario-builder h2{margin:.25rem 0;color:#102c40;font-size:clamp(1.35rem,2vw,1.8rem)}
+.scenario-builder .eyebrow{font:600 .72rem/1.2 "DM Mono",monospace;letter-spacing:.08em;color:#247d88}
+.scenario-builder .status-chip{padding:.4rem .7rem;border-radius:999px;background:#edf5f6;color:#275461;font-size:.78rem;font-weight:700;white-space:nowrap}
+.scenario-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.scenario-builder label{display:flex;flex-direction:column;gap:.4rem;color:#203d4d;font-size:.9rem;font-weight:700}
+.scenario-builder input:not([type=checkbox]),.scenario-builder select,.scenario-builder textarea{width:100%;min-height:44px;padding:.7rem .8rem;border:1px solid #c8d6dc;border-radius:9px;background:#fbfdfe;color:#183448;font:400 .95rem Manrope,Arial,sans-serif}
+.scenario-builder input:focus,.scenario-builder select:focus,.scenario-builder textarea:focus{outline:3px solid rgba(83,208,203,.28);border-color:#168b91}
+.scenario-builder fieldset{margin:1.2rem 0;padding:1rem;border:1px solid #dce5e9;border-radius:12px}
+.scenario-builder legend{padding:0 .4rem;color:#203d4d;font-weight:800}
+.scenario-mode-options{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem}
+.scenario-mode-options label{display:flex;flex-direction:row;align-items:center;font-weight:600}
+.scenario-form-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.scenario-form-actions button{min-height:44px;padding:.7rem 1rem;border:0;border-radius:9px;font:700 .9rem Manrope,Arial,sans-serif;cursor:pointer}
+.scenario-primary-button{background:#0c596d;color:#fff}
+.scenario-secondary-button{background:#eaf1f3;color:#17384b}
+.scenario-form-actions button:disabled{opacity:.5;cursor:not-allowed}
+.scenario-feedback{padding:.8rem 1rem;border-left:4px solid #24969a;background:#f0f7f8;color:#244657;border-radius:6px}
+.scenario-preview{margin-top:1rem;color:#17384b}
+.scenario-preview summary{cursor:pointer;font-weight:800}
+.scenario-preview pre{max-height:420px;overflow:auto;padding:1rem;border-radius:10px;background:#0b263d;color:#e9f4f5;font: .82rem/1.55 "DM Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){.scenario-form-grid{grid-template-columns:1fr}.scenario-builder-heading{align-items:flex-start;flex-direction:column}.scenario-form-actions button{flex:1 1 100%}}
+

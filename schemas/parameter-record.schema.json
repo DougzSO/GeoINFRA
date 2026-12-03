@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/parameter-record.schema.json",
+  "title": "GeoINFRA Parameter Record",
+  "type": "object",
+  "required": ["parameter_id", "name", "value", "unit", "source_id", "reference_year", "geography", "technology"],
+  "properties": {
+    "parameter_id": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "minLength": 1},
+    "value": {"type": "number"},
+    "unit": {"type": "string", "minLength": 1},
+    "lower_bound": {"type": ["number", "null"]},
+    "upper_bound": {"type": ["number", "null"]},
+    "currency": {"type": ["string", "null"], "pattern": "^[A-Za-z]{3}$"},
+    "reference_year": {"type": "integer", "minimum": 1900},
+    "geography": {"type": "string", "minLength": 1},
+    "technology": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_url": {"type": ["string", "null"]},
+    "accessed_on": {"type": ["string", "null"], "format": "date"},
+    "method": {"type": ["string", "null"]},
+    "notes": {"type": ["string", "null"]},
+    "status": {"enum": ["to_research", "extracted", "checked", "approved"]}
+  }
+}

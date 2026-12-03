@@ -26,6 +26,12 @@ enableRobotsTXT = true
   url = "/dados-geoespaciais/"
   weight = 30
 
+
+[[menus.main]]
+  name = "Cenários"
+  url = "/cenarios/"
+  weight = 35
+
 [[menus.main]]
   name = "Metodologia"
   url = "/metodologia/"

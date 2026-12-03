@@ -1,0 +1,30 @@
+<section class="scenario-builder" id="scenario-builder" aria-labelledby="scenario-builder-title">
+  <div class="scenario-builder-heading">
+    <div><span class="eyebrow">WORKSPACE · RASCUNHO LOCAL</span><h2 id="scenario-builder-title">Definir cenário logístico</h2></div>
+    <span class="status-chip">Sem cálculos</span>
+  </div>
+  <form id="scenario-form">
+    <div class="scenario-form-grid">
+      <label>Nome do cenário<input name="title" required maxlength="120" placeholder="Ex.: Transporte entre fonte A e destino B"></label>
+      <label>Área de estudo<input name="study_area" placeholder="Região, estado ou corredor"></label>
+      <label>Origem<input name="origin" required placeholder="Instalação ou município de origem"></label>
+      <label>Destino<input name="destination" required placeholder="Instalação ou município de destino"></label>
+      <label>Fase do CO₂<select name="phase"><option value="unspecified">A definir</option><option value="gas">Gasosa</option><option value="dense">Densa</option><option value="liquid">Líquida</option></select></label>
+      <label>Vazão<input name="flow_rate" type="number" min="0" step="any" placeholder="A definir"></label>
+      <label>Unidade da vazão<select name="flow_unit"><option value="t/year">t/ano</option><option value="t/day">t/dia</option><option value="kg/s">kg/s</option><option value="t/hour">t/hora</option></select></label>
+      <label>Ano de referência<input name="reference_year" type="number" min="1900" max="2100" placeholder="A definir"></label>
+    </div>
+    <fieldset><legend>Modais candidatos</legend><div class="scenario-mode-options">
+      <label><input type="checkbox" name="mode" value="pipeline"> Dutoviário</label>
+      <label><input type="checkbox" name="mode" value="road"> Rodoviário</label>
+      <label><input type="checkbox" name="mode" value="rail"> Ferroviário</label>
+      <label><input type="checkbox" name="mode" value="waterway"> Aquaviário</label>
+    </div></fieldset>
+    <label>Composição / contaminantes (anotações preliminares)<textarea name="composition_note" rows="3" placeholder="Registre componentes a investigar. Não informe estimativas sem fonte."></textarea></label>
+    <label>Restrições e observações (uma por linha)<textarea name="constraints" rows="3" placeholder="Ex.: faixa de pressão a investigar; restrição de acesso; necessidade de terminal"></textarea></label>
+    <div class="scenario-form-actions"><button type="submit" class="scenario-primary-button">Gerar rascunho JSON</button><button type="button" id="scenario-download" class="scenario-secondary-button" disabled>Baixar JSON</button><button type="reset" class="scenario-secondary-button">Limpar</button></div>
+  </form>
+  <p id="scenario-feedback" class="scenario-feedback" role="status" aria-live="polite">Preencha os campos conhecidos. Campos ainda não pesquisados podem permanecer vazios.</p>
+  <details class="scenario-preview"><summary>Visualizar estrutura JSON</summary><pre id="scenario-json-preview">O rascunho será exibido aqui.</pre></details>
+</section>
+<script src="{{ "js/scenario-builder.js" | relURL }}" defer></script>

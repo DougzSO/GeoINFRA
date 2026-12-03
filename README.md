@@ -59,3 +59,16 @@ O GitHub Pages deve estar configurado com **Source: GitHub Actions**. Cada push 
 - Não confundir descoberta de uma camada com sua validação técnica.
 - Não publicar custos, especificações ou rotas sem referências e premissas verificáveis.
 - Não colocar grandes bases geográficas no GitHub Pages.
+
+## Scenario drafts and domain foundations
+
+A draft scenario can be created in the portal at `/cenarios/` and exported as JSON. The export is a structured draft only; it does not calculate physical feasibility, routes, CAPEX or OPEX.
+
+Validate the YAML template locally with:
+
+```powershell
+python -m geoinfra.scenario_cli data/scenarios/templates/scenario-template.yaml
+```
+
+The generic graph utility in `src/geoinfra/network.py` runs Dijkstra over explicitly connected edges with non-negative, homogeneous weights. It is not a GIS topology builder or an engineering route validator. Parameter and cost templates are kept empty until research sources and assumptions are reviewed.
+

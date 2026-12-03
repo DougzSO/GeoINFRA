@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/network-edge.schema.json",
+  "title": "GeoINFRA Network Edge",
+  "type": "object",
+  "required": ["edge_id", "from_node", "to_node", "mode", "directed", "source_id", "validation_status"],
+  "properties": {
+    "edge_id": {"type": "string", "minLength": 1},
+    "from_node": {"type": "string", "minLength": 1},
+    "to_node": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["pipeline", "road", "rail", "waterway", "transfer"]},
+    "directed": {"type": "boolean"},
+    "asset_id": {"type": ["string", "null"]},
+    "source_id": {"type": "string"},
+    "source_feature_id": {"type": ["string", "null"]},
+    "geometry_ref": {"type": ["string", "null"]},
+    "length_value": {"type": ["number", "null"], "minimum": 0},
+    "length_unit": {"type": ["string", "null"]},
+    "weight": {"type": ["number", "null"], "minimum": 0},
+    "weight_unit": {"type": ["string", "null"]},
+    "validation_status": {"enum": ["draft", "source_observed", "topology_checked", "validated"]}
+  }
+}
