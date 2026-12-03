@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "demo-003-triunfo-rio-grande",
+  "title": "DEMO 003 — Referência regional Triunfo–Rio Grande",
+  "status": "draft",
+  "description": "Exemplo exclusivamente demonstrativo para ilustrar um corredor regional e futura comparação multimodal. Não representa uma cadeia real de captura, transporte ou armazenamento de CO2.",
+  "study_area": "Triunfo e Rio Grande, Rio Grande do Sul, Brasil",
+  "reference_year": null,
+  "fluid": {
+    "name": "Corrente hipotética de CO2 industrial — composição não definida",
+    "phase": "unspecified",
+    "composition_basis": "unspecified",
+    "components": [],
+    "flow_rate": {
+      "value": null,
+      "unit": "t/year"
+    }
+  },
+  "origin": {
+    "label": "Referência geográfica da sede municipal — Triunfo (RS); não representa instalação emissora específica",
+    "node_id": null,
+    "coordinates": {
+      "latitude": -29.95,
+      "longitude": -51.72,
+      "crs": "EPSG:4326",
+      "quality": "municipal_seat_reference_point",
+      "verified_facility_location": false
+    }
+  },
+  "destination": {
+    "label": "Referência geográfica da sede municipal — Rio Grande (RS); não representa terminal específico para CO2",
+    "node_id": null,
+    "coordinates": {
+      "latitude": -32.05,
+      "longitude": -52.09,
+      "crs": "EPSG:4326",
+      "quality": "municipal_seat_reference_point",
+      "verified_facility_location": false
+    }
+  },
+  "candidate_modes": ["pipeline", "road", "rail", "waterway"],
+  "constraints": [
+    "Cenário demonstrativo: não assumir que exista uma infraestrutura contínua ou conectada entre os endpoints.",
+    "Não assumir disponibilidade de instalações de captura, condicionamento, armazenamento ou carregamento de CO2.",
+    "Não calcular rota, capacidade, pressão, CAPEX ou OPEX."
+  ],
+  "assumptions": [
+    {
+      "type": "demonstrative_only",
+      "statement": "As coordenadas são referências das sedes municipais e servem apenas para testar a visualização dos endpoints."
+    },
+    {
+      "type": "pending_research",
+      "statement": "A hipótese de corredor precisa ser substituída por instalações e nós logísticos georreferenciados, com conectividade e infraestrutura comprovadas."
+    }
+  ],
+  "evidence": [],
+  "metadata": {
+    "classification": "demonstrative_only",
+    "created_for": "GeoINFRA UI and data-structure demonstration",
+    "coordinate_interpretation": "Municipal seat reference points; not facility coordinates.",
+    "not_for_engineering_or_investment_decisions": true
+  }
+}

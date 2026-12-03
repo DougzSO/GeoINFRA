@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -116,7 +116,7 @@ def main() -> int:
         "layer_id": 55,
         "endpoint": LAYER_URL,
         "query_operation": f"{LAYER_URL}/query",
-        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "retrieved_at_utc": datetime.now(UTC).isoformat(),
         "requested_limit": args.limit,
         "returned_features": len(features),
         "total_feature_count_reported_by_service": total_count,

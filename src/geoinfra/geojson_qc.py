@@ -5,8 +5,9 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 DEFAULT_REQUIRED_FIELDS = ("Nome_Dut_1", "Categoria")
 DEFAULT_LINE_TYPES = {"LineString", "MultiLineString"}

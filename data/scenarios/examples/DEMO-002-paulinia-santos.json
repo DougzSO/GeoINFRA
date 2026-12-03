@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "demo-002-paulinia-santos",
+  "title": "DEMO 002 — Referência regional Paulínia–Santos",
+  "status": "draft",
+  "description": "Exemplo exclusivamente demonstrativo para ilustrar uma comparação futura entre alternativas dutoviária, rodoviária e ferroviária. Não representa uma cadeia real de CO2.",
+  "study_area": "Paulínia e Santos, São Paulo, Brasil",
+  "reference_year": null,
+  "fluid": {
+    "name": "Corrente hipotética de CO2 industrial — composição não definida",
+    "phase": "unspecified",
+    "composition_basis": "unspecified",
+    "components": [],
+    "flow_rate": {
+      "value": null,
+      "unit": "t/year"
+    }
+  },
+  "origin": {
+    "label": "Referência geográfica municipal — Paulínia (SP); não representa unidade específica da REPLAN ou outra instalação",
+    "node_id": null,
+    "coordinates": {
+      "latitude": -22.78,
+      "longitude": -47.16,
+      "crs": "EPSG:4326",
+      "quality": "municipal_reference_point",
+      "verified_facility_location": false
+    }
+  },
+  "destination": {
+    "label": "Referência geográfica municipal — Santos (SP); não representa terminal específico para CO2",
+    "node_id": null,
+    "coordinates": {
+      "latitude": -23.9369889,
+      "longitude": -46.3250944,
+      "crs": "EPSG:4326",
+      "quality": "municipal_reference_point",
+      "verified_facility_location": false
+    }
+  },
+  "candidate_modes": ["pipeline", "road", "rail"],
+  "constraints": [
+    "Cenário demonstrativo: não assumir conexão dutoviária, ferroviária ou rodoviária validada entre os endpoints.",
+    "Não assumir disponibilidade de terminal, armazenamento intermediário ou equipamento de condicionamento de CO2.",
+    "Não calcular rota, capacidade, pressão, CAPEX ou OPEX."
+  ],
+  "assumptions": [
+    {
+      "type": "demonstrative_only",
+      "statement": "Os pontos representam referências municipais aproximadas para testar a interface geográfica."
+    },
+    {
+      "type": "pending_research",
+      "statement": "Identificar instalações de origem e destino, corredores logísticos, modais disponíveis, pontos de transbordo, composição, fase e vazão antes de formular um cenário real."
+    }
+  ],
+  "evidence": [],
+  "metadata": {
+    "classification": "demonstrative_only",
+    "created_for": "GeoINFRA UI and data-structure demonstration",
+    "coordinate_interpretation": "Municipal seat/reference points; not facility coordinates.",
+    "not_for_engineering_or_investment_decisions": true
+  }
+}
