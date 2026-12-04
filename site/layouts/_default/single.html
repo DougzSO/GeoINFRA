@@ -11,8 +11,8 @@
   </div>
 </section>
 <section class="section page-section{{ if .Params.mapPage }} page-section-map{{ end }}">
-  <div class="container page-container{{ if .Params.mapPage }} page-container-map{{ end }}">
-    <article class="prose{{ if .Params.mapPage }} prose-map{{ end }}">
+  <div class="container page-container{{ if .Params.mapPage }} page-container-map{{ end }}{{ if .Params.catalogPage }} page-container-catalog{{ end }}">
+    <article class="prose{{ if .Params.mapPage }} prose-map{{ end }}{{ if .Params.catalogPage }} prose-catalog{{ end }}">
       {{ .Content }}
     </article>
     {{ if .Params.mapPage }}

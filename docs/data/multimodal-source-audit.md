@@ -1,8 +1,8 @@
 # Auditoria de fontes geoespaciais multimodais — Lote 4
 
-**Consulta:** 2026-12-04  
+**Consulta:** 2026-12-04
 **Escopo:** fontes públicas brasileiras de rodovias, ferrovias, hidrovias,
-portos, terminais, nós logísticos e dutovias.  
+portos, terminais, nós logísticos e dutovias.
 **Método:** consulta de metadados, contagens e amostras limitadas (até cinco
 feições por consulta quando possível), inspeção de arquivos pequenos e
 verificação de proveniência/licença. Foram adquiridos somente dois ZIPs

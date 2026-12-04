@@ -4,6 +4,7 @@ description = "Inventário de fontes públicas, serviços geográficos, atributo
 kicker = "FONTES E DADOS"
 lead = "Consulte serviços geoespaciais por instituição, modalidade e tipo. Os registros distinguem o que foi identificado do que foi efetivamente inspecionado e validado."
 status = "INVENTÁRIO EM ATUALIZAÇÃO · VALIDAÇÃO POR CAMADA"
+catalogPage = true
 +++
 
 ## Fontes e camadas registradas
