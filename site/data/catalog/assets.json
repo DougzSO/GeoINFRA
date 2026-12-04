@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "illustrative_asset_samples",
+  "assets": [
+    {
+      "asset_id": "provisional:epe-gasbol-norte-example",
+      "source_id": "source:epe",
+      "layer_id": "epe-gasodutos-transporte",
+      "native_id": 13,
+      "native_id_field": "OBJECTID",
+      "identity_status": "provisional",
+      "modality": "dutoviario",
+      "asset_type": "pipeline_segment",
+      "name": "GASBOL - Trecho Norte (Ramal Gemini)",
+      "geometry": null,
+      "geometry_reference": {
+        "service_endpoint": "https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55",
+        "layer_native_id": "55",
+        "native_id_field": "OBJECTID",
+        "native_id": 13
+      },
+      "geometry_type": "Polyline",
+      "source_crs": "EPSG:4674",
+      "geometry_crs": null,
+      "source_attributes": {
+        "OBJECTID": 13,
+        "Nome_Dut_1": "GASBOL - Trecho Norte (Ramal Gemini)",
+        "Categoria": "Existente",
+        "Diam_Pol_x": "8",
+        "COMPRIM_KM": 1.7341573,
+        "MUNIC_ORIG": "Paulínia",
+        "MUNIC_DEST": "Paulínia",
+        "Fontes": "TBG - Transportadora Brasileira Gasoduto Bolívia-Brasil (maio 2023)",
+        "P_Max_Op": "100/75",
+        "Transporta": "TBG",
+        "OBJECTID_1": 2413,
+        "Shape.STLength()": 0.0163116203327816
+      },
+      "normalized_attributes": {},
+      "provenance": {
+        "producer": "Empresa de Pesquisa Energética (EPE)",
+        "publisher": "Empresa de Pesquisa Energética (EPE)",
+        "endpoint": "https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55",
+        "version": null,
+        "publication_date": null,
+        "reference_date": null,
+        "acquired_at": "2026-12-04",
+        "license": null
+      },
+      "quality": {
+        "geometry_status": "not_materialized",
+        "identifier_status": "provisional",
+        "native_id_missing": false,
+        "duplicate_native_id": null,
+        "integrity_status": "not_assessed",
+        "issues": [
+          "A geometria não foi solicitada nem copiada; o registro aponta para a feição de origem.",
+          "OBJECTID foi observado, mas sua estabilidade entre versões não foi confirmada."
+        ]
+      },
+      "validation": {
+        "metadata_status": "inspected",
+        "access_status": "http_200",
+        "query_status": "feature_sampled",
+        "integration_status": "visual",
+        "content_status": "sample_reviewed",
+        "operational_validation_status": "not_assessed",
+        "evidence": [
+          "Consulta ArcGIS REST de 2026-12-04: where=1=1, outFields=*, returnGeometry=false, resultRecordCount=1, f=json; uma feição retornada."
+        ],
+        "operational_evidence": []
+      },
+      "operational_status": null,
+      "geometry_transformation": null,
+      "limitations": [
+        "Exemplo de um único registro; não representa a totalidade da camada ou da infraestrutura.",
+        "Os atributos de pressão, comprimento e categoria não foram normalizados nem validados para uso operacional.",
+        "A licença específica não foi confirmada; a geometria não é redistribuída neste exemplo."
+      ]
+    }
+  ]
+}

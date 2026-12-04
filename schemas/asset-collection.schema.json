@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/asset-collection.schema.json",
+  "title": "GeoINFRA Asset Collection",
+  "type": "object",
+  "required": ["schema_version", "record_type", "assets"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_type": {
+      "const": "illustrative_asset_samples"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "geospatial-asset.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

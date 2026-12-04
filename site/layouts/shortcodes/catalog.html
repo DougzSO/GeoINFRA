@@ -1,12 +1,21 @@
 {{- $catalogFile := index hugo.Data.catalog "sources" -}}
 {{- $sources := index $catalogFile "sources" -}}
+{{- $assetFile := index hugo.Data.catalog "assets" -}}
+{{- $assets := index $assetFile "assets" -}}
 {{- $agencies := slice -}}
 {{- $modalities := slice -}}
 {{- $types := slice -}}
+{{- $portalRecords := 0 -}}
+{{- $layerRecords := 0 -}}
 {{- range $sources -}}
   {{- if not (in $agencies .short_name) -}}{{- $agencies = append .short_name $agencies -}}{{- end -}}
   {{- if not (in $modalities .modality) -}}{{- $modalities = append .modality $modalities -}}{{- end -}}
   {{- if not (in $types .service_type) -}}{{- $types = append .service_type $types -}}{{- end -}}
+  {{- if eq (.record_kind | default "layer_dataset") "source_portal" -}}
+    {{- $portalRecords = add $portalRecords 1 -}}
+  {{- else -}}
+    {{- $layerRecords = add $layerRecords 1 -}}
+  {{- end -}}
 {{- end -}}
 {{- $modalityLabels := dict "dutoviario" "Dutoviário" "energetico" "Energético" "multimodal" "Multimodal" "rodoviario" "Rodoviário" "ferroviario" "Ferroviário" "aquaviario" "Aquaviário" "portuario" "Portuário" -}}
 {{- $metadataStatusLabels := dict "not_inspected" "Não inspecionados" "partially_inspected" "Parcialmente inspecionados" "inspected" "Inspecionados" -}}
@@ -29,6 +38,7 @@
     </label>
   </div>
   <p class="catalog-count" id="catalog-count" role="status" aria-live="polite">{{ len $sources }} registros no catálogo</p>
+  <p>{{ $portalRecords }} registro(s) de fonte/portal e {{ $layerRecords }} de camada/conjunto. Ativos individuais são cadastrados separadamente.</p>
 </div>
 <div class="source-grid" id="source-grid">
   {{ range $sources }}
@@ -41,12 +51,13 @@
     <div class="source-card-content">
       <span class="source-modality">{{ index $modalityLabels .modality | default .modality }} · {{ .priority }}</span>
       <h3>{{ .title }}</h3>
+      <p><strong>Tipo de registro:</strong> {{ if eq (.record_kind | default "layer_dataset") "source_portal" }}Fonte institucional / portal de descoberta{{ else }}Camada ou conjunto de dados{{ end }}</p>
       <p><strong>Produtor:</strong> {{ .producer | default "Não identificado no catálogo" }}</p>
       <p><strong>Publicador:</strong> {{ .publisher | default "Não identificado no catálogo" }}</p>
       <p><strong>Relação com a fonte original:</strong> {{ .source_role | default "Não classificada; não presumir fonte primária" }}</p>
       <div class="source-type">{{ .service_type }}</div>
       <dl class="source-metadata">
-        <div><dt>ID da camada</dt><dd>{{ .layer_name | default .id }}</dd></div>
+        <div><dt>{{ if eq (.record_kind | default "layer_dataset") "source_portal" }}ID do registro{{ else }}ID nativo da camada{{ end }}</dt><dd>{{ .layer_name | default .id }}</dd></div>
         <div><dt>Geometria</dt><dd>{{ .geometry | default "Não informada" }}</dd></div>
         <div><dt>CRS</dt><dd>{{ .crs | default "Não informado" }}</dd></div>
         <div><dt>Formato</dt><dd>{{ if .formats }}{{ delimit .formats ", " }}{{ else }}Não informado{{ end }}</dd></div>
@@ -76,3 +87,40 @@
   {{ end }}
 </div>
 <p class="no-results" id="no-results" hidden>Nenhuma fonte corresponde aos filtros selecionados.</p>
+
+<section class="asset-catalog-section" id="ativos-geoespaciais">
+  <h2>Ativos geoespaciais: amostra canônica</h2>
+  <p>{{ len $assets }} registro(s) individual(is) demonstrativo(s), não um inventário completo de feições. A amostra mantém sua identidade, origem e estado de validação separados do catálogo de fontes e camadas.</p>
+  <div class="source-grid">
+    {{ range $assets }}
+    <article class="source-card">
+      <div class="source-card-top"><span class="agency-mark">AMOSTRA</span><span class="status-pill">Identidade {{ .identity_status }}</span></div>
+      <div class="source-card-content">
+        <span class="source-modality">{{ index $modalityLabels .modality | default .modality }} · {{ .asset_type }}</span>
+        <h3>{{ .name | default "Ativo sem nome informado" }}</h3>
+        <dl class="source-metadata">
+          <div><dt>Asset ID</dt><dd>{{ .asset_id }}</dd></div>
+          <div><dt>Source ID</dt><dd>{{ .source_id }}</dd></div>
+          <div><dt>Layer ID</dt><dd>{{ .layer_id }}</dd></div>
+          <div><dt>Identificador nativo</dt><dd>{{ .native_id_field }} = {{ .native_id }}</dd></div>
+          <div><dt>Geometria</dt><dd>{{ .geometry_type }} · {{ .source_crs }}; não materializada nesta amostra</dd></div>
+          <div><dt>CRS da geometria armazenada</dt><dd>{{ .geometry_crs | default "Não aplicável: geometria não armazenada" }}</dd></div>
+          <div><dt>Situação operacional</dt><dd>{{ .operational_status | default "Não avaliada" }}</dd></div>
+          <div><dt>Conteúdo validado</dt><dd>{{ .validation.content_status }}</dd></div>
+          <div><dt>Validação operacional</dt><dd>{{ .validation.operational_validation_status }}</dd></div>
+        </dl>
+        <details class="source-notes">
+          <summary>Atributos originais e limitações</summary>
+          <dl class="source-metadata">
+            {{ range $name, $value := .source_attributes }}<div><dt>{{ $name }}</dt><dd>{{ $value }}</dd></div>{{ end }}
+          </dl>
+          <ul>{{ range .limitations }}<li>{{ . }}</li>{{ end }}</ul>
+        </details>
+      </div>
+      {{ with .geometry_reference }}
+      <div class="source-card-bottom"><a href="{{ .service_endpoint }}" target="_blank" rel="noopener noreferrer">Abrir camada de origem ↗</a></div>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+</section>

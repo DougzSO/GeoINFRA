@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/source.schema.json",
+  "title": "GeoINFRA Institutional Source",
+  "type": "object",
+  "required": [
+    "source_id",
+    "name",
+    "producer",
+    "publisher",
+    "portal_url",
+    "documentation_url",
+    "provenance"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^source:[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "producer": {
+      "type": ["string", "null"]
+    },
+    "publisher": {
+      "type": ["string", "null"]
+    },
+    "portal_url": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "documentation_url": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

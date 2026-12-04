@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const OWS = "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows";
   const escapeHtml = (value) => String(value ?? "—").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -10,122 +9,79 @@
     "'": "&#39;"
   })[character]);
 
-  const registry = [
-    {
-      id: "roads",
-      title: "Rodovias federais",
-      modality: "rodoviario",
-      sourceId: "dnit-snv-rodovias",
-      provider: "DNIT/DPP/CGPLAN/COLEP",
-      typeName: "vgeo:vw_snv_rod",
-      geometryType: "MultiLineString",
-      crs: "EPSG:4674",
-      referenceDate: "10/2022 no VGeo",
-      dataStatus: "historico-a-confirmar",
-      attribution: "DNIT / SNV",
-      displayMode: "WMS + WFS",
+  const displaySettings = {
+    roads: {
+      toggleId: "layer-dnit-roads",
+      geometryKind: "line",
       minZoomForWfs: 5,
       maxFeaturesPerRequest: 1200,
-      style: { color: "#DC6B6B", weight: 2.2, opacity: 0.9 },
-      description: "Malha da SNV publicada pelo DNIT.",
-      limitations: "Pode incluir trechos planejados ou coincidências estaduais; não demonstra operação ou capacidade."
+      style: { color: "#DC6B6B", weight: 2.2, opacity: 0.9 }
     },
-    {
-      id: "rail",
-      title: "Ferrovias",
-      modality: "ferroviario",
-      sourceId: "dnit-dif-ferrovias",
-      provider: "DNIT/DIF",
-      typeName: "vgeo:vw_dif_ferrovias",
-      geometryType: "LineString",
-      crs: "EPSG:4674",
-      referenceDate: "2020",
-      dataStatus: "historico",
-      attribution: "DNIT/DIF; fonte base EPL",
-      displayMode: "WMS + WFS",
+    rail: {
+      toggleId: "layer-dnit-rail",
+      geometryKind: "line",
       minZoomForWfs: 5,
       maxFeaturesPerRequest: 800,
-      style: { color: "#8B72D9", weight: 2.5, opacity: 0.92 },
-      description: "Linhas ferroviárias compiladas pelo DNIT.",
-      limitations: "Não confirma operação, capacidade, gabarito, bitola efetiva ou disponibilidade."
+      style: { color: "#8B72D9", weight: 2.5, opacity: 0.92 }
     },
-    {
-      id: "waterways",
-      title: "Hidrovias SNV",
-      modality: "aquaviario",
-      sourceId: "dnit-snv-hidrovias",
-      provider: "MINFRA/DNIT",
-      typeName: "vgeo:vw_snv_aqa",
-      geometryType: "MultiLineString",
-      crs: "EPSG:4674",
-      referenceDate: "2022 — Portaria 1429/2022",
-      dataStatus: "historico-a-confirmar",
-      attribution: "DNIT / SNV",
-      displayMode: "WMS + WFS",
+    waterways: {
+      toggleId: "layer-dnit-waterways",
+      geometryKind: "line",
       minZoomForWfs: 5,
       maxFeaturesPerRequest: 500,
-      style: { color: "#3A86C8", weight: 2.8, opacity: 0.92 },
-      description: "Trechos aquaviários registrados no SNV.",
-      limitations: "Não informa calado, vazante, navegação sazonal, capacidade ou restrições atuais."
+      style: { color: "#3A86C8", weight: 2.8, opacity: 0.92 }
     },
-    {
-      id: "locks",
-      title: "Eclusas em operação",
-      modality: "aquaviario",
-      sourceId: "dnit-daqu-eclusas",
-      provider: "DNIT/DAQ",
-      typeName: "vgeo:daq_eclusas_opr",
-      geometryType: "MultiPoint",
-      crs: "EPSG:4674",
-      referenceDate: "2022",
-      dataStatus: "historico",
-      attribution: "DNIT/DAQ",
-      displayMode: "WFS",
+    locks: {
+      toggleId: "layer-dnit-locks",
+      geometryKind: "point",
       minZoomForWfs: 4,
       maxFeaturesPerRequest: 100,
-      style: { color: "#176FA6", fillColor: "#79C3ED", radius: 6 },
-      description: "Eclusas publicadas pelo DNIT.",
-      limitations: "Não informa capacidade, janela operacional, dimensões ou disponibilidade contínua."
+      style: { color: "#176FA6", fillColor: "#79C3ED", radius: 6 }
     },
-    {
-      id: "terminals",
-      title: "Terminais ferroviários",
-      modality: "ferroviario",
-      sourceId: "epl-dnit-terminais",
-      provider: "EPL",
-      typeName: "vgeo:vw_epl_terminais",
-      geometryType: "Point",
-      crs: "EPSG:4674",
-      referenceDate: "2018",
-      dataStatus: "historico",
-      attribution: "EPL/DNIT",
-      displayMode: "WFS",
+    terminals: {
+      toggleId: "layer-dnit-terminals",
+      geometryKind: "point",
       minZoomForWfs: 4,
       maxFeaturesPerRequest: 500,
-      style: { color: "#5D4A9A", fillColor: "#A78BEA", radius: 6 },
-      description: "Terminais e nós ferroviários publicados pelo DNIT.",
-      limitations: "Não confirma conexão física, operador, capacidade ou aptidão para transbordo."
+      style: { color: "#5D4A9A", fillColor: "#A78BEA", radius: 6 }
     },
-    {
-      id: "ports",
-      title: "Portos — espelho ANTAQ",
-      modality: "portuario",
-      sourceId: "antaq-dnit-espelho-portos",
-      provider: "ANTAQ; espelho publicado pelo DNIT",
-      typeName: "vgeo:vw_antaq_portos",
-      geometryType: "MultiPoint",
-      crs: "EPSG:4674",
-      referenceDate: "2021 no VGeo",
-      dataStatus: "espelho-historico",
-      attribution: "ANTAQ; reproduzido pelo DNIT",
-      displayMode: "WFS",
+    ports: {
+      toggleId: "layer-dnit-ports",
+      geometryKind: "point",
       minZoomForWfs: 4,
       maxFeaturesPerRequest: 600,
-      style: { color: "#326B88", fillColor: "#66AFC7", radius: 6 },
-      description: "Espelho das instalações portuárias da ANTAQ no VGeo DNIT.",
-      limitations: "Espelho histórico. Não substitui a fonte ANTAQ nem comprova capacidade de granéis líquidos."
+      style: { color: "#326B88", fillColor: "#66AFC7", radius: 6 }
     }
-  ];
+  };
+
+  const catalogElement = document.getElementById("geoinfra-map-layer-catalog");
+  if (!catalogElement) {
+    throw new Error("GeoINFRA map layer catalog is missing from the page.");
+  }
+  const catalogLayers = JSON.parse(catalogElement.textContent || "[]");
+  if (!Array.isArray(catalogLayers)) {
+    throw new Error("GeoINFRA map layer catalog must be a JSON array.");
+  }
+  const registry = catalogLayers.map((record) => {
+    const display = displaySettings[record.id];
+    if (!display) {
+      throw new Error(`No map display settings for catalog layer ${record.id}.`);
+    }
+    if (!record.endpoint || !record.layerName || !record.sourceId) {
+      throw new Error(`Catalog layer ${record.id} is missing source metadata.`);
+    }
+    const provider = [record.producer, record.publisher]
+      .filter((value, index, values) => value && values.indexOf(value) === index)
+      .join(" → ");
+    return {
+      ...record,
+      ...display,
+      typeName: record.layerName,
+      displayMode: record.serviceType,
+      provider: provider || "Proveniência não informada",
+      attribution: escapeHtml(record.publisher || record.producer || "GeoINFRA")
+    };
+  });
 
   const connect = (map) => {
     if (!map || !window.L) return;
@@ -136,26 +92,18 @@
     const sequences = {};
 
     registry.forEach((item) => {
-      const toggleIds = {
-        roads: "layer-dnit-roads",
-        rail: "layer-dnit-rail",
-        waterways: "layer-dnit-waterways",
-        locks: "layer-dnit-locks",
-        terminals: "layer-dnit-terminals",
-        ports: "layer-dnit-ports"
-      };
-      const toggle = document.getElementById(toggleIds[item.id]);
+      const toggle = document.getElementById(item.toggleId);
       const status = document.getElementById(`dnit-${item.id}-status`);
       if (!toggle || !status) return;
 
       const setStatus = (message) => { status.textContent = message; };
       let wms = null;
       let wfs = L.geoJSON(null, {
-        style: (feature) => item.geometryType.includes("Line")
+        style: (feature) => item.geometryKind === "line"
           ? item.style
           : { color: item.style.color, weight: 1, fillOpacity: 0.9 },
         pointToLayer: (feature, latlng) => {
-          if (item.geometryType.includes("Line")) return null;
+          if (item.geometryKind === "line") return null;
           return L.circleMarker(latlng, {
             radius: item.style.radius,
             color: item.style.color,
@@ -170,7 +118,7 @@
       });
 
       if (item.displayMode.includes("WMS")) {
-        wms = L.tileLayer.wms(OWS, {
+        wms = L.tileLayer.wms(item.endpoint, {
           layers: item.typeName,
           styles: "",
           format: "image/png",
@@ -227,7 +175,7 @@
         setStatus("Consultando feições na área visível...");
 
         try {
-          const response = await fetch(`${OWS}?${params.toString()}`, {
+          const response = await fetch(`${item.endpoint}?${params.toString()}`, {
             mode: "cors",
             credentials: "omit",
             headers: { Accept: "application/json" },

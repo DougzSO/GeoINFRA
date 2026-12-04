@@ -6,11 +6,17 @@ lead = "Consulte serviços geoespaciais por instituição, modalidade e tipo. Os
 status = "INVENTÁRIO EM ATUALIZAÇÃO · VALIDAÇÃO POR CAMADA"
 +++
 
-## Fontes registradas
+## Fontes e camadas registradas
 
 O catálogo YAML do projeto é a referência para os registros abaixo. Cada ficha apresenta publicador, produtor quando conhecido, endpoint, formato e metadados documentados. Campos ausentes permanecem explicitamente como não informados; um portal ou serviço acessível não equivale a uma fonte validada.
 
 {{< catalog >}}
+
+## Entidades e escopo das contagens
+
+Uma **fonte** identifica uma instituição ou origem; uma **camada/conjunto** identifica um serviço ou dataset; um **ativo** identifica uma feição individual. Os registros desta página não são uma contagem de feições nem de ativos validados. O arquivo `sources.yaml` preserva o catálogo legado e classifica registros de portal/descoberta e registros de camada; o modelo canônico adapta essas entradas sem descartar seus metadados. A amostra de ativo acima usa uma resposta limitada da EPE, não contém geometria e não representa a totalidade da camada.
+
+As pendências de investigação ainda abertas têm um único registro operacional em [pending-source-investigations.md](https://github.com/DougzSO/GeoINFRA/blob/main/docs/data/pending-source-investigations.md).
 
 ## Como interpretar os estados
 

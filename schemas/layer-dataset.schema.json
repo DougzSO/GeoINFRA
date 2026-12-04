@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/layer-dataset.schema.json",
+  "title": "GeoINFRA Layer or Dataset",
+  "type": "object",
+  "required": [
+    "layer_id",
+    "source_id",
+    "title",
+    "endpoint",
+    "native_layer_id",
+    "modality",
+    "geometry_type",
+    "source_crs",
+    "geometry_crs",
+    "attributes",
+    "coverage",
+    "version",
+    "publication_date",
+    "reference_date",
+    "update_frequency",
+    "license",
+    "access_status",
+    "validation_evidence",
+    "producer",
+    "publisher",
+    "source_role",
+    "catalog_metadata"
+  ],
+  "properties": {
+    "layer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "endpoint": {
+      "type": "string",
+      "format": "uri"
+    },
+    "native_layer_id": {
+      "type": ["string", "null"]
+    },
+    "modality": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geometry_type": {
+      "type": ["string", "null"]
+    },
+    "source_crs": {
+      "type": ["string", "null"]
+    },
+    "geometry_crs": {
+      "type": ["string", "null"]
+    },
+    "attributes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "coverage": {
+      "type": ["string", "null"]
+    },
+    "version": {
+      "type": ["string", "null"]
+    },
+    "publication_date": {
+      "type": ["string", "null"]
+    },
+    "reference_date": {
+      "type": ["string", "null"]
+    },
+    "update_frequency": {
+      "type": ["string", "null"]
+    },
+    "license": {
+      "type": ["string", "null"]
+    },
+    "access_status": {
+      "type": "string",
+      "enum": [
+        "not_tested",
+        "service_tested",
+        "http_200",
+        "http_403",
+        "blocked",
+        "discovered",
+        "accessible",
+        "tested",
+        "validated",
+        "unavailable",
+        "restricted"
+      ]
+    },
+    "validation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "producer": {
+      "type": ["string", "null"]
+    },
+    "publisher": {
+      "type": ["string", "null"]
+    },
+    "source_role": {
+      "type": ["string", "null"]
+    },
+    "catalog_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dougzso.github.io/GeoINFRA/schemas/geospatial-asset.schema.json",
+  "title": "GeoINFRA Geospatial Asset",
+  "type": "object",
+  "required": [
+    "asset_id",
+    "source_id",
+    "layer_id",
+    "native_id",
+    "native_id_field",
+    "identity_status",
+    "modality",
+    "asset_type",
+    "name",
+    "geometry",
+    "geometry_reference",
+    "geometry_type",
+    "source_crs",
+    "geometry_crs",
+    "source_attributes",
+    "normalized_attributes",
+    "provenance",
+    "quality",
+    "validation",
+    "operational_status",
+    "geometry_transformation",
+    "limitations"
+  ],
+  "properties": {
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "native_id": {
+      "type": ["string", "integer", "null"]
+    },
+    "native_id_field": {
+      "type": ["string", "null"]
+    },
+    "identity_status": {
+      "enum": ["stable", "provisional", "unresolved"]
+    },
+    "modality": {
+      "enum": [
+        "dutoviario",
+        "rodoviario",
+        "ferroviario",
+        "aquaviario",
+        "portuario",
+        "outro"
+      ]
+    },
+    "asset_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": ["string", "null"]
+    },
+    "geometry": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/geojsonGeometry"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "geometry_reference": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/geometryReference"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "geometry_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_crs": {
+      "type": ["string", "null"]
+    },
+    "geometry_crs": {
+      "type": ["string", "null"]
+    },
+    "source_attributes": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "normalized_attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/normalizedAttribute"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "quality": {
+      "$ref": "#/$defs/quality"
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    },
+    "operational_status": {
+      "type": ["string", "null"],
+      "enum": [
+        "operational",
+        "non_operational",
+        "planned",
+        "retired",
+        null
+      ]
+    },
+    "geometry_transformation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["source_crs", "target_crs", "method"],
+          "properties": {
+            "source_crs": {
+              "type": "string"
+            },
+            "target_crs": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1
+            },
+            "executed_at": {
+              "type": ["string", "null"]
+            }
+          },
+          "additionalProperties": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "geometry": {
+              "type": "object"
+            }
+          }
+        },
+        {
+          "properties": {
+            "geometry_reference": {
+              "type": "object"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "geojsonGeometry": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": [
+            "Point",
+            "MultiPoint",
+            "LineString",
+            "MultiLineString",
+            "Polygon",
+            "MultiPolygon",
+            "GeometryCollection"
+          ]
+        },
+        "coordinates": {
+          "type": "array"
+        },
+        "geometries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/geojsonGeometry"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "geometryReference": {
+      "type": "object",
+      "required": [
+        "service_endpoint",
+        "layer_native_id",
+        "native_id_field",
+        "native_id"
+      ],
+      "properties": {
+        "service_endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "layer_native_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_id_field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_id": {
+          "type": ["string", "integer"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "normalizedAttribute": {
+      "type": "object",
+      "required": ["value", "unit", "definition", "source_field", "evidence_url"],
+      "properties": {
+        "value": {},
+        "unit": {
+          "type": ["string", "null"]
+        },
+        "definition": {
+          "type": ["string", "null"]
+        },
+        "source_field": {
+          "type": ["string", "null"]
+        },
+        "evidence_url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "producer",
+        "publisher",
+        "endpoint",
+        "version",
+        "publication_date",
+        "reference_date",
+        "acquired_at",
+        "license"
+      ],
+      "properties": {
+        "producer": {
+          "type": ["string", "null"]
+        },
+        "publisher": {
+          "type": ["string", "null"]
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": ["string", "null"]
+        },
+        "publication_date": {
+          "type": ["string", "null"]
+        },
+        "reference_date": {
+          "type": ["string", "null"]
+        },
+        "acquired_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "geometry_status",
+        "identifier_status",
+        "native_id_missing",
+        "duplicate_native_id",
+        "integrity_status",
+        "issues"
+      ],
+      "properties": {
+        "geometry_status": {
+          "enum": [
+            "valid",
+            "invalid",
+            "null",
+            "empty",
+            "not_materialized",
+            "not_assessed"
+          ]
+        },
+        "identifier_status": {
+          "enum": ["stable", "provisional", "unresolved"]
+        },
+        "native_id_missing": {
+          "type": "boolean"
+        },
+        "duplicate_native_id": {
+          "type": ["boolean", "null"]
+        },
+        "integrity_status": {
+          "enum": ["valid", "invalid", "not_assessed"]
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "metadata_status",
+        "access_status",
+        "query_status",
+        "integration_status",
+        "content_status",
+        "operational_validation_status",
+        "evidence",
+        "operational_evidence"
+      ],
+      "properties": {
+        "metadata_status": {
+          "enum": ["not_inspected", "partially_inspected", "inspected"]
+        },
+        "access_status": {
+          "enum": [
+            "not_tested",
+            "service_tested",
+            "http_200",
+            "http_403",
+            "blocked"
+          ]
+        },
+        "query_status": {
+          "enum": [
+            "not_tested",
+            "service_sampled",
+            "feature_sampled",
+            "blocked"
+          ]
+        },
+        "integration_status": {
+          "enum": ["not_integrated", "visual"]
+        },
+        "content_status": {
+          "enum": ["not_assessed", "sample_reviewed", "partial", "validated"]
+        },
+        "operational_validation_status": {
+          "enum": ["not_assessed", "partial", "validated"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operational_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

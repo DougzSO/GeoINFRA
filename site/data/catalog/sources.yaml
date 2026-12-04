@@ -1,5 +1,6 @@
 sources:
   - id: epe-gasodutos-transporte
+    layer_name: "55"
     title: "Gasodutos de transporte"
     agency: "Empresa de Pesquisa Energética (EPE)"
     short_name: EPE
@@ -45,6 +46,7 @@ sources:
       e condições de reutilização ainda precisam de validação específica.
       Atribuição indicada: EPE/DPG/SPG/Gás Natural.
   - id: anp-geomaps
+    record_kind: source_portal
     title: "GeoMaps — dados geográficos de petróleo e gás"
     agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
     short_name: ANP
@@ -77,18 +79,19 @@ sources:
       corresponda a uma API única.
 
   - id: infrasa-geoportal
-    title: "Geoportal de infraestrutura de transportes"
+    record_kind: source_portal
+    title: "Índice de descoberta de serviços geoespaciais — Infra S.A./ONTL"
     agency: "Infra S.A."
     short_name: INFRA
     producer: null
     publisher: "Infra S.A."
-    source_role: "Origem original das camadas ainda não confirmada; pode haver agregação/espelhamento"
+    source_role: "Índice de descoberta; não é fonte de dados. Cada serviço/camada deve ter registro próprio"
     modality: multimodal
-    service_type: "ArcGIS REST (serviços a selecionar)"
-    endpoint: "https://geoportal.infrasa.gov.br/"
+    service_type: "Portal ArcGIS Experience Builder / índice REST"
+    endpoint: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
     portal_url: "https://geoportal.infrasa.gov.br/"
-    status: discovered
-    status_label: "Em investigação"
+    status: accessible
+    status_label: "Aplicação pública acessível; camadas avaliadas individualmente"
     priority: P1
     geometry: null
     crs: null
@@ -96,17 +99,18 @@ sources:
     reference_date: null
     license: null
     formats: []
-    last_checked: "2026-12-02"
-    metadata_status: not_inspected
-    access_status: not_tested
-    query_status: not_tested
+    last_checked: "2026-12-04"
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     notes: >-
-      Índice candidato para descobrir camadas rodoviárias, ferroviárias,
-      aquaviárias e outras. Registrar cada serviço ou camada individualmente
-      depois de identificar o endpoint específico e validar os metadados.
+      Índice de descoberta do Mapa ONTL/Infra S.A. com serviços vetoriais
+      individualizados. As camadas identificadas têm registros separados no
+      catálogo e na auditoria do Lote 4; serviços que espelham DNIT, ANTT ou
+      ANTAQ não são fontes produtoras independentes.
 
   - id: anp-pocos-sirgas-wfs
     title: "Poços de exploração e produção — shapefile georreferenciado"
@@ -195,14 +199,15 @@ sources:
       A camada WFS BD_ANP:POCOS_SIRGAS não deve ser tratada como restrita a
       registros públicos quando a filtragem ocorre apenas no cliente: a resposta
       pode incluir registros que o filtro visual posteriormente oculta. O uso
-      do WFS para exibição pública requer filtro server-side confirmado e revisão
-      de acesso; não incluir nem distribuir respostas brutas sem essa validação.
+      vetorial WFS foi removido do navegador; somente o WMS público dedicado
+      BD_ANP:Pocos_Publicos permanece integrado. Não incluir nem distribuir
+      respostas brutas sem filtro server-side confirmado e revisão de acesso.
       Poços de E&P não são automaticamente fontes de CO2 ou locais adequados à
       injeção. A atualização mensal consta nos metadados ANP e deve ser
       reconfirmada para o serviço utilizado.
 
   - id: dnit-snv-rodovias
-    title: "Rodovias federais — SNV"
+    title: "Rodovias SNV — camada usada no Explorador, referência histórica"
     agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
     short_name: DNIT
     producer: "DNIT/DPP/CGPLAN/COLEP"
@@ -213,10 +218,12 @@ sources:
     endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
     portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
     layer_name: "vgeo:vw_snv_rod"
+    map_display_id: roads
+    map_limitations: "Inclui diferentes administrações e não comprova operação, capacidade ou restrições de circulação."
     status: tested
-    status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
+    status_label: "Serviço WFS testado; integração visual histórica; versão atual em registro separado"
     priority: P1
-    geometry: "MultiLineString"
+    geometry: "MultiCurve (linear)"
     crs: "EPSG:4674"
     coverage: null
     reference_date: "10/2022 no VGeo"
@@ -229,20 +236,26 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: >-
-      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
-      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
-      todas as operações, camadas, geometrias ou atributos e não valida
-      completude, atualização, circulação ou capacidade.
+      Em 04/12/2026, consulta WFS de contagem retornou 343.892 registros sem
+      filtro; a versão 202610A retornou 7.685 e está registrada separadamente.
+      Testes anteriores registraram HTTP 200 em WMS GetMap e aceitação de WFS
+      com BBOX. Isso não valida todas as versões, atributos ou operações.
     formats:
       - "WMS 1.3.0"
       - "WFS 1.1.0 / GeoJSON"
-    last_checked: null
+    last_checked: "2026-12-04"
+    feature_count: 343892
+    identifier_fields:
+      - id_snv
+      - Codigo_SNV
     update_frequency: null
     notes: >-
-      Registro técnico do serviço utilizado pelo Explorador. A data indicada
-      refere-se à referência observada no VGeo e deve ser confirmada na fonte.
-      Pode incluir trechos planejados ou coincidências estaduais; a geometria
-      não demonstra operação, capacidade ou restrição de circulação.
+      O serviço contém várias versões: 343.892 registros sem filtro e 7.685
+      na versão 202610A (dt_ini 2026-10-21). A visualização previamente usada
+      pelo Explorador tinha referência 10/2022; a versão atual está registrada
+      separadamente como dnit-snv-rodovias-202610a. Pode incluir administrações
+      federal e estadual. A geometria não demonstra operação, capacidade ou
+      restrição de circulação.
 
   - id: dnit-dif-ferrovias
     title: "Ferrovias"
@@ -256,6 +269,8 @@ sources:
     endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
     portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
     layer_name: "vgeo:vw_dif_ferrovias"
+    map_display_id: rail
+    map_limitations: "Referência histórica; não comprova operação, capacidade, bitola efetiva ou disponibilidade."
     status: tested
     status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
     priority: P1
@@ -272,14 +287,14 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: >-
-      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
-      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
-      todas as operações, camadas, geometrias ou atributos e não valida
-      completude, atualização, circulação ou capacidade.
+      Consulta WFS de contagem reproduzida em 04/12/2026: 2.093 feições.
+      Testes anteriores registraram HTTP 200 em WMS GetMap e aceitação de WFS
+      com BBOX; isso não valida completude, atualização, circulação ou capacidade.
     formats:
       - "WMS 1.3.0"
       - "WFS 1.1.0 / GeoJSON"
-    last_checked: null
+    last_checked: "2026-12-04"
+    feature_count: 2093
     update_frequency: null
     notes: >-
       Registro técnico do serviço utilizado pelo Explorador. A referência
@@ -298,6 +313,8 @@ sources:
     endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
     portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
     layer_name: "vgeo:vw_snv_aqa"
+    map_display_id: waterways
+    map_limitations: "Geometria SNV não comprova navegabilidade atual, calado, sazonalidade ou capacidade."
     status: tested
     status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
     priority: P1
@@ -314,14 +331,14 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: >-
-      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
-      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
-      todas as operações, camadas, geometrias ou atributos e não valida
-      completude, atualização, navegação ou capacidade.
+      Consulta WFS de contagem reproduzida em 04/12/2026: 75 feições.
+      Testes anteriores registraram HTTP 200 em WMS GetMap e aceitação de WFS
+      com BBOX; isso não valida completude, atualização, navegação ou capacidade.
     formats:
       - "WMS 1.3.0"
       - "WFS 1.1.0 / GeoJSON"
-    last_checked: null
+    last_checked: "2026-12-04"
+    feature_count: 75
     update_frequency: null
     notes: >-
       Registro técnico do serviço utilizado pelo Explorador. Não informa
@@ -339,6 +356,8 @@ sources:
     endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
     portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
     layer_name: "vgeo:daq_eclusas_opr"
+    map_display_id: locks
+    map_limitations: "O título da camada não comprova operação atual, capacidade ou disponibilidade contínua."
     status: tested
     status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
     priority: P1
@@ -355,13 +374,13 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: >-
-      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
-      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
-      todas as operações, camadas, geometrias ou atributos e não valida
-      completude, atualização, operação ou capacidade.
+      Consulta WFS de contagem reproduzida em 04/12/2026: 8 feições.
+      Testes anteriores registraram HTTP 200 em WMS GetMap e aceitação de WFS
+      com BBOX; isso não valida completude, operação ou capacidade.
     formats:
       - "WFS 1.1.0 / GeoJSON"
-    last_checked: null
+    last_checked: "2026-12-04"
+    feature_count: 8
     update_frequency: null
     notes: >-
       Registro técnico do serviço utilizado pelo Explorador. A camada não
@@ -380,6 +399,8 @@ sources:
     endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
     portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
     layer_name: "vgeo:vw_epl_terminais"
+    map_display_id: terminals
+    map_limitations: "Não comprova conexão física, operador, capacidade ou aptidão para transbordo."
     status: tested
     status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
     priority: P1
@@ -396,13 +417,13 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: >-
-      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
-      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
-      todas as operações, camadas, geometrias ou atributos e não valida
-      completude, atualização, conexão física ou capacidade.
+      Consulta WFS de contagem reproduzida em 04/12/2026: 739 feições.
+      Testes anteriores registraram HTTP 200 em WMS GetMap e aceitação de WFS
+      com BBOX; isso não valida completude, atualização, conexão física ou capacidade.
     formats:
       - "WFS 1.1.0 / GeoJSON"
-    last_checked: null
+    last_checked: "2026-12-04"
+    feature_count: 739
     update_frequency: null
     notes: >-
       Registro técnico do serviço utilizado pelo Explorador. Não confirma
@@ -420,6 +441,8 @@ sources:
     endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
     portal_url: "https://www.gov.br/antaq/pt-br"
     layer_name: "vgeo:vw_antaq_portos"
+    map_display_id: ports
+    map_limitations: "Espelho histórico da ANTAQ; outorga ou geometria não comprovam operação ou capacidade."
     status: tested
     status_label: "Teste de serviço amostral; espelho integrado visualmente, validação pendente"
     priority: P1
@@ -436,15 +459,1038 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: >-
-      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
-      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
-      todas as operações, camadas, geometrias ou atributos e não valida
-      completude, atualização, situação operacional ou capacidade para granéis líquidos.
+      Consulta WFS de contagem reproduzida em 04/12/2026: 548 feições.
+      Testes anteriores registraram HTTP 200 em WMS GetMap e aceitação de WFS
+      com BBOX; isso não valida completude, atualização, situação operacional
+      ou capacidade para granéis líquidos.
     formats:
       - "WFS 1.1.0 / GeoJSON"
-    last_checked: null
+    last_checked: "2026-12-04"
+    feature_count: 548
     update_frequency: null
     notes: >-
       Registro técnico do espelho usado pelo Explorador. A referência é
       histórica; consultar a fonte ANTAQ para versão vigente. A camada não
       comprova capacidade para granéis líquidos, acesso ou situação operacional atual.
+
+  - id: dnit-snv-rodovias-202610a
+    title: "Rodovias do SNV — versão 202610A"
+    agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
+    short_name: DNIT
+    producer: "DNIT/DPP/CGPLAN/COLEP"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Fonte primária; versão SNV identificada no WFS"
+    modality: rodoviario
+    service_type: "GeoServer WFS 2.0.0"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
+    layer_name: "vgeo:vw_snv_rod"
+    status: tested
+    status_label: "Consulta versionada reproduzida; validação operacional pendente"
+    priority: P0
+    geometry: "MultiCurve (linear)"
+    crs: "EPSG:4674"
+    coverage: "Trechos cadastrados no SNV; amostra inclui administrações federal e estadual"
+    publication_date: null
+    reference_date: "Versão 202610A; dt_ini=2026-10-21 (semântica não confirmada)"
+    license: null
+    feature_count: 7685
+    identifier_fields:
+      - id_snv
+      - Codigo_SNV
+    attribute_summary: "BR, UF, código/ID SNV, km, extensão, administração, superfície e versão."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Em 04/12/2026, GetCapabilities e DescribeFeatureType responderam HTTP 200;
+      o total WFS resultType=hits foi 343.892 e o filtro
+      Versao_SNV='202610A' retornou 7.685. DescribeFeatureType define dt_ini
+      como xsd:date, sem semântica. startIndex=0/5 falhou sem ordenação com
+      erro de ausência de chave primária; sortBy=id_snv+A falhou com
+      ClassCastException. Paginação não reproduzida.
+    formats:
+      - "WFS 2.0.0 / GeoJSON"
+      - "SHAPE-ZIP anunciado"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      A contagem de 7.685 é somente a versão filtrada, não o total da malha;
+      343.892 inclui várias versões. dt_ini é um campo de data, mas sua definição
+      como início de vigência, atualização ou outro conceito não foi localizada.
+      Paginação não foi confirmada. A versão inclui trechos federais e estaduais
+      segundo atributos. Licença específica não identificada. Não comprova
+      operação ou restrições de circulação.
+
+  - id: antt-malha-ferroviaria-2026
+    title: "Malha ferroviária federal ANTT — shapefile anunciado em 2026"
+    agency: "Agência Nacional de Transportes Terrestres (ANTT)"
+    short_name: ANTT
+    producer: "ANTT"
+    publisher: "ANTT"
+    source_role: "Fonte primária; arquivo oficial anunciado, acesso pendente"
+    modality: ferroviario
+    service_type: "Download Shapefile ZIP"
+    endpoint: "https://www.gov.br/antt/pt-br/assuntos/ferrovias/declaracao-de-rede/declaracao-de-rede-2025/shapefile-mar-2026.zip/view"
+    portal_url: "https://www.gov.br/antt/pt-br/assuntos/ferrovias/declaracao-de-rede/declaracao-de-rede-2025"
+    status: unavailable
+    status_label: "Arquivo e dicionário listados oficialmente; downloads bloqueados"
+    priority: P0
+    geometry: null
+    crs: null
+    coverage: null
+    publication_date: null
+    publisher_metadata_modified: "2026-03-06"
+    reference_date: null
+    license: null
+    feature_count: null
+    identifier_fields: null
+    metadata_status: inspected
+    access_status: http_403
+    query_status: blocked
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Página ANTT consultada em 04/12/2026 lista a malha em Shapefile,
+      modificada em 06/03/2026, aproximadamente 26 MB, e um dicionário PDF
+      de 221 KB modificado em 09/10/2026. A tentativa anterior do Shapefile
+      retornou 403/ZIP parcial; uma consulta ao PDF também retornou 403.
+      Nenhum acesso foi contornado nem download repetido.
+    formats:
+      - "Shapefile ZIP"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      A página da Declaração de Rede foi publicada em 11/03/2025 e atualizada
+      em 09/10/2026; essas datas não definem a referência dos dados espaciais.
+      A página exibe termos CC BY-ND 3.0, mas a licença específica do arquivo
+      não foi confirmada. A planilha EFC local tem campos candidatos Pátio/Código,
+      Pátio A/B, Linha e faixa de km; sem o dicionário e a geometria acessíveis,
+      nenhuma chave foi confirmada. CRS, geometria, contagem e IDs permanecem
+      não verificados.
+
+  - id: antt-declaracao-rede-2025-efc
+    title: "Declaração de Rede 2025 — planilha EFC"
+    agency: "Agência Nacional de Transportes Terrestres (ANTT)"
+    short_name: ANTT
+    producer: "ANTT/SUFER"
+    publisher: "ANTT"
+    source_role: "Fonte oficial tabular complementar; sem geometria"
+    modality: ferroviario
+    service_type: "Download XLSX"
+    endpoint: "https://www.gov.br/antt/pt-br/assuntos/ferrovias/declaracao-de-rede/declaracao-de-rede-2025/declaracao-de-rede-2025-efc-1.xlsx/view"
+    portal_url: "https://www.gov.br/antt/pt-br/assuntos/ferrovias/declaracao-de-rede/declaracao-de-rede-2025"
+    status: tested
+    status_label: "Planilha EFC examinada; relação com a geometria pendente"
+    priority: P0
+    geometry: null
+    crs: null
+    coverage: "Estrada de Ferro Carajás (EFC)"
+    publication_date: "2025-03-11"
+    publisher_metadata_modified: "2025-03-14"
+    reference_date: "Declaração de Rede 2025"
+    license: null
+    feature_count: null
+    record_count: null
+    identifier_fields: null
+    attribute_summary: "Pátios, segmentos, bitola, rampas, raios, sinalização, circulação de produtos perigosos, trens-tipo e capacidades de carga/descarga."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      XLSX oficial de 50.473 bytes obtido e abas examinadas. A planilha contém
+      tabelas operacionais da EFC, sem geometria. Não foi identificada chave
+      validada para relacioná-la ao shapefile ferroviário.
+    formats:
+      - XLSX
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Declaração publicada em 11/03/2025; a planilha EFC foi modificada em
+      14/03/2025. Termos gerais da página não confirmam a licença específica
+      do arquivo. Evidência limitada à planilha EFC; não generalizar às demais
+      concessionárias.
+
+  - id: antt-trechos-concedidos
+    title: "Trechos rodoviários concedidos — ANTT"
+    agency: "Agência Nacional de Transportes Terrestres (ANTT)"
+    short_name: ANTT
+    producer: "ANTT"
+    publisher: "ANTT — dados.gov.br"
+    source_role: "Fonte primária tabular; sem geometria"
+    modality: rodoviario
+    service_type: "CKAN DataStore API"
+    endpoint: "https://dados.antt.gov.br/api/3/action/datastore_search?resource_id=916c7db5-4327-43a2-874c-f3ad293548cb"
+    portal_url: "https://dados.antt.gov.br/dataset/trecho-concedido"
+    status: tested
+    status_label: "API consultada; atributos espaciais e versão requerem harmonização"
+    priority: P1
+    geometry: null
+    crs: null
+    coverage: "Trechos rodoviários concedidos informados pela ANTT"
+    publication_date: null
+    publisher_metadata_modified: "2026-09-28"
+    reference_date: "Valores amostrados incluem anos PNV/SNV 2009 e 2019"
+    license: "CC BY (conforme metadado CKAN)"
+    record_count: 434
+    identifier_fields: null
+    attribute_summary: "Concessionária, BR, UF, km inicial/final, direção/sentido e ano PNV/SNV."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Consulta CKAN/DataStore retornou 434 registros; amostra de cinco
+      examinada. Recurso tabular não contém geometria. Não foi confirmado
+      identificador estável comum à rede SNV.
+    formats:
+      - CSV
+      - JSON
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Complementa atributos administrativos de concessões, mas não representa
+      limites físicos, restrições a produtos perigosos, tráfego atual nem uma
+      geometria de rede. Não realizar junção espacial/textual como se houvesse
+      chave oficial.
+
+  - id: antt-material-rodante
+    title: "Material rodante — ANTT"
+    agency: "Agência Nacional de Transportes Terrestres (ANTT)"
+    short_name: ANTT
+    producer: "ANTT"
+    publisher: "ANTT — dados.gov.br"
+    source_role: "Fonte tabular complementar; arquivos de grande porte não adquiridos"
+    modality: ferroviario
+    service_type: "Dataset CKAN / CSV / JSON"
+    endpoint: "https://dados.antt.gov.br/dataset/material-rodante"
+    portal_url: "https://dados.antt.gov.br/dataset/material-rodante"
+    status: accessible
+    status_label: "Metadados e recursos identificados; consulta de conteúdo pendente"
+    priority: P1
+    geometry: null
+    crs: null
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: "CC BY (conforme metadado CKAN)"
+    feature_count: null
+    record_count: null
+    identifier_fields: null
+    metadata_status: inspected
+    access_status: service_tested
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Metadados do conjunto e tamanhos de recursos identificados; arquivos de
+      vagões de aproximadamente 14,8 MB (CSV) e 52 MB (JSON) não foram baixados.
+    formats:
+      - CSV
+      - JSON
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Fonte potencial para atributos de material rodante, não para geometria
+      ou capacidade de uma rota. Verificar campos, data de referência e licença
+      de cada recurso antes de reutilização.
+
+  - id: antaq-instalacoes-portuarias-2025
+    title: "Instalações Portuárias Outorgadas — ANTAQ"
+    agency: "Agência Nacional de Transportes Aquaviários (ANTAQ)"
+    short_name: ANTAQ
+    producer: "ANTAQ"
+    publisher: "ANTAQ"
+    source_role: "Fonte primária; arquivo vetorial oficial"
+    modality: portuario
+    service_type: "Shapefile ZIP"
+    endpoint: "https://www.gov.br/antaq/pt-br/central-de-conteudos/Instalaesporturias06052025.zip/@@download/file"
+    portal_url: "https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas"
+    status: tested
+    status_label: "Arquivo íntegro e auditado localmente; divergências de coordenadas pendentes"
+    priority: P0
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: "Instalações portuárias outorgadas"
+    publication_date: null
+    publisher_metadata_modified: "2025-05-06"
+    reference_date: "Atualização indicada como maio de 2025"
+    license: null
+    feature_count: 1179
+    identifier_fields:
+      - idi_tuaria
+      - cdi_tuaria
+    attribute_summary: "Identificação, nome, tipo, situação, gestão, município/UF e profundidade."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: partial
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      ZIP oficial íntegro; 1.179 pontos EPSG:4674 sem geometrias nulas, vazias
+      ou inválidas. Auditoria reproduzível: 1.162 pares de coordenadas tabulares
+      parseáveis; 63 divergem da geometria em mais de 100 m, 30 em mais de 1 km
+      e 10 em mais de 10 km. Há 60 pontos fora da envolvente aproximada:
+      59 prováveis referências internacionais e um inconclusivo. Um valor de
+      idi_tuaria/cdi_tuaria se repete em duas feições; idseq=0 em todas.
+    formats:
+      - "Shapefile (ZIP)"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      O rodapé da página oficial declara CC BY-ND 3.0 para o conteúdo do site;
+      a licença específica do ZIP não foi confirmada e o arquivo não contém
+      licença/dicionário. O QMD não documenta metadados e o ZIP não tem CPG.
+      As duas coordenadas tabulares não são autoridade para corrigir a geometria:
+      divergências grandes incluem aparente troca de posição entre os IDs
+      300424 e 300425. Outorga/situação cadastral não comprova operação,
+      capacidade de granéis líquidos, acesso ou compatibilidade com CO2. O JSON
+      detalhado fica em data/interim/lote4 (ignorado pelo Git), sem publicação
+      de atributos por licença não confirmada.
+
+  - id: antaq-ven-2022
+    title: "Vias Interiores Economicamente Navegadas — VEN 2022"
+    agency: "Agência Nacional de Transportes Aquaviários (ANTAQ)"
+    short_name: ANTAQ
+    producer: "ANTAQ"
+    publisher: "ANTAQ"
+    source_role: "Fonte primária de vias economicamente navegadas; edição histórica"
+    modality: aquaviario
+    service_type: "Shapefile ZIP"
+    endpoint: "https://www.gov.br/antaq/pt-br/central-de-conteudos/SHP_VEN2022completo.zip/@@download/file"
+    portal_url: "https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas"
+    status: tested
+    status_label: "Arquivo íntegro e auditado localmente; navegabilidade atual pendente"
+    priority: P0
+    geometry: "LineString"
+    crs: "EPSG:4674"
+    coverage: "Vias interiores economicamente navegadas na edição 2022"
+    publication_date: null
+    publisher_metadata_modified: "2025-05-06"
+    reference_date: "Edição 2022"
+    license: null
+    feature_count: 313
+    identifier_fields:
+      - idhidrovia
+    attribute_summary: "Hidrovia, navegação, tipo, extensão, classificação, rio, eclusa, jurisdição, profundidades mínima/máxima e origem/destino."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      ZIP íntegro; 313 linhas EPSG:4674, sem geometria nula, vazia ou inválida.
+      idhidrovia é único (313/313); idseq=0 em todas as feições e idantaq tem
+      20 nulos/repetições. O QMD é vazio; o XLSX incorporado reproduz os campos,
+      mas não define unidades para vel_cional, extensao, pro_de_min ou
+      pro_de_max. Atualização operacional não documentada.
+    formats:
+      - "Shapefile (ZIP)"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      O rodapé da página oficial declara CC BY-ND 3.0 para o conteúdo do site,
+      sem licença específica confirmada para o ZIP. O pacote não contém arquivo
+      de licença; unidades, método de cálculo e atualização dos atributos
+      operacionais permanecem não verificados. Não confundir esta edição VEN
+      com a rede hidroviária SNV do DNIT nem interpretar geometria como
+      navegabilidade presente.
+
+  - id: infra-dnit-rodovias-federais-202601a
+    title: "Rodovias federais — espelho SNV DNIT no ONTL/Infra S.A."
+    agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
+    short_name: DNIT / INFRA
+    producer: "DNIT"
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Espelho do SNV DNIT; não é fonte produtora independente"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Rodovias_Federais/FeatureServer/0"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "0"
+    status: tested
+    status_label: "Espelho vetorial consultado; versão anterior ao SNV atual"
+    priority: P1
+    geometry: "Polyline"
+    crs: "EPSG:4674"
+    coverage: "Rodovias federais"
+    publication_date: null
+    publisher_metadata_modified: "2026-01-26"
+    reference_date: "versao_snv=202601A (referência 2025)"
+    license: null
+    feature_count: 7655
+    identifier_fields:
+      - id_snv
+      - Codigo_SNV
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Consulta de contagem e amostra de cinco feições reproduzidas em
+      04/12/2026; a amostra registra versao_snv=202601A. O metadado descreve
+      o primeiro arquivo do ano corrente como referente ao ano anterior.
+    formats:
+      - "ArcGIS REST JSON"
+      - "GeoJSON"
+    last_checked: "2026-12-04"
+    update_frequency: "Anual declarada no serviço; versão mais recente publicada não confirmada"
+    notes: >-
+      Espelho anterior à versão 202610A observada no WFS do DNIT. Não somar como
+      fonte independente nem usar para substituir a versão DNIT atual. Licença
+      do item ArcGIS não preenchida.
+
+  - id: infra-antt-concessoes-rodoviarias
+    title: "Trechos de rodovias concedidas — camada ANTT no ONTL/Infra S.A."
+    agency: "Agência Nacional de Transportes Terrestres (ANTT)"
+    short_name: ANTT / INFRA
+    producer: "ANTT"
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada vetorial hospedada pela Infra com dados atribuídos à ANTT"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Concess%C3%B5es_Rodovi%C3%A1rias/FeatureServer/0"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "0"
+    status: tested
+    status_label: "Sublayer 0 testado; referência 2025 e link do WebMap divergente"
+    priority: P1
+    geometry: "Polyline"
+    crs: "EPSG:4674"
+    coverage: "Trechos rodoviários concedidos"
+    publication_date: null
+    publisher_metadata_modified: "2026-11-25"
+    reference_date: "versao_snv=202501A na amostra"
+    license: null
+    feature_count: 3922
+    identifier_fields:
+      - id_trecho_
+      - vl_codigo
+      - id
+    attribute_summary: "BR, UF, km inicial/final, extensão, superfície, concessionária, esfera e versão SNV."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: partial
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Sublayer /0 retornou 3.922 feições e amostra de cinco com
+      versao_snv=202501A. O WebMap referencia /FeatureServer/35, que retorna
+      Layer not found; o serviço consultável expõe /0.
+    formats:
+      - "ArcGIS REST JSON"
+      - "GeoJSON"
+    last_checked: "2026-12-04"
+    update_frequency: "Anual declarada; atualização efetiva não confirmada"
+    notes: >-
+      A camada é atribuída à ANTT e possui campos de concessão e SNV, mas está
+      defasada da versão DNIT 202610A. Identificadores não foram validados como
+      chave de junção. Licença do item ArcGIS não preenchida.
+
+  - id: infra-antt-ferrovias-concedidas-2024
+    title: "Ferrovias concedidas — espelho de dados ANTT 2024 no ONTL"
+    agency: "Agência Nacional de Transportes Terrestres (ANTT)"
+    short_name: ANTT / INFRA
+    producer: "ANTT (Declaração de Rede 2024 conforme metadados do serviço)"
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Espelho/organização secundária de dados ferroviários ANTT"
+    modality: ferroviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Concess%C3%B5es_ferrovi%C3%A1rias_em_Opera%C3%A7%C3%A3o/FeatureServer/13"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "13"
+    status: tested
+    status_label: "Camada consultada e listada no mapa; operação trecho a trecho pendente"
+    priority: P1
+    geometry: "Polyline"
+    crs: "WKID 102100; latestWkid 3857 (Web Mercator)"
+    coverage: "Ferrovias concedidas"
+    publication_date: null
+    publisher_metadata_modified: "2025-12-30"
+    reference_date: "2024 conforme descrição da fonte ANTT"
+    license: null
+    feature_count: 1545
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Contagem e amostra de cinco feições reproduzidas. A amostra inclui
+      tráfego “Sem Tráfego”; isso contradiz qualquer leitura de que todos os
+      segmentos estejam em operação.
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      A REST reporta wkid 102100 e latestWkid 3857, equivalentes Web Mercator;
+      não interpretar 102100 como SIRGAS 2000. Não há chave confirmada para
+      relacionar a geometria à Declaração de Rede 2025.
+      Licença ArcGIS não preenchida.
+
+  - id: infra-antt-ferrovias-sem-trafego
+    title: "Trechos ferroviários sem tráfego — camada ONTL"
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Subconjunto derivado; produtor e data de referência não confirmados"
+    modality: ferroviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Trechos_ferrovi%C3%A1rios_sem_tr%C3%A1fego/FeatureServer/1"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "1"
+    status: tested
+    status_label: "Contagem reproduzida; origem e data do subconjunto pendentes"
+    priority: P2
+    geometry: "Polyline"
+    crs: "WKID 102100"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 502
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem ArcGIS REST retornou 502 feições em 04/12/2026; sem amostra de atributos."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      A camada aparenta ser subconjunto das ferrovias concedidas, mas produtor,
+      critério de seleção e data não foram confirmados. Não usar como estado
+      operacional atual nem contar como fonte independente.
+
+  - id: infra-antt-patios-ferroviarios
+    title: "Pátios ferroviários — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada de nós; origem e cobertura não confirmadas"
+    modality: ferroviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Patios_Ferroviarios/FeatureServer/18"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "18"
+    status: tested
+    status_label: "Contagem reproduzida; atributos e relações pendentes"
+    priority: P1
+    geometry: "Point"
+    crs: "WKID 102100"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 2110
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem ArcGIS REST retornou 2.110 pontos em 04/12/2026."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Não comprova operação, acesso, capacidade ou relação topológica com
+      trechos. Licença e produtor não identificados nos metadados examinados.
+
+  - id: infra-antt-terminais-ferroviarios
+    title: "Terminais ferroviários de contêiner — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: "Dados de origem ANTT com inclusão/reposicionamento descrito pela Infra S.A."
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada derivada/editada; não é cópia intacta do inventário ANTT"
+    modality: ferroviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Terminais_de_Conteiner/FeatureServer/28"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "28"
+    status: tested
+    status_label: "Camada de terminais identificada; alterações e capacidade pendentes"
+    priority: P1
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 47
+    identifier_fields: null
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: partial
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem ArcGIS REST retornou 47 pontos; descrição do item registra inclusões/reposicionamentos."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Verificar a proveniência de cada inclusão/reposicionamento, capacidade,
+      situação e acesso. Licença do item ArcGIS não preenchida.
+
+  - id: infra-empreendimentos-ferroviarios
+    title: "Empreendimentos ferroviários — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: "Infra S.A."
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Projetos/empreendimentos; não equivale a rede construída ou operacional"
+    modality: ferroviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/FERROVIARIOS_INFRASA/FeatureServer/54"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "54"
+    status: tested
+    status_label: "Camada identificada; estágio de implantação requer validação"
+    priority: P2
+    geometry: "Polyline"
+    crs: "WKID 102100"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 181
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem ArcGIS REST retornou 181 linhas; campos incluem bitola/situação."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Distinguir planejamento, obra e operação; metadados não comprovam que
+      cada empreendimento esteja construído. Licença não preenchida.
+
+  - id: infra-hidrovias-dnit-antaq
+    title: "Hidrovias DNIT/ANTAQ organizadas pelo BIT — ONTL/Infra S.A."
+    agency: "DNIT / ANTAQ"
+    short_name: DNIT / ANTAQ
+    producer: "DNIT e ANTAQ, organizado pelo BIT conforme metadados"
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Composição/espelho de fontes DNIT/ANTAQ; não independente"
+    modality: aquaviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Malha_Hidrovi%C3%A1ria/FeatureServer/0"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "0"
+    status: tested
+    status_label: "Camada consultada; navegabilidade e escopo pendentes"
+    priority: P1
+    geometry: "Polyline"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    publisher_metadata_modified: "2025-06-12"
+    reference_date: null
+    license: null
+    feature_count: 933
+    identifier_fields: null
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem de 933 linhas e amostra de cinco reproduzidas em 04/12/2026."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Não confundir com a VEN 2022 (313 feições) ou com a camada SNV DNIT
+      (75 feições); licença e data de referência não identificadas.
+
+  - id: infra-instalacoes-portuarias-antaq
+    title: "Instalações portuárias ANTAQ — espelho ONTL/Infra S.A."
+    agency: "Agência Nacional de Transportes Aquaviários (ANTAQ)"
+    short_name: ANTAQ / INFRA
+    producer: "ANTAQ"
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Espelho/serviço secundário ANTAQ; contagem e CRS divergentes do ZIP oficial"
+    modality: portuario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Instala%C3%A7%C3%B5es_portu%C3%A1rias/FeatureServer/0"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "0"
+    status: tested
+    status_label: "Serviço consultado; diferenças em relação à fonte primária pendentes"
+    priority: P1
+    geometry: "Point"
+    crs: "EPSG:4326; metadados também descrevem SIRGAS 2000/polígonos"
+    coverage: null
+    publication_date: null
+    publisher_metadata_modified: "2026-08-03"
+    reference_date: "Data exata não informada; descrição cita atualização trimestral"
+    license: null
+    feature_count: 696
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: partial
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Contagem 696 e amostra de cinco pontos reproduzidas; primeira feição
+      amostrada compartilha identificador com a fonte ANTAQ. ZIP ANTAQ tem
+      1.179 pontos em EPSG:4674; diferenças de escopo/CRS não resolvidas.
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: "Trimestral declarada; data efetiva não verificada"
+    notes: >-
+      Metadados de descrição e geometria/CRS efetivos são inconsistentes.
+      Não tratar como substituto do arquivo ANTAQ primário nem inferir
+      operação/capacidade. Licença do item ArcGIS não preenchida.
+
+  - id: infra-eclusas-antaq
+    title: "Eclusas espacializadas — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: "Descrição atribui dados textuais à ANTAQ; amostra informa DNIT/LabTrans"
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Derivação espacial com proveniência conflitante"
+    modality: aquaviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Eclusas/FeatureServer/0"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "0"
+    status: tested
+    status_label: "Amostra consultada; proveniência e operação pendentes"
+    priority: P2
+    geometry: "Point"
+    crs: "EPSG:4326"
+    coverage: null
+    publication_date: null
+    publisher_metadata_modified: "2025-06-24"
+    reference_date: null
+    license: null
+    feature_count: 8
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: partial
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem 8 pontos e amostra consultadas; campo fonte indica DNIT/LabTrans, divergindo da descrição."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Também há oito feições na camada DNIT vgeo:daq_eclusas_opr. Proveniência,
+      unidades/dimensões, estado operacional e licença não confirmados.
+
+  - id: infra-cabotagem-ontl
+    title: "Traçado ilustrativo de cabotagem — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada ilustrativa; produtor e licença não identificados"
+    modality: aquaviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Cabotagem/FeatureServer/55"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "55"
+    status: tested
+    status_label: "Amostra consultada; rota não validada como serviço operacional"
+    priority: P2
+    geometry: "Polyline"
+    crs: "WKID 102100"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 212
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem de 212 linhas e amostra limitada consultadas; descrição do item chama o traçado de ilustrativo."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Não interpretar geometria como rota navegada, serviço regular ou acesso
+      operacional. Produtor, data de referência e licença não informados.
+
+  - id: infra-rodovias-estaduais
+    title: "Rodovias estaduais — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada de descoberta; produtor e data não identificados"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Rodovias_Estaduais/FeatureServer/0"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "0"
+    status: tested
+    status_label: "Contagem reproduzida; origem, versão e atributos pendentes"
+    priority: P2
+    geometry: "Polyline"
+    crs: "EPSG:4674"
+    coverage: "Rodovias classificadas como estaduais na camada"
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 28094
+    identifier_fields: null
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Contagem ArcGIS REST retornou 28.094 linhas em 04/12/2026; sem amostra de atributos."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      A contagem não demonstra cobertura completa das malhas estaduais.
+      Produtor original, versão, data de referência e licença não confirmados.
+
+  - id: infra-radar-velocidade
+    title: "Radares de velocidade — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada de apoio rodoviário; produtor e data não confirmados"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Radar_de_Velocidade/FeatureServer/11"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "11"
+    status: tested
+    status_label: "Metadados e contagem consultados; cobertura e atualização pendentes"
+    priority: P2
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 704
+    identifier_fields: null
+    attribute_summary: "Concessionária, BR/UF, km, situação, tipo de radar e velocidades para veículos leves/pesados."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "ArcGIS REST retornou 704 pontos EPSG:4674 e schema com tipo de radar e velocidades; sem amostra de feições."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Não equivale a uma tabela completa de restrições legais de rota.
+      Produtor, licença, data de referência e atualização não confirmados.
+
+  - id: infra-posto-pesagem-rotulo-incorreto
+    title: "Praças de pedágio — camada rotulada como posto de pesagem"
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Divergência confirmada entre rótulo do WebMap e nome do sublayer"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Posto_de_pesagem_veicular/FeatureServer/6"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "6"
+    status: tested
+    status_label: "Sublayer é praça de pedágio; não confirma posto de pesagem"
+    priority: P2
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 169
+    identifier_fields: null
+    attribute_summary: "Nome de praça de pedágio, concessionária, BR/UF, km e situação."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: partial
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      O WebMap apresenta o título “Posto de pesagem veicular”, mas o sublayer
+      /6 retorna nome “Praça de Pedágio”, 169 pontos EPSG:4674 e campo
+      praca_de_pedagio. Não foi identificada camada de postos de pesagem neste
+      item.
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Tratar como camada de pedágios, sujeita à verificação de dados e tarifas.
+      Não usar como evidência de postos de pesagem ou limites de peso.
+
+  - id: infra-paineis-mensagem
+    title: "Painéis de mensagem variável — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada de apoio rodoviário; produtor e atualização não confirmados"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/Painel_de_Mensagem_Vari%C3%A1vel/FeatureServer/9"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "9"
+    status: tested
+    status_label: "Contagem e schema consultados; operação em tempo real não comprovada"
+    priority: P2
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 278
+    identifier_fields: null
+    attribute_summary: "Concessionária, BR/UF, km, situação e data de inativação."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "ArcGIS REST retornou 278 pontos EPSG:4674; schema examinado, sem amostra de feições."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Não foi demonstrado feed em tempo real nem função de restrição de tráfego.
+      Produtor, licença e data de referência não identificados.
+
+  - id: infra-postos-prf
+    title: "Postos da PRF — camada ONTL/Infra S.A."
+    agency: "Polícia Rodoviária Federal (PRF)"
+    short_name: PRF
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada de pontos de apoio; fonte original e data não confirmadas"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/PRF/FeatureServer/8"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "8"
+    status: tested
+    status_label: "Contagem e schema consultados; não representa restrições viárias"
+    priority: P2
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 171
+    identifier_fields: null
+    attribute_summary: "Nome do posto, BR/UF, km, situação e concessionária."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "ArcGIS REST retornou 171 pontos EPSG:4674 e schema com nome de posto; sem amostra de feições."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Produtor, licença, data de referência e atualização não confirmados.
+      A camada não valida acesso, capacidade ou restrições de veículos.
+
+  - id: infra-cftv-rodoviario
+    title: "CFTV rodoviário — ONTL/Infra S.A."
+    agency: "Infra S.A."
+    short_name: INFRA
+    producer: null
+    publisher: "Infra S.A. — ONTL"
+    source_role: "Camada de monitoramento; produtor e operação não confirmados"
+    modality: rodoviario
+    service_type: "ArcGIS FeatureServer"
+    endpoint: "https://geo.infrasa.gov.br/server/rest/services/Hosted/CFTV/FeatureServer/10"
+    portal_url: "https://geo.infrasa.gov.br/portal/apps/experiencebuilder/experience?id=d632b21b571f420593c1c7f9a0fd944f"
+    layer_name: "10"
+    status: tested
+    status_label: "Contagem e schema consultados; disponibilidade operacional pendente"
+    priority: P2
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    publication_date: null
+    reference_date: null
+    license: null
+    feature_count: 3193
+    identifier_fields: null
+    attribute_summary: "Localização rodoviária e situação."
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "ArcGIS REST retornou 3.193 pontos EPSG:4674; schema examinado, sem amostra de feições."
+    formats:
+      - "ArcGIS REST JSON"
+    last_checked: "2026-12-04"
+    update_frequency: null
+    notes: >-
+      Contagem e localização não comprovam que câmeras estejam ativas ou
+      conectadas. Produtor, licença e data de referência não identificados.
