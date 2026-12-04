@@ -1,16 +1,78 @@
 {{- $catalogFile := index hugo.Data.catalog "sources" -}}
 {{- $sources := index $catalogFile "sources" -}}
-<div class="catalog-toolbar">
-  <label class="search-box"><span aria-hidden="true">⌕</span><input id="source-search" type="search" placeholder="Buscar instituição, camada ou modalidade..." aria-label="Buscar fontes"></label>
-  <span class="catalog-count">{{ len $sources }} REGISTROS INICIAIS</span>
+{{- $agencies := slice -}}
+{{- $modalities := slice -}}
+{{- $types := slice -}}
+{{- range $sources -}}
+  {{- if not (in $agencies .short_name) -}}{{- $agencies = append .short_name $agencies -}}{{- end -}}
+  {{- if not (in $modalities .modality) -}}{{- $modalities = append .modality $modalities -}}{{- end -}}
+  {{- if not (in $types .service_type) -}}{{- $types = append .service_type $types -}}{{- end -}}
+{{- end -}}
+{{- $modalityLabels := dict "dutoviario" "Dutoviário" "energetico" "Energético" "multimodal" "Multimodal" "rodoviario" "Rodoviário" "ferroviario" "Ferroviário" "aquaviario" "Aquaviário" "portuario" "Portuário" -}}
+{{- $metadataStatusLabels := dict "not_inspected" "Não inspecionados" "partially_inspected" "Parcialmente inspecionados" "inspected" "Inspecionados" -}}
+{{- $accessStatusLabels := dict "not_tested" "Não testado" "service_tested" "Serviço testado (escopo limitado)" "http_200" "HTTP 200 observado" "http_403" "HTTP 403 observado" -}}
+{{- $queryStatusLabels := dict "not_tested" "Não testada" "service_sampled" "Amostra de serviço testada" "feature_sampled" "Amostra de feições testada" "blocked" "Consulta bloqueada" -}}
+{{- $integrationStatusLabels := dict "not_integrated" "Não integrada" "visual" "Integrada visualmente" -}}
+{{- $contentStatusLabels := dict "not_assessed" "Não avaliado" "sample_reviewed" "Amostra examinada; conteúdo integral pendente" "partial" "Parcialmente validado" "validated" "Validado para uso declarado" -}}
+{{- $operationalStatusLabels := dict "not_assessed" "Não avaliada" "partial" "Parcialmente avaliada" "validated" "Validada para uso declarado" -}}
+<div class="catalog-controls">
+  <label class="catalog-search">Buscar<input id="source-search" type="search" placeholder="Camada, órgão, atributo ou palavra-chave" aria-label="Buscar fontes por texto"></label>
+  <div class="catalog-filters" aria-label="Filtros do catálogo">
+    <label>Modalidade
+      <select id="source-modality"><option value="">Todas</option>{{ range $modalities }}<option value="{{ . }}">{{ index $modalityLabels . | default . }}</option>{{ end }}</select>
+    </label>
+    <label>Instituição
+      <select id="source-agency"><option value="">Todas</option>{{ range $agencies }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select>
+    </label>
+    <label>Tipo de dado ou serviço
+      <select id="source-type"><option value="">Todos</option>{{ range $types }}<option value="{{ . }}">{{ . }}</option>{{ end }}</select>
+    </label>
+  </div>
+  <p class="catalog-count" id="catalog-count" role="status" aria-live="polite">{{ len $sources }} registros no catálogo</p>
 </div>
 <div class="source-grid" id="source-grid">
   {{ range $sources }}
-  <article class="source-card" data-source-card data-search="{{ lower (printf "%s %s %s %s" .title .agency .modality .service_type) }}">
-    <div class="source-card-top"><span class="agency-mark">{{ if in .agency "EPE" }}EPE{{ else if in .agency "ANP" }}ANP{{ else }}INFRA{{ end }}</span><span class="status-pill">{{ .status_label | default "A classificar" }}</span></div>
-    <div class="source-card-content"><span class="source-modality">{{ .modality | upper }} · {{ .priority }}</span><h3>{{ .title }}</h3><p>{{ .agency }}</p><div class="source-type">{{ .service_type }}</div></div>
-    <div class="source-card-bottom"><a href="{{ .endpoint }}" target="_blank" rel="noopener noreferrer">Acessar fonte <span>↗</span></a><span class="source-id">{{ .id }}</span></div>
+  {{- $searchValues := slice .title .agency .short_name .modality .service_type .id (.layer_name | default "") (.geometry | default "") (.crs | default "") (.reference_date | default "") .status (.status_label | default "") (.producer | default "") (.publisher | default "") (.source_role | default "") (.attribute_summary | default "") (.test_evidence | default "") (.notes | default "") -}}
+  {{- $searchParts := slice -}}
+  {{- range $searchValues -}}{{- if . -}}{{- $searchParts = append (printf "%v" .) $searchParts -}}{{- end -}}{{- end -}}
+  {{- $searchText := lower (delimit $searchParts " ") -}}
+  <article class="source-card" data-source-card data-agency="{{ .short_name }}" data-modality="{{ .modality }}" data-type="{{ .service_type }}" data-search="{{ $searchText }}">
+    <div class="source-card-top"><span class="agency-mark">{{ .short_name }}</span><span class="status-pill">{{ .status_label | default "Pendente de classificação" }}</span></div>
+    <div class="source-card-content">
+      <span class="source-modality">{{ index $modalityLabels .modality | default .modality }} · {{ .priority }}</span>
+      <h3>{{ .title }}</h3>
+      <p><strong>Produtor:</strong> {{ .producer | default "Não identificado no catálogo" }}</p>
+      <p><strong>Publicador:</strong> {{ .publisher | default "Não identificado no catálogo" }}</p>
+      <p><strong>Relação com a fonte original:</strong> {{ .source_role | default "Não classificada; não presumir fonte primária" }}</p>
+      <div class="source-type">{{ .service_type }}</div>
+      <dl class="source-metadata">
+        <div><dt>ID da camada</dt><dd>{{ .layer_name | default .id }}</dd></div>
+        <div><dt>Geometria</dt><dd>{{ .geometry | default "Não informada" }}</dd></div>
+        <div><dt>CRS</dt><dd>{{ .crs | default "Não informado" }}</dd></div>
+        <div><dt>Formato</dt><dd>{{ if .formats }}{{ delimit .formats ", " }}{{ else }}Não informado{{ end }}</dd></div>
+        <div><dt>Cobertura</dt><dd>{{ .coverage | default "Não informada" }}</dd></div>
+        <div><dt>Data de referência</dt><dd>{{ .reference_date | default "Não informada" }}</dd></div>
+        <div><dt>Atualização</dt><dd>{{ .update_frequency | default "Não informada" }}</dd></div>
+        <div><dt>Licença/reuso</dt><dd>{{ .license | default "Não informados no catálogo" }}</dd></div>
+        <div><dt>Verificação do registro</dt><dd>{{ .last_checked | default "Não informada" }}</dd></div>
+      </dl>
+      {{ with .attribute_summary }}<p><strong>Atributos registrados:</strong> {{ . }}</p>{{ end }}
+      <details class="source-notes">
+        <summary>Estado da evidência, testes e limitações</summary>
+        <dl class="source-metadata source-maturity">
+          {{ with .metadata_status }}<div><dt>Metadados</dt><dd>{{ index $metadataStatusLabels . | default . }}</dd></div>{{ end }}
+          {{ with .access_status }}<div><dt>Acesso</dt><dd>{{ index $accessStatusLabels . | default . }}</dd></div>{{ end }}
+          {{ with .query_status }}<div><dt>Consulta</dt><dd>{{ index $queryStatusLabels . | default . }}</dd></div>{{ end }}
+          {{ with .integration_status }}<div><dt>Integração</dt><dd>{{ index $integrationStatusLabels . | default . }}</dd></div>{{ end }}
+          {{ with .content_validation_status }}<div><dt>Validação do conteúdo</dt><dd>{{ index $contentStatusLabels . | default . }}</dd></div>{{ end }}
+          {{ with .operational_validation_status }}<div><dt>Validação operacional</dt><dd>{{ index $operationalStatusLabels . | default . }}</dd></div>{{ end }}
+        </dl>
+        {{ with .test_evidence }}<p><strong>Evidência do teste:</strong> {{ . }}</p>{{ end }}
+        {{ with .notes }}<p><strong>Notas e limitações:</strong> {{ . }}</p>{{ end }}
+      </details>
+    </div>
+    <div class="source-card-bottom"><a href="{{ .endpoint }}" target="_blank" rel="noopener noreferrer">Abrir endpoint <span>↗</span></a>{{ with .portal_url }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Portal de origem <span>↗</span></a>{{ end }}<span class="source-id">{{ .id }}</span></div>
   </article>
   {{ end }}
 </div>
-<p class="no-results" id="no-results" hidden>Nenhuma fonte encontrada para esse termo.</p>
+<p class="no-results" id="no-results" hidden>Nenhuma fonte corresponde aos filtros selecionados.</p>

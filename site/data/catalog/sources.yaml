@@ -3,31 +3,54 @@ sources:
     title: "Gasodutos de transporte"
     agency: "Empresa de Pesquisa Energética (EPE)"
     short_name: EPE
+    producer: "Empresa de Pesquisa Energética (EPE)"
+    publisher: "Empresa de Pesquisa Energética (EPE)"
+    source_role: "Serviço da instituição produtora (fonte primária)"
     modality: dutoviario
     service_type: "ArcGIS MapServer Layer"
     endpoint: "https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55"
     portal_url: "https://gisepeprd2.epe.gov.br/webmapepe/"
-    status: discovered
-    status_label: "Metadados consultados; teste local pendente"
+    status: tested
+    status_label: "Amostra de consulta reproduzida; validação de conteúdo e operação pendente"
     priority: P0
-    geometry: "LineString (a confirmar por consulta)"
-    crs: "EPSG:4674 (a confirmar por consulta)"
+    geometry: "Polyline (ArcGIS)"
+    crs: "EPSG:4674 (origem); amostra GeoJSON em EPSG:4326"
+    coverage: null
+    reference_date: null
+    license: null
+    attribute_summary: "Nome/categoria, diâmetro (pol), extensão (km), municípios de origem/destino, fonte, pressão máxima (kgf/cm²) e transportadora; semântica e completude ainda a verificar."
     formats:
       - JSON
       - "GeoJSON (a confirmar por consulta)"
     last_checked: "2026-12-03"
+    metadata_status: inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: visual
+    content_validation_status: sample_reviewed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Em 03/12/2026, consulta reproduzida: 129 feições informadas e amostra
+      local de 25 feições examinada. Geometria Polyline e CRS EPSG:4674
+      registrados; a amostra GeoJSON foi serializada em EPSG:4326. Evidência
+      limitada à consulta/amostra, sem validação integral de atributos,
+      qualidade, conectividade, operação ou aptidão para CO2.
     notes: >-
       Metadados do serviço consultados em 2026-12-03. A camada declara geometria
       Polyline, EPSG:4674, formatos JSON/GeoJSON/PBF e limite de 2000 registros
       por consulta. Campos publicados incluem nome, categoria, diâmetro,
       extensão, municípios de origem/destino, fonte, pressão máxima de operação
-      e transportadora. A consulta de feições, semântica operacional, data de
-      referência e condições de reutilização ainda precisam de verificação local.
+      e transportadora. Consulta exploratória reproduzida com 129 feições e
+      amostra de 25 registros GeoJSON. A qualidade, semântica operacional, data de referência
+      e condições de reutilização ainda precisam de validação específica.
       Atribuição indicada: EPE/DPG/SPG/Gás Natural.
   - id: anp-geomaps
     title: "GeoMaps — dados geográficos de petróleo e gás"
     agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
     short_name: ANP
+    producer: "ANP; camada específica ainda não identificada"
+    publisher: "ANP — GeoMaps"
+    source_role: "Portal identificado; serviço/camada de origem não individualizado"
     modality: energetico
     service_type: "Geoportal (serviços específicos a identificar)"
     endpoint: "https://geomaps.anp.gov.br/"
@@ -37,8 +60,17 @@ sources:
     priority: P0
     geometry: null
     crs: null
+    coverage: null
+    reference_date: null
+    license: null
     formats: []
     last_checked: "2026-12-02"
+    metadata_status: not_inspected
+    access_status: not_tested
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
     notes: >-
       Portal indicado pela equipe. Identificar serviços subjacentes, camadas,
       operações de consulta e condições de uso; não assumir que o portal inteiro
@@ -48,6 +80,9 @@ sources:
     title: "Geoportal de infraestrutura de transportes"
     agency: "Infra S.A."
     short_name: INFRA
+    producer: null
+    publisher: "Infra S.A."
+    source_role: "Origem original das camadas ainda não confirmada; pode haver agregação/espelhamento"
     modality: multimodal
     service_type: "ArcGIS REST (serviços a selecionar)"
     endpoint: "https://geoportal.infrasa.gov.br/"
@@ -57,8 +92,17 @@ sources:
     priority: P1
     geometry: null
     crs: null
+    coverage: null
+    reference_date: null
+    license: null
     formats: []
     last_checked: "2026-12-02"
+    metadata_status: not_inspected
+    access_status: not_tested
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
     notes: >-
       Índice candidato para descobrir camadas rodoviárias, ferroviárias,
       aquaviárias e outras. Registrar cada serviço ou camada individualmente
@@ -68,18 +112,36 @@ sources:
     title: "Poços de exploração e produção — shapefile georreferenciado"
     agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
     short_name: ANP
+    producer: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    publisher: "ANP — GeoServer"
+    source_role: "Serviço oficial da instituição produtora (fonte primária)"
     modality: energetico
     service_type: "GeoServer WFS — GetFeature / SHAPE-ZIP"
     endpoint: "https://gishub.anp.gov.br/geoserver/BD_ANP/ows"
     portal_url: "https://geomaps.anp.gov.br/"
-    status: discovered
-    status_label: "Metadados oficiais consultados; amostra local pendente"
+    status: unavailable
+    status_label: "WFS devolveu HTTP 403 em 03/12/2026; acesso bloqueado neste teste"
     priority: P0
     geometry: "Ponto (confirmar após inspeção do shapefile)"
     crs: "SIRGAS (código EPSG a confirmar no arquivo .prj)"
+    coverage: "Bacias sedimentares brasileiras (conforme título/descrição da fonte)"
+    reference_date: null
+    license: null
+    attribute_summary: "Identificação e atributos de poços; campos e semântica ainda precisam ser confirmados no arquivo."
     formats:
       - SHAPE-ZIP
     last_checked: "2026-12-03"
+    metadata_status: inspected
+    access_status: http_403
+    query_status: blocked
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Em 03/12/2026, a requisição WFS testada recebeu HTTP 403. Isso registra
+      o resultado de acesso observado, não a inexistência dos dados nem uma
+      conclusão geral sobre a política de acesso. Nenhuma feição foi examinada
+      nesse teste.
     layer_name: "BD_ANP:POCOS_SIRGAS"
     max_features_documented: 40000
     update_frequency: monthly
@@ -97,29 +159,292 @@ sources:
     title: "Poços de exploração e produção"
     agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
     short_name: ANP
+    producer: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    publisher: "ANP — GeoServer"
+    source_role: "Serviço oficial da instituição produtora (fonte primária); uso público no mapa ainda requer revisão do acesso WFS"
     modality: energetico
     service_type: "GeoServer WFS / WMS"
     endpoint: "https://gishub.anp.gov.br/geoserver/BD_ANP/ows"
     portal_url: "https://geomaps.anp.gov.br/"
-    status: discovered
-    status_label: "Camada pública integrada ao mapa; WFS consultado em todas as escalas"
+    status: unavailable
+    status_label: "WMS/WFS HTTP 403 em 03/12/2026; integração visual histórica, validação pendente"
     priority: P0
     geometry: "Point"
     crs: "EPSG:4674 (SIRGAS 2000); solicitar EPSG:4326 para GeoJSON"
+    coverage: "Brasil (conforme camada ANP)"
+    reference_date: null
+    license: null
+    attribute_summary: "Situação operacional e titularidade constam nos dados; validação dos campos e controle de acesso no serviço pendentes."
     formats:
       - "Shapefile (shape-zip)"
       - "GeoJSON (WFS; validar disponibilidade no navegador)"
     last_checked: "2026-12-03"
+    metadata_status: partially_inspected
+    access_status: http_403
+    query_status: blocked
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Em 03/12/2026, consultas WMS e WFS testadas receberam HTTP 403. A
+      integração visual registrada é histórica e não contradiz esse teste de
+      acesso. Não foi comprovado filtro server-side por titularidade ou
+      situação; filtrar somente no navegador não protege dados.
     notes: >-
-      Camada BD_ANP:POCOS_SIRGAS. O Shapefile completo recebido continha 31.348
-      pontos, com 30.742 registros marcados como Público/Publico e 606 como
-      Confidencial após normalização Unicode do campo DBF TITULARIDA, forma
-      truncada compatível com o limite de nomes de campos DBF para TITULARIDADE.
-      O mapa usa WMS BD_ANP:Pocos_Publicos com o estilo público original da ANP,
-      sem envio de SLD_BODY personalizado. O WFS BD_ANP:POCOS_SIRGAS é consultado
-      em todas as escalas. A titularidade pública é filtrada no cliente após a
-      resposta WFS; os pontos são coloridos conforme a situação operacional.
-      O dropdown oferece todas as situações e as cinco classes destacadas.
-      A filtragem no cliente controla a exibição, mas não substitui controle de
-      acesso no serviço. Poços de E&P não são automaticamente fontes de CO2 ou
-      locais adequados à injeção. Atualização mensal segundo metadados ANP.
+      Camada BD_ANP:POCOS_SIRGAS. O mapa usa o serviço WMS BD_ANP:Pocos_Publicos com o estilo público da ANP.
+      A camada WFS BD_ANP:POCOS_SIRGAS não deve ser tratada como restrita a
+      registros públicos quando a filtragem ocorre apenas no cliente: a resposta
+      pode incluir registros que o filtro visual posteriormente oculta. O uso
+      do WFS para exibição pública requer filtro server-side confirmado e revisão
+      de acesso; não incluir nem distribuir respostas brutas sem essa validação.
+      Poços de E&P não são automaticamente fontes de CO2 ou locais adequados à
+      injeção. A atualização mensal consta nos metadados ANP e deve ser
+      reconfirmada para o serviço utilizado.
+
+  - id: dnit-snv-rodovias
+    title: "Rodovias federais — SNV"
+    agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
+    short_name: DNIT
+    producer: "DNIT/DPP/CGPLAN/COLEP"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Camada SNV publicada pelo DNIT; condição de cada trecho e atualização precisam ser confirmadas"
+    modality: rodoviario
+    service_type: "GeoServer WMS + WFS"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
+    layer_name: "vgeo:vw_snv_rod"
+    status: tested
+    status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
+    priority: P1
+    geometry: "MultiLineString"
+    crs: "EPSG:4674"
+    coverage: null
+    reference_date: "10/2022 no VGeo"
+    license: null
+    attribute_summary: "BR, UF, código SNV, tipo de trecho, início/fim, extensão, superfície federal e versão SNV (campos exibidos no mapa)."
+    metadata_status: partially_inspected
+    access_status: service_tested
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
+      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
+      todas as operações, camadas, geometrias ou atributos e não valida
+      completude, atualização, circulação ou capacidade.
+    formats:
+      - "WMS 1.3.0"
+      - "WFS 1.1.0 / GeoJSON"
+    last_checked: null
+    update_frequency: null
+    notes: >-
+      Registro técnico do serviço utilizado pelo Explorador. A data indicada
+      refere-se à referência observada no VGeo e deve ser confirmada na fonte.
+      Pode incluir trechos planejados ou coincidências estaduais; a geometria
+      não demonstra operação, capacidade ou restrição de circulação.
+
+  - id: dnit-dif-ferrovias
+    title: "Ferrovias"
+    agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
+    short_name: DNIT
+    producer: "DNIT/DIF; fonte-base indicada: EPL"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Camada compilada/publicada pelo DNIT com fonte-base EPL; origem primária e atualização a confirmar"
+    modality: ferroviario
+    service_type: "GeoServer WMS + WFS"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
+    layer_name: "vgeo:vw_dif_ferrovias"
+    status: tested
+    status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
+    priority: P1
+    geometry: "LineString"
+    crs: "EPSG:4674"
+    coverage: null
+    reference_date: "2020"
+    license: null
+    attribute_summary: "UF, concessionária, linha, sentido, bitola e fonte (campos exibidos no mapa)."
+    metadata_status: partially_inspected
+    access_status: service_tested
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
+      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
+      todas as operações, camadas, geometrias ou atributos e não valida
+      completude, atualização, circulação ou capacidade.
+    formats:
+      - "WMS 1.3.0"
+      - "WFS 1.1.0 / GeoJSON"
+    last_checked: null
+    update_frequency: null
+    notes: >-
+      Registro técnico do serviço utilizado pelo Explorador. A referência
+      temporal é histórica. A camada não confirma operação, capacidade,
+      gabarito, bitola efetiva ou disponibilidade.
+
+  - id: dnit-snv-hidrovias
+    title: "Hidrovias — SNV"
+    agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
+    short_name: DNIT
+    producer: "MINFRA/DNIT"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Trechos registrados no SNV; autoria e atualização da geometria precisam ser confirmadas"
+    modality: aquaviario
+    service_type: "GeoServer WMS + WFS"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
+    layer_name: "vgeo:vw_snv_aqa"
+    status: tested
+    status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
+    priority: P1
+    geometry: "MultiLineString"
+    crs: "EPSG:4674"
+    coverage: null
+    reference_date: "2022 — Portaria 1429/2022"
+    license: null
+    attribute_summary: "Nome, código, trecho, extensão, administração e região hidrográfica (campos exibidos no mapa)."
+    metadata_status: partially_inspected
+    access_status: service_tested
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
+      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
+      todas as operações, camadas, geometrias ou atributos e não valida
+      completude, atualização, navegação ou capacidade.
+    formats:
+      - "WMS 1.3.0"
+      - "WFS 1.1.0 / GeoJSON"
+    last_checked: null
+    update_frequency: null
+    notes: >-
+      Registro técnico do serviço utilizado pelo Explorador. Não informa
+      calado, vazante, sazonalidade navegável, capacidade ou restrições atuais.
+
+  - id: dnit-daqu-eclusas
+    title: "Eclusas"
+    agency: "Departamento Nacional de Infraestrutura de Transportes (DNIT)"
+    short_name: DNIT
+    producer: "DNIT/DAQ"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Camada atribuída ao DNIT/DAQ; operação e atualização precisam ser confirmadas"
+    modality: aquaviario
+    service_type: "GeoServer WFS"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
+    layer_name: "vgeo:daq_eclusas_opr"
+    status: tested
+    status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
+    priority: P1
+    geometry: "MultiPoint"
+    crs: "EPSG:4674"
+    coverage: null
+    reference_date: "2022"
+    license: null
+    attribute_summary: "Eclusa, rio, UF, tipo e supervisor (campos exibidos no mapa)."
+    metadata_status: partially_inspected
+    access_status: service_tested
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
+      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
+      todas as operações, camadas, geometrias ou atributos e não valida
+      completude, atualização, operação ou capacidade.
+    formats:
+      - "WFS 1.1.0 / GeoJSON"
+    last_checked: null
+    update_frequency: null
+    notes: >-
+      Registro técnico do serviço utilizado pelo Explorador. A camada não
+      informa capacidade, janela operacional, dimensões ou disponibilidade
+      contínua; o status no título da camada não substitui verificação atual.
+
+  - id: epl-dnit-terminais
+    title: "Terminais ferroviários"
+    agency: "Empresa de Planejamento e Logística (EPL) / DNIT"
+    short_name: EPL/DNIT
+    producer: "EPL"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Atribuição EPL/DNIT; relação de publicação e fonte original a confirmar"
+    modality: ferroviario
+    service_type: "GeoServer WFS"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://servicos.dnit.gov.br/dnitgeo/"
+    layer_name: "vgeo:vw_epl_terminais"
+    status: tested
+    status_label: "Teste de serviço amostral; integrada visualmente, conteúdo e operação pendentes"
+    priority: P1
+    geometry: "Point"
+    crs: "EPSG:4674"
+    coverage: null
+    reference_date: "2018"
+    license: null
+    attribute_summary: "UF, concessionária, pátio, terminal e tipo (campos exibidos no mapa)."
+    metadata_status: partially_inspected
+    access_status: service_tested
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
+      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
+      todas as operações, camadas, geometrias ou atributos e não valida
+      completude, atualização, conexão física ou capacidade.
+    formats:
+      - "WFS 1.1.0 / GeoJSON"
+    last_checked: null
+    update_frequency: null
+    notes: >-
+      Registro técnico do serviço utilizado pelo Explorador. Não confirma
+      conexão física, operador, capacidade ou aptidão para transbordo.
+
+  - id: antaq-dnit-espelho-portos
+    title: "Instalações portuárias — espelho ANTAQ no DNIT"
+    agency: "Agência Nacional de Transportes Aquaviários (ANTAQ)"
+    short_name: ANTAQ
+    producer: "ANTAQ"
+    publisher: "DNIT — VGeo/GeoServer"
+    source_role: "Espelho histórico da ANTAQ publicado pelo DNIT; não substitui a fonte primária"
+    modality: portuario
+    service_type: "GeoServer WFS"
+    endpoint: "https://servicos.dnit.gov.br/dnitgeo/geoserver/ows"
+    portal_url: "https://www.gov.br/antaq/pt-br"
+    layer_name: "vgeo:vw_antaq_portos"
+    status: tested
+    status_label: "Teste de serviço amostral; espelho integrado visualmente, validação pendente"
+    priority: P1
+    geometry: "MultiPoint"
+    crs: "EPSG:4674"
+    coverage: null
+    reference_date: "2021 no VGeo"
+    license: null
+    attribute_summary: "Código IP, nome, tipo, situação, gestão, companhia, profundidade e município (campos exibidos no mapa)."
+    metadata_status: partially_inspected
+    access_status: service_tested
+    query_status: service_sampled
+    integration_status: visual
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: >-
+      Testes anteriores registraram HTTP 200 para operações WMS GetMap e
+      aceitação de uma consulta WFS com BBOX no serviço. A evidência não isola
+      todas as operações, camadas, geometrias ou atributos e não valida
+      completude, atualização, situação operacional ou capacidade para granéis líquidos.
+    formats:
+      - "WFS 1.1.0 / GeoJSON"
+    last_checked: null
+    update_frequency: null
+    notes: >-
+      Registro técnico do espelho usado pelo Explorador. A referência é
+      histórica; consultar a fonte ANTAQ para versão vigente. A camada não
+      comprova capacidade para granéis líquidos, acesso ou situação operacional atual.

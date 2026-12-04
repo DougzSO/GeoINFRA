@@ -17,6 +17,24 @@ VALID_STATUSES = {
     "unavailable",
     "restricted",
 }
+MATURITY_FIELDS: dict[str, frozenset[str]] = {
+    "metadata_status": frozenset(
+        {"not_inspected", "partially_inspected", "inspected"}
+    ),
+    "access_status": frozenset(
+        {"not_tested", "service_tested", "http_200", "http_403"}
+    ),
+    "query_status": frozenset(
+        {"not_tested", "service_sampled", "feature_sampled", "blocked"}
+    ),
+    "integration_status": frozenset({"not_integrated", "visual"}),
+    "content_validation_status": frozenset(
+        {"not_assessed", "sample_reviewed", "partial", "validated"}
+    ),
+    "operational_validation_status": frozenset(
+        {"not_assessed", "partial", "validated"}
+    ),
+}
 
 
 def load_catalog(path: Path) -> dict[str, Any]:
@@ -68,5 +86,19 @@ def validate_catalog(payload: dict[str, Any]) -> list[str]:
         if isinstance(status, str) and status not in VALID_STATUSES:
             allowed = ", ".join(sorted(VALID_STATUSES))
             errors.append(f"{prefix}.status invalido: {status}. Permitidos: {allowed}.")
+
+        for field, allowed_values in MATURITY_FIELDS.items():
+            value = source.get(field)
+            if value is not None and (
+                not isinstance(value, str) or value not in allowed_values
+            ):
+                allowed = ", ".join(sorted(allowed_values))
+                errors.append(
+                    f"{prefix}.{field} invalido: {value}. Permitidos: {allowed}."
+                )
+
+        test_evidence = source.get("test_evidence")
+        if test_evidence is not None and not isinstance(test_evidence, str):
+            errors.append(f"{prefix}.test_evidence deve ser texto ou null.")
 
     return errors

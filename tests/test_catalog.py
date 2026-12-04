@@ -31,3 +31,30 @@ def test_catalog_rejects_duplicate_ids() -> None:
         ]
     }
     assert any("ID duplicado" in error for error in validate_catalog(payload))
+
+
+def test_catalog_maturity_dimensions_are_optional_and_validated() -> None:
+    source = {
+        "id": "sample",
+        "title": "Sample",
+        "agency": "Org",
+        "endpoint": "https://example.org/service",
+        "status": "tested",
+    }
+    payload = {"sources": [source]}
+
+    assert validate_catalog(payload) == []
+
+    source["metadata_status"] = "partially_inspected"
+    source["access_status"] = "http_200"
+    source["query_status"] = "feature_sampled"
+    source["integration_status"] = "visual"
+    source["content_validation_status"] = "sample_reviewed"
+    source["operational_validation_status"] = "not_assessed"
+    source["test_evidence"] = "One bounded sample was reviewed."
+    assert validate_catalog(payload) == []
+
+    source["access_status"] = "validated"
+    assert any(
+        "access_status invalido" in error for error in validate_catalog(payload)
+    )

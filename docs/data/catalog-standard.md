@@ -28,6 +28,22 @@ O catálogo canônico está em `site/data/catalog/sources.yaml`. Cada registro d
 
 O estado `validated` não significa automaticamente que a infraestrutura seja apropriada para transportar CO₂. A adequação de engenharia exige critérios específicos de fluido, material, pressão, integridade, operação e regulamentação.
 
+## Dimensões independentes de maturidade
+
+`status` mantém o vocabulário legado e resume o estágio geral do registro. Campos opcionais separam evidências que não devem ser inferidas umas das outras:
+
+| Campo | Valores aceitos | Interpretação |
+|---|---|---|
+| `metadata_status` | `not_inspected`, `partially_inspected`, `inspected` | Inspeção dos metadados; não implica acesso ou qualidade. |
+| `access_status` | `not_tested`, `service_tested`, `http_200`, `http_403` | Resultado de acesso observado. `service_tested` indica teste no nível do serviço, sem afirmar resposta idêntica de cada operação/camada. |
+| `query_status` | `not_tested`, `service_sampled`, `feature_sampled`, `blocked` | Se uma consulta/amostra foi reproduzida; não representa cobertura exaustiva. |
+| `integration_status` | `not_integrated`, `visual` | Uso visual no portal. Não implica validação de dados ou operação. |
+| `content_validation_status` | `not_assessed`, `sample_reviewed`, `partial`, `validated` | Exame de conteúdo/atributos. Uma amostra examinada não equivale a validação integral. |
+| `operational_validation_status` | `not_assessed`, `partial`, `validated` | Evidência de situação, capacidade e disponibilidade operacional para um uso declarado. |
+| `test_evidence` | Texto ou `null` | Resultado reproduzível, escopo e limites do teste. |
+
+Esses campos são opcionais para manter compatibilidade com registros existentes. Um HTTP 200 demonstra somente resposta à operação testada; uma camada exibida no mapa demonstra somente integração visual. Nenhum desses fatos confirma conectividade, capacidade, operação ou compatibilidade com CO₂.
+
 ## Regras
 
 - Não inventar metadados ausentes: usar `null` ou registrar a lacuna em `notes`.
