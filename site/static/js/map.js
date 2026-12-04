@@ -292,8 +292,20 @@
       const value = selectedStatus();
       return value ? `SITUACAO = ${quoteCql(value)}` : "";
     };
+    let wmsState = "WMS: verificando...";
+    let wfsState = "WFS: não iniciado.";
     const setAccessibleStatus = (message) => {
-      if (anpWellsStatus) anpWellsStatus.textContent = message;
+      if (anpWellsStatus) {
+        anpWellsStatus.textContent = `${wmsState} ${wfsState}${message ? ` ${message}` : ""}`;
+      }
+    };
+    const setWmsState = (message) => {
+      wmsState = `WMS: ${message}`;
+      setAccessibleStatus("");
+    };
+    const setWfsState = (message) => {
+      wfsState = `WFS: ${message}`;
+      setAccessibleStatus("");
     };
 
     // Use ANP's published WMS style; do not send a custom SLD_BODY.
@@ -386,7 +398,7 @@
         ].join(",")
       });
 
-      setAccessibleStatus("Consultando poços ANP na área visível...");
+      setWfsState("consultando poços na área visível.");
       try {
         const response = await fetch(`${ANP_WFS_URL}?${params.toString()}`, {
           mode: "cors",
@@ -415,18 +427,18 @@
         wellWms.setOpacity(0.34);
 
         const capped = payload.features.length >= MAX_FEATURES;
-        setAccessibleStatus(
+        setWfsState(
           publicFeatures.length
             ? `${publicFeatures.length.toLocaleString("pt-BR")} poços públicos visíveis nesta área.` +
               (capped ? " Limite de consulta atingido; aproxime o mapa para detalhar." : "")
-            : "Nenhum poço público retornado nesta área; o WMS ANP permanece ativo."
+            : "nenhum poço público encontrado nesta área."
         );
       } catch (error) {
         if (error.name === "AbortError") return;
         removePointFeatures();
         wellWms.setOpacity(0.9);
         if (anpWellsToggle.checked && !map.hasLayer(wellWms)) wellWms.addTo(map);
-        setAccessibleStatus("WFS indisponível nesta consulta; mantendo a camada visual WMS da ANP.");
+        setWfsState(`indisponível nesta consulta (${error.message}).`);
         console.warn("GeoINFRA · consulta WFS ANP falhou:", error);
       }
     };
@@ -439,6 +451,7 @@
     statusSelect?.addEventListener("change", () => {
       requestSequence += 1;
       if (requestController) requestController.abort();
+      wmsState = "WMS: atualizando filtro...";
       refreshWms();
       removePointFeatures();
       scheduleLoad();
@@ -446,6 +459,8 @@
 
     anpWellsToggle.addEventListener("change", () => {
       if (anpWellsToggle.checked) {
+        wmsState = "WMS: verificando...";
+        wfsState = "WFS: não iniciado.";
         wellWms.addTo(map);
         scheduleLoad();
       } else {
@@ -453,7 +468,9 @@
         removePointFeatures();
         requestSequence += 1;
         if (requestController) requestController.abort();
-        setAccessibleStatus("Camada ANP desativada.");
+        wmsState = "WMS: desativado.";
+        wfsState = "WFS: desativado.";
+        setAccessibleStatus("");
       }
     });
 
@@ -463,8 +480,16 @@
     }
     map.on("moveend", scheduleLoad);
     map.on("zoomend", scheduleLoad);
+    let wmsLoadedTiles = 0;
+    let wmsFailedTiles = 0;
+    wellWms.on("tileload", () => {
+      wmsLoadedTiles += 1;
+      wmsFailedTiles = 0;
+      setWmsState("respondendo; pelo menos um tile PNG foi carregado.");
+    });
     wellWms.on("tileerror", () => {
-      setAccessibleStatus("WMS ANP indisponível; verificando pontos via WFS.");
+      wmsFailedTiles += 1;
+      if (wmsFailedTiles >= 1) setWmsState("falhou ao carregar tiles nesta área.");
       console.warn("GeoINFRA · erro ao carregar tiles WMS ANP.");
     });
   };

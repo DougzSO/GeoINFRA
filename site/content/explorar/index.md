@@ -1,9 +1,9 @@
 +++
 title = "Explorar infraestrutura"
-description = "Mapa interativo de infraestrutura dutoviária com camada de gasodutos de transporte da EPE."
+description = "Mapa interativo de infraestrutura logística com EPE, ANP e fontes multimodais DNIT/ANTAQ."
 kicker = "AMBIENTE CARTOGRÁFICO"
-lead = "Explore a malha de gasodutos de transporte publicada pela EPE e acompanhe a incorporação gradual de novas infraestruturas."
-status = "MAPA INTERATIVO · PRIMEIRA CAMADA EPE"
+lead = "Explore fontes geoespaciais de infraestrutura logística e acompanhe a incorporação gradual de dados multimodais."
+status = "MAPA INTERATIVO · DUTOVIÁRIO E MULTIMODAL"
 mapPage = true
 +++
 

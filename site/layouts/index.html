@@ -2,32 +2,29 @@
 <section class="hero">
   <div class="hero-grid"></div>
   <div class="container hero-content">
-    <div class="eyebrow"><span class="pulse"></span> PLATAFORMA DE PESQUISA E INTELIGÊNCIA GEOESPACIAL</div>
-    <h1>Infraestrutura.<br><span>Rotas. Decisões.</span></h1>
-    <p class="hero-lead">Um ambiente integrado para explorar infraestruturas existentes e desenvolver alternativas logísticas multimodais para o transporte de CO₂.</p>
+    <div class="eyebrow"><span class="pulse"></span> PLATAFORMA DE PESQUISA GEOESPACIAL</div>
+    <h1>GeoINFRA<br><span>infraestrutura e logística de CO₂</span></h1>
+    <p class="hero-lead">Pesquise fontes públicas, explore infraestrutura por modal e organize cenários logísticos com premissas rastreáveis.</p>
     <div class="hero-actions">
-      <a class="button button-primary" href="{{ "explorar/" | relURL }}">Abrir mapa interativo <span>↗</span></a>
-      <a class="button button-ghost" href="{{ "dados-geoespaciais/" | relURL }}">Consultar catálogo <span>↗</span></a>
+      <a class="button button-primary" href="{{ "explorar/" | relURL }}">Explorar infraestrutura <span>↗</span></a>
+      <a class="button button-ghost" href="{{ "dados-geoespaciais/" | relURL }}">Consultar dados <span>↗</span></a>
     </div>
-    <div class="hero-footnote"><span>01</span> FOCO INICIAL · CO₂ COM CONTAMINANTES · CARBODUTOS</div>
+    <div class="hero-footnote"><span>01</span> PESQUISA · GEODADOS · MODELAGEM LOGÍSTICA</div>
   </div>
   <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
   <div class="hero-coordinate">BRASIL · {{ now.Format "2006" }}<br>GEOSPATIAL DATA / LOGISTICS</div>
 </section>
 
-<section class="section modules-section" id="modulos">
+<section class="section modules-section" id="ferramentas">
   <div class="container">
     <div class="section-heading">
-      <div><div class="eyebrow eyebrow-dark">AMBIENTE DE TRABALHO</div><h2>Explore os módulos</h2></div>
-      <p>Uma estrutura modular que conecta dados de infraestrutura, propriedades dos fluidos e métodos de análise logística.</p>
+      <div><div class="eyebrow eyebrow-dark">FERRAMENTAS DISPONÍVEIS</div><h2>Comece pela tarefa</h2></div>
+      <p>Três ferramentas do protótipo já permitem explorar dados, organizar fontes e preparar rascunhos de cenários.</p>
     </div>
     {{ $modules := slice
-      (dict "number" "01" "icon" "🧪" "title" "Fluidos & especificações" "text" "Composição, contaminantes, fase, pressão, temperatura e condições de transporte." "tag" "PROPRIEDADES" "url" "fluidos/")
-      (dict "number" "02" "icon" "🛢️" "title" "Infraestrutura dutoviária" "text" "Gasodutos, carbodutos, instalações, terminais e possibilidades de requalificação." "tag" "FOCO INICIAL" "url" "dutoviario/")
-      (dict "number" "03" "icon" "🚚" "title" "Alternativas multimodais" "text" "Alternativas rodoviárias, ferroviárias e aquaviárias para comparação." "tag" "MODAIS" "url" "multimodal/")
-      (dict "number" "04" "icon" "🗺️" "title" "Dados geoespaciais" "text" "Fontes públicas, serviços geográficos, camadas, metadados e downloads." "tag" "CATALOGO" "url" "dados-geoespaciais/")
-      (dict "number" "05" "icon" "🧭" "title" "Rotas & restrições" "text" "Redes, conectividade, origens, destinos e restrições técnicas e territoriais." "tag" "MODELAGEM" "url" "rotas-restricoes/")
-      (dict "number" "06" "icon" "◈" "title" "Custos & cenários" "text" "Premissas de CAPEX e OPEX, simulação e comparação de alternativas." "tag" "ANALISE" "url" "custos-cenarios/")
+      (dict "number" "01" "icon" "⌖" "title" "Explorar infraestrutura" "text" "Visualize fontes geográficas por modal e consulte atributos disponíveis." "tag" "MAPA" "url" "explorar/")
+      (dict "number" "02" "icon" "▦" "title" "Consultar dados" "text" "Descubra serviços públicos e consulte o catálogo de fontes geoespaciais." "tag" "CATÁLOGO" "url" "dados-geoespaciais/")
+      (dict "number" "03" "icon" "◫" "title" "Preparar cenários" "text" "Defina origem, destino, fluido e modais candidatos em rascunhos locais." "tag" "RASCUNHOS" "url" "cenarios/")
     }}
     <div class="module-grid">
       {{ range $modules }}
@@ -41,59 +38,30 @@
   </div>
 </section>
 
-<section class="map-promo-section">
-  <div class="container map-promo">
-    <div class="map-promo-copy"><div class="eyebrow eyebrow-dark">EXPLORAÇÃO TERRITORIAL</div><h2>Veja a infraestrutura<br>no território.</h2><p>Um ambiente cartográfico para reunir redes dutoviárias, rodovias, ferrovias, hidrovias, terminais e demais elementos relevantes para a logística de CO₂.</p><a class="button button-primary" href="{{ "explorar/" | relURL }}">Explorar mapa <span>↗</span></a></div>
-    <div class="map-promo-visual">
-      <picture class="map-promo-picture">
-        <source srcset="{{ "images/geoinfra-network.webp" | relURL }}" type="image/webp">
-        <img class="map-promo-illustration"
-             src="{{ "images/geoinfra-network.png" | relURL }}"
-             alt="Ilustração conceitual de infraestrutura rodoviária, ferroviária, dutoviária e aquaviária no Brasil"
-             width="523" height="381" loading="lazy" decoding="async">
-      </picture>
-    </div>
-  </div>
-</section>
-
-<section class="section data-section" id="fontes">
+<section class="section scope-section" id="escopo">
   <div class="container">
     <div class="section-heading">
-      <div><div class="eyebrow eyebrow-dark">INVENTÁRIO GEOESPACIAL</div><h2>Fontes em investigação</h2></div>
-      <p>Instituições e serviços candidatos para formar a base geográfica do projeto. Os registros ainda precisam passar por validação técnica e de licenciamento.</p>
+      <div><div class="eyebrow eyebrow-dark">ESCOPO CIENTÍFICO</div><h2>Da infraestrutura ao cenário</h2></div>
+      <p>A plataforma integra informação geoespacial com parâmetros técnicos e métodos de comparação logística.</p>
     </div>
-    {{- $catalogFile := index hugo.Data.catalog "sources" -}}
-    {{- $sources := index $catalogFile "sources" -}}
-    <div class="catalog-toolbar">
-      <label class="search-box"><span aria-hidden="true">⌕</span><input id="source-search" type="search" placeholder="Buscar instituição, camada ou modalidade..." aria-label="Buscar fontes"></label>
-      <span class="catalog-count">{{ len $sources }} REGISTROS INICIAIS</span>
+    <div class="scope-grid">
+      <article><span>01</span><h3>Infraestrutura por modal</h3><p>Dutoviária, rodoviária, ferroviária e aquaviária, incluindo portos e terminais.</p></article>
+      <article><span>02</span><h3>Fontes e parâmetros</h3><p>Metadados, cobertura, atributos, CRS, unidades, licenças e proveniência.</p></article>
+      <article><span>03</span><h3>Cenários logísticos</h3><p>Origem, destino, corrente de CO₂, restrições e alternativas candidatas.</p></article>
     </div>
-    <div class="source-grid" id="source-grid">
-      {{ range $sources }}
-      <article class="source-card" data-source-card data-search="{{ lower (printf "%s %s %s %s" .title .agency .modality .service_type) }}">
-        <div class="source-card-top"><span class="agency-mark">{{ if in .agency "EPE" }}EPE{{ else if in .agency "ANP" }}ANP{{ else }}INFRA{{ end }}</span><span class="status-pill">{{ .status_label | default "A classificar" }}</span></div>
-        <div class="source-card-content"><span class="source-modality">{{ .modality | upper }} · {{ .priority }}</span><h3>{{ .title }}</h3><p>{{ .agency }}</p><div class="source-type">{{ .service_type }}</div></div>
-        <div class="source-card-bottom"><a href="{{ .endpoint }}" target="_blank" rel="noopener noreferrer">Acessar fonte <span>↗</span></a><span class="source-id">{{ .id }}</span></div>
-      </article>
-      {{ end }}
-    </div>
-    <p class="no-results" id="no-results" hidden>Nenhuma fonte encontrada para esse termo.</p>
-    <div class="catalog-note"><span class="note-icon">i</span><p><strong>Importante:</strong> fonte descoberta não significa fonte validada. Acessibilidade, atualidade, licença, conteúdo e adequação ao caso de uso serão verificados e registrados separadamente.</p></div>
-    <div class="section-inline-link"><a href="{{ "dados-geoespaciais/" | relURL }}">Ver inventário e critérios de validação <span>↗</span></a></div>
   </div>
 </section>
 
-<section class="section method-section" id="métodologia">
+<section class="section method-section" id="estado">
   <div class="container method-layout">
-    <div><div class="eyebrow">ABORDAGEM DE DESENVOLVIMENTO</div><h2>Da descoberta<br>à decisão.</h2><p class="method-intro">A plataforma evolui em etapas verificáveis, mantendo dados, métodos e premissas documentados.</p><a class="method-link" href="{{ "metodologia/" | relURL }}">Conhecer a metodologia ↗</a></div>
+    <div><div class="eyebrow">ESTADO DO PROTÓTIPO</div><h2>Implementado<br>e em evolução.</h2><p class="method-intro">O portal distingue visualização geográfica, fontes em investigação e modelagem ainda não validada.</p><a class="method-link" href="{{ "metodologia/" | relURL }}">Consultar metodologia ↗</a></div>
     <div class="method-steps">
-      <div class="method-step"><span>01</span><div><h3>Inventariar</h3><p>Descobrir fontes públicas e documentar serviços, atributos, cobertura, CRS e licenças.</p></div><b>ATUAL</b></div>
-      <div class="method-step"><span>02</span><div><h3>Caracterizar</h3><p>Organizar parâmetros de fluidos, modais, infraestrutura e restrições.</p></div><b>PLANEJADO</b></div>
-      <div class="method-step"><span>03</span><div><h3>Modelar</h3><p>Construir redes, rotas e estimativas técnico-econômicas comparáveis.</p></div><b>PLANEJADO</b></div>
-      <div class="method-step"><span>04</span><div><h3>Simular</h3><p>Comparar cenários e integrar métodos em um MVP de apoio à decisão.</p></div><b>PLANEJADO</b></div>
+      <div class="method-step"><span>01</span><div><h3>Explorador geoespacial</h3><p>Camadas EPE, ANP e fontes DNIT/ANTAQ podem ser ativadas para consulta visual.</p></div><b>FUNCIONAL</b></div>
+      <div class="method-step"><span>02</span><div><h3>Cenários locais</h3><p>Rascunhos estruturados podem ser salvos, carregados e exportados no navegador.</p></div><b>FUNCIONAL</b></div>
+      <div class="method-step"><span>03</span><div><h3>Redes e rotas</h3><p>Topologia, conectividade, restrições e cálculo operacional ainda dependem de validação.</p></div><b>EM EVOLUÇÃO</b></div>
     </div>
   </div>
 </section>
 
-<section class="closing-section"><div class="container closing-inner"><div><div class="eyebrow">PROJETO EM DESENVOLVIMENTO</div><h2>Dados abertos.<br><span>Decisões fundamentadas.</span></h2></div><a class="button button-light" href="{{ site.Params.repository }}" target="_blank" rel="noopener noreferrer">Acompanhar no GitHub ↗</a></div></section>
+<section class="closing-section"><div class="container closing-inner"><div><div class="eyebrow">COMEÇAR</div><h2>Explore o território.<br><span>Prepare uma hipótese.</span></h2></div><a class="button button-light" href="{{ "explorar/" | relURL }}">Abrir explorador ↗</a></div></section>
 {{ end }}

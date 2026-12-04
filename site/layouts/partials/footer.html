@@ -1,13 +1,19 @@
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>
+    <div class="footer-project">
       <a class="footer-brand" href="{{ site.Home.RelPermalink }}">GeoINFRA<span> / GeoLogística CO₂</span></a>
-      <p>Pesquisa, dados e métodos para apoiar decisões de logística multimodal.</p>
+      <p>Plataforma de pesquisa e apoio à análise geoespacial e logística multimodal de CO₂.</p>
     </div>
+    <nav class="footer-nav" aria-label="Navegação secundária">
+      <a href="{{ "explorar/" | relURL }}">Explorar</a>
+      <a href="{{ "dados-geoespaciais/" | relURL }}">Dados</a>
+      <a href="{{ "cenarios/" | relURL }}">Cenários</a>
+      <a href="{{ "metodologia/" | relURL }}">Metodologia</a>
+    </nav>
     <div class="footer-meta">
       <span>Protótipo em desenvolvimento</span>
-      <a href="{{ site.Params.repository }}" target="_blank" rel="noopener noreferrer">Código e documentação ↗</a>
+      <a href="{{ site.Params.repository }}" target="_blank" rel="noopener noreferrer">GitHub e documentação ↗</a>
     </div>
   </div>
-  <div class="container footer-bottom">Fontes externas permanecem sob responsabilidade de seus respectivos mantenedores. Verifique licenças, datas e limitações antes de reutilizar os dados.</div>
+  <div class="container footer-bottom">Fontes externas permanecem sob responsabilidade de seus respectivos mantenedores. Identificação cartográfica não implica validação operacional ou compatibilidade com CO₂.</div>
 </footer>

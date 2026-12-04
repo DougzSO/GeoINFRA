@@ -10,9 +10,25 @@
     </a>
     <nav class="main-nav" aria-label="Navegação principal">
       {{ range site.Menus.main }}
-        <a href="{{ .URL | relURL }}" {{ if eq .Name "GitHub" }}target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Name }}</a>
+        {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+        {{ if eq .URL "/" }}
+          {{ $active = $.IsHome }}
+        {{ end }}
+        <a href="{{ .URL | relURL }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
     </nav>
+    <details class="mobile-nav">
+      <summary aria-label="Abrir navegação">Menu</summary>
+      <nav aria-label="Navegação móvel">
+        {{ range site.Menus.main }}
+          {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
+          {{ if eq .URL "/" }}
+            {{ $active = $.IsHome }}
+          {{ end }}
+          <a href="{{ .URL | relURL }}" {{ if $active }}aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </details>
     <a class="nav-cta" href="{{ "explorar/" | relURL }}">Abrir mapa <span aria-hidden="true">↗</span></a>
   </div>
 </header>

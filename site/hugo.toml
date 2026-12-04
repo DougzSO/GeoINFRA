@@ -12,32 +12,24 @@ enableRobotsTXT = true
   projectStatus = "Protótipo em desenvolvimento"
 
 [[menus.main]]
-  name = "Visão geral"
+  name = "Início"
   url = "/"
   weight = 10
 
 [[menus.main]]
-  name = "Explorar mapa"
+  name = "Explorar"
   url = "/explorar/"
   weight = 20
 
 [[menus.main]]
-  name = "Catálogo"
+  name = "Dados"
   url = "/dados-geoespaciais/"
   weight = 30
-
-
 [[menus.main]]
   name = "Cenários"
   url = "/cenarios/"
   weight = 35
-
 [[menus.main]]
   name = "Metodologia"
   url = "/metodologia/"
   weight = 40
-
-[[menus.main]]
-  name = "GitHub"
-  url = "https://github.com/DougzSO/GeoINFRA"
-  weight = 50

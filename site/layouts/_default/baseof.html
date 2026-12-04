@@ -19,6 +19,7 @@
     {{ end }}
   </head>
   <body>
+    <a class="skip-link" href="#conteúdo">Ir para o conteúdo</a>
     {{ partial "header.html" . }}
     <main id="conteúdo">
       {{ block "main" . }}{{ end }}
@@ -28,6 +29,8 @@
     {{ if .Params.mapPage }}
       <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
       <script src="{{ "js/map.js" | relURL }}?v=20261203-anp-wfs-vector-all-zooms-v4" defer></script>
+      <script src="{{ "js/multimodal-layers.js" | relURL }}?v=20261203-multimodal-v1" defer></script>
+      <script src="{{ "js/explorer-layer-state.js" | relURL }}?v=20261203-explorer-state-v1" defer></script>
       <script src="{{ "js/scenario-map-layer.js" | relURL }}?v=20261203-1" defer></script>
 
     {{ end }}

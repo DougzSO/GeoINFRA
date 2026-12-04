@@ -4,65 +4,109 @@
     <h2>Infraestrutura</h2>
     <p class="map-sidebar-intro">Explore as camadas geográficas conectadas e filtre a infraestrutura por categoria ou situação.</p>
 
-    <div class="map-control-group">
-      <div class="map-control-heading">DUTOVIÁRIO</div>
-      <label class="map-layer-toggle" for="layer-epe-pipelines">
-        <input id="layer-epe-pipelines" type="checkbox" checked>
-        <span class="layer-symbol layer-pipe"></span>
-        <span class="map-layer-copy"><strong>Gasodutos de transporte</strong><small>EPE · WEBMAP · camada 55</small></span>
-      </label>
-      <label class="map-filter-label" for="pipeline-category">Categoria da infraestrutura</label>
-      <select id="pipeline-category" class="map-select">
-        <option value="">Todas as categorias</option>
-        <option value="Existente">Existente</option>
-        <option value="Previsto">Previsto</option>
-        <option value="Indicativo">Indicativo</option>
-        <option value="Autorizado">Autorizado</option>
-      </select>
-    </div>
-
-    <div class="map-control-group" id="anp-wells-control">
-      <div class="map-control-heading">POÇOS · ANP</div>
-      <label class="map-layer-toggle" for="layer-anp-wells">
-        <input id="layer-anp-wells" type="checkbox" checked>
-        <span class="layer-symbol layer-well" aria-hidden="true"></span>
-        <span class="map-layer-copy">
-          <strong>Poços públicos</strong>
-          <small>ANP · camada pública de E&amp;P</small>
-        </span>
-      </label>
-      <div class="anp-status-filter">
-        <label class="map-filter-label" for="anp-status-select">Situação dos poços</label>
-        <select id="anp-status-select" class="map-select anp-status-select">
-          <option value="">Todas as situações</option>
-          <option value="PRODUZINDO">Produzindo</option>
-          <option value="INJETANDO">Injetando</option>
-          <option value="PRODUZINDO E INJETANDO">Produzindo e injetando</option>
-          <option value="FECHADO">Fechado</option>
-          <option value="ABANDONADO PERMANENTEMENTE">Abandonado permanentemente</option>
+    <details class="map-layer-section" open>
+      <summary><span>Dutoviário</span><small><span class="map-active-count" data-count-for="dutoviario" aria-live="polite">2 ativadas</span></small></summary>
+      <div class="map-layer-section-body">
+        <label class="map-layer-toggle" for="layer-epe-pipelines">
+          <input id="layer-epe-pipelines" type="checkbox" checked>
+          <span class="layer-symbol layer-pipe"></span>
+          <span class="map-layer-copy"><strong>Gasodutos de transporte</strong><small>EPE · WEBMAP · camada 55 · referência a confirmar</small></span>
+        </label>
+        <label class="map-filter-label" for="pipeline-category">Categoria da infraestrutura</label>
+        <select id="pipeline-category" class="map-select">
+          <option value="">Todas as categorias</option>
+          <option value="Existente">Existente</option>
+          <option value="Previsto">Previsto</option>
+          <option value="Indicativo">Indicativo</option>
+          <option value="Autorizado">Autorizado</option>
         </select>
+
+        <div id="anp-wells-control" class="map-subcontrol">
+          <label class="map-layer-toggle" for="layer-anp-wells">
+            <input id="layer-anp-wells" type="checkbox" checked>
+            <span class="layer-symbol layer-well" aria-hidden="true"></span>
+            <span class="map-layer-copy"><strong>Poços públicos</strong><small>ANP · poços de E&amp;P públicos</small></span>
+          </label>
+          <label class="map-filter-label" for="anp-status-select">Situação dos poços</label>
+          <select id="anp-status-select" class="map-select anp-status-select">
+            <option value="">Todas as situações</option>
+            <option value="PRODUZINDO">Produzindo</option>
+            <option value="INJETANDO">Injetando</option>
+            <option value="PRODUZINDO E INJETANDO">Produzindo e injetando</option>
+            <option value="FECHADO">Fechado</option>
+            <option value="ABANDONADO PERMANENTEMENTE">Abandonado permanentemente</option>
+          </select>
+          <small id="anp-wells-status" class="anp-layer-status" role="status" aria-live="polite">Carregando poços públicos da ANP...</small>
+        </div>
       </div>
-      <small class="anp-layer-note">Ativos de E&amp;P; não indicam, isoladamente, fonte ou destino de CO₂.</small>
-      <small id="anp-wells-status" class="anp-layer-status" role="status" aria-live="polite">Carregando poços públicos da ANP...</small>
-    </div>
-    <div class="map-control-group">
-      <div class="map-control-heading">CENÁRIOS LOCAIS</div>
-      <label class="map-layer-toggle" for="layer-local-scenarios">
-        <input id="layer-local-scenarios" type="checkbox">
-        <span class="layer-symbol" style="background:#4778c7"></span>
-        <span class="map-layer-copy"><strong>Pontos de cenário local</strong><small>Mostra apenas um cenário selecionado</small></span>
-      </label>
-      <label class="map-filter-label" for="local-scenario-select">Cenário a visualizar</label>
-      <select id="local-scenario-select" class="map-select"><option value="">Carregando biblioteca...</option></select>
-      <p id="map-scenario-status" class="map-scenario-status" aria-live="polite">Ative para visualizar pontos de cenários salvos neste navegador.</p>
-      <a class="map-catalog-link" href="{{ "cenarios/" | relURL }}">Abrir construtor de cenários <span>↗</span></a>
-    </div>
-    <div class="map-control-group map-planned-group">
-      <div class="map-control-heading">OUTROS MODAIS</div>
-      <div class="map-planned-item"><span class="layer-symbol layer-road"></span><span><strong>Rodoviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>
-      <div class="map-planned-item"><span class="layer-symbol layer-rail"></span><span><strong>Ferroviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>
-      <div class="map-planned-item"><span class="layer-symbol layer-water"></span><span><strong>Aquaviário</strong><small>Fonte em investigação</small></span><em>PLANEJADO</em></div>
-    </div>
+    </details>
+
+    <details class="map-layer-section">
+      <summary><span>Terrestre</span><small><span class="map-active-count" data-count-for="terrestre" aria-live="polite">0 ativadas</span></small></summary>
+      <div class="map-layer-section-body">
+        <label class="map-layer-toggle" for="layer-dnit-roads">
+          <input id="layer-dnit-roads" type="checkbox">
+          <span class="layer-symbol layer-road" aria-hidden="true"></span>
+          <span class="map-layer-copy"><strong>Rodovias federais</strong><small>DNIT/SNV · referência 10/2022 · consulta por área</small></span>
+        </label>
+        <small id="dnit-roads-status" class="multimodal-layer-status" role="status" aria-live="polite">Camada desativada.</small>
+
+        <label class="map-layer-toggle" for="layer-dnit-rail">
+          <input id="layer-dnit-rail" type="checkbox">
+          <span class="layer-symbol layer-rail" aria-hidden="true"></span>
+          <span class="map-layer-copy"><strong>Ferrovias</strong><small>DNIT/DIF/EPL · referência 2020</small></span>
+        </label>
+        <small id="dnit-rail-status" class="multimodal-layer-status" role="status" aria-live="polite">Camada desativada.</small>
+
+        <label class="map-layer-toggle" for="layer-dnit-terminals">
+          <input id="layer-dnit-terminals" type="checkbox">
+          <span class="layer-symbol layer-terminal" aria-hidden="true"></span>
+          <span class="map-layer-copy"><strong>Terminais ferroviários</strong><small>EPL/DNIT · referência 2018</small></span>
+        </label>
+        <small id="dnit-terminals-status" class="multimodal-layer-status" role="status" aria-live="polite">Camada desativada.</small>
+      </div>
+    </details>
+
+    <details class="map-layer-section">
+      <summary><span>Aquaviário</span><small><span class="map-active-count" data-count-for="aquaviario" aria-live="polite">0 ativadas</span></small></summary>
+      <div class="map-layer-section-body">
+        <label class="map-layer-toggle" for="layer-dnit-waterways">
+          <input id="layer-dnit-waterways" type="checkbox">
+          <span class="layer-symbol layer-water" aria-hidden="true"></span>
+          <span class="map-layer-copy"><strong>Hidrovias SNV</strong><small>DNIT/MINFRA · Portaria 1429/2022</small></span>
+        </label>
+        <small id="dnit-waterways-status" class="multimodal-layer-status" role="status" aria-live="polite">Camada desativada.</small>
+
+        <label class="map-layer-toggle" for="layer-dnit-locks">
+          <input id="layer-dnit-locks" type="checkbox">
+          <span class="layer-symbol layer-lock" aria-hidden="true"></span>
+          <span class="map-layer-copy"><strong>Eclusas em operação</strong><small>DNIT/DAQ · referência 2022</small></span>
+        </label>
+        <small id="dnit-locks-status" class="multimodal-layer-status" role="status" aria-live="polite">Camada desativada.</small>
+
+        <label class="map-layer-toggle" for="layer-dnit-ports">
+          <input id="layer-dnit-ports" type="checkbox">
+          <span class="layer-symbol layer-port" aria-hidden="true"></span>
+          <span class="map-layer-copy"><strong>Portos — espelho ANTAQ</strong><small>DNIT · referência 2021 · fonte primária: ANTAQ</small></span>
+        </label>
+        <small id="dnit-ports-status" class="multimodal-layer-status" role="status" aria-live="polite">Camada desativada.</small>
+      </div>
+    </details>
+
+    <details class="map-layer-section">
+      <summary><span>Cenários</span><small><span class="map-active-count" data-count-for="cenarios" aria-live="polite">0 ativadas</span></small></summary>
+      <div class="map-layer-section-body">
+        <label class="map-layer-toggle" for="layer-local-scenarios">
+          <input id="layer-local-scenarios" type="checkbox">
+          <span class="layer-symbol" style="background:#4778c7"></span>
+          <span class="map-layer-copy"><strong>Pontos do cenário local</strong><small>Origem e destino selecionados</small></span>
+        </label>
+        <label class="map-filter-label" for="local-scenario-select">Cenário a visualizar</label>
+        <select id="local-scenario-select" class="map-select"><option value="">Carregando biblioteca...</option></select>
+        <p id="map-scenario-status" class="map-scenario-status" aria-live="polite">Ative para visualizar pontos de cenários salvos neste navegador.</p>
+        <a class="map-catalog-link" href="{{ "cenarios/" | relURL }}">Abrir construtor de cenários <span>↗</span></a>
+      </div>
+    </details>
 
     <div class="map-actions">
       <button type="button" id="map-fit-brazil" class="map-action-button">Enquadrar Brasil</button>
@@ -83,13 +127,40 @@
       <button type="button" id="map-fullscreen" class="map-fullscreen-button">Expandir mapa ⛶</button>
     </div>
     <div id="geoinfra-map" class="geoinfra-map" role="application" aria-label="Mapa interativo de infraestrutura do Brasil" tabindex="0"></div>
-    <div class="map-legend" aria-label="Legenda das categorias de gasodutos">
-      <span><i class="legend-line legend-existing"></i> Existente</span>
-      <span><i class="legend-line legend-planned"></i> Previsto</span>
-      <span><i class="legend-line legend-indicative"></i> Indicativo</span>
-      <span><i class="legend-line legend-authorized"></i> Autorizado</span>
-      <span><i class="legend-well"></i> Poços ANP · cores por situação</span>
+    <div class="map-legend" aria-label="Legenda das camadas">
+      <div class="legend-group" data-legend-id="epe">
+        <strong>Gasodutos EPE</strong>
+        <span><i class="legend-line legend-existing"></i> Existente</span>
+        <span><i class="legend-line legend-planned"></i> Previsto</span>
+        <span><i class="legend-line legend-indicative"></i> Indicativo</span>
+        <span><i class="legend-line legend-authorized"></i> Autorizado</span>
+      </div>
+      <div class="legend-group" data-legend-id="anp">
+        <strong>Poços ANP</strong>
+        <span><i class="legend-well legend-well-producing"></i> Produzindo</span>
+        <span><i class="legend-well legend-well-injecting"></i> Injetando</span>
+        <span><i class="legend-well legend-well-both"></i> Produzindo e injetando</span>
+        <span><i class="legend-well legend-well-closed"></i> Fechado</span>
+        <span><i class="legend-well legend-well-abandoned"></i> Abandonado</span>
+      </div>
+      <div class="legend-group" data-legend-id="networks">
+        <strong>Redes</strong>
+        <span data-network-legend="roads"><i class="legend-multimodal legend-road"></i> Rodovia</span>
+        <span data-network-legend="rail"><i class="legend-multimodal legend-rail"></i> Ferrovia</span>
+        <span data-network-legend="waterways"><i class="legend-multimodal legend-water"></i> Hidrovia</span>
+      </div>
+      <div class="legend-group" data-legend-id="nodes">
+        <strong>Nós logísticos</strong>
+        <span data-node-legend="locks"><i class="legend-node legend-lock"></i> Eclusa</span>
+        <span data-node-legend="terminals"><i class="legend-node legend-terminal"></i> Terminal</span>
+        <span data-node-legend="ports"><i class="legend-node legend-port"></i> Porto</span>
+      </div>
+      <div class="legend-group" data-legend-id="scenarios">
+        <strong>Cenários locais</strong>
+        <span><i class="legend-node legend-scenario-origin"></i> Origem</span>
+        <span><i class="legend-node legend-scenario-destination"></i> Destino</span>
+      </div>
     </div>
-    <div class="map-stage-bottom"><span>BASE CARTOGRÁFICA: OPENSTREETMAP</span><span>DADOS TEMÁTICOS: EPE · ANP</span></div>
+    <div class="map-stage-bottom"><span>BASE: OPENSTREETMAP</span><span>FONTES: EPE · ANP · DNIT · ANTAQ (espelho histórico)</span></div>
   </div>
 </div>
