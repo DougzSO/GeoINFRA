@@ -4,47 +4,66 @@ sources:
     title: "Gasodutos de transporte"
     agency: "Empresa de Pesquisa Energética (EPE)"
     short_name: EPE
-    producer: "Empresa de Pesquisa Energética (EPE)"
+    producer: null
     publisher: "Empresa de Pesquisa Energética (EPE)"
-    source_role: "Serviço da instituição produtora (fonte primária)"
+    source_role: "Serviço publicado pela EPE; fontes originais indicadas por feição ainda não verificadas independentemente"
     modality: dutoviario
     service_type: "ArcGIS MapServer Layer"
     endpoint: "https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55"
     portal_url: "https://gisepeprd2.epe.gov.br/webmapepe/"
     status: tested
-    status_label: "Amostra de consulta reproduzida; validação de conteúdo e operação pendente"
+    status_label: "IDs e geometria do snapshot auditados; licença, semântica e operação pendentes"
     priority: P0
     geometry: "Polyline (ArcGIS)"
-    crs: "EPSG:4674 (origem); amostra GeoJSON em EPSG:4326"
+    crs: "EPSG:4674"
     coverage: null
     reference_date: null
     license: null
+    license_evidence_url: null
+    license_status: license_not_confirmed
+    processing_authorized: null
+    local_materialization_authorized: null
+    redistribution_authorized: null
+    license_notes: >-
+      Os metadados ArcGIS têm licenseInfo vazio/nulo. A página institucional de
+      dados abertos consultada nesta revisão respondeu HTTP 404; não foi
+      encontrada autorização específica para transformação ou redistribuição.
+    identifier_fields:
+      - OBJECTID_1
     attribute_summary: "Nome/categoria, diâmetro (pol), extensão (km), municípios de origem/destino, fonte, pressão máxima (kgf/cm²) e transportadora; semântica e completude ainda a verificar."
     formats:
       - JSON
-      - "GeoJSON (a confirmar por consulta)"
-    last_checked: "2026-12-03"
+      - GeoJSON
+    last_checked: "2026-12-04"
     metadata_status: inspected
     access_status: http_200
     query_status: feature_sampled
     integration_status: visual
-    content_validation_status: sample_reviewed
+    content_validation_status: partial
     operational_validation_status: not_assessed
     test_evidence: >-
-      Em 03/12/2026, consulta reproduzida: 129 feições informadas e amostra
-      local de 25 feições examinada. Geometria Polyline e CRS EPSG:4674
-      registrados; a amostra GeoJSON foi serializada em EPSG:4326. Evidência
-      limitada à consulta/amostra, sem validação integral de atributos,
-      qualidade, conectividade, operação ou aptidão para CO2.
+      Em 04/12/2026, contagem e consulta limitada ao total informado de 129
+      feições. OBJECTID_1 é OID com índice único nativo; os 129 valores de
+      OBJECTID_1 e OBJECTID foram não nulos e distintos na consulta. As 129
+      geometrias ArcGIS foram estruturalmente examinadas: 0 nulas, 0 caminhos
+      vazios, 157 caminhos, 273.737 pares de coordenadas (todos finitos) e 0
+      linhas com menos de dois vértices. Isso não valida topologia ou conectividade.
+      48 valores P_Max_Op e 8 Transporta estavam ausentes; os demais atributos
+      consultados estavam preenchidos. Licença e estabilidade temporal do
+      identificador não foram confirmadas.
     notes: >-
-      Metadados do serviço consultados em 2026-12-03. A camada declara geometria
+      Metadados do serviço consultados em 2026-12-04. A camada declara geometria
       Polyline, EPSG:4674, formatos JSON/GeoJSON/PBF e limite de 2000 registros
-      por consulta. Campos publicados incluem nome, categoria, diâmetro,
-      extensão, municípios de origem/destino, fonte, pressão máxima de operação
-      e transportadora. Consulta exploratória reproduzida com 129 feições e
-      amostra de 25 registros GeoJSON. A qualidade, semântica operacional, data de referência
-      e condições de reutilização ainda precisam de validação específica.
-      Atribuição indicada: EPE/DPG/SPG/Gás Natural.
+      por consulta. Os campos originais incluem nome, categoria, diâmetro,
+      extensão, municípios de origem/destino, fontes declaradas, pressão máxima
+      e transportadora. O OID OBJECTID_1 tem índice único e foi único na
+      consulta completa; sua persistência entre versões não está documentada.
+      O campo Fontes contém referências a 12 origens, ainda não verificadas
+      independentemente. O item ArcGIS informa copyright/atribuição
+      EPE/DPG/SPG/Gás Natural, mas licenseInfo do item e da camada está vazio;
+      nenhuma licença de reutilização ou redistribuição foi confirmada.
+      Geometria, CRS, contagem, campos e limitações estão registrados em
+      docs/data/epe-transmission-pipelines.md.
   - id: anp-geomaps
     record_kind: source_portal
     title: "GeoMaps — dados geográficos de petróleo e gás"
@@ -494,6 +513,16 @@ sources:
     publication_date: null
     reference_date: "Versão 202610A; dt_ini=2026-10-21 (semântica não confirmada)"
     license: null
+    license_evidence_url: null
+    license_status: license_not_confirmed
+    processing_authorized: null
+    local_materialization_authorized: null
+    redistribution_authorized: null
+    license_notes: >-
+      GetCapabilities respondeu HTTP 200 com Fees=NONE e AccessConstraints=NONE,
+      campos de acesso que não comprovam licença. O conjunto WFS não foi
+      identificado na página oficial de dados abertos consultada; transformação
+      e redistribuição não estão autorizadas por evidência localizada.
     feature_count: 7685
     identifier_fields:
       - id_snv
@@ -726,6 +755,16 @@ sources:
     publisher_metadata_modified: "2025-05-06"
     reference_date: "Atualização indicada como maio de 2025"
     license: null
+    license_evidence_url: null
+    license_status: license_not_confirmed
+    processing_authorized: null
+    local_materialization_authorized: null
+    redistribution_authorized: null
+    license_notes: >-
+      A página oficial lista o ZIP, mas não apresenta licença específica. O
+      rodapé do portal declara CC BY-ND 3.0 para conteúdo do site; sua aplicação
+      ao arquivo não foi confirmada e a licença ND não autoriza distribuir
+      material transformado.
     feature_count: 1179
     identifier_fields:
       - idi_tuaria
@@ -780,6 +819,16 @@ sources:
     publisher_metadata_modified: "2025-05-06"
     reference_date: "Edição 2022"
     license: null
+    license_evidence_url: null
+    license_status: license_not_confirmed
+    processing_authorized: null
+    local_materialization_authorized: null
+    redistribution_authorized: null
+    license_notes: >-
+      A página oficial lista o ZIP, mas não apresenta licença específica. O
+      rodapé do portal declara CC BY-ND 3.0 para conteúdo do site; sua aplicação
+      ao arquivo não foi confirmada e a licença ND não autoriza distribuir
+      material transformado.
     feature_count: 313
     identifier_fields:
       - idhidrovia

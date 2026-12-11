@@ -9,7 +9,7 @@
       "const": "1.0.0"
     },
     "record_type": {
-      "const": "illustrative_asset_samples"
+      "enum": ["illustrative_asset_samples", "materialized_asset_collection"]
     },
     "assets": {
       "type": "array",

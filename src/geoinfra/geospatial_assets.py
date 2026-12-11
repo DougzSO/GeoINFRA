@@ -29,6 +29,9 @@ CONTENT_STATUSES = frozenset(
 )
 OPERATIONAL_VALIDATION_STATUSES = frozenset({"not_assessed", "partial", "validated"})
 OPERATIONAL_STATES = frozenset({"operational", "non_operational", "planned", "retired"})
+ASSET_COLLECTION_TYPES = frozenset(
+    {"illustrative_asset_samples", "materialized_asset_collection"}
+)
 GEOJSON_TYPES = frozenset(
     {
         "Point",
@@ -769,10 +772,15 @@ def validate_asset_collection(
     return errors
 
 
-def asset_collection_to_dict(assets: list[Asset]) -> dict[str, Any]:
+def asset_collection_to_dict(
+    assets: list[Asset],
+    record_type: str = "illustrative_asset_samples",
+) -> dict[str, Any]:
+    if not isinstance(record_type, str) or record_type not in ASSET_COLLECTION_TYPES:
+        raise ValueError(f"Unsupported asset collection record_type: {record_type!r}.")
     return {
         "schema_version": "1.0.0",
-        "record_type": "illustrative_asset_samples",
+        "record_type": record_type,
         "assets": [asset.to_dict() for asset in assets],
     }
 
@@ -780,10 +788,10 @@ def asset_collection_to_dict(assets: list[Asset]) -> dict[str, Any]:
 def assets_from_collection(payload: dict[str, Any]) -> list[Asset]:
     if payload.get("schema_version") != "1.0.0":
         raise ValueError("Asset collection schema_version must be '1.0.0'.")
-    if payload.get("record_type") != "illustrative_asset_samples":
-        raise ValueError(
-            "Asset collection record_type must be 'illustrative_asset_samples'."
-        )
+    record_type = payload.get("record_type")
+    if not isinstance(record_type, str) or record_type not in ASSET_COLLECTION_TYPES:
+        allowed = ", ".join(sorted(ASSET_COLLECTION_TYPES))
+        raise ValueError(f"Asset collection record_type must be one of: {allowed}.")
     records = payload.get("assets")
     if not isinstance(records, list):
         raise ValueError("Asset collection field 'assets' must be a list.")
@@ -808,10 +816,14 @@ def load_asset_collection(path: Path) -> list[Asset]:
     return assets_from_collection(payload)
 
 
-def write_asset_collection(path: Path, assets: list[Asset]) -> None:
+def write_asset_collection(
+    path: Path,
+    assets: list[Asset],
+    record_type: str = "illustrative_asset_samples",
+) -> None:
     path.write_text(
         json.dumps(
-            asset_collection_to_dict(assets),
+            asset_collection_to_dict(assets, record_type),
             ensure_ascii=False,
             indent=2,
             allow_nan=False,

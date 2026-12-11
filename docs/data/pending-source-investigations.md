@@ -10,6 +10,45 @@ por feição ANTAQ fica em `data/interim/lote4/antaq-audit-report.json` e não �
 versionado enquanto a licença específica não for confirmada. Os dados brutos
 originais devem permanecer intactos.
 
+## Decisão de materialização — Lote 6B
+
+Nenhum dos três candidatos satisfez os requisitos de autorização para
+materialização local e redistribuição; nenhum foi selecionado e nenhum ativo
+real ou geometria foi gerado. Os ZIPs brutos ANTAQ não foram baixados novamente,
+extraídos ou alterados; apenas os QMDs internos foram lidos para verificar se
+traziam termos/licença.
+
+- **EPE, MapServer/55:** 129 polilinhas em EPSG:4674; `OBJECTID_1` é único no
+  snapshot, mas a persistência entre versões e o produtor original por feição
+  não estão confirmados. Auditoria estrutural anterior encontrou 0 geometrias
+  nulas/inválidas e lacunas em `P_Max_Op` (48) e `Transporta` (8). `licenseInfo`
+  continua vazio/nulo. A página institucional de dados abertos consultada em
+  04/12/2026 respondeu HTTP 404. Processamento, materialização e redistribuição
+  permanecem não confirmados. Aquisição via ArcGIS é reproduzível, mas não
+  autoriza reutilização.
+- **ANTAQ, Instalações Portuárias 2025 e VEN 2022:** os ZIPs oficiais estão
+  presentes em `data/raw/lote4/`; a página de Informações Geográficas os lista,
+  mas não declara licença específica. Os QMDs têm `<fees>` vazio e não contêm
+  termo de licença. O portal exibe CC BY-ND 3.0 para conteúdo do site; não foi
+  confirmada sua aplicação aos ZIPs. Se aplicável, não permite redistribuir
+  adaptações. Nas auditorias existentes, Instalações tem 1.179 pontos EPSG:4674
+  com IDs repetidos/divergências de coordenadas; VEN tem 313 linhas EPSG:4674,
+  `idhidrovia` único, mas atributos sem unidades documentadas. Nenhum
+  processamento/materialização local ou publicação dos ativos foi feito.
+- **DNIT, `vgeo:vw_snv_rod` (202610A):** `GetCapabilities` respondeu HTTP 200
+  e listou a camada; `Fees=NONE` e `AccessConstraints=NONE` não são licença.
+  A página oficial de conjuntos abertos consultada não identifica esse WFS como
+  conjunto licenciado. Evidência anterior registra geometria linear
+  EPSG:4674, 343.892 feições gerais e 7.685 na edição filtrada; paginação
+  ordenada não foi reproduzida e a semântica de `dt_ini` não está esclarecida.
+  Produtor/publicador institucional está identificado, mas os termos de
+  processamento, armazenamento derivado e redistribuição não.
+
+Próxima ação para cada custodiante: solicitar o termo aplicável à camada/arquivo
+e respostas explícitas para processamento, armazenamento de derivados e
+redistribuição. As pendências detalhadas permanecem abertas abaixo. Não tratar
+acesso HTTP, copyright, atribuição ou validação de schema como licença.
+
 ## ANTAQ — instalações portuárias
 
 ### ANTAQ-PORT-COORD-001 — divergências de coordenadas
@@ -51,11 +90,11 @@ originais devem permanecer intactos.
 ### ANTAQ-PORT-LIC-001 — licença do arquivo
 
 - **Fonte/camada:** ZIP de Instalações Portuárias 2025
-- **Descrição/evidência:** o portal declara CC BY-ND 3.0 para conteúdo do site; não foi localizada licença específica ou arquivo de licença no ZIP.
+- **Descrição/evidência:** a página oficial de Informações Geográficas lista o ZIP, mas não identifica licença específica. O rodapé do portal declara CC BY-ND 3.0 para o conteúdo do site; sua aplicação ao arquivo não foi confirmada. O QMD dentro de `data/raw/lote4/antaq-instalacoes-portuarias-2025.zip` tem `<fees>` vazio e não informa licença.
 - **Estado / prioridade:** bloqueada / alta.
-- **Próxima ação:** obter termos específicos do arquivo junto à ANTAQ antes de redistribuir, transformar ou publicar feições.
-- **Critério de encerramento:** licença/termo específico arquivado e sua permissão para uso pretendido revisada.
-- **Referência:** [auditoria multimodal](./multimodal-source-audit.md).
+- **Próxima ação:** solicitar à ANTAQ autorização específica para processamento local, materialização de geometrias derivadas e redistribuição pública.
+- **Critério de encerramento:** termo específico arquivado; avaliar separadamente armazenamento local e compartilhamento. Se CC BY-ND 3.0 for aplicável, não publicar coleção transformada.
+- **Referência:** [página oficial de Informações Geográficas](https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas), [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/), [auditoria multimodal](./multimodal-source-audit.md).
 
 ## ANTAQ — Vias Interiores Economicamente Navegadas
 
@@ -80,11 +119,11 @@ originais devem permanecer intactos.
 ### ANTAQ-VEN-LIC-001 — licença do arquivo
 
 - **Fonte/camada:** ZIP VEN 2022
-- **Descrição/evidência:** termos gerais do portal não confirmam a licença específica do arquivo; não há licença no ZIP.
+- **Descrição/evidência:** a página oficial de Informações Geográficas lista o ZIP, mas não identifica licença específica. O rodapé do portal declara CC BY-ND 3.0 para o conteúdo do site; sua aplicação ao arquivo não foi confirmada. O QMD dentro de `data/raw/lote4/antaq-ven-2022.zip` tem campos de licença/fees vazios.
 - **Estado / prioridade:** bloqueada / alta.
-- **Próxima ação:** obter confirmação da ANTAQ sobre reutilização e redistribuição.
-- **Critério de encerramento:** termo específico documentado e compatível com o uso pretendido.
-- **Referência:** [auditoria multimodal](./multimodal-source-audit.md).
+- **Próxima ação:** solicitar à ANTAQ autorização específica para processamento local, materialização de geometrias derivadas e redistribuição pública.
+- **Critério de encerramento:** termo específico arquivado; avaliar separadamente armazenamento local e compartilhamento. Se CC BY-ND 3.0 for aplicável, não publicar coleção transformada.
+- **Referência:** [página oficial de Informações Geográficas](https://www.gov.br/antaq/pt-br/central-de-conteudos/informacoes-geograficas), [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/), [auditoria multimodal](./multimodal-source-audit.md).
 
 ## DNIT — Sistema Nacional de Viação
 
@@ -123,6 +162,15 @@ originais devem permanecer intactos.
 - **Próxima ação:** localizar dicionários e metadados oficiais para cada camada e versão.
 - **Critério de encerramento:** campos, unidades, referência temporal, administrações abrangidas e limitações documentados por camada.
 - **Referência:** [auditoria multimodal](./multimodal-source-audit.md).
+
+### DNIT-SNV-LIC-001 — licença e permissões de reutilização
+
+- **Fonte/camada:** `vgeo:vw_snv_rod`, versão observada `202610A`
+- **Descrição/evidência:** em 04/12/2026, `GetCapabilities` respondeu HTTP 200 e listou a camada com `Fees=NONE` e `AccessConstraints=NONE`; esses campos descrevem acesso e não estabelecem licença. A página oficial de conjuntos de dados do DNIT consultada não identifica essa camada WFS como conjunto licenciado nem define direitos para transformação ou redistribuição.
+- **Estado / prioridade:** aberta / alta (`license_not_confirmed`).
+- **Próxima ação:** solicitar ao DNIT/DPP/CGPLAN/COLEP o termo aplicável à camada e autorização explícita para processamento local, armazenamento derivado e redistribuição.
+- **Critério de encerramento:** licença/termo oficial vinculado à camada, com permissão por escopo; não materializar ou publicar ativos antes disso.
+- **Referência:** [GetCapabilities oficial](https://servicos.dnit.gov.br/dnitgeo/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities), [conjuntos de dados abertos do DNIT](https://www.gov.br/dnit/pt-br/acesso-a-informacao/dados-abertos/conjuntos-de-dados), [plano de dados abertos DNIT 2024–2026](https://www.gov.br/dnit/pt-br/acesso-a-informacao/dados-abertos).
 
 ## ANTT — ferrovias
 
@@ -201,6 +249,44 @@ originais devem permanecer intactos.
 - **Próxima ação:** solicitar acesso/alternativa oficial; manter somente o WMS público enquanto os termos forem apropriados e não disponibilizar feições brutas.
 - **Critério de encerramento:** endpoint legítimo, filtro server-side e acesso revisados oficialmente; qualquer dado vetorial deve ter escopo de titularidade confirmado antes da integração.
 - **Referência:** [catálogo](../../site/data/catalog/sources.yaml), [auditoria multimodal](./multimodal-source-audit.md).
+
+## EPE — Gasodutos de transporte (camada 55)
+
+### EPE-GAS-ID-001 — persistência do identificador nativo
+
+- **Fonte/camada:** `epe-gasodutos-transporte`, MapServer/55
+- **Descrição/evidência:** `OBJECTID_1` é `esriFieldTypeOID` e o índice `R42_pk` está marcado como único. Na consulta limitada ao total de 129 feições, `OBJECTID_1` e `OBJECTID` foram não nulos e distintos. A documentação não informa se os valores persistem entre revisões do serviço.
+- **Estado / prioridade:** parcialmente esclarecida / média.
+- **Próxima ação:** obter da EPE a regra de versionamento e persistência do OID; até lá, limitar a identidade estável ao snapshot e não tratá-la como identidade permanente da infraestrutura.
+- **Critério de encerramento:** estabilidade temporal confirmada pelo produtor ou identidade explicitamente versionada por snapshot.
+- **Referência:** [metadados oficiais da camada](https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55?f=pjson), [auditoria EPE](./epe-transmission-pipelines.md).
+
+### EPE-GAS-LIC-001 — licença e redistribuição
+
+- **Fonte/camada:** serviço ArcGIS EPE, MapServer/55
+- **Descrição/evidência:** `licenseInfo` está vazio/nulo nos metadados oficiais da camada e do item. `copyrightText` informa atribuição `EPE/DPG/SPG/Gás Natural`, mas não estabelece licença nem permissão para redistribuir dados derivados. A página institucional de dados abertos consultada em 04/12/2026 (`https://www.epe.gov.br/pt/acesso-a-informacao/dados-abertos`) respondeu HTTP 404; isso não comprova nem nega licença.
+- **Estado / prioridade:** bloqueada / alta.
+- **Próxima ação:** solicitar à EPE, como custodiante/publicadora, o termo aplicável à camada 55 e resposta explícita sobre processamento, armazenamento local e publicação de derivados.
+- **Critério de encerramento:** licença ou autorização específica documentada por URL oficial e revisada para o uso pretendido.
+- **Referência:** [metadados da camada](https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55?f=pjson), [metadados do item](https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/info/iteminfo?f=json), [página institucional de dados abertos consultada](https://www.epe.gov.br/pt/acesso-a-informacao/dados-abertos).
+
+### EPE-GAS-PROV-001 — produtor original por feição
+
+- **Fonte/camada:** `epe-gasodutos-transporte`, campo `Fontes`
+- **Descrição/evidência:** a EPE publica o serviço e informa a atribuição `EPE/DPG/SPG/Gás Natural`. Os 129 registros consultados contêm 12 referências distintas em `Fontes`; elas não foram verificadas independentemente como origem de cada geometria ou atributo.
+- **Estado / prioridade:** aberta / média.
+- **Próxima ação:** localizar a metodologia/dicionário da EPE e confirmar o significado das referências e sua relação com cada feição.
+- **Critério de encerramento:** produtor e proveniência da geometria/atributos confirmados por documentação oficial, ou lacuna mantida explicitamente.
+- **Referência:** [metadados oficiais da camada](https://gisepeprd2.epe.gov.br/arcgis/rest/services/WMS_Webmap_EPE_Data/MapServer/55?f=pjson), [auditoria EPE](./epe-transmission-pipelines.md).
+
+### EPE-GAS-QUALITY-001 — validade estrutural e atributos ausentes
+
+- **Fonte/camada:** `epe-gasodutos-transporte`, snapshot de 129 feições
+- **Descrição/evidência:** 129 geometrias estruturais consultadas em EPSG:4674: nenhuma nula ou vazia, 157 caminhos e 273.737 pares finitos; não foi feita validação topológica. `P_Max_Op` está ausente em 48 feições e `Transporta` em 8.
+- **Estado / prioridade:** parcialmente esclarecida / média.
+- **Próxima ação:** confirmar semântica, referência temporal e completude com a EPE; não imputar os valores ausentes nem interpretar categorias como situação operacional.
+- **Critério de encerramento:** dicionário e data de referência oficiais, com validação topológica separada se necessária ao uso.
+- **Referência:** [auditoria EPE](./epe-transmission-pipelines.md).
 
 ## Pendências transversais
 

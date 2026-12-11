@@ -16,6 +16,7 @@ from geoinfra.geospatial_assets import (
     AssetValidation,
     LayerDataset,
     Source,
+    asset_collection_to_dict,
     build_catalog_entities,
     canonical_asset_id,
     load_asset_collection,
@@ -129,10 +130,13 @@ def test_asset_deserialization_reports_missing_required_fields() -> None:
         Asset.from_dict(payload)
 
 
-def test_asset_collection_rejects_unknown_record_type(tmp_path: Path) -> None:
+@pytest.mark.parametrize("record_type", ["unknown", []])
+def test_asset_collection_rejects_unknown_record_type(
+    tmp_path: Path, record_type: Any
+) -> None:
     payload = {
         "schema_version": "1.0.0",
-        "record_type": "unknown",
+        "record_type": record_type,
         "assets": [],
     }
     path = tmp_path / "assets.json"
@@ -284,6 +288,7 @@ def test_existing_catalog_adapts_without_losing_legacy_metadata() -> None:
     assert len(payload["sources"]) == 35
     assert len(layers) == 33
     assert layers["epe-gasodutos-transporte"].source_id == "source:epe"
+    assert layers["epe-gasodutos-transporte"].attributes == ("OBJECTID_1",)
     assert layers["epe-gasodutos-transporte"].catalog_metadata == payload["sources"][0]
     assert all(layer.source_id in sources for layer in layers.values())
 
@@ -378,3 +383,8 @@ def test_catalog_and_sample_validate_against_versioned_json_schemas() -> None:
     )
     collection = json.loads(ASSET_PATH.read_text(encoding="utf-8"))
     validator.validate(collection)
+    materialized = asset_collection_to_dict(
+        [_asset()],
+        record_type="materialized_asset_collection",
+    )
+    validator.validate(materialized)

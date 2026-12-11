@@ -57,6 +57,9 @@ confirmados, use `identity_status: provisional` ou `unresolved` e prefixos
 correspondentes (`provisional:` / `unresolved:`); não derive identidade
 permanente de nome ou coordenada.
 
+Um identificador OID único em um snapshot não prova persistência entre versões.
+Registre essa limitação antes de tratar a identidade nativa como permanente.
+
 ## Geometria, CRS e qualidade
 
 - `geometry` contém GeoJSON quando a geometria está materializada; `geometry`
@@ -102,6 +105,40 @@ $env:PYTHONPATH = "src"
 python -m geoinfra.cli --validate-assets
 ```
 
+O fluxo experimental da EPE mantém o alias legado e é bloqueado antes de
+qualquer consulta ou leitura local até que a licença, evidência oficial e
+permissões do escopo estejam registradas no catálogo:
+
+```powershell
+python -m geoinfra.cli --ingest-epe-assets
+```
+
+Auditar metadados de fonte não é uma autorização de uso e não executa ingestão:
+
+```powershell
+python -m geoinfra.cli --audit-source epe-gasodutos-transporte `
+  --report-json caminho\para\auditoria.json
+```
+
+O conversor comum em `src/geoinfra/ingestion.py` recebe uma camada e um
+mapeamento explícito de ID/atributos, valida geometria, CRS, proveniência e
+duplicidades e produz um relatório JSON determinístico. O adaptador EPE fornece
+a aquisição ArcGIS e o mapeamento específico. Também aceita GeoJSON local
+autorizado, mas o preflight é executado antes da leitura:
+
+```powershell
+python -m geoinfra.cli --ingest-source epe-gasodutos-transporte `
+  --input-geojson caminho\para\arquivo-autorizado.geojson `
+  --scope local_materialization `
+  --report-json caminho\para\relatorio.json
+```
+
+O escopo pode ser `processing`, `local_materialization` ou `redistribution`.
+Permissões ausentes permanecem não confirmadas; acesso HTTP, atribuição e
+metadados `Fees`/`AccessConstraints` não equivalem a uma licença. Uma coleção
+permitida é gravada somente em `data/samples/_local/`; a CLI não publica ativos
+ou geometrias no portal.
+
 Validar o catálogo isoladamente:
 
 ```powershell
@@ -116,6 +153,19 @@ $env:PYTHONPATH = "src"
 pytest -q
 ```
 
+## Contagens do catálogo e de ativos
+
+Não misture registros do inventário com feições ou ativos:
+
+- **35 registros de fontes/camadas** no catálogo atual: 2 portais de descoberta
+  e 33 camadas/conjuntos.
+- **1 amostra ilustrativa/provisória** em `site/data/catalog/assets.json`;
+  não representa uma coleção de ativos validada.
+- **0 coleções materializadas publicadas** e **0 ativos canônicos reais
+  versionados**. O piloto EPE tem licença de redistribuição não confirmada.
+- Uma aquisição local futura deve manter separadas as contagens de ativos
+  materializados, IDs provisórios/não resolvidos e feições com limitações.
+
 Para acrescentar um ativo: confirme a fonte e camada no catálogo; preserve ID e
 atributos nativos; atribua estado de identidade conforme a estabilidade
 comprovada; registre geometria e CRS sem transformação implícita; documente
@@ -125,8 +175,9 @@ redistribuição.
 
 ## Limitações e investigação em aberto
 
-A amostra atual tem apenas atributos de uma feição EPE consultada com limite de
-um registro; o `OBJECTID` está marcado como provisório, a geometria não foi
-solicitada e os atributos não foram normalizados. Ela não é um inventário ou
-uma validação operacional. A lista operacional das questões ainda abertas está
-em [pending-source-investigations.md](./pending-source-investigations.md).
+A amostra atual tem apenas atributos de uma feição EPE; o `OBJECTID` está
+marcado como provisório, a geometria não foi solicitada e os atributos não
+foram normalizados. Ela não é um inventário ou uma validação operacional. A
+auditoria mais recente da camada está em
+[epe-transmission-pipelines.md](./epe-transmission-pipelines.md), e as questões
+abertas estão em [pending-source-investigations.md](./pending-source-investigations.md).
