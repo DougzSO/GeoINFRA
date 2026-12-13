@@ -19,6 +19,10 @@ As fichas com a sigla **IPR** descrevem camadas publicadas pela Plataforma GIS C
 
 PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.
 
+No piloto do Espírito Santo, essas camadas alimentam um [inventário e uma rede de dutos declarada](https://github.com/DougzSO/GeoINFRA/blob/main/docs/research/pilot-es-network.md). A rede liga apenas instalações cujas extremidades a própria fonte declara; nenhum emissor nem campo candidato tem conexão documentada, e nada indica aptidão para CO₂.
+
+Há também uma [investigação de conectividade e corredores hipotéticos](https://github.com/DougzSO/GeoINFRA/blob/main/docs/research/pilot-es-lote8b.md). Os corredores são alternativas espaciais de triagem, rotuladas como `HYPOTHETICAL`: não estão construídos, autorizados nem em operação, não têm custo e não aparecem no mapa do Explorador.
+
 ## Entidades e escopo das contagens
 
 Uma **fonte** identifica uma instituição ou origem; uma **camada/conjunto** identifica um serviço ou dataset; um **ativo** identifica uma feição individual. Os registros desta página não são uma contagem de feições nem de ativos validados. O arquivo `sources.yaml` preserva o catálogo legado e classifica registros de portal/descoberta e registros de camada; o modelo canônico adapta essas entradas sem descartar seus metadados. A amostra de ativo acima usa uma resposta limitada da EPE, não contém geometria e não representa a totalidade da camada.

@@ -1633,7 +1633,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 221 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-emissoras-outras-industrias
@@ -1683,7 +1683,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 238 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-emissoras-biocombustiveis
@@ -1733,7 +1733,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 445 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-emissoras-ute
@@ -1783,7 +1783,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 405 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-emissoras-sistema-isolado
@@ -1833,7 +1833,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 212 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-emissoras-oleo-gas
@@ -1883,7 +1883,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 303 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-rede-transporte
@@ -1934,7 +1934,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 12527 registros lidos; FID único e sem nulos no snapshot.
-      Nulos e extensão calculados localmente. Conteúdo não validado.'
+      Nulos e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-terminais-ferroviarios
@@ -1983,7 +1983,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 396 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-instalacoes-portuarias
@@ -2033,7 +2033,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 942 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-oleodutos
@@ -2083,7 +2083,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 347 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-gasodutos
@@ -2133,7 +2133,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 581 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-terminais-oleo-gas
@@ -2183,7 +2183,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 138 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-processamento-gas
@@ -2233,7 +2233,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 195 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-projetos-ccus
@@ -2480,7 +2480,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 18 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): valor agregado da bacia citado no relatório do piloto ES, sem distribuição por campo.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-depletados-campos
@@ -2530,7 +2530,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: 'Em 13/12/2026: 504 registros lidos; FID único e sem nulos no snapshot. Nulos
-      e extensão calculados localmente. Conteúdo não validado.'
+      e extensão calculados localmente. Conteúdo não validado. Lote 8A (13/12/2026): usada no inventário do piloto ES; ver docs/research/pilot-es-network.md.'
     notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
       do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
   - id: ipr-ccus-agua-salina-parana
@@ -2757,9 +2757,8 @@ sources:
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
-    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
-      e seus termos antes de usar.
+    test_evidence: "Em 13/12/2026 a API CKAN listou os recursos e o polígono CNUC 2025_08 (ZIP, 45.856.979 bytes) foi baixado; 180 unidades na janela do ES."
+    notes: "CC-BY. O recorte é usado só na triagem de corredores hipotéticos do Lote 8B (data/networks/pilot_es_hypothetical/). Polígonos 2026_07 só em link externo, não baixados. Camada não validada."
   - id: icmbio-portal
     record_kind: source_portal
     title: ICMBio — portal institucional
@@ -2815,9 +2814,8 @@ sources:
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
-    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
-      e seus termos antes de usar.
+    test_evidence: "Em 13/12/2026 o GetCapabilities do WFS respondeu 200 e o pedido de feições respondeu HTTP 403."
+    notes: "O bloqueio não foi contornado. O Lote 8B usou as terras indígenas publicadas pelo IBGE (2022)."
   - id: ibge-geociencias
     record_kind: source_portal
     title: IBGE — downloads de geociências
@@ -2902,9 +2900,8 @@ sources:
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
-    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
-      e seus termos antes de usar.
+    test_evidence: "Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples."
+    notes: "Não incorporada no Lote 8B: a leitura do raster exige dependência nova. Vegetação nativa é informação insuficiente na triagem."
   - id: seeg-emissoes
     record_kind: source_portal
     title: SEEG — estimativas agregadas de emissões
@@ -2935,3 +2932,115 @@ sources:
     notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
       e seus termos antes de usar. Totais agregados por território não são fontes emissoras
       pontuais.
+  - id: ibge-geoservicos-wfs
+    record_kind: source_portal
+    title: "IBGE — geoserviços WFS"
+    agency: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+    short_name: "IBGE"
+    producer: null
+    publisher: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+    source_role: "Serviço oficial; terras indígenas e quilombolas reproduzem limites de FUNAI e INCRA"
+    modality: "ambiental"
+    service_type: "OGC WFS"
+    endpoint: "https://geoservicos.ibge.gov.br/geoserver/ows"
+    portal_url: "https://geoservicos.ibge.gov.br/geoserver/ows"
+    status: discovered
+    status_label: Consultado no Lote 8B
+    priority: P1
+    geometry: null
+    crs: EPSG:4674
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 13/12/2026 foram baixados recortes do ES: terras indígenas, quilombolas, áreas urbanizadas 2022, massas d'água, drenagem, rodovias e ferrovias."
+    notes: "Licença não verificada. Lista de camadas, datas e limitações em data/networks/pilot_es_hypothetical/layers_inventory.csv."
+  - id: anp-documentos-es
+    record_kind: source_portal
+    title: "ANP — tabela de gasodutos e planos de desenvolvimento"
+    agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    short_name: "ANP"
+    producer: null
+    publisher: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    source_role: "Documentos oficiais; evidência textual de conectividade e de operação"
+    modality: "dutoviario"
+    service_type: "Documentos PDF"
+    endpoint: "https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-de-e-p/gasodutos.pdf"
+    portal_url: "https://www.gov.br/anp/pt-br/assuntos/exploracao-e-producao-de-oleo-e-gas/dados-de-e-p/gasodutos.pdf"
+    status: discovered
+    status_label: Consultado no Lote 8B
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 13/12/2026 a tabela de gasodutos e os PDs de Fazenda Cedro, Lagoa Suruaca e Lagoa Parda responderam 200."
+    notes: "Usados em connectivity_evidence.csv. A tabela não é independente da geometria do IPR."
+  - id: iema-es-eia-dutos
+    record_kind: source_portal
+    title: "IEMA-ES — estudos ambientais de gasodutos"
+    agency: "Instituto Estadual de Meio Ambiente e Recursos Hídricos do Espírito Santo (IEMA)"
+    short_name: "IEMA"
+    producer: null
+    publisher: "Instituto Estadual de Meio Ambiente e Recursos Hídricos do Espírito Santo (IEMA)"
+    source_role: "Estudos apresentados ao licenciamento pelo empreendedor"
+    modality: "dutoviario"
+    service_type: "Documentos PDF"
+    endpoint: "https://iema.es.gov.br/"
+    portal_url: "https://iema.es.gov.br/"
+    status: discovered
+    status_label: Consultado no Lote 8B
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 13/12/2026 os EIA Cacimbas-Vitória (2003), Cacimbas-Catu (2005) e o RIMA de dutos (2007) responderam 200."
+    notes: "Descrevem projeto na data do estudo, não a situação atual de operação."
+  - id: terrain-tiles-srtm
+    record_kind: source_portal
+    title: "Terrain Tiles — elevação (AWS Open Data)"
+    agency: "Mapzen / AWS Open Data"
+    short_name: "Terrain Tiles"
+    producer: null
+    publisher: "Mapzen / AWS Open Data"
+    source_role: "Compilação de terceiros com base em SRTM e outras fontes; não é fonte oficial brasileira"
+    modality: "ambiental"
+    service_type: "Raster HGT"
+    endpoint: "https://s3.amazonaws.com/elevation-tiles-prod/skadi/"
+    portal_url: "https://s3.amazonaws.com/elevation-tiles-prod/skadi/"
+    status: discovered
+    status_label: Consultado no Lote 8B
+    priority: P1
+    geometry: null
+    crs: EPSG:4326
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 13/12/2026 foram baixados 15 blocos que cobrem o ES."
+    notes: "Usado só para declividade de triagem. Termos de atribuição não revisados em detalhe."

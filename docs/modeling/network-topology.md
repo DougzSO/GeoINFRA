@@ -31,3 +31,11 @@ Campos de peso para roteamento, como tempo, custo ou distância operacional, dev
 ## Algoritmos
 
 `src/geoinfra/network.py` fornece Dijkstra genérico sobre arestas com pesos não negativos e unidade/objetivo homogêneos. É uma função utilitária testada em grafo sintético; ainda não é roteador GIS, não faz snapping e não gera rotas sobre as geometrias reais.
+
+## Aplicação no piloto
+
+O Lote 8A aplicou o contrato ao Espírito Santo, somente para dutos com
+extremidades declaradas: `src/geoinfra/pilot_network.py`,
+`scripts/build_pilot_network.py` e
+[ADR-0005](../decisions/ADR-0005-connectivity-rules.md). As arestas não têm
+peso de roteamento.

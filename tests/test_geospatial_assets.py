@@ -285,7 +285,7 @@ def test_existing_catalog_adapts_without_losing_legacy_metadata() -> None:
 
     assert validate_catalog(payload) == []
     assert validate_catalog_entities(sources, layers) == []
-    assert len(payload["sources"]) == 67
+    assert len(payload["sources"]) == 71
     assert len(layers) == 55
     assert layers["epe-gasodutos-transporte"].source_id == "source:epe"
     assert layers["epe-gasodutos-transporte"].attributes == ("OBJECTID_1",)
@@ -297,7 +297,7 @@ def test_catalog_records_distinguish_portals_and_map_layers() -> None:
     payload = load_catalog(CATALOG_PATH)
     records = payload["sources"]
 
-    assert sum(item.get("record_kind") == "source_portal" for item in records) == 12
+    assert sum(item.get("record_kind") == "source_portal" for item in records) == 16
     assert len([item for item in records if item.get("map_display_id")]) == 6
     assert (
         len({item["map_display_id"] for item in records if item.get("map_display_id")})

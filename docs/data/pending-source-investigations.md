@@ -391,3 +391,64 @@ Evidência em [ipr-ccus-platform.md](./ipr-ccus-platform.md).
 - **Próxima ação:** definir metodologia, escopo de engenharia e evidências antes de qualquer classificação.
 - **Critério de encerramento:** método e estudos específicos aprovados, com limitações e rastreabilidade; não inferir compatibilidade por atributos públicos.
 - **Referência:** [modelo canônico de ativos](./geospatial-asset-model.md).
+
+## Lote 8A — piloto Espírito Santo (2026-12-13)
+
+Evidência em [pilot-es-network.md](../research/pilot-es-network.md). Todas abertas.
+
+### IPR-TOPO-001 — nomes de extremidades e derivações
+
+- **Camada:** 367 e 366.
+- **Descrição:** Cacimbas e Lagoa Parda/Suruaca aparecem com grafias diferentes; o Ramal Anchieta declara origem em um km do GASCAV sem nó correspondente.
+- **Próxima ação:** confirmar com TAG, ANP ou operador; lista em `data/networks/pilot_es/candidate_links.csv`.
+- **Critério de encerramento:** cada par confirmado ou rejeitado por documento.
+
+### IPR-TOPO-002 — geometria contradiz destino declarado
+
+- **Camada:** 367, Fazenda Cedro (13,0 km, feições 309 e 317) e Lagoa Suruaca (2,7 km).
+- **Próxima ação:** verificar se há derivação em outra linha; não mover nem unir vértices.
+
+### IPR-TOPO-003 — feições repetidas ou segmentadas
+
+- **Camada:** 367 e 366; 562/565 e 564/569 têm geometria idêntica.
+- **Próxima ação:** obter a definição de segmento da fonte antes de somar comprimentos ou capacidades.
+
+### IPR-TEXT-001 — texto e unidades inconsistentes
+
+- **Descrição:** caracteres substituídos em nomes, "Fazanda Cedro", `Cap_m3d` com formatos mistos, Porto Central com `UF = RJ` dentro do ES. Valores preservados.
+
+### IPR-EMIS-002 — emissores do Espírito Santo
+
+- **Descrição:** possível sobreposição entre camadas 4 e 5 (Lasa, Alcon); Suzano com `CO2_kt` zero; ArcelorMittal com 5,3 kt calculados.
+- **Próxima ação:** verificar em inventário oficial antes de usar volumes em cenário.
+
+## Lote 8B — piloto Espírito Santo (2026-12-13)
+
+Evidências em `data/networks/pilot_es/`. Atualização das pendências do 8A:
+
+- IPR-TOPO-001: parcialmente resolvida (Cacimbas, Lagoa Suruaca e quatro
+  derivações); seguem abertas Lagoa Parda, SDV-02 e Anchieta/GASCAV.
+- IPR-TOPO-002: classificada como `CONTRADICTED` para o término físico; a
+  geometria oficial do duto continua não obtida.
+- IPR-EMIS-002: classificada em `emissions_issues.csv`; valores corretos e
+  ano-base seguem abertos.
+
+### ANP-OPER-001 — existência declarada x operação
+
+Planos de desenvolvimento indicam óleo por caminhão e gás queimado ou ventilado
+em campos cujos dutos constam como existentes. Confirmar a situação atual antes
+de qualquer reaproveitamento.
+
+### FUNAI-ACCESS-001 — WFS recusa feições
+
+HTTP 403 em 2026-12-13. Solicitar acesso ou usar a publicação do IBGE com a
+limitação de data (2022).
+
+### RESTR-GAP-001 — camadas não avaliadas
+
+Vegetação nativa (MapBiomas), APP, zonas de amortecimento, cavernas,
+assentamentos, processos minerários, fundiário, geotecnia e ambiente marinho.
+
+### RESTR-LIC-001 — licenças
+
+IBGE e Terrain Tiles: termos não verificados em detalhe. CNUC: CC-BY.

@@ -11,8 +11,8 @@ mantido fora do repositório, na pasta acima dele).
 | Fundação, 0B (auditorias e ingestão 6B), 0D | `[DONE]` | Commit `ee9cb4f`; 69 testes passavam antes do Lote 7A |
 | 7A — fontes, IPR e matriz de dados | `[DONE]` | Commit `0fa494a` e o commit de snapshot e comparação |
 | 7B — seleção do piloto | `[DONE]` | ADR-0004: Espírito Santo; Paraná como segundo caso |
-| 8A — ativos e topologia do piloto | `[PENDING]` | Próxima etapa; não iniciada |
-| 8B em diante | `[PENDING]` | Depende do 8A |
+| 8A — ativos e topologia do piloto | `[DONE]` com limitações | Rede só de dutos; não commitado |
+| 8B em diante | `[PENDING]` | Faltam conexões fonte–rede–destino documentadas |
 
 ## Lote 7A
 
@@ -32,19 +32,47 @@ mantido fora do repositório, na pasta acima dele).
   segundo caso para comparação e validação posterior
   (`docs/decisions/ADR-0004-pilot-region.md`).
 
+## Lote 8A
+
+- `docs/research/pilot-es-network.md`, ADR-0005 e `data/networks/pilot_es/`.
+- Inventário: 50 emissores, 60 campos candidatos, dutos, terminais e portos.
+- Rede declarada: gás 53 nós e 46 arestas (12 componentes); óleo 20 nós e 15
+  arestas (5 componentes). Rodovia, ferrovia e porto: sem topologia.
+- **Nenhum emissor nem campo tem conexão documentada com um duto.**
+- Catálogo, portal, pendências (IPR-TOPO, IPR-TEXT, IPR-EMIS-002) e roadmap
+  atualizados.
+
+## Lote 8B
+
+- `docs/research/pilot-es-lote8b.md` e ADR-0006.
+- Conectividade classificada (`CONFIRMED`, `CONTRADICTED`, `UNRESOLVED`);
+  nenhuma conexão de CO₂ confirmada.
+- Emissões: inconsistências classificadas, valores não substituídos; comparação
+  ES × PR recebeu ressalva.
+- Restrições: CNUC e camadas do IBGE incorporadas na triagem; vegetação nativa,
+  fundiário, APP, mineração e mar sem avaliação.
+- 24 corredores **hipotéticos** (3 origens, 2 destinos, 4 cenários), sem custo.
+  Não são rotas validadas.
+
 ## Decisões em aberto
 
-Nenhuma. Registrado em 13/12/2026: o uso dos dados IPR é pesquisa e
-desenvolvimento não comercial, autorizado com citação (IPR-LIC-001).
+- Pesos e exclusões dos cenários: hipóteses sem calibração; precisam de revisão
+  por especialista antes de qualquer uso além de triagem.
+- Se vale adicionar `rasterio` para incorporar o MapBiomas.
+- Fonte de emissões com ano-base para substituir ou completar a camada atual.
+
+Registrado em 13/12/2026: o uso dos dados IPR é pesquisa e desenvolvimento não
+comercial, autorizado com citação (IPR-LIC-001).
 
 ## Próxima etapa
 
-Lote 8A no Espírito Santo: ativos do piloto, nós e arestas com conectividade
-documentada. Antes, avaliar as lacunas listadas na comparação.
+Lote 9 (parâmetros do TTEA com evidência rastreável) depois de revisar as
+hipóteses do 8B. Camadas marinhas são pré-requisito para rotear até o mar.
 
 ## Verificações (13/12/2026)
 
-- `pytest`: 76 passaram. `ruff check .`: sem erros. Hugo 0.169.0: build concluído.
+- `pytest`: 100 passaram (catálogo com 71 registros). `ruff check .`: sem erros. `validate-assets` e build
+  do Hugo 0.169.0: concluídos.
 - `ruff format --check .`: 12 arquivos anteriores ao Lote 7A fora do padrão; o CI
   não executa essa verificação.
 - Não reverificados nesta sessão: publicação no GitHub Pages, IndexedDB no

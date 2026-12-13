@@ -1,0 +1,44 @@
+relation,from_ref,to_ref,status,basis
+possible_same_place,node:es/gas/estacao-de-cacimbas,node:es/gas/utg-cacimbas,unconfirmed,"mesma localidade, TAG"
+possible_same_place,node:es/gas/utg-cacimbas,node:es/gas/unidade-de-tratamento-de-gas-de-cacimbas-utgc,unconfirmed,sigla parecida; operadores diferentes
+possible_same_place,node:es/gas/estacao-de-lagoa-parda,node:es/gas/estacao-lagoa-parda,unconfirmed,grafias diferem pela preposição
+possible_same_place,node:es/gas/estacao-lagoa-parda,node:es/gas/estacao-coletora-lagoa-parda,unconfirmed,tipo de estação diferente
+possible_same_place,node:es/gas/estacao-coletora-de-lagoa-suruaca,node:es/gas/estacao-coletora-lagoa-suruaca,unconfirmed,grafias diferem pela preposição
+possible_same_place,node:es/gas/estacao-lagoa-suruaca,node:es/gas/estacao-coletora-lagoa-suruaca,unconfirmed,tipo de estação omitido
+possible_same_place,node:es/gas/area-de-valvula-sdv-02--559-to,node:es/gas/gasene-sdv-02--310-to,unconfirmed,mesmo código de válvula
+possible_same_place,node:es/gas/gascav-km-216-5--512-from,node:es/gas/estacao-de-cabiunas,unconfirmed,derivação declarada no GASCAV; o trecho não tem nó nesse km
+concession_named_like_field,node:es/gas/estacao-coletora-fazenda-cedro,node:es/destination/520-188,unconfirmed,apenas nome: concessão 'Fazenda Cedro'
+concession_named_like_field,node:es/gas/estacao-coletora-fazenda-alegre,node:es/destination/520-45,unconfirmed,apenas nome: concessão 'Fazenda Alegre'
+concession_named_like_field,node:es/gas/plataforma-de-cacao-2-pca-02,node:es/destination/520-461,unconfirmed,apenas nome: concessão 'Cacao'
+concession_named_like_field,node:es/gas/estacao-coletora-fazenda-santa-luzia,node:es/destination/520-212,unconfirmed,apenas nome: concessão 'Fazenda Santa Luzia'
+concession_named_like_field,node:es/gas/estacao-coletora-fazenda-sao-rafael,node:es/destination/520-283,unconfirmed,apenas nome: concessão 'Fazenda Sao Rafael'
+concession_named_like_field,node:es/gas/plet-glf-01--300-from,node:es/destination/520-82,unconfirmed,apenas nome: concessão 'Golfinho'
+concession_named_like_field,node:es/gas/unidade-de-tratamento-de-gas-de-cacimbas-utgc,node:es/destination/520-326,unconfirmed,apenas nome: concessão 'Cacimbas'
+concession_named_like_field,node:es/gas/plataforma-de-peroa-01-pper-01,node:es/destination/520-187,unconfirmed,apenas nome: concessão 'Peroa'
+concession_named_like_field,node:es/gas/estacao-coletora-lagoa-parda,node:es/destination/520-250,unconfirmed,apenas nome: concessão 'Lagoa Parda'
+concession_named_like_field,node:es/gas/plem-1--304-from,node:es/destination/520-6,unconfirmed,apenas nome: concessão 'Camarupim'
+concession_named_like_field,node:es/gas/valvula-de-bloqueio-07--305-to,node:es/destination/520-250,unconfirmed,apenas nome: concessão 'Lagoa Parda'
+concession_named_like_field,node:es/gas/estacao-coletora-lagoa-suruaca,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/gas/gasene-sdv-02--310-to,node:es/destination/520-250,unconfirmed,apenas nome: concessão 'Lagoa Parda'
+concession_named_like_field,node:es/gas/estacao-coletora-rio-preto-02,node:es/destination/520-180,unconfirmed,apenas nome: concessão 'Rio Preto'
+concession_named_like_field,node:es/gas/campo-de-producao-barra-do-ipiranga--312-from,node:es/destination/520-93,unconfirmed,apenas nome: concessão 'Barra do Ipiranga'
+concession_named_like_field,node:es/gas/campo-de-producao-barra-do-ipiranga--317-from,node:es/destination/520-93,unconfirmed,apenas nome: concessão 'Barra do Ipiranga'
+concession_named_like_field,node:es/gas/satelite-barra-do-ipiranga,node:es/destination/520-93,unconfirmed,apenas nome: concessão 'Barra do Ipiranga'
+concession_named_like_field,node:es/gas/campo-de-producao-rio-barra-seca--320-from,node:es/destination/520-392,unconfirmed,apenas nome: concessão 'Rio Barra Seca'
+concession_named_like_field,node:es/gas/estacao-coletora-de-lagoa-suruaca,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/gas/campo-de-producao-de-lagoa-suruaca--322-to,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/gas/campo-de-producao-de-cacimbas--325-from,node:es/destination/520-326,unconfirmed,apenas nome: concessão 'Cacimbas'
+concession_named_like_field,node:es/gas/campo-de-producao-barra-do-ipiranga--329-from,node:es/destination/520-93,unconfirmed,apenas nome: concessão 'Barra do Ipiranga'
+concession_named_like_field,node:es/gas/campo-de-producao-de-lagoa-suruaca--330-from,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/gas/campo-de-producao-de-lagoa-suruaca--332-from,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/gas/estacao-lagoa-suruaca,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/oil/unidade-de-tratamento-de-gas-de-cacimbas-utgc,node:es/destination/520-326,unconfirmed,apenas nome: concessão 'Cacimbas'
+concession_named_like_field,node:es/oil/estacao-coletora-lagoa-parda,node:es/destination/520-250,unconfirmed,apenas nome: concessão 'Lagoa Parda'
+concession_named_like_field,node:es/oil/estacao-coletora-rio-preto-02,node:es/destination/520-180,unconfirmed,apenas nome: concessão 'Rio Preto'
+concession_named_like_field,node:es/oil/estacao-coletora-fazenda-alegre,node:es/destination/520-45,unconfirmed,apenas nome: concessão 'Fazenda Alegre'
+concession_named_like_field,node:es/oil/estacao-coletora-fazenda-cedro,node:es/destination/520-188,unconfirmed,apenas nome: concessão 'Fazenda Cedro'
+concession_named_like_field,node:es/oil/plataforma-de-cacao-2-pca-02,node:es/destination/520-461,unconfirmed,apenas nome: concessão 'Cacao'
+concession_named_like_field,node:es/oil/estacao-coletora-lagoa-suruaca,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/oil/campo-de-producao-de-lagoa-suruaca--179-to,node:es/destination/520-325,unconfirmed,apenas nome: concessão 'Lagoa Suruaca'
+concession_named_like_field,node:es/oil/estacao-coletora-fazenda-santa-luzia,node:es/destination/520-212,unconfirmed,apenas nome: concessão 'Fazenda Santa Luzia'
+concession_named_like_field,node:es/oil/estacao-coletora-fazenda-sao-rafael,node:es/destination/520-283,unconfirmed,apenas nome: concessão 'Fazenda Sao Rafael'
