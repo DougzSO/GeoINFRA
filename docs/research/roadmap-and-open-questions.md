@@ -1,5 +1,9 @@
 # GeoINFRA — Roadmap, backlog e questões em aberto
 
+> Documento histórico. A sequência de implementação vigente está no plano
+> metodológico v2 (mantido fora do repositório) e o estado atual em
+> [STATUS.md](../../STATUS.md).
+
 **Atualização:** 03/12/2026  
 **Referência de código:** commit inicial `287e3f7` (M1)  
 **Foco de pesquisa:** logística multimodal para CO₂ com contaminantes; primeira aplicação em carbodutos e infraestrutura dutoviária existente.

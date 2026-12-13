@@ -2,7 +2,8 @@
 
 Registro operacional central das questões abertas. Uma estrutura de dados, uma
 resposta HTTP ou uma amostra não encerra uma pendência sem a evidência indicada.
-Datas abaixo referem-se à última verificação, em 2026-12-04.
+Datas abaixo referem-se à última verificação, em 2026-12-04, salvo as seções
+que indicam outra data.
 
 Evidências detalhadas do Lote 4 estão em
 [multimodal-source-audit.md](./multimodal-source-audit.md). O relatório local
@@ -287,6 +288,52 @@ acesso HTTP, copyright, atribuição ou validação de schema como licença.
 - **Próxima ação:** confirmar semântica, referência temporal e completude com a EPE; não imputar os valores ausentes nem interpretar categorias como situação operacional.
 - **Critério de encerramento:** dicionário e data de referência oficiais, com validação topológica separada se necessária ao uso.
 - **Referência:** [auditoria EPE](./epe-transmission-pipelines.md).
+
+## IPR/PUCRS — Plataforma GIS CCUS Brasil (verificada em 2026-12-13)
+
+Evidência em [ipr-ccus-platform.md](./ipr-ccus-platform.md).
+
+### IPR-QUERY-001 — consultas de agregados indisponíveis
+
+- **Fonte/camada:** `Database_05_set_publico_WFL1`, operação `/query`
+- **Descrição/evidência:** respostas em cerca de 60 s, majoritariamente HTTP 504, com metadados normais.
+- **Estado / prioridade:** bloqueada / alta (impede a comparação por UF do Lote 7B).
+- **Próxima ação:** reexecutar `scripts/audit_ipr_services.py --aggregates` em outro momento.
+- **Critério de encerramento:** contagem, unicidade de ID, extensão, nulos e distribuição por UF das camadas prioritárias.
+
+### IPR-LIC-001 — escopo dos termos de uso
+
+- **Fonte/camada:** plataforma e camadas
+- **Descrição/evidência:** reprodução autorizada para fins não comerciais com citação; redistribuição e modificação não tratadas; `licenseInfo` vazio.
+- **Estado / prioridade:** encerrada por decisão do projeto em 13/12/2026 / acompanhar.
+- **Decisão:** o responsável pelo projeto enquadrou o uso como pesquisa e desenvolvimento não comercial e autorizou consulta, download, armazenamento local, processamento, derivados, modelagem e visualização no portal, com citação.
+- **Limite:** não é licença adicional concedida pelo IPR. Revisar e suspender novas utilizações se o IPR/PUCRS ou titulares manifestarem restrição, ou se o projeto passar a ter finalidade comercial.
+
+### IPR-EMIS-001 — sobreposição, unidades e referência das emissões
+
+- **Fonte/camada:** camadas 2–6, 7–12, 325, 1375 e 1377
+- **Descrição/evidência:** contagens coincidentes entre "Emissões" e "Unidades Emissoras"; nomes de campo divergentes; ano-base não declarado no schema.
+- **Estado / prioridade:** aberta / alta.
+- **Próxima ação:** consultar a metodologia do atlas e comparar registros por atributos.
+- **Critério de encerramento:** regra de não duplicação, unidade, ano-base e método documentados.
+
+### IPR-VERSION-001 — dois serviços públicos
+
+- **Fonte/camada:** `Database_05_set_publico_WFL1` e `Database_08_agosto_publico_WFL1`
+- **Descrição/evidência:** só o primeiro é referenciado pela Web Experience oficial; o segundo tem camadas adicionais.
+- **Estado / prioridade:** aberta / média.
+- **Próxima ação:** confirmar com o IPR a versão vigente.
+- **Critério de encerramento:** versão de referência confirmada pelo publicador.
+
+## Portais adicionados em 2026-12-13
+
+### GEO-ACCESS-002 — IBGE e SEEG recusam requisição simples
+
+- **Fonte/camada:** `ibge-geociencias`, `seeg-emissoes`
+- **Descrição/evidência:** HTTP 403 em 13/12/2026.
+- **Estado / prioridade:** aberta / média.
+- **Próxima ação:** acessar manualmente pelo navegador ou obter endpoint oficial de dados; não contornar o bloqueio.
+- **Critério de encerramento:** caminho legítimo de acesso documentado.
 
 ## Pendências transversais
 

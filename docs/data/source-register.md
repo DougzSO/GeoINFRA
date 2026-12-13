@@ -7,6 +7,9 @@ as aquisições controladas estão em
 As questões ainda abertas e os respectivos critérios de encerramento ficam no
 [registro central de pendências](./pending-source-investigations.md).
 
+A Plataforma GIS CCUS Brasil (IPR/PUCRS) foi inspecionada por metadados em
+2026-12-13; veja [ipr-ccus-platform.md](./ipr-ccus-platform.md).
+
 | Modal | Fonte prioritária | Evidência atual | Limitações principais |
 |---|---|---|---|
 | Dutoviário | EPE, camada WEBMAP 55 | 129 feições consultadas; amostra anterior de 25 examinada; Polyline, EPSG:4674 | Não comprova operação, capacidade, integridade ou compatibilidade com CO₂. WMS/WFS ANP retornaram 403 em 2026-12-03. |

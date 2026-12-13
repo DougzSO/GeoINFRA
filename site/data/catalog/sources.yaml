@@ -1543,3 +1543,1326 @@ sources:
     notes: >-
       Contagem e localização não comprovam que câmeras estejam ativas ou
       conectadas. Produtor, licença e data de referência não identificados.
+
+  - id: ipr-ccus-plataforma
+    record_kind: source_portal
+    title: Plataforma GIS CCUS Brasil
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação de fontes públicas; produtor original por camada e feição não verificado
+    modality: multimodal
+    service_type: ArcGIS Web Experience
+    endpoint: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a Web Experience pública (item dd8fe61624f74e78b74c065790e670cf)
+      referencia o serviço Database_05_set_publico_WFL1 (179 camadas). O serviço Database_08_agosto_publico_WFL1
+      (183 camadas) também responde, mas não é referenciado por ela. Matriz completa em docs/data/ipr-layer-matrix.csv.
+    notes: 'Citação institucional: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma
+      GIS CCUS Brasil. Porto Alegre: IPR, 2024. Termos sujeitos a alteração; revalidar antes
+      de publicar dados.'
+  - id: ipr-ccus-emissoras-dificil-abatimento
+    layer_name: '2'
+    title: Unidades Emissoras - Indústrias de Difícil Abatimento — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: emissao
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/2
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 221
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Setor, Subsetor, Latitude, Longitude, Nome, Municipio,
+      UF, E1_tCO2e, E2_tCO2e, E3_tCO2e, Fonte_E, CO2_kt_, Fonte_CO2, MerCarbono.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 221. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-emissoras-outras-industrias
+    layer_name: '3'
+    title: Unidades Emissoras - Outras Indústrias — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: emissao
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/3
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 238
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Setor, Subsetor, Latitude, Longitude, Nome, Municipio,
+      Estado, E1_tCO2, E2_tCO2, E3_tCO2, Fonte_E, CO2_kt, Fonte_CO2, MerCarbono.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 238. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-emissoras-biocombustiveis
+    layer_name: '4'
+    title: Unidades Emissoras - Usinas de Biocombustíveis — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: emissao
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/4
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 445
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: setor, subsetor, Latitude, Longitude, nome, PrBio_m3a,
+      CpBiom_m3a, CpEtA_m3d, CpEtH_m3d, Pot_Cog, Fonte_Cog, CO2fer_kt, CO2cog_kt, CO2tot_kt.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 445. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-emissoras-ute
+    layer_name: '5'
+    title: Unidades Emissoras - Energia - UTE — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: emissao
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/5
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 405
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Setor, Subsetor, Latitude, Longitude, Nome, Estado,
+      Combustive, Producao_k, CO2_kt, CO2biog_kt.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 405. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-emissoras-sistema-isolado
+    layer_name: '6'
+    title: Unidades Emissoras - Energia - Sistema Isolado — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: emissao
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/6
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P1
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 212
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Distribuid, NomeLocal, Municipio, UF, Latitude, Longitude,
+      Dem24_kW, Carg24_MWh, CO2_kt, CO2bio_kt.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 212. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-emissoras-oleo-gas
+    layer_name: '1375'
+    title: Unidades Emissoras - Produção de Óleo e Gás — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: emissao
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/1375
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 303
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: nome_bacia, name, operador, Esq1_tCO2e, Esq2_tCO2e,
+      Esq3_tCO2e, CO2_kt, etapa, fluido_pri.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 303. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-rede-transporte
+    layer_name: '29'
+    title: Rede de Transporte — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: multimodal
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/29
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polyline
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 12527
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Tipo_Via, Exten_km, Situacao, Sigla, Municipio, UF,
+      Bacia_Sed, Tipo, Nome, Reg_Hidro, Mun_Origem, Mun_Dest, UF_Origem, UF_Dest, ID_trecho,
+      Nr_BR, Concessao, Jurisdic, Status.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 12527. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-terminais-ferroviarios
+    layer_name: '365'
+    title: Terminais Ferroviários — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: ferroviario
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/365
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P1
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 396
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Nome, Terminal, Ferrovia.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 396. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-instalacoes-portuarias
+    layer_name: '319'
+    title: Instalações Portuárias — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: portuario
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/319
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P1
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 942
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Nome, Tipo, Companhia, Municipio, UF, Reg_Hidro,
+      Latitude, Longitude, Bacia_Sed.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 942. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-oleodutos
+    layer_name: '366'
+    title: Oleodutos — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: dutoviario
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/366
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polyline
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 347
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Nome, Classifica, Fluido, Origem, Concess_O, Destino,
+      Concess_D, Diam_Pol, Exten_Km.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 347. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-gasodutos
+    layer_name: '367'
+    title: Gasodutos — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: dutoviario
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/367
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polyline
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 581
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Nome, Classifica, Categoria, Diam_Pol, Exten_Km,
+      Fluido, Origem, Concess_O, Destino, Concess_D, Cap_m3d, P_Max_Op, Fonte.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 581. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-terminais-oleo-gas
+    layer_name: '37'
+    title: Terminais de O&G e Derivados — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: energetico
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/37
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P1
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 138
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Nome, Municipio, UF, Empresa, Classific, Cap_MMm3d,
+      Bacia_Sed, Tipo, Num_Tanq, Cap_Bio_m3, Cap_GLP_m3, Latitude, Longitude, Cap_Pe_m3.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 138. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-processamento-gas
+    layer_name: '33'
+    title: Entrega e Processamento de Gás Natural — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: energetico
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/33
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P1
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 195
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Tipo, Segmento, Nome, Municipio, UF, Empresa, Classific,
+      Cap_MMm3d.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 195. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-projetos-ccus
+    layer_name: '47'
+    title: Projetos CCUS - Brasil — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/47
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Point
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 9
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Latitude, Longitude, Escala, UF, Resumo, Fonte, Nome_Proje,
+      Empresa, Tipo_de_pr, Ano_Proj.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 9. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-recursos-nao-descobertos
+    layer_name: '50'
+    title: Recursos de Armazenamento Não Descobertos — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/50
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polygon
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 72
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Bacia_Sed, Tipo, Recurso, Incertez, Tectonica, Recursos.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 72. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-recursos-inacessiveis
+    layer_name: '885'
+    title: Recursos de Armazenamento Inacessíveis — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/885
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P1
+    geometry: Polygon
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 72
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Bacia_Sed, Tipo, Recurso, Incertez, Tectonica, Recursos.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 72. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-recursos-prospectivos
+    layer_name: '1057'
+    title: Recursos de Armazenamento Prospectivos — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/1057
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polygon
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 251
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: Classe, Bacia_Sed, Tipo.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 251. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-depletados-bacia
+    layer_name: '518'
+    title: Reservatórios Depletados - Bacia Sedimentar — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/518
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polygon
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 18
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: NOM_BACIA, Area_km2, COUNT_FID, CampMaduro, CampNãoMa,
+      Dev_SInf, VOIP_bbl, VGIP_m3, PetAc_bbl, GasAc_m3, Re1Pp_Mbbl, Re1Pg_Mm3, Deplecao, QteCO2_kt.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 18. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-depletados-campos
+    layer_name: '520'
+    title: Reservatórios Depletados - Campos — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/520
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polygon
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 504
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: NOM_CAMPO, OPERADOR_C, NOM_BACIA, ETAPA, FLUIDO_PRI,
+      AMBIENTE, VOIP_bbl, VGIP_m3, PetAcu_bbl, GasAcu_m3, Situacao, Area_km2.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 504. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+  - id: ipr-ccus-agua-salina-parana
+    layer_name: '52'
+    title: Reservatórios de Água Salina - Bacia do Paraná (Supersequências) — IPR/PUCRS
+    agency: IPR/PUCRS — Plataforma GIS CCUS Brasil (parceria com a PETROBRAS)
+    short_name: IPR
+    producer: null
+    publisher: IPR/PUCRS
+    source_role: Compilação publicada pela plataforma; produtor original não verificado
+    modality: armazenamento
+    service_type: ArcGIS FeatureServer
+    endpoint: https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/52
+    portal_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    status: accessible
+    status_label: Metadados inspecionados; feições não consultadas
+    priority: P0
+    geometry: Polygon
+    crs: EPSG:3857
+    coverage: null
+    reference_date: null
+    publisher_metadata_modified: '2025-09-05'
+    license: 'Termos do portal: reprodução para fins não comerciais com citação; licença por
+      camada não declarada'
+    license_evidence_url: https://www.pucrs.br/ipr/plataforma-gis-ccus-brasil/
+    license_status: license_confirmed
+    license_notes: >-
+      Decisão do responsável pelo projeto em 2026-12-13: uso enquadrado como pesquisa
+      e desenvolvimento não comercial (consulta, download, processamento, derivados e
+      visualização), com citação obrigatória. Não é licença adicional concedida pelo
+      IPR; os termos não tratam explicitamente de redistribuição ou modificação.
+      Suspender e revisar se o IPR/PUCRS ou titulares manifestarem restrição.
+    processing_authorized: true
+    local_materialization_authorized: true
+    redistribution_authorized: true
+    feature_count: 5
+    identifier_fields:
+    - FID
+    attribute_summary: 'Campos declarados: id, FID_Recu_2, Categoria.'
+    formats:
+    - ArcGIS REST JSON
+    last_checked: '2026-12-13'
+    metadata_status: inspected
+    access_status: http_200
+    query_status: service_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: 'Em 13/12/2026: schema lido e consulta de contagem retornou 5. Unicidade
+      do ID, extensão, nulos e conteúdo não verificados.'
+    notes: 'Unidades, datas de referência e método não declarados no schema. Fonte: PUCRS. Instituto
+      do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.'
+
+  - id: sgb-geosgb
+    record_kind: source_portal
+    title: GeoSGB — dados geocientíficos
+    agency: Serviço Geológico do Brasil (SGB/CPRM)
+    short_name: SGB
+    producer: null
+    publisher: Serviço Geológico do Brasil (SGB/CPRM)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: geologico
+    service_type: Portal institucional
+    endpoint: https://geosgb.sgb.gov.br/
+    portal_url: https://geosgb.sgb.gov.br/
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: mtransportes-portal
+    record_kind: source_portal
+    title: Ministério dos Transportes — portal institucional
+    agency: Ministério dos Transportes
+    short_name: MT
+    producer: null
+    publisher: Ministério dos Transportes
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: multimodal
+    service_type: Portal institucional
+    endpoint: https://www.gov.br/transportes/pt-br
+    portal_url: https://www.gov.br/transportes/pt-br
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: mma-cnuc-unidades-conservacao
+    record_kind: source_portal
+    title: CNUC — unidades de conservação (dados abertos)
+    agency: Ministério do Meio Ambiente e Mudança do Clima (MMA)
+    short_name: MMA
+    producer: null
+    publisher: Ministério do Meio Ambiente e Mudança do Clima (MMA)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: ambiental
+    service_type: Portal institucional
+    endpoint: https://dados.mma.gov.br/dataset/unidadesdeconservacao
+    portal_url: https://dados.mma.gov.br/dataset/unidadesdeconservacao
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: icmbio-portal
+    record_kind: source_portal
+    title: ICMBio — portal institucional
+    agency: Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)
+    short_name: ICMBio
+    producer: null
+    publisher: Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: ambiental
+    service_type: Portal institucional
+    endpoint: https://www.gov.br/icmbio/pt-br
+    portal_url: https://www.gov.br/icmbio/pt-br
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: funai-geoprocessamento
+    record_kind: source_portal
+    title: FUNAI — geoprocessamento e mapas de terras indígenas
+    agency: Fundação Nacional dos Povos Indígenas (FUNAI)
+    short_name: FUNAI
+    producer: null
+    publisher: Fundação Nacional dos Povos Indígenas (FUNAI)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: ambiental
+    service_type: Portal institucional
+    endpoint: https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas
+    portal_url: https://www.gov.br/funai/pt-br/atuacao/terras-indigenas/geoprocessamento-e-mapas
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: ibge-geociencias
+    record_kind: source_portal
+    title: IBGE — downloads de geociências
+    agency: Instituto Brasileiro de Geografia e Estatística (IBGE)
+    short_name: IBGE
+    producer: null
+    publisher: Instituto Brasileiro de Geografia e Estatística (IBGE)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: ambiental
+    service_type: Portal institucional
+    endpoint: https://www.ibge.gov.br/geociencias/downloads-geociencias.html
+    portal_url: https://www.ibge.gov.br/geociencias/downloads-geociencias.html
+    status: discovered
+    status_label: Acesso automatizado recusado (HTTP 403)
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_403
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 403 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: ana-metadados
+    record_kind: source_portal
+    title: ANA — catálogo de metadados geoespaciais
+    agency: Agência Nacional de Águas e Saneamento Básico (ANA)
+    short_name: ANA
+    producer: null
+    publisher: Agência Nacional de Águas e Saneamento Básico (ANA)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: ambiental
+    service_type: Portal institucional
+    endpoint: https://metadados.snirh.gov.br/
+    portal_url: https://metadados.snirh.gov.br/
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: mapbiomas-brasil
+    record_kind: source_portal
+    title: MapBiomas Brasil — cobertura e uso da terra
+    agency: Rede MapBiomas
+    short_name: MapBiomas
+    producer: null
+    publisher: Rede MapBiomas
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: ambiental
+    service_type: Portal institucional
+    endpoint: https://brasil.mapbiomas.org/
+    portal_url: https://brasil.mapbiomas.org/
+    status: discovered
+    status_label: Em investigação
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar.
+  - id: seeg-emissoes
+    record_kind: source_portal
+    title: SEEG — estimativas agregadas de emissões
+    agency: Observatório do Clima (SEEG)
+    short_name: SEEG
+    producer: null
+    publisher: Observatório do Clima (SEEG)
+    source_role: Portal identificado; conjunto de dados específico ainda não individualizado
+    modality: emissao
+    service_type: Portal institucional
+    endpoint: https://seeg.eco.br/
+    portal_url: https://seeg.eco.br/
+    status: discovered
+    status_label: Acesso automatizado recusado (HTTP 403)
+    priority: P1
+    geometry: null
+    crs: null
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_403
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: Em 13/12/2026, a página respondeu HTTP 403 a uma requisição simples.
+    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
+      e seus termos antes de usar. Totais agregados por território não são fontes emissoras
+      pontuais.

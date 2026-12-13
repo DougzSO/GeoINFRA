@@ -13,6 +13,12 @@ O catálogo YAML do projeto é a referência para os registros abaixo. Cada fich
 
 {{< catalog >}}
 
+## Plataforma GIS CCUS Brasil (IPR/PUCRS)
+
+As fichas com a sigla **IPR** descrevem camadas publicadas pela Plataforma GIS CCUS Brasil. Até agora foram lidos apenas metadados e contagens: nenhuma feição foi consultada, integrada ao mapa ou validada. Os termos do portal admitem reprodução para fins não comerciais com a citação abaixo.
+
+PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.
+
 ## Entidades e escopo das contagens
 
 Uma **fonte** identifica uma instituição ou origem; uma **camada/conjunto** identifica um serviço ou dataset; um **ativo** identifica uma feição individual. Os registros desta página não são uma contagem de feições nem de ativos validados. O arquivo `sources.yaml` preserva o catálogo legado e classifica registros de portal/descoberta e registros de camada; o modelo canônico adapta essas entradas sem descartar seus metadados. A amostra de ativo acima usa uma resposta limitada da EPE, não contém geometria e não representa a totalidade da camada.
