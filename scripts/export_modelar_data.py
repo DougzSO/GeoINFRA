@@ -1,4 +1,8 @@
-"""Derived, small artifacts for the portal section Modelar (no raw data)."""
+"""Derived, small artifacts for the portal section Modelar (no raw data).
+
+Lote 8C exporter: do not rerun over the preserved files. The current portal
+metadata, corridors and constraints come from ``build_modelar_8d.py``.
+"""
 
 from __future__ import annotations
 
@@ -151,21 +155,8 @@ def main() -> None:
         for part in shapely.get_parts(shapely.intersection(vectors[name], window))
         if part.area >= 10_000
     ]
-    # Sites and caves are small: draw the source geometries, not the grid cells.
-    for name, layers in (
-        (
-            "sitio_arqueologico",
-            ("iphan_sitios_arq_area_epsg_31984", "iphan_sitios_arq_ponto_epsg_31984"),
-        ),
-        ("caverna", ("_2020_01_icmbio_cecav_cavernas_es",)),
-    ):
-        for layer in layers:
-            for shape_ in read_zip(layer, []).to_crs(crs).geometry:
-                if shape_.geom_type == "Point":
-                    shape_ = shape_.buffer(parameters["cell_m"] / 2, quad_segs=2)
-                constraints.append(
-                    (simple(shape_, 20), {"class": name, **parameters["classes"][name]})
-                )
+    # Archaeological sites and caves are deliberately not exported: their positions
+    # are sensitive and stay in data/raw. See ADR-0008.
     geojson(SITE / "constraints.geojson", constraints, crs)
 
     rivers = read_zip(

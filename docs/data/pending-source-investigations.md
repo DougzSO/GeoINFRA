@@ -466,3 +466,17 @@ IBGE e Terrain Tiles: termos não verificados em detalhe. CNUC: CC-BY.
 O Anexo da Lei 15.190/2025 fixa 5 km fora do bioma Amazônia; há ações no STF.
 **Critério de encerramento:** decisão do STF ou revisão jurídica da aplicação à
 triagem.
+
+## Lote 8D — auditoria dos critérios (2026-12-13)
+
+- LEG-DIST-001: aberta. Os 5 km deixam de classificar corredores sem modal. ADI
+  7913 não verificada (STF respondeu 403).
+- LEG-NORM-001: conferir em fonte oficial a vigência do Decreto 99.556/1990,
+  10.935/2022 (ADPF 935), CONAMA 347/2004 e CONAMA 428/2010.
+- LEG-RTDT-001: obter a Resolução ANP 6/2011 consolidada; ISO 27913:2024 e
+  DNV-RP-F104 não consultadas.
+- DATA-DUTO-001: traçados repetidos na camada de gasodutos IPR e “Ramal Anamã”
+  com geometria no ES.
+- SENS-001: o histórico do Git ainda contém posições de sítios e cavernas (o
+  portal deixa de servi-las com a 8D). **Critério de encerramento:** decisão do
+  responsável sobre o histórico.

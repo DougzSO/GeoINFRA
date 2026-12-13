@@ -21,3 +21,9 @@ Método: [ADR-0007](../../../docs/decisions/ADR-0007-restriction-groups-and-mode
 | `layers_inventory.csv` | Camadas, datas, licenças, limitações, lacunas e hashes |
 | `documents_manifest.csv` | Documentos legais consultados |
 | `baseline_8B/` | Resultados do Lote 8B, congelados para comparação |
+| `audit_etapa1/` | Matriz de critérios, comparação e benchmark de dutos |
+| `v8D/` | Classificação revisada sobre as geometrias 8C, com hashes |
+
+Os arquivos na raiz desta pasta são os resultados 8C, preservados. O portal usa
+a versão 8D ([ADR-0008](../../../docs/decisions/ADR-0008-classification-reasons-and-heritage.md)),
+gerada por `scripts/build_modelar_8d.py`.

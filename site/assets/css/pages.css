@@ -924,10 +924,11 @@
 .modelar-table tbody tr{cursor:pointer}
 .modelar-table tbody tr:hover,.modelar-table tr.is-selected{background:#e3f2f4}
 .modelar-badge{font-family:var(--mono);font-size:10px;padding:2px 6px;border:1.5px solid;white-space:nowrap}
-.modelar-badge.is-screening_pass{color:#0b4f9c}
-.modelar-badge.is-restricted{color:#9a4a00;border-style:dashed}
-.modelar-badge.is-rejected{color:#8b1e8f;border-style:dotted}
+.modelar-badge.is-no_conflict{color:#0b4f9c}
+.modelar-badge.is-requires_assessment{color:#9a4a00;border-style:dashed}
+.modelar-badge.is-incompatible{color:#8b1e8f;border-style:dotted}
 .modelar-badge.is-insufficient_data{color:#555;border-style:double;border-width:3px}
+.modelar-detail h3{font-size:14px;margin:18px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
 .modelar-detail dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 14px;font-size:13px}
 .modelar-detail dt{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .modelar-detail dd{margin:0}

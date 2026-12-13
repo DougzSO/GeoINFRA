@@ -3,6 +3,7 @@
   if (!root || !window.L) return;
 
   const base = root.dataset.base;
+  const shared = root.dataset.shared; // layers unchanged since the previous version
   const status = root.querySelector(".modelar-status");
   const tbody = root.querySelector("tbody");
   const detail = root.querySelector(".modelar-detail");
@@ -10,23 +11,23 @@
 
   // Categorical styles (colour plus dash pattern), deliberately not green/red.
   const STYLES = {
-    SCREENING_PASS: { color: "#0b4f9c", dashArray: null, text: "contínuo azul" },
-    RESTRICTED: { color: "#c25e00", dashArray: "10 6", text: "tracejado laranja" },
-    REJECTED: { color: "#8b1e8f", dashArray: "2 7", text: "pontilhado roxo" },
+    NO_CONFLICT: { color: "#0b4f9c", dashArray: null, text: "contínuo azul" },
+    REQUIRES_ASSESSMENT: { color: "#c25e00", dashArray: "10 6", text: "tracejado laranja" },
+    INCOMPATIBLE: { color: "#8b1e8f", dashArray: "2 7", text: "pontilhado roxo" },
     INSUFFICIENT_DATA: { color: "#555", dashArray: "14 5 2 5", text: "traço-ponto cinza" }
   };
   const CONSTRAINTS = {
-    uc_exclusao: "#4a1486",
-    uc_mona_rvs: "#807dba",
-    uc_apa: "#9e9ac8",
-    uc_uso_sustentavel: "#9e9ac8",
-    zona_amortecimento: "#bcbddc",
-    assentamento: "#8c8c3e",
-    sitio_arqueologico: "#d6337c",
-    caverna: "#1f1f1f",
-    terra_indigena: "#a0522d",
-    quilombola: "#d9a400"
+    uc_exclusao: ["#4a1486", "UC de proteção integral e RPPN"],
+    uc_mona_rvs: ["#807dba", "Monumento natural e refúgio"],
+    uc_apa: ["#9e9ac8", "APA e outras UC de uso sustentável"],
+    uc_uso_sustentavel: ["#9e9ac8", null],
+    zona_amortecimento: ["#bcbddc", "Zona de amortecimento"],
+    assentamento: ["#8c8c3e", "Assentamento"],
+    terra_indigena: ["#a0522d", "Terra indígena"],
+    quilombola: ["#d9a400", "Território quilombola"]
   };
+  // Order in which conditions are summarised in the table.
+  const PRIORITY = ["exclusion", "consultation", "technical", "condition"];
 
   const element = (tag, text, className) => {
     const node = document.createElement(tag);
@@ -36,10 +37,11 @@
   };
   const number = (value, digits = 1) =>
     value === "" || value === undefined || value === null
-      ? "–"
+      ? "indisponível"
       : Number(value).toLocaleString("pt-BR", { maximumFractionDigits: digits });
-  const load = async (name) => {
-    const response = await fetch(base + name);
+  const signed = (value) => `${value > 0 ? "+" : ""}${number(value)}`;
+  const load = async (name, from = base) => {
+    const response = await fetch(from + name);
     if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
     return response.json();
   };
@@ -63,10 +65,18 @@
   let selected = null;
   const filters = {};
 
-  const label = (id) => id.replace("HYP-ES-", "");
+  const key = (p) => p.corridor_id.replace("HYP-ES-", "");
+  const originName = (p) => meta.origins[p.origin_id];
+  const destinationName = (p) => meta.destinations[p.destination_id];
+  const scenarioName = (p) => meta.scenarios[p.scenario].name;
+  const route = (p) => `${originName(p)} → ${destinationName(p)}`;
+  const sorted = (p) =>
+    [...p.reasons].sort((a, b) => PRIORITY.indexOf(a.category) - PRIORITY.indexOf(b.category));
+  const matches = (p, name, value) =>
+    name === "reason" ? p.reasons.some((reason) => reason.short === value) : p[name] === value;
   const visible = () =>
     corridors.filter((feature) =>
-      Object.entries(filters).every(([key, value]) => !value || feature.properties[key] === value)
+      Object.entries(filters).every(([name, value]) => !value || matches(feature.properties, name, value))
     );
 
   const corridorLayer = L.layerGroup().addTo(map);
@@ -91,9 +101,8 @@
     if (selected && !rows.includes(selected)) selected = null;
     corridorLayer.clearLayers();
     rows.forEach((feature) => {
-      if (!feature.geometry) return;
-      const properties = feature.properties;
-      const style = STYLES[properties.classification];
+      const p = feature.properties;
+      const style = STYLES[p.classification];
       const active = feature === selected;
       const line = feature.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
       if (active) {
@@ -106,7 +115,7 @@
         weight: active ? 5 : 2.5,
         opacity: selected && !active ? 0.35 : 0.9
       })
-        .bindTooltip(`${label(properties.corridor_id)} · ${properties.classification} · ${number(properties.length_km)} km`, { sticky: true })
+        .bindTooltip(`${route(p)} · ${scenarioName(p)} · ${number(p.length_km)} km`, { sticky: true })
         .on("click", () => select(feature))
         .addTo(corridorLayer);
     });
@@ -117,13 +126,15 @@
         const row = element("tr");
         row.tabIndex = 0;
         if (feature === selected) row.className = "is-selected";
-        const badge = element("span", p.classification, `modelar-badge is-${p.classification.toLowerCase()}`);
-        const change = p.length_change_pct === "" || p.length_change_pct === undefined
-          ? "–"
-          : `${Number(p.length_change_pct) > 0 ? "+" : ""}${number(p.length_change_pct)}%`;
+        const badge = element("span", meta.classifications[p.classification], `modelar-badge is-${p.classification.toLowerCase()}`);
+        const shorts = sorted(p).map((reason) => reason.short);
+        const summary = shorts.slice(0, 3).join(" · ") + (shorts.length > 3 ? ` · +${shorts.length - 3}` : "");
+        const change = p.scenario === meta.reference_scenario
+          ? "referência"
+          : `${signed(p.delta_km)} km (${signed(p.delta_pct)}%)`;
         [
-          label(p.corridor_id), meta.origins[p.origin_id], p.destination_name, p.scenario, badge,
-          number(p.length_km), change, number(p.watercourse_crossings, 0), number(p.car_app_km, 2)
+          originName(p), destinationName(p), "Ainda não definido", scenarioName(p),
+          number(p.length_km), change, badge, summary || "nenhum"
         ].forEach((value) => {
           const cell = element("td");
           cell.append(value);
@@ -136,7 +147,7 @@
         return row;
       })
     );
-    status.textContent = `${rows.length} de ${corridors.length} alternativas. Restritas e rejeitadas permanecem listadas para auditoria e não são recomendadas. Selecione uma linha para ver os detalhes.`;
+    status.textContent = `${rows.length} de ${corridors.length} alternativas. Selecione uma linha ou um traçado para ver evidências e limitações.`;
     describe();
     drawOriginals();
   };
@@ -145,50 +156,49 @@
     detail.replaceChildren();
     if (!selected) return;
     const p = selected.properties;
-    const scenarios = meta.scenarios;
-    const resolve = (name) => {
-      const scenario = scenarios[name];
-      if (!scenario.extends) return scenario;
-      const parent = resolve(scenario.extends);
-      return { ...parent, ...scenario, penalties: { ...parent.penalties, ...scenario.penalties } };
+    const section = (title, entries) => {
+      if (!entries.length) return;
+      const list = element("dl");
+      entries.forEach(([term, value]) => list.append(element("dt", term), element("dd", value)));
+      detail.append(element("h3", title), list);
     };
-    const scenario = resolve(p.scenario);
-    const blocked = Object.entries(meta.classes)
-      .filter(([, spec]) => scenario.block.includes(spec.group))
-      .map(([, spec]) => spec.label);
-    const penalties = Object.entries(scenario.penalties)
-      .filter(([key]) => !scenario.block.includes(meta.classes[key].group))
-      .map(([key, weight]) => `${meta.classes[key].label} (+${weight})`);
-    const crossed = Object.entries(meta.classes)
-      .filter(([key]) => Number(p[`km_${key}`]) > 0)
-      .map(([key, spec]) => `${spec.label}: ${number(p[`km_${key}`])} km [${spec.group}]`);
 
-    const list = element("dl");
-    const add = (term, value) => {
-      list.append(element("dt", term), element("dd", value || "–"));
-    };
-    add("Classificação", `${p.classification}${p.reasons ? ` — ${p.reasons}` : " — nenhum critério avaliado disparou"}`);
-    add("Trajeto", `${meta.origins[p.origin_id]} → ${p.destination_name}`);
-    add("Extensão", `${number(p.length_km)} km · índice de resistência ${number(p.resistance_index_km)} (não é custo)`);
-    add("Cenário", `${p.scenario}: ${scenarios[p.scenario].description}`);
-    add("Bloqueados", blocked.join("; "));
-    add("Penalidades", penalties.join("; ") || "nenhuma");
-    add("Classes atravessadas", crossed.join("; ") || "nenhuma");
-    add("Distâncias", `terra indígena ou quilombola: ${number(p.distance_ti_quilombola_km)} km · UC (exceto APA): ${number(p.distance_uc_km)} km`);
-    add("Cursos d'água", `${number(p.watercourse_crossings, 0)} travessias estimadas na grade · APP do CAR: ${number(p.car_app_km, 2)} km`);
-    add("Comparação com o 8B", p.original_length_km
-      ? `original ${number(p.original_length_km)} km · ${number(100 * p.share_within_1km_of_original, 0)}% a até 1 km do traçado original · afastamento máximo ${number(p.hausdorff_to_original_km)} km`
-      : "sem original correspondente (cenário novo ou destino diferente)");
-    add("Redundância", p.redundant_with ? `praticamente coincide com ${p.redundant_with}` : "sem alternativa quase coincidente");
-    add("Trechos compartilhados", `até ${number(100 * p.share_with_other_origins, 0)}% com corredor de outra origem`);
-    add("Resolução (500 m)", p.length_coarse_km
-      ? `${number(p.length_coarse_km)} km · ${number(100 * p.share_coarse_within_1km, 0)}% a até 1 km · ${p.classification_coarse}`
-      : "sem resultado");
-    if (Number(p.origin_offset_km) > 0) {
-      add("Origem deslocada", `${number(p.origin_offset_km, 2)} km até a célula transponível mais próxima`);
-    }
-    add("Limitações", "Alternativa HYPOTHETICAL: pesos não calibrados, dados de escalas diferentes, sem validação de campo, engenharia, licenciamento ou custo.");
-    detail.append(element("h2", label(p.corridor_id)), list);
+    detail.append(element("h2", route(p)));
+    section("Alternativa", [
+      ["Classificação da triagem", `${meta.classifications[p.classification]}. Não é confirmação de impedimento legal nem de inviabilidade.`],
+      ["Modal", "Ainda não definido (corredor terrestre preliminar)"],
+      ["Cenário", `${scenarioName(p)}. ${meta.scenarios[p.scenario].description}`]
+    ]);
+    Object.entries(meta.categories).forEach(([category, title]) => {
+      section(title, p.reasons
+        .filter((reason) => reason.category === category)
+        .map((reason) => {
+          const source = reason.metric === "app_car_km" ? "declarada" : "calculada";
+          const small = reason.km < 0.25 ? "; menor que a célula de 250 m, verificar a posição" : "";
+          return [reason.short, `${reason.text} Extensão ${source}: ${number(reason.km, 2)} km${small}.`];
+        }));
+    });
+    section("Penalização espacial aplicada no roteamento", [
+      ["Classes atravessadas", p.penalised.join("; ") || "nenhuma"]
+    ]);
+    section("Valores calculados", [
+      ["Distância estimada", `${number(p.length_km)} km · linha reta ${number(p.straight_km)} km · fator de desvio ${number(p.detour_factor, 2)}`],
+      ["Variação sobre a referência", p.scenario === meta.reference_scenario ? "este é o cenário de referência" : `${signed(p.delta_km)} km (${signed(p.delta_pct)}%)`],
+      ["Declividade (modelo de superfície)", `média ${number(p.slope_mean_pct)}% · máxima ${number(p.slope_max_pct)}% · ${number(p.km_slope_30)} km com 30% ou mais`],
+      ["Vegetação e ocupação", `mata nativa ou em regeneração ${number(p.km_native_vegetation)} km · área urbanizada ${number(p.km_urban)} km`],
+      ["Terreno", `planície ${number(p.km_floodplain)} km · setor de risco ${number(p.km_risk_sector)} km`],
+      ["Cursos d'água", `${number(p.watercourse_crossings, 0)} travessias estimadas na grade`],
+      ["Distâncias (não classificam)", `terra indígena ${number(p.distance_ti_km)} km · território quilombola ${number(p.distance_quilombo_km)} km`],
+      ["Autorizações de pesquisa mineral", `${number(p.km_mining_research)} km (informativo)`]
+    ]);
+    section("Informação declarada", [
+      ["APP no CAR", `${number(p.car_app_km, 2)} km sobre geometrias declaradas; validação não confirmada`]
+    ]);
+    section("Informação insuficiente", [
+      ["Uso do solo não mapeado", `${number(p.unknown_pct)}% do traçado`],
+      ["Não avaliado ou indisponível", meta.not_available.join("; ")]
+    ]);
+    detail.append(element("p", "Alternativa hipotética: pesos não calibrados, dados de escalas diferentes, sem validação de campo, engenharia, licenciamento ou custo.", "modelar-sources"));
   };
 
   const select = (feature) => {
@@ -206,50 +216,52 @@
 
   const drawLegend = () => {
     legend.replaceChildren(element("strong", "Legenda"));
-    Object.entries(STYLES).forEach(([name, style]) => legend.append(swatch(style.color, `${name} (${style.text})`)));
-    legend.append(swatch("#111", "Traçado original 8B (pontilhado preto)"), swatch("#111", "● origem · ■ destino"));
+    const present = new Set(corridors.map((feature) => feature.properties.classification));
+    Object.entries(STYLES)
+      .filter(([name]) => present.has(name))
+      .forEach(([name, style]) => legend.append(swatch(style.color, `${meta.classifications[name]} (${style.text})`)));
+    meta.points.forEach((point) => {
+      legend.append(element("span", `${point.kind === "origin" ? "●" : "■"} ${point.marker} · ${point.kind === "origin" ? "Origem" : "Destino"}: ${meta[point.kind === "origin" ? "origins" : "destinations"][point.id]}`, "modelar-key"));
+    });
     const on = (name) => root.querySelector(`[data-layer="${name}"]`).checked;
+    if (on("original")) legend.append(swatch("#111", "Primeira versão (pontilhado preto)"));
     if (on("constraints")) {
-      legend.append(
-        swatch(CONSTRAINTS.uc_exclusao, "UC de exclusão (A)"), swatch(CONSTRAINTS.uc_mona_rvs, "MONA / RVS (B)"),
-        swatch(CONSTRAINTS.uc_apa, "Demais UC (C)"), swatch(CONSTRAINTS.terra_indigena, "Terra indígena (B)"),
-        swatch(CONSTRAINTS.quilombola, "Quilombola (B)"), swatch(CONSTRAINTS.sitio_arqueologico, "Sítio arqueológico (B)"),
-        swatch(CONSTRAINTS.caverna, "Caverna (B)"), swatch(CONSTRAINTS.zona_amortecimento, "Zona de amortecimento (C)"),
-        swatch(CONSTRAINTS.assentamento, "Assentamento (C)")
-      );
+      Object.values(CONSTRAINTS)
+        .filter(([, text]) => text)
+        .forEach(([colour, text]) => legend.append(swatch(colour, text)));
     }
-    if (on("app")) legend.append(swatch("#00a6b5", "APP do CAR cruzada"));
+    if (on("app")) legend.append(swatch("#00a6b5", "APP declarada no CAR"));
     ["land_use", "slope", "other"].filter(on).forEach((name) => {
       meta.legend[name].forEach(([text, colour]) => legend.append(swatch(colour, text)));
     });
   };
 
   const vectorOptions = {
-    constraints: ["areas", (feature) => ({
-      color: CONSTRAINTS[feature.properties.class], weight: 1, fillOpacity: feature.properties.group === "C" ? 0.12 : 0.4
+    constraints: ["areas", base, (feature) => ({
+      color: CONSTRAINTS[feature.properties.class][0], weight: 1, fillOpacity: feature.properties.group === "C" ? 0.12 : 0.4
     })],
-    app: ["water", () => ({ color: "#00a6b5", weight: 1, fillOpacity: 0.7 })],
-    rivers: ["water", () => ({ color: "#2b83ba", weight: 1.2, opacity: 0.8 })]
+    app: ["water", shared, () => ({ color: "#00a6b5", weight: 1, fillOpacity: 0.7 })],
+    rivers: ["water", shared, () => ({ color: "#2b83ba", weight: 1.2, opacity: 0.8 })]
   };
 
   const toggle = async (name, on) => {
     if (name === "original") {
-      originals ??= await load("original.geojson");
+      originals ??= await load("original.geojson", shared);
       drawOriginals();
       drawLegend();
       return;
     }
     if (!overlays[name]) {
       if (vectorOptions[name]) {
-        const [pane, style] = vectorOptions[name];
-        overlays[name] = load(`${name}.geojson`).then((data) => L.geoJSON(data, {
+        const [pane, from, style] = vectorOptions[name];
+        overlays[name] = load(`${name}.geojson`, from).then((data) => L.geoJSON(data, {
           pane,
           style,
           renderer: L.canvas({ pane }),
           interactive: false
         }));
       } else {
-        overlays[name] = Promise.resolve(L.imageOverlay(`${base}${name}.png`, meta.bounds, { pane: "rasters", opacity: 0.8 }));
+        overlays[name] = Promise.resolve(L.imageOverlay(`${shared}${name}.png`, meta.bounds, { pane: "rasters", opacity: 0.8 }));
       }
     }
     const layer = await overlays[name];
@@ -261,10 +273,14 @@
 
   const start = async () => {
     const [loadedMeta, data, state] = await Promise.all([
-      load("meta.json"), load("corridors.geojson"), load("state.geojson")
+      load("meta.json"), load("corridors.geojson"), load("state.geojson", shared)
     ]);
     meta = loadedMeta;
     corridors = data.features;
+    root.querySelector(".modelar-adi").replaceChildren(
+      `ADI 7913 (STF), consulta de ${meta.adi_7913.consulted.split("-").reverse().join("/")}: ${meta.adi_7913.status} `,
+      Object.assign(element("a", "Página oficial do processo"), { href: meta.adi_7913.url })
+    );
     const outline = L.geoJSON(state, { pane: "areas", style: { color: "#071a2b", weight: 1.5, fill: false }, interactive: false }).addTo(map);
     map.fitBounds(outline.getBounds(), { padding: [8, 8] });
     // Optional shareable view: ?view=lat,lon,zoom
@@ -273,30 +289,31 @@
     meta.points.forEach((point) => {
       const origin = point.kind === "origin";
       L.marker([point.lat, point.lon], {
-        icon: L.divIcon({ className: `modelar-point${origin ? "" : " is-destination"}`, html: point.id, iconSize: [26, 26] })
-      }).bindTooltip(point.name).addTo(map);
+        icon: L.divIcon({ className: `modelar-point${origin ? "" : " is-destination"}`, html: point.marker, iconSize: [26, 26] })
+      }).bindTooltip(meta[origin ? "origins" : "destinations"][point.id]).addTo(map);
     });
 
     const params = new URLSearchParams(window.location.search);
+    const shorts = new Set(corridors.flatMap((feature) => feature.properties.reasons.map((reason) => reason.short)));
     const choices = {
-      origin_id: Object.entries(meta.origins).map(([id, name]) => [id, `${id} · ${name}`]),
-      destination_id: Object.entries(meta.destinations).map(([id, name]) => [id, `${id} · ${name}`]),
-      scenario: Object.entries(meta.scenarios).map(([id, spec]) => [id, `${id} · ${spec.description}`]),
-      classification: Object.keys(STYLES).map((id) => [id, id])
+      origin_id: Object.entries(meta.origins),
+      destination_id: Object.entries(meta.destinations),
+      scenario: Object.entries(meta.scenarios).map(([id, spec]) => [id, spec.name]),
+      reason: [...shorts].map((short) => [short, short])
     };
     root.querySelectorAll("[data-filter]").forEach((select_) => {
-      const key = select_.dataset.filter;
-      select_.append(new Option("Todos", ""), ...choices[key].map(([id, text]) => new Option(text, id)));
-      const wanted = params.get(key) ?? (key === "scenario" ? "S_base" : "");
-      select_.value = choices[key].some(([id]) => id === wanted) ? wanted : "";
-      filters[key] = select_.value;
+      const name = select_.dataset.filter;
+      select_.append(new Option("Todos", ""), ...choices[name].map(([id, text]) => new Option(text, id)));
+      const wanted = params.get(name) ?? (name === "scenario" ? meta.reference_scenario : "");
+      select_.value = choices[name].some(([id]) => id === wanted) ? wanted : "";
+      filters[name] = select_.value;
       select_.addEventListener("change", () => {
-        filters[key] = select_.value;
+        filters[name] = select_.value;
         draw();
       });
     });
 
-    selected = corridors.find((feature) => label(feature.properties.corridor_id) === params.get("corridor")) || null;
+    selected = corridors.find((feature) => key(feature.properties) === params.get("corridor")) || null;
     draw();
     const wantedLayers = params.get("layers")?.split(",");
     root.querySelectorAll("[data-layer]").forEach((input) => {

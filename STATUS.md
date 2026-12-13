@@ -65,6 +65,21 @@ mantido fora do repositório, na pasta acima dele).
   estão em `baseline_8B/`.
 - Aba **Modelar** no portal; Explorar não mostra corredores.
 
+## Etapa 1 — auditoria dos critérios (13/12/2026)
+
+- Concluída e aprovada: [relatório](docs/research/pilot-es-etapa1-auditoria.md)
+  e `data/networks/pilot_es_hypothetical/audit_etapa1/`.
+
+## Lote 8D (Etapa 2)
+
+- [Relatório](docs/research/pilot-es-lote8d.md) e ADR-0008. Revisado; commit e
+  publicação autorizados em 13/12/2026.
+- Mesmas 36 geometrias da 8C; todas “Requer avaliação específica”, com motivos
+  separados. 8B e 8C preservados (hashes em `v8D/manifest.json`).
+- Sítios e cavernas fora da camada pública a partir desta publicação. **O
+  histórico do Git ainda contém as posições** (commit `329917c`).
+- Próxima etapa: Lote 9 — TTEA.
+
 ## Decisões em aberto
 
 - Pesos e exclusões dos cenários: hipóteses sem calibração; precisam de revisão
