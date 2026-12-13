@@ -1,7 +1,8 @@
-"""HYPOTHETICAL corridors for the Espírito Santo pilot (Lote 8B).
+"""HYPOTHETICAL corridors for the Espírito Santo pilot (Lotes 8B and 8C).
 
 Reads local snapshots only. Outputs are screening alternatives: not built,
 authorised, operating or validated infrastructure, and carry no cost estimate.
+The criteria, groups and exploratory weights live in ``parameters.json``.
 """
 
 from __future__ import annotations
@@ -12,22 +13,45 @@ import gzip
 import json
 import tempfile
 import zipfile
+from collections.abc import Iterator
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
+import pyogrio
 import shapely
 from pyproj import Transformer
 from shapely.geometry import LineString, Point, Polygon
 
 from geoinfra.arcgis_snapshot import read_features
 from geoinfra.least_cost import least_cost_paths
+from geoinfra.screening import TI_QUILOMBOLA_KM, classify
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "networks" / "pilot_es_hypothetical"
+INTERIM = ROOT / "data" / "interim" / "pilot_es"
 IPR = ROOT / "data" / "raw" / "ipr_ccus" / "2026-12-13"
-LAYERS = ROOT / "data" / "raw" / "lote8b" / "layers"
+L8B = ROOT / "data" / "raw" / "lote8b" / "layers"
+L8C = ROOT / "data" / "raw" / "lote8c" / "layers"
 LAYER_CRS = "EPSG:4674"
+
+LAND_USE = {
+    "Mata Nativa": "vegetacao_nativa",
+    "Mata Nativa em Estágio Inicial de Regeneração": "vegetacao_inicial",
+    "Restinga": "restinga_campo",
+    "Campo Rupestre/Altitude": "restinga_campo",
+    "Mangue": "mangue",
+    "Brejo": "brejo",
+    "Massa D'Água": "massa_dagua",
+    "Área Edificada": "urbana_outras",
+    "Afloramento Rochoso": "afloramento",
+}
+MINING_CONCESSION = (
+    "CONCESSÃO DE LAVRA",
+    "LICENCIAMENTO",
+    "LAVRA GARIMPEIRA",
+    "REGISTRO DE EXTRAÇÃO",
+)
 
 
 def esri_polygon(rings: list) -> shapely.Geometry:
@@ -45,7 +69,7 @@ def fix_text(value: object) -> str:
 
 def read_cnuc(crs: str) -> gpd.GeoDataFrame:
     with tempfile.TemporaryDirectory() as folder:
-        with zipfile.ZipFile(LAYERS / "cnuc_2025_08.zip") as archive:
+        with zipfile.ZipFile(L8B / "cnuc_2025_08.zip") as archive:
             for suffix in ("shp", "shx", "dbf", "prj"):
                 name = f"cnuc_2025_08.{suffix}"
                 (Path(folder) / name).write_bytes(archive.read(name))
@@ -57,9 +81,47 @@ def read_cnuc(crs: str) -> gpd.GeoDataFrame:
 
 
 def read_geojson(name: str, crs: str) -> gpd.GeoDataFrame:
-    return (
-        gpd.read_file(LAYERS / name).set_crs(LAYER_CRS, allow_override=True).to_crs(crs)
+    frame = gpd.read_file(L8B / name)
+    return frame.set_crs(LAYER_CRS, allow_override=True).to_crs(crs)
+
+
+def zipped_layer(name: str) -> str:
+    path = L8C / f"{name}.zip"
+    with zipfile.ZipFile(path) as archive:
+        member = next(n for n in archive.namelist() if n.endswith(".shp"))
+    return f"/vsizip/{path.resolve().as_posix()}/{member}"
+
+
+def read_zip(
+    name: str, columns: list[str] | None = None, encoding: str = "utf-8"
+) -> gpd.GeoDataFrame:
+    """GeoBases-ES shapefiles, mostly UTF-8 and SIRGAS 2000 / UTM 24S."""
+    return pyogrio.read_dataframe(
+        zipped_layer(name), columns=columns, encoding=encoding
     )
+
+
+def land_use_pages(size: int = 40_000) -> Iterator[gpd.GeoDataFrame]:
+    """IJSN land use has more than half a million polygons; read it in pages."""
+    with tempfile.TemporaryDirectory() as folder:
+        with zipfile.ZipFile(L8C / "ijsn_uso_solo_2019.zip") as archive:
+            stems = [
+                n
+                for n in archive.namelist()
+                if n.split(".")[-1] in ("shp", "shx", "dbf")
+            ]
+            for name in stems:
+                archive.extract(name, folder)
+        path = next(Path(folder).glob("*.shp"))
+        total = pyogrio.read_info(path, force_feature_count=True)["features"]
+        for start in range(0, total, size):
+            yield pyogrio.read_dataframe(
+                path,
+                columns=["classe"],
+                skip_features=start,
+                max_features=size,
+                encoding="utf-8",
+            )
 
 
 class Grid:
@@ -71,6 +133,8 @@ class Grid:
         self.shape = (self.rows, self.cols)
         self.x = self.x0 + (np.arange(self.cols) + 0.5) * cell
         self.y = self.y0 - (np.arange(self.rows) + 0.5) * cell
+        self._land: np.ndarray | None = None
+        self._tree: shapely.STRtree | None = None
 
     def index(self, x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         col = np.floor((x - self.x0) / self.cell).astype(int)
@@ -86,19 +150,24 @@ class Grid:
             mask[self.index(xy[:, 0], xy[:, 1])] = True
         return mask
 
-    def polygons(self, geometries) -> np.ndarray:
-        """Cells whose centre is inside, plus cells crossed by the boundary."""
-        geometries = [g for g in geometries if g is not None and not g.is_empty]
-        mask = self.lines([g.boundary for g in geometries])
-        for geometry in geometries:
-            left, bottom, right, top = geometry.bounds
-            c0, c1 = np.searchsorted(self.x, [left, right])
-            r0, r1 = np.searchsorted(-self.y, [-top, -bottom])
-            if c1 > c0 and r1 > r0:
-                xx, yy = np.meshgrid(self.x[c0:c1], self.y[r0:r1])
-                shapely.prepare(geometry)
-                mask[r0:r1, c0:c1] |= shapely.contains_xy(geometry, xx, yy)
+    def set_land(self, land: np.ndarray) -> None:
+        self._land = np.flatnonzero(land.ravel())
+        rows, cols = np.divmod(self._land, self.cols)
+        self._tree = shapely.STRtree(shapely.points(self.x[cols], self.y[rows]))
+
+    def centres(self, geometries) -> np.ndarray:
+        """Land cells whose centre lies in any geometry."""
+        mask = np.zeros(self.shape, bool)
+        geometries = np.asarray(geometries, dtype=object)
+        if len(geometries):
+            hits = self._tree.query(geometries, predicate="intersects")[1]
+            mask.ravel()[self._land[np.unique(hits)]] = True
         return mask
+
+    def touched(self, geometries) -> np.ndarray:
+        """Centres plus boundary cells: conservative, used for groups A and B."""
+        geometries = [g for g in geometries if g is not None and not g.is_empty]
+        return self.centres(geometries) | self.lines([g.boundary for g in geometries])
 
 
 def slope_percent(grid: Grid, crs: str) -> np.ndarray:
@@ -106,7 +175,7 @@ def slope_percent(grid: Grid, crs: str) -> np.ndarray:
     forward = Transformer.from_crs(LAYER_CRS, crs, always_xy=True)
     total = np.zeros(grid.rows * grid.cols)
     count = np.zeros_like(total)
-    for path in sorted(LAYERS.glob("S*W*.hgt.gz")):
+    for path in sorted(L8B.glob("S*W*.hgt.gz")):
         lat, lon = -int(path.name[1:3]), -int(path.name[4:7])
         raw = np.frombuffer(gzip.decompress(path.read_bytes()), ">i2")
         dem = raw.reshape(3601, 3601)[:3600, :3600].astype(np.float32)
@@ -127,59 +196,180 @@ def slope_percent(grid: Grid, crs: str) -> np.ndarray:
         total += np.bincount(flat, weights=slope[keep], minlength=total.size)
         count += np.bincount(flat, minlength=total.size)
     if not count.any():
-        raise FileNotFoundError(f"No elevation tiles in {LAYERS}")
+        raise FileNotFoundError(f"No elevation tiles in {L8B}")
     return (total / np.maximum(count, 1)).reshape(grid.shape)
 
 
-def build_classes(parameters: dict) -> tuple[Grid, dict[str, np.ndarray], dict]:
-    crs = parameters["crs_grid"]
+def projector(crs: str):
     to_grid = Transformer.from_crs(LAYER_CRS, crs, always_xy=True).transform
 
     def project(geometry):
         return shapely.transform(geometry, to_grid, interleaved=False)
+
+    return project
+
+
+def vector_layers(crs: str) -> dict[str, shapely.Geometry]:
+    """Exact geometries of the criteria that trigger a class, plus the state."""
+    project = projector(crs)
+    uc = read_cnuc(crs)
+    rppn = uc.categoria.str.startswith("Reserva Particular")
+    mona = uc.categoria.str.startswith(("Monumento", "Ref"))
+    exclusion = (uc.grupo.str.startswith("Prote") & ~mona) | rppn
+    indigenous = read_geojson("ibge_ti.geojson", crs)
+    quilombola = [
+        *read_geojson("ibge_quilombola.geojson", crs).geometry,
+        *read_zip("incra_quilombolas_es_31984").geometry,
+    ]
+    mining = read_zip("anm_proc_minerarios_es_31984", ["fase"])
+    concession = mining.fase.str.upper().str.contains(
+        "|".join(MINING_CONCESSION)
+    ) & ~mining.fase.str.upper().str.startswith("REQUERIMENTO")
+
+    def union(geometries) -> shapely.Geometry:
+        return shapely.union_all(shapely.make_valid(np.asarray(geometries, object)))
+
+    # IEMA state units add to CNUC; the union keeps the more restrictive reading.
+    iema = read_zip(
+        "_2019_10_25_iema_ucs_estaduais", ["TIP_UNIDAD"], encoding="ISO-8859-1"
+    )
+    iema_exclusion = iema.TIP_UNIDAD.str.startswith(("Parque", "Reserva Biol", "Esta"))
+    iema_mona = iema.TIP_UNIDAD.str.startswith(("Monumento", "Ref"))
+    iema_apa = iema.TIP_UNIDAD.str.endswith("Ambiental")
 
     state = next(
         project(esri_polygon(f["geometry"]["rings"]))
         for f in read_features(IPR / "layer_0021")
         if f["attributes"]["Estado"] == "ES"
     )
-    grid = Grid(state.bounds, parameters["cell_m"])
-    classes: dict[str, np.ndarray] = {}
-    classes["fora_do_dominio"] = ~grid.polygons([state])
+    return {
+        "state": state,
+        "uc_exclusao": union([*uc[exclusion].geometry, *iema[iema_exclusion].geometry]),
+        "uc_mona_rvs": union([*uc[mona].geometry, *iema[iema_mona].geometry]),
+        "uc_apa": union(
+            [
+                *uc[uc.categoria.str.endswith("Ambiental")].geometry,
+                *iema[iema_apa].geometry,
+            ]
+        ),
+        "uc_uso_sustentavel": union(
+            [
+                *uc[
+                    ~exclusion & ~mona & ~uc.categoria.str.endswith("Ambiental")
+                ].geometry,
+                *iema[~iema_exclusion & ~iema_mona & ~iema_apa].geometry,
+            ]
+        ),
+        "zona_amortecimento": union(
+            read_zip("zn_amortecimento_ucs_estaduais", ["oid"]).geometry
+        ),
+        "assentamento": union(
+            read_zip("incra_assentamentos_es_31984", ["cd_sipra"]).geometry
+        ),
+        "terra_indigena": union(indigenous.geometry),
+        "quilombola": union(quilombola),
+        "mineracao_concessao": union(mining[concession].geometry),
+    }
 
-    uc = read_cnuc(crs)
-    rppn = uc.categoria.str.startswith("Reserva Particular")
-    integral = uc.grupo.str.startswith("Prote")
-    apa = uc.categoria.str.endswith("Ambiental")
-    classes["uc_protecao_integral"] = grid.polygons(uc[integral].geometry)
-    classes["uc_rppn"] = grid.polygons(uc[rppn].geometry)
-    classes["uc_apa"] = grid.polygons(uc[apa].geometry)
-    classes["uc_uso_sustentavel_outras"] = grid.polygons(
-        uc[~integral & ~rppn & ~apa].geometry
-    )
-    classes["terra_indigena"] = grid.polygons(
-        read_geojson("ibge_ti.geojson", crs).geometry
-    )
-    classes["territorio_quilombola"] = grid.polygons(
-        read_geojson("ibge_quilombola.geojson", crs).geometry
-    )
+
+def build_classes(crs: str, cell: float, vectors: dict) -> tuple[Grid, dict, dict]:
+    cache = INTERIM / f"classes_{int(cell)}.npz"
+    grid = Grid(vectors["state"].bounds, cell)
+    if cache.exists():
+        stored = np.load(cache)
+        classes = {k[2:]: stored[k] for k in stored.files if k.startswith("c_")}
+        near = {k[2:]: stored[k] for k in stored.files if k.startswith("n_")}
+        grid.set_land(classes.pop("dominio"))
+        return grid, classes, near
+
+    project = projector(crs)
+    land = grid.lines([vectors["state"].boundary])
+    xx, yy = np.meshgrid(grid.x, grid.y)
+    shapely.prepare(vectors["state"])
+    land |= shapely.contains_xy(vectors["state"], xx, yy)
+    grid.set_land(land)
+
+    classes: dict[str, np.ndarray] = {}
+    for name in ("uc_exclusao", "uc_mona_rvs", "terra_indigena", "quilombola"):
+        classes[name] = grid.touched(shapely.get_parts(vectors[name]))
+    for name in (
+        "uc_apa",
+        "uc_uso_sustentavel",
+        "mineracao_concessao",
+        "zona_amortecimento",
+        "assentamento",
+    ):
+        classes[name] = grid.centres(shapely.get_parts(vectors[name]))
+
     urban = read_geojson("ibge_urban.geojson", crs)
     dense = urban.Densidade == "Densa"
-    classes["urbana_densa"] = grid.polygons(urban[dense].geometry)
-    classes["urbana_outras"] = (
-        grid.polygons(urban[~dense].geometry) & ~classes["urbana_densa"]
+    classes["urbana_densa"] = grid.centres(urban[dense].geometry)
+    classes["urbana_outras"] = grid.centres(urban[~dense].geometry)
+    classes["massa_dagua"] = grid.touched(
+        read_geojson("ibge_water.geojson", crs).geometry
     )
-    water = read_geojson("ibge_water.geojson", crs)
-    classes["massa_dagua"] = grid.polygons(water.geometry)
-    classes["travessia_drenagem"] = (
-        grid.lines(read_geojson("ibge_river.geojson", crs).geometry)
-        & ~classes["massa_dagua"]
+
+    used = {name: np.zeros(grid.shape, bool) for name in set(LAND_USE.values())}
+    mapped = np.zeros(grid.shape, bool)
+    for page in land_use_pages():
+        mapped |= grid.centres(page.geometry)
+        for label, name in LAND_USE.items():
+            selected = page.geometry[page.classe == label]
+            used[name] |= grid.centres(selected)
+    for name, mask in used.items():
+        classes[name] = classes.get(name, np.zeros(grid.shape, bool)) | mask
+    classes["urbana_outras"] &= ~classes["urbana_densa"]
+    classes["uso_desconhecido"] = land & ~mapped
+
+    # Watercourse crossings: ANA BHO stream order plus IBGE drainage.
+    drainage = read_zip("geoft_bho_trecho_drenagem_es", ["nustrahler"])
+    order = drainage.nustrahler.fillna(0)
+    ibge = grid.lines(read_geojson("ibge_river.geojson", crs).geometry)
+    major = grid.lines(drainage[order >= 5].geometry)
+    medium = grid.lines(drainage[(order >= 3) & (order < 5)].geometry) & ~major
+    minor = (ibge | grid.lines(drainage[order < 3].geometry)) & ~major & ~medium
+    classes["travessia_maior"] = major
+    classes["travessia_media"] = medium
+    classes["travessia_menor"] = minor
+
+    relief = read_zip("sgb_un_geologico_ambientais_es_epsg_31984", ["RELEVO"])
+    text = relief.RELEVO.fillna("")
+    classes["planicie"] = grid.centres(relief[text.str.startswith("Planície")].geometry)
+    classes["escarpa"] = grid.centres(
+        relief[text.str.startswith(("Escarpa", "Inselberg"))].geometry
     )
+    classes["setor_risco"] = grid.touched(
+        read_zip("cprm_setores_de_risco_es_epsg_31984", ["grau_risco"]).geometry
+    )
+
+    classes["entorno_ti_quilombola"] = grid.centres(
+        shapely.buffer(
+            shapely.get_parts(
+                shapely.union(vectors["terra_indigena"], vectors["quilombola"])
+            ),
+            TI_QUILOMBOLA_KM * 1000,
+        )
+    )
+
+    # Point records mark their cell; no buffer radius is assumed.
+    sites = read_zip("iphan_sitios_arq_area_epsg_31984", ["id_bem"])
+    classes["sitio_arqueologico"] = grid.touched(sites.geometry) | grid.lines(
+        read_zip("iphan_sitios_arq_ponto_epsg_31984", ["id_bem"]).geometry
+    )
+    caves = read_zip("_2020_01_icmbio_cecav_cavernas_es", ["Caverna"])
+    classes["caverna"] = grid.lines(caves.to_crs(crs).geometry)
+
     slope = slope_percent(grid, crs)
-    low, mid, high = parameters["slope_percent_breaks"]
-    classes["declividade_8_15"] = (slope >= low) & (slope < mid)
-    classes["declividade_15_30"] = (slope >= mid) & (slope < high)
-    classes["declividade_30"] = slope >= high
+    edges = [8, 15, 30, 100 * np.tan(np.radians(25)), 100, np.inf]
+    names = [
+        "declividade_8_15",
+        "declividade_15_30",
+        "declividade_30_47",
+        "declividade_25_45g",
+        "declividade_45g",
+    ]
+    for name, low, high in zip(names, edges[:-1], edges[1:], strict=True):
+        classes[name] = (slope >= low) & (slope < high)
 
     pipelines = [
         project(LineString(path))
@@ -194,51 +384,84 @@ def build_classes(parameters: dict) -> tuple[Grid, dict[str, np.ndarray], dict]:
         *roads[roads.situacaofisica != "Abandonada"].geometry,
         *rails[rails.situacaofisica != "Abandonada"].geometry,
     ]
-    radius = parameters["colocation_distance_m"]
+
+    def corridor_mask(lines: list) -> np.ndarray:
+        buffers = shapely.buffer(np.asarray(lines, dtype=object), 500, quad_segs=2)
+        return grid.centres(buffers)
+
     near = {
-        "colocation_pipeline": grid.polygons(
-            shapely.buffer(np.asarray(pipelines, dtype=object), radius, quad_segs=2)
-        ),
-        "colocation_road_rail": grid.polygons(
-            shapely.buffer(np.asarray(ways, dtype=object), radius, quad_segs=2)
-        ),
+        "colocation_pipeline": corridor_mask(pipelines),
+        "colocation_road_rail": corridor_mask(ways),
     }
-    return grid, classes, {"near": near, "project": project}
+    for name in classes:
+        classes[name] &= land
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        cache,
+        c_dominio=land,
+        **{f"c_{k}": v for k, v in classes.items()},
+        **{f"n_{k}": v for k, v in near.items()},
+    )
+    return grid, classes, near
 
 
-def cost_surface(
-    classes: dict, near: dict, scenario: dict, exclusion: list
-) -> np.ndarray:
-    cost = np.ones(classes["fora_do_dominio"].shape)
+def resolve(scenarios: dict, name: str) -> dict:
+    scenario = scenarios[name]
+    if "extends" not in scenario:
+        return scenario
+    base = resolve(scenarios, scenario["extends"])
+    merged = {**base, **scenario}
+    merged["penalties"] = {**base["penalties"], **scenario.get("penalties", {})}
+    return merged
+
+
+def cost_surface(grid, classes, near, scenario, definitions) -> np.ndarray:
+    cost = np.ones(grid.shape)
+    blocked = [k for k, v in definitions.items() if v["group"] in scenario["block"]]
     for name, penalty in scenario["penalties"].items():
-        cost += penalty * classes[name]
-    factor = np.ones_like(cost)
+        if name not in blocked:
+            cost += penalty * classes[name]
+    factor = np.ones(grid.shape)
     for name, mask in near.items():
-        factor[mask] = np.minimum(factor[mask], scenario[name])
+        factor[mask] = np.minimum(factor[mask], scenario.get(name, 1.0))
     cost *= factor
-    for name in exclusion:
+    for name in blocked:
         cost[classes[name]] = np.inf
+    land = np.zeros(grid.rows * grid.cols, bool)
+    land[grid._land] = True
+    cost[~land.reshape(grid.shape)] = np.inf
     return cost
 
 
-def cells_of(grid: Grid, geometry) -> list[tuple[int, int]]:
-    if isinstance(geometry, Point):
-        rows, cols = grid.index(np.array([geometry.x]), np.array([geometry.y]))
-    else:
-        rows, cols = np.nonzero(grid.polygons([geometry]))
-    return list(zip(rows.tolist(), cols.tolist(), strict=True))
+def free_start(cost: np.ndarray, start: tuple[int, int], cell: float):
+    """Nearest passable cell within 1 km when the origin cell is blocked."""
+    if np.isfinite(cost[start]):
+        return start, 0.0
+    reach = int(1000 // cell)
+    options = [
+        (np.hypot(dr, dc) * cell / 1000, (start[0] + dr, start[1] + dc))
+        for dr in range(-reach, reach + 1)
+        for dc in range(-reach, reach + 1)
+        if np.isfinite(cost[start[0] + dr, start[1] + dc])
+    ]
+    if not options:
+        return start, 0.0
+    distance, cell_index = min(options)
+    return cell_index, round(float(distance), 2)
 
 
-def build(parameters: dict) -> tuple[list[dict], list[dict], list[dict]]:
-    grid, classes, extra = build_classes(parameters)
-    near, project = extra["near"], extra["project"]
+def route(parameters: dict, cell: float, vectors: dict) -> tuple[dict, Grid, dict]:
+    crs = parameters["crs_grid"]
+    project = projector(crs)
+    grid, classes, near = build_classes(crs, cell, vectors)
     with (ROOT / "data/networks/pilot_es/assets.csv").open(encoding="utf-8") as stream:
         assets = {row["asset_id"]: row for row in csv.DictReader(stream)}
 
     def asset_cell(asset_id: str) -> tuple[int, int]:
         row = assets[asset_id]
         point = project(Point(float(row["longitude"]), float(row["latitude"])))
-        return cells_of(grid, point)[0]
+        rows, cols = grid.index(np.array([point.x]), np.array([point.y]))
+        return int(rows[0]), int(cols[0])
 
     onshore = {
         f["attributes"]["FID"]: f["attributes"]["NOM_CAMPO"]
@@ -251,101 +474,167 @@ def build(parameters: dict) -> tuple[list[dict], list[dict], list[dict]]:
         fid = f["attributes"]["FID"]
         if fid in onshore:
             polygon = project(esri_polygon(f["geometry"]["rings"]))
-            for cell in cells_of(grid, polygon):
-                field_of[cell] = f"{onshore[fid]} (FID {fid})"
+            for r, c in zip(*np.nonzero(grid.touched([polygon])), strict=True):
+                field_of[int(r), int(c)] = f"{onshore[fid]} (FID {fid})"
 
-    goals = {}
-    for key, destination in parameters["destinations"].items():
-        if destination.get("kind") == "onshore_fields":
-            goals[key] = list(field_of)
-        else:
-            goals[key] = [asset_cell(destination["asset_id"])]
-
-    corridors, features = [], []
-    lines: dict[tuple[str, str, str], LineString] = {}
-    back = Transformer.from_crs(parameters["crs_grid"], LAYER_CRS, always_xy=True)
-    for scenario_id, scenario in parameters["scenarios"].items():
-        cost = cost_surface(classes, near, scenario, parameters["exclusion"])
+    goals = {
+        key: (
+            list(field_of)
+            if value.get("kind") == "onshore_fields"
+            else [asset_cell(value["asset_id"])]
+        )
+        for key, value in parameters["destinations"].items()
+    }
+    results: dict[tuple[str, str, str], dict] = {}
+    for scenario_id in parameters["scenarios"]:
+        scenario = resolve(parameters["scenarios"], scenario_id)
+        cost = cost_surface(grid, classes, near, scenario, parameters["classes"])
         for origin_id, origin in parameters["origins"].items():
-            found = least_cost_paths(cost, asset_cell(origin["asset_id"]), goals)
+            start, moved = free_start(cost, asset_cell(origin["asset_id"]), cell)
+            found = least_cost_paths(cost, start, goals)
             for destination_id, result in found.items():
+                key = (origin_id, destination_id, scenario_id)
+                entry = {"origin_offset_km": moved, "line": None}
                 destination = parameters["destinations"][destination_id]
-                row = {
-                    "corridor_id": f"HYP-ES-{origin_id}-{destination_id}-{scenario_id}",
-                    "status": "HYPOTHETICAL",
-                    "scenario": scenario_id,
-                    "origin_ref": origin["asset_id"],
-                    "origin_name": origin["name"],
-                    "destination_ref": destination.get("asset_id", "onshore_fields"),
-                    "destination_name": destination["name"],
-                    "result": "no_path" if result is None else "path",
-                }
-                corridors.append(row)
-                if result is None:
-                    continue
-                weighted, path = result
-                if destination.get("kind") == "onshore_fields":
-                    row["destination_name"] = field_of[path[-1]]
-                r, c = np.array(path).T
-                line = LineString(np.column_stack([grid.x[c], grid.y[r]]))
-                lines[origin_id, destination_id, scenario_id] = line
-                step_km = np.hypot(np.diff(r), np.diff(c)) * grid.cell / 1000
-                row["length_km"] = round(float(step_km.sum()), 1)
-                row["weighted_cost_km"] = round(weighted * grid.cell / 1000, 1)
-                for name, mask in classes.items():
-                    if name != "fora_do_dominio":
-                        inside = mask[r, c].astype(float)
-                        km = (step_km * (inside[1:] + inside[:-1]) / 2).sum()
-                        row[f"km_{name}"] = round(float(km), 1)
-                for name, mask in near.items():
-                    row[f"share_{name}"] = round(float(mask[r, c].mean()), 2)
-                xy = shapely.get_coordinates(line.simplify(grid.cell / 2))
-                lon, lat = back.transform(xy[:, 0], xy[:, 1])
-                features.append(
-                    {
-                        "type": "Feature",
-                        "properties": {
-                            k: row[k]
-                            for k in (
-                                "corridor_id",
-                                "status",
-                                "scenario",
-                                "origin_name",
-                                "destination_name",
-                                "length_km",
-                            )
-                        },
-                        "geometry": {
-                            "type": "LineString",
-                            "coordinates": np.column_stack([lon, lat])
-                            .round(5)
-                            .tolist(),
-                        },
-                    }
+                entry["destination_name"] = destination["name"]
+                if result is not None:
+                    weighted, path = result
+                    r, c = np.array(path).T
+                    entry["line"] = LineString(np.column_stack([grid.x[c], grid.y[r]]))
+                    entry["resistance_index_km"] = round(weighted * cell / 1000, 1)
+                    if destination.get("kind") == "onshore_fields":
+                        entry["destination_name"] = field_of[path[-1]]
+                results[key] = entry
+    return results, grid, classes
+
+
+def measure(line: LineString, grid: Grid, classes: dict, vectors: dict, parameters):
+    """Kilometres per class along a line, sampled every 25 m, and exact triggers."""
+    steps = max(int(line.length // 25), 1)
+    offsets = (np.arange(steps) + 0.5) * (line.length / steps)
+    xy = shapely.get_coordinates(shapely.line_interpolate_point(line, offsets))
+    rows, cols = grid.index(xy[:, 0], xy[:, 1])
+    unit = line.length / steps / 1000
+    km = {name: float(mask[rows, cols].sum()) * unit for name, mask in classes.items()}
+    exact = {
+        name: line.intersection(vectors[name]).length / 1000
+        for name, spec in parameters["classes"].items()
+        if name in vectors
+    }
+    km.update(exact)  # polygons available as vectors are measured exactly
+    metrics = {
+        "length_km": line.length / 1000,
+        "km_group_a": sum(
+            km[k] for k, v in parameters["classes"].items() if v["group"] == "A"
+        ),
+        "km_group_b": sum(
+            exact.get(k, km[k])
+            for k, v in parameters["classes"].items()
+            if v["group"] == "B"
+        ),
+        "km_mining_concession": exact["mineracao_concessao"],
+        "km_unknown": km["uso_desconhecido"],
+        "distance_ti_quilombola_km": min(
+            line.distance(vectors["terra_indigena"]),
+            line.distance(vectors["quilombola"]),
+        )
+        / 1000,
+    }
+    label, reasons = classify(metrics)
+    crossings = {
+        name: int(
+            np.diff(np.r_[0, classes[name][rows, cols].astype(int)]).clip(0).sum()
+        )
+        for name in ("travessia_menor", "travessia_media", "travessia_maior")
+    }
+    return label, reasons, metrics, km, sum(crossings.values())
+
+
+def share_within(line: LineString, other: LineString, metres: float = 1000) -> float:
+    return line.intersection(other.buffer(metres, quad_segs=4)).length / line.length
+
+
+def table(results: dict, grid, classes, vectors, parameters, originals) -> list[dict]:
+    rows = []
+    for (origin, destination, scenario), entry in results.items():
+        corridor = f"HYP-ES-{origin}-{destination}-{scenario}"
+        row = {
+            "corridor_id": corridor,
+            "status": "HYPOTHETICAL",
+            "scenario": scenario,
+            "origin_id": origin,
+            "destination_id": destination,
+            "origin_name": parameters["origins"][origin]["name"],
+            "destination_name": entry["destination_name"],
+            "origin_offset_km": entry["origin_offset_km"],
+        }
+        line = entry["line"]
+        if line is None:
+            row.update(classification="INSUFFICIENT_DATA", reasons="sem caminho")
+            rows.append(row)
+            continue
+        label, reasons, metrics, km, crossings = measure(
+            line, grid, classes, vectors, parameters
+        )
+        row.update(
+            classification=label,
+            reasons="; ".join(reasons),
+            length_km=round(metrics["length_km"], 1),
+            resistance_index_km=entry.get("resistance_index_km", ""),
+            watercourse_crossings=crossings,
+            distance_ti_quilombola_km=round(metrics["distance_ti_quilombola_km"], 1),
+            distance_uc_km=round(
+                min(
+                    line.distance(vectors[k])
+                    for k in ("uc_exclusao", "uc_mona_rvs", "uc_uso_sustentavel")
                 )
-
-    for row in corridors:
-        parts = row["corridor_id"].split("-")
-        key = (parts[2], parts[3], parts[4])
-        base = lines.get((key[0], key[1], "S_base"))
-        if key in lines and base is not None:
-            shared = lines[key].intersection(base.buffer(1000)).length
-            row["share_within_1km_of_base"] = round(shared / lines[key].length, 2)
-
-    summary = [
-        {
-            "class": name,
-            "role": "exclusion" if name in parameters["exclusion"] else "penalty",
-            "onshore_area_km2": round(
-                float((mask & ~classes["fora_do_dominio"]).sum())
-                * (grid.cell / 1000) ** 2,
+                / 1000,
                 1,
             ),
+            km_group_a=round(metrics["km_group_a"], 2),
+            km_group_b=round(metrics["km_group_b"], 2),
+            **{f"km_{k}": round(km[k], 1) for k in parameters["classes"]},
+        )
+        original = originals.get(corridor)
+        if original is not None:
+            row["original_length_km"] = round(original.length / 1000, 1)
+            row["length_change_pct"] = round(
+                100 * (line.length / original.length - 1), 1
+            )
+            row["share_within_1km_of_original"] = round(share_within(line, original), 2)
+            row["hausdorff_to_original_km"] = round(
+                line.hausdorff_distance(original) / 1000, 1
+            )
+        rows.append(row)
+
+    lines = {
+        f"HYP-ES-{o}-{d}-{s}": e["line"]
+        for (o, d, s), e in results.items()
+        if e["line"] is not None
+    }
+    for row in rows:
+        line = lines.get(row["corridor_id"])
+        if line is None:
+            continue
+        shares = {
+            other: share_within(line, geometry)
+            for other, geometry in lines.items()
+            if other != row["corridor_id"]
         }
-        for name, mask in classes.items()
-        if name != "fora_do_dominio"
-    ]
-    return corridors, features, summary
+        row["redundant_with"] = " ".join(
+            sorted(
+                other.removeprefix("HYP-ES-")
+                for other, share in shares.items()
+                if share >= 0.95 and share_within(lines[other], line) >= 0.95
+            )
+        )
+        other_origin = [
+            share
+            for other, share in shares.items()
+            if other.split("-")[2] != row["origin_id"]
+        ]
+        row["share_with_other_origins"] = round(max(other_origin, default=0), 2)
+    return rows
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:
@@ -356,36 +645,129 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def write_geojson(path: Path, rows: list[dict], lines: dict, crs: str) -> None:
+    back = Transformer.from_crs(crs, LAYER_CRS, always_xy=True)
+    features = []
+    for row in rows:
+        line = lines.get(row["corridor_id"])
+        if line is None:
+            continue
+        xy = shapely.get_coordinates(line.simplify(60))
+        lon, lat = back.transform(xy[:, 0], xy[:, 1])
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    k: row[k] for k in ("corridor_id", "status", "scenario")
+                },
+                "geometry": {
+                    "type": "LineString",
+                    "coordinates": np.column_stack([lon, lat]).round(5).tolist(),
+                },
+            }
+        )
+    path.write_text(
+        json.dumps(
+            {"type": "FeatureCollection", "features": features},
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--parameters", type=Path, default=OUTPUT / "parameters.json")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
     parameters = json.loads(args.parameters.read_text(encoding="utf-8"))
-    corridors, features, summary = build(parameters)
-    args.output.mkdir(parents=True, exist_ok=True)
-    write_csv(args.output / "corridors.csv", corridors)
-    write_csv(args.output / "constraint_classes.csv", summary)
-    collection = {
-        "type": "FeatureCollection",
-        "name": "HYPOTHETICAL_corridors_pilot_es",
-        "features": features,
-    }
-    (args.output / "corridors.geojson").write_text(
-        json.dumps(collection, ensure_ascii=False, separators=(",", ":")) + "\n",
-        encoding="utf-8",
-        newline="\n",
+    crs = parameters["crs_grid"]
+    vectors = vector_layers(crs)
+
+    baseline = json.loads(
+        (OUTPUT / "baseline_8B" / "corridors.geojson").read_text(encoding="utf-8")
     )
-    for row in summary:
-        print(row["class"], row["role"], row["onshore_area_km2"])
-    for row in corridors:
+    project = projector(crs)
+    originals = {
+        f["properties"]["corridor_id"]: project(shapely.geometry.shape(f["geometry"]))
+        for f in baseline["features"]
+    }
+
+    results, grid, classes = route(parameters, parameters["cell_m"], vectors)
+    rows = table(results, grid, classes, vectors, parameters, originals)
+
+    coarse, coarse_grid, coarse_classes = route(
+        parameters, parameters["sensitivity_cell_m"], vectors
+    )
+    for row in rows:
+        key = (row["origin_id"], row["destination_id"], row["scenario"])
+        line, other = results[key]["line"], coarse[key]["line"]
+        if line is None or other is None:
+            continue
+        row["length_coarse_km"] = round(other.length / 1000, 1)
+        row["share_coarse_within_1km"] = round(share_within(other, line), 2)
+        row["classification_coarse"] = measure(
+            other, coarse_grid, coarse_classes, vectors, parameters
+        )[0]
+
+    evaluation = []
+    for corridor, line in originals.items():
+        label, reasons, metrics, km, crossings = measure(
+            line, grid, classes, vectors, parameters
+        )
+        evaluation.append(
+            {
+                "corridor_id": corridor,
+                "status": "HYPOTHETICAL",
+                "classification": label,
+                "reasons": "; ".join(reasons),
+                "length_km": round(metrics["length_km"], 1),
+                "km_group_a": round(metrics["km_group_a"], 2),
+                "km_group_b": round(metrics["km_group_b"], 2),
+                "watercourse_crossings": crossings,
+            }
+        )
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    write_csv(args.output / "corridors.csv", rows)
+    write_csv(args.output / "original_evaluation.csv", evaluation)
+    lines = {
+        f"HYP-ES-{o}-{d}-{s}": e["line"]
+        for (o, d, s), e in results.items()
+        if e["line"] is not None
+    }
+    write_geojson(args.output / "corridors.geojson", rows, lines, crs)
+    area = (grid.cell / 1000) ** 2
+    write_csv(
+        args.output / "constraint_classes.csv",
+        [
+            {
+                "class": name,
+                **spec,
+                "onshore_area_km2": round(float(classes[name].sum()) * area, 1),
+            }
+            for name, spec in parameters["classes"].items()
+        ],
+    )
+    for row in rows:
         print(
             row["corridor_id"],
-            row["result"],
+            row["classification"],
             row.get("length_km"),
-            row.get("share_within_1km_of_base"),
+            row.get("length_change_pct"),
+            row.get("classification_coarse"),
             row["destination_name"],
         )
+    print(
+        "originals",
+        {
+            r: sum(e["classification"] == r for e in evaluation)
+            for r in {e["classification"] for e in evaluation}
+        },
+    )
 
 
 if __name__ == "__main__":

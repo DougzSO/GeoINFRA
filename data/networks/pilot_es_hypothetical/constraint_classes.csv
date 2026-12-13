@@ -1,14 +1,34 @@
-class,role,onshore_area_km2
-uc_protecao_integral,exclusion,1261.6
-uc_rppn,exclusion,107.8
-uc_apa,penalty,557.1
-uc_uso_sustentavel_outras,penalty,181.2
-terra_indigena,exclusion,197.2
-territorio_quilombola,exclusion,364.2
-urbana_densa,penalty,1301.4
-urbana_outras,penalty,729.6
-massa_dagua,penalty,772.2
-travessia_drenagem,penalty,9250.9
-declividade_8_15,penalty,9013.6
-declividade_15_30,penalty,14614.6
-declividade_30,penalty,7974.1
+class,group,label,basis,onshore_area_km2
+uc_exclusao,A,"Parque, Rebio, Estação Ecológica e RPPN",Lei 9.985/2000 art. 7 par. 1 e art. 21,968.5
+terra_indigena,B,Terra indígena,CF art. 231; aplicabilidade depende de análise específica,197.2
+quilombola,B,Território quilombola,ADCT art. 68; Decreto 4.887/2003,364.8
+uc_mona_rvs,B,Monumento natural e refúgio de vida silvestre,"Lei 9.985/2000 arts. 12, 13 e 46",402.2
+mangue,B,Manguezal,Lei 12.651/2012 art. 4 VII e art. 8,88.4
+sitio_arqueologico,B,Sítio arqueológico cadastrado,Lei 3.924/1961; exige avaliação do IPHAN,113.9
+caverna,B,Cavidade natural cadastrada,Decreto 99.556/1990; área de influência não avaliada,0.0
+zona_amortecimento,C,Zona de amortecimento de UC estadual,exploratório; Lei 9.985/2000 art. 25,2013.8
+assentamento,C,Projeto de assentamento,exploratório; interferência depende de análise do INCRA,445.3
+entorno_ti_quilombola,C,Entorno de 5 km de terra indígena ou quilombola,"Lei 15.190/2025, Anexo (gatilho de consulta)",2125.8
+uc_apa,C,APA,exploratório; Lei 9.985/2000 art. 46,482.0
+uc_uso_sustentavel,C,Outras UC de uso sustentável,exploratório; Lei 9.985/2000 art. 46,134.8
+urbana_densa,C,Área urbanizada densa,exploratório,661.1
+urbana_outras,C,Outras áreas urbanizadas e edificadas,exploratório,230.8
+massa_dagua,C,Massa d'água,exploratório,1141.8
+travessia_menor,C,"Travessia, Strahler 1-2 ou sem ordem",exploratório; APP admite utilidade pública (Lei 12.651 art. 8),7589.1
+travessia_media,C,"Travessia, Strahler 3-4",exploratório,1509.5
+travessia_maior,C,"Travessia, Strahler 5 ou mais",exploratório,524.0
+vegetacao_nativa,C,Mata nativa,exploratório; supressão depende de autorização,7522.1
+vegetacao_inicial,C,Mata em estágio inicial,exploratório,2842.6
+restinga_campo,C,Restinga e campo rupestre,exploratório; Lei 12.651/2012 art. 8 par. 1,205.8
+brejo,C,Brejo,exploratório,1235.9
+afloramento,C,Afloramento rochoso,exploratório,1342.9
+mineracao_concessao,C,"Concessão de lavra, licenciamento ou garimpo",exploratório; interferência com título mineral,1880.7
+planicie,C,Planícies (solo brando ou inundável),"SGB geodiversidade, relevo; peso exploratório",3663.8
+escarpa,C,Escarpas e inselbergs,"SGB geodiversidade, relevo; peso exploratório",208.4
+setor_risco,C,Setor de risco geológico ou hidrológico,SGB setorização (áreas urbanas),272.4
+declividade_8_15,C,Declividade 8-15%,exploratório,9013.6
+declividade_15_30,C,Declividade 15-30%,exploratório,14614.6
+declividade_30_47,C,Declividade 30% a 25 graus,exploratório,5913.8
+declividade_25_45g,C,Declividade 25 a 45 graus,"uso restrito, Lei 12.651/2012 art. 11; peso exploratório",2008.2
+declividade_45g,C,Declividade acima de 45 graus,"APP, Lei 12.651/2012 art. 4 V; peso exploratório",52.1
+uso_desconhecido,D,Uso do solo não mapeado,ausência de dado,251.4

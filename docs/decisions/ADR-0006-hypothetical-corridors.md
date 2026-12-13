@@ -1,7 +1,7 @@
 # ADR-0006 — Corredores hipotéticos por menor custo
 
 - Data: 2026-12-13
-- Estado: aceito para triagem (Lote 8B)
+- Estado: revisto pela [ADR-0007](ADR-0007-restriction-groups-and-modelar.md) (Lote 8C)
 
 ## Contexto
 

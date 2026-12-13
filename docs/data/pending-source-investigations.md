@@ -452,3 +452,17 @@ assentamentos, processos minerários, fundiário, geotecnia e ambiente marinho.
 ### RESTR-LIC-001 — licenças
 
 IBGE e Terrain Tiles: termos não verificados em detalhe. CNUC: CC-BY.
+
+## Lote 8C — restrições do piloto (2026-12-13)
+
+- RESTR-GAP-001: parcialmente resolvida (uso do solo do IJSN, APP do CAR, zonas
+  de amortecimento estaduais, cavernas, assentamentos, mineração). Seguem
+  abertas: MapBiomas (403), geotecnia regional, fundiário, amortecimento federal
+  e municipal, ambiente marinho.
+- RESTR-LIC-001: inclui agora as camadas do GeoBases-ES (página de termos 404).
+
+### LEG-DIST-001 — distâncias de dutos a terras indígenas e quilombos
+
+O Anexo da Lei 15.190/2025 fixa 5 km fora do bioma Amazônia; há ações no STF.
+**Critério de encerramento:** decisão do STF ou revisão jurídica da aplicação à
+triagem.

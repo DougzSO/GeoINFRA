@@ -900,3 +900,36 @@
     flex-direction: column;
   }
 }
+
+/* Modelar: preliminary spatial studies */
+.modelar-path{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.modelar-warning{border-left:4px solid var(--blue);background:var(--white);padding:14px 16px;margin:12px 0 18px}
+.modelar-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.modelar-filters label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.modelar-filters select{font-family:var(--sans);font-size:13px;padding:7px;border:1px solid var(--line);background:var(--white);color:var(--ink);min-width:0}
+.modelar-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.modelar-map{height:720px;border:1px solid var(--line);background:var(--paper)}
+.modelar-side{display:flex;flex-direction:column;gap:12px;font-size:12px}
+.modelar-layers{border:1px solid var(--line);background:var(--white);padding:10px 12px;margin:0;display:flex;flex-direction:column;gap:7px}
+.modelar-legend{border:1px solid var(--line);background:var(--white);padding:10px 12px;display:flex;flex-direction:column;gap:5px;font-size:11px;max-height:440px;overflow:auto}
+.modelar-key{display:flex;align-items:center;gap:8px}
+.modelar-key i{width:16px;height:9px;flex:none}
+.modelar-point{background:var(--navy);color:var(--white);border:2px solid var(--white);border-radius:50%;font:700 10px/22px var(--mono);text-align:center}
+.modelar-point.is-destination{border-radius:3px;background:var(--white);color:var(--navy);border-color:var(--navy)}
+.modelar-status{font-size:12px;color:var(--muted)}
+.modelar-table-wrap{max-height:430px;overflow:auto;border:1px solid var(--line);background:var(--white)}
+.modelar-table{display:table;width:100%;margin:0;border-collapse:collapse;font-size:12px}
+.modelar-table th{position:sticky;top:0;background:var(--navy);color:var(--white);text-align:left;padding:8px;font-weight:600}
+.modelar-table td{padding:7px 8px;border-top:1px solid var(--line)}
+.modelar-table tbody tr{cursor:pointer}
+.modelar-table tbody tr:hover,.modelar-table tr.is-selected{background:#e3f2f4}
+.modelar-badge{font-family:var(--mono);font-size:10px;padding:2px 6px;border:1.5px solid;white-space:nowrap}
+.modelar-badge.is-screening_pass{color:#0b4f9c}
+.modelar-badge.is-restricted{color:#9a4a00;border-style:dashed}
+.modelar-badge.is-rejected{color:#8b1e8f;border-style:dotted}
+.modelar-badge.is-insufficient_data{color:#555;border-style:double;border-width:3px}
+.modelar-detail dl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 14px;font-size:13px}
+.modelar-detail dt{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.modelar-detail dd{margin:0}
+.modelar-sources{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.modelar-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.modelar-layout{grid-template-columns:1fr}.modelar-map{height:480px}.modelar-detail dl{grid-template-columns:1fr}}

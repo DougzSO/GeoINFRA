@@ -21,7 +21,7 @@ PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasi
 
 No piloto do Espírito Santo, essas camadas alimentam um [inventário e uma rede de dutos declarada](https://github.com/DougzSO/GeoINFRA/blob/main/docs/research/pilot-es-network.md). A rede liga apenas instalações cujas extremidades a própria fonte declara; nenhum emissor nem campo candidato tem conexão documentada, e nada indica aptidão para CO₂.
 
-Há também uma [investigação de conectividade e corredores hipotéticos](https://github.com/DougzSO/GeoINFRA/blob/main/docs/research/pilot-es-lote8b.md). Os corredores são alternativas espaciais de triagem, rotuladas como `HYPOTHETICAL`: não estão construídos, autorizados nem em operação, não têm custo e não aparecem no mapa do Explorador.
+Há também uma [investigação de conectividade e corredores hipotéticos](https://github.com/DougzSO/GeoINFRA/blob/main/docs/research/pilot-es-lote8b.md). Os corredores são alternativas espaciais de triagem, rotuladas como `HYPOTHETICAL`: não estão construídos, autorizados nem em operação, não têm custo e não aparecem no mapa do Explorador. Eles são apresentados na aba [Modelar]({{< relref "../modelar/index.md" >}}), com a classificação de triagem e as limitações de cada alternativa.
 
 ## Entidades e escopo das contagens
 

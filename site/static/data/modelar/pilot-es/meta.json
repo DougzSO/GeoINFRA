@@ -1,0 +1,386 @@
+{
+ "status": "HYPOTHETICAL",
+ "note": "Resistance weights are exploratory, uncalibrated hypotheses. The index is not a cost, LCOT or feasibility measure.",
+ "bounds": [
+  [
+   -21.31351757440856,
+   -41.88908929705298
+  ],
+  [
+   -17.877341914659457,
+   -39.66515380472165
+  ]
+ ],
+ "points": [
+  {
+   "id": "O1",
+   "kind": "origin",
+   "name": "ArcelorMittal Tubarão",
+   "lat": -20.230000000299647,
+   "lon": -40.26000000019968
+  },
+  {
+   "id": "O2",
+   "kind": "origin",
+   "name": "Suzano Aracruz",
+   "lat": -19.840300000344598,
+   "lon": -40.07930000029461
+  },
+  {
+   "id": "O3",
+   "kind": "origin",
+   "name": "João Santos Cachoeiro",
+   "lat": -20.781339999840956,
+   "lon": -41.118469999690596
+  },
+  {
+   "id": "D2",
+   "kind": "destination",
+   "name": "UTGC Cacimbas (porta de entrada hipotética)",
+   "lat": -19.459990874978768,
+   "lon": -39.7594886080127
+  }
+ ],
+ "origins": {
+  "O1": "ArcelorMittal Tubarão",
+  "O2": "Suzano Aracruz",
+  "O3": "João Santos Cachoeiro"
+ },
+ "destinations": {
+  "D1": "campo terrestre candidato de menor resistência",
+  "D2": "UTGC Cacimbas (porta de entrada hipotética)"
+ },
+ "scenarios": {
+  "S_dist": {
+   "description": "apenas exclusões A e B",
+   "block": [
+    "A",
+    "B"
+   ],
+   "penalties": {}
+  },
+  "S_base": {
+   "description": "A e B bloqueados, penalidades C e D",
+   "block": [
+    "A",
+    "B"
+   ],
+   "penalties": {
+    "uc_apa": 1,
+    "zona_amortecimento": 1,
+    "assentamento": 3,
+    "uc_uso_sustentavel": 3,
+    "urbana_densa": 10,
+    "urbana_outras": 4,
+    "massa_dagua": 8,
+    "travessia_menor": 1,
+    "travessia_media": 2.5,
+    "travessia_maior": 6,
+    "vegetacao_nativa": 5,
+    "vegetacao_inicial": 2,
+    "restinga_campo": 6,
+    "brejo": 8,
+    "afloramento": 3,
+    "mineracao_concessao": 6,
+    "planicie": 1.5,
+    "escarpa": 6,
+    "setor_risco": 5,
+    "declividade_8_15": 0.5,
+    "declividade_15_30": 2,
+    "declividade_30_47": 6,
+    "declividade_25_45g": 10,
+    "declividade_45g": 20,
+    "uso_desconhecido": 2
+   }
+  },
+  "S_amb": {
+   "description": "S_base com penalidades ambientais triplicadas",
+   "extends": "S_base",
+   "penalties": {
+    "uc_apa": 3,
+    "zona_amortecimento": 3,
+    "uc_uso_sustentavel": 9,
+    "massa_dagua": 24,
+    "travessia_menor": 3,
+    "travessia_media": 7.5,
+    "travessia_maior": 18,
+    "vegetacao_nativa": 15,
+    "vegetacao_inicial": 6,
+    "restinga_campo": 18,
+    "brejo": 24
+   }
+  },
+  "S_coloc": {
+   "description": "S_base com preferência por faixas existentes",
+   "extends": "S_base",
+   "penalties": {},
+   "colocation_pipeline": 0.7,
+   "colocation_road_rail": 0.85
+  },
+  "S_afast": {
+   "description": "S_base evitando o entorno de 5 km de terras indígenas e quilombos",
+   "extends": "S_base",
+   "penalties": {
+    "entorno_ti_quilombola": 30
+   }
+  },
+  "S_perm": {
+   "description": "apenas A bloqueado; B vira penalidade alta",
+   "extends": "S_base",
+   "block": [
+    "A"
+   ],
+   "penalties": {
+    "terra_indigena": 30,
+    "quilombola": 30,
+    "uc_mona_rvs": 30,
+    "mangue": 30,
+    "sitio_arqueologico": 30,
+    "caverna": 30
+   }
+  }
+ },
+ "classes": {
+  "uc_exclusao": {
+   "group": "A",
+   "label": "Parque, Rebio, Estação Ecológica e RPPN",
+   "basis": "Lei 9.985/2000 art. 7 par. 1 e art. 21"
+  },
+  "terra_indigena": {
+   "group": "B",
+   "label": "Terra indígena",
+   "basis": "CF art. 231; aplicabilidade depende de análise específica"
+  },
+  "quilombola": {
+   "group": "B",
+   "label": "Território quilombola",
+   "basis": "ADCT art. 68; Decreto 4.887/2003"
+  },
+  "uc_mona_rvs": {
+   "group": "B",
+   "label": "Monumento natural e refúgio de vida silvestre",
+   "basis": "Lei 9.985/2000 arts. 12, 13 e 46"
+  },
+  "mangue": {
+   "group": "B",
+   "label": "Manguezal",
+   "basis": "Lei 12.651/2012 art. 4 VII e art. 8"
+  },
+  "sitio_arqueologico": {
+   "group": "B",
+   "label": "Sítio arqueológico cadastrado",
+   "basis": "Lei 3.924/1961; exige avaliação do IPHAN"
+  },
+  "caverna": {
+   "group": "B",
+   "label": "Cavidade natural cadastrada",
+   "basis": "Decreto 99.556/1990; área de influência não avaliada"
+  },
+  "zona_amortecimento": {
+   "group": "C",
+   "label": "Zona de amortecimento de UC estadual",
+   "basis": "exploratório; Lei 9.985/2000 art. 25"
+  },
+  "assentamento": {
+   "group": "C",
+   "label": "Projeto de assentamento",
+   "basis": "exploratório; interferência depende de análise do INCRA"
+  },
+  "entorno_ti_quilombola": {
+   "group": "C",
+   "label": "Entorno de 5 km de terra indígena ou quilombola",
+   "basis": "Lei 15.190/2025, Anexo (gatilho de consulta)"
+  },
+  "uc_apa": {
+   "group": "C",
+   "label": "APA",
+   "basis": "exploratório; Lei 9.985/2000 art. 46"
+  },
+  "uc_uso_sustentavel": {
+   "group": "C",
+   "label": "Outras UC de uso sustentável",
+   "basis": "exploratório; Lei 9.985/2000 art. 46"
+  },
+  "urbana_densa": {
+   "group": "C",
+   "label": "Área urbanizada densa",
+   "basis": "exploratório"
+  },
+  "urbana_outras": {
+   "group": "C",
+   "label": "Outras áreas urbanizadas e edificadas",
+   "basis": "exploratório"
+  },
+  "massa_dagua": {
+   "group": "C",
+   "label": "Massa d'água",
+   "basis": "exploratório"
+  },
+  "travessia_menor": {
+   "group": "C",
+   "label": "Travessia, Strahler 1-2 ou sem ordem",
+   "basis": "exploratório; APP admite utilidade pública (Lei 12.651 art. 8)"
+  },
+  "travessia_media": {
+   "group": "C",
+   "label": "Travessia, Strahler 3-4",
+   "basis": "exploratório"
+  },
+  "travessia_maior": {
+   "group": "C",
+   "label": "Travessia, Strahler 5 ou mais",
+   "basis": "exploratório"
+  },
+  "vegetacao_nativa": {
+   "group": "C",
+   "label": "Mata nativa",
+   "basis": "exploratório; supressão depende de autorização"
+  },
+  "vegetacao_inicial": {
+   "group": "C",
+   "label": "Mata em estágio inicial",
+   "basis": "exploratório"
+  },
+  "restinga_campo": {
+   "group": "C",
+   "label": "Restinga e campo rupestre",
+   "basis": "exploratório; Lei 12.651/2012 art. 8 par. 1"
+  },
+  "brejo": {
+   "group": "C",
+   "label": "Brejo",
+   "basis": "exploratório"
+  },
+  "afloramento": {
+   "group": "C",
+   "label": "Afloramento rochoso",
+   "basis": "exploratório"
+  },
+  "mineracao_concessao": {
+   "group": "C",
+   "label": "Concessão de lavra, licenciamento ou garimpo",
+   "basis": "exploratório; interferência com título mineral"
+  },
+  "planicie": {
+   "group": "C",
+   "label": "Planícies (solo brando ou inundável)",
+   "basis": "SGB geodiversidade, relevo; peso exploratório"
+  },
+  "escarpa": {
+   "group": "C",
+   "label": "Escarpas e inselbergs",
+   "basis": "SGB geodiversidade, relevo; peso exploratório"
+  },
+  "setor_risco": {
+   "group": "C",
+   "label": "Setor de risco geológico ou hidrológico",
+   "basis": "SGB setorização (áreas urbanas)"
+  },
+  "declividade_8_15": {
+   "group": "C",
+   "label": "Declividade 8-15%",
+   "basis": "exploratório"
+  },
+  "declividade_15_30": {
+   "group": "C",
+   "label": "Declividade 15-30%",
+   "basis": "exploratório"
+  },
+  "declividade_30_47": {
+   "group": "C",
+   "label": "Declividade 30% a 25 graus",
+   "basis": "exploratório"
+  },
+  "declividade_25_45g": {
+   "group": "C",
+   "label": "Declividade 25 a 45 graus",
+   "basis": "uso restrito, Lei 12.651/2012 art. 11; peso exploratório"
+  },
+  "declividade_45g": {
+   "group": "C",
+   "label": "Declividade acima de 45 graus",
+   "basis": "APP, Lei 12.651/2012 art. 4 V; peso exploratório"
+  },
+  "uso_desconhecido": {
+   "group": "D",
+   "label": "Uso do solo não mapeado",
+   "basis": "ausência de dado"
+  }
+ },
+ "legend": {
+  "land_use": [
+   [
+    "Mata nativa",
+    "#1b5e59"
+   ],
+   [
+    "Mata em estágio inicial",
+    "#6ca09c"
+   ],
+   [
+    "Restinga e campo rupestre",
+    "#aac4be"
+   ],
+   [
+    "Brejo",
+    "#67a9cf"
+   ],
+   [
+    "Manguezal",
+    "#762a83"
+   ],
+   [
+    "Massa d'água",
+    "#2166ac"
+   ],
+   [
+    "Afloramento rochoso",
+    "#8c6b52"
+   ],
+   [
+    "Outras áreas urbanizadas e edificadas",
+    "#969696"
+   ],
+   [
+    "Área urbanizada densa",
+    "#525252"
+   ]
+  ],
+  "slope": [
+   [
+    "Declividade 8-15%",
+    "#ded2be"
+   ],
+   [
+    "Declividade 15-30%",
+    "#bea482"
+   ],
+   [
+    "Declividade 30% a 25 graus",
+    "#967454"
+   ],
+   [
+    "Declividade 25 a 45 graus",
+    "#684a34"
+   ],
+   [
+    "Declividade acima de 45 graus",
+    "#3a261a"
+   ]
+  ],
+  "other": [
+   [
+    "Concessão de lavra, licenciamento ou garimpo",
+    "#bf812d"
+   ],
+   [
+    "Planícies (solo brando ou inundável)",
+    "#9ebcda"
+   ],
+   [
+    "Setor de risco geológico ou hidrológico",
+    "#88419d"
+   ]
+  ]
+ }
+}

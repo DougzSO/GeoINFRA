@@ -1,0 +1,14 @@
+class,role,onshore_area_km2
+uc_protecao_integral,exclusion,1261.6
+uc_rppn,exclusion,107.8
+uc_apa,penalty,557.1
+uc_uso_sustentavel_outras,penalty,181.2
+terra_indigena,exclusion,197.2
+territorio_quilombola,exclusion,364.2
+urbana_densa,penalty,1301.4
+urbana_outras,penalty,729.6
+massa_dagua,penalty,772.2
+travessia_drenagem,penalty,9250.9
+declividade_8_15,penalty,9013.6
+declividade_15_30,penalty,14614.6
+declividade_30,penalty,7974.1

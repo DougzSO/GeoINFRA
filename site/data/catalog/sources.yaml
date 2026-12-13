@@ -3044,3 +3044,31 @@ sources:
     operational_validation_status: not_assessed
     test_evidence: "Em 13/12/2026 foram baixados 15 blocos que cobrem o ES."
     notes: "Usado só para declividade de triagem. Termos de atribuição não revisados em detalhe."
+  - id: geobases-es-wfs
+    record_kind: source_portal
+    title: "GeoBases-ES — serviço WFS estadual"
+    agency: "GeoBases-ES / IJSN"
+    short_name: "GeoBases-ES"
+    producer: null
+    publisher: "GeoBases-ES / IJSN"
+    source_role: "Redistribui camadas estaduais e federais (IJSN, IEMA, INCRA, IPHAN, ICMBio, ANM, SGB, ANA, CAR)"
+    modality: "ambiental"
+    service_type: "OGC WFS"
+    endpoint: "https://ide.geobases.es.gov.br/geoserver/ows"
+    portal_url: "https://ide.geobases.es.gov.br/geoserver/ows"
+    status: discovered
+    status_label: Consultado no Lote 8C
+    priority: P1
+    geometry: null
+    crs: EPSG:31984
+    license: null
+    formats: []
+    last_checked: '2026-12-13'
+    metadata_status: not_inspected
+    access_status: http_200
+    query_status: not_tested
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 13/12/2026 foram baixadas camadas de uso do solo, UC estaduais, amortecimento, assentamentos, sítios, cavernas, quilombos, mineração, relevo, risco e drenagem."
+    notes: "Página de termos respondeu 404; licença não verificada. Inventário e hashes em data/networks/pilot_es_hypothetical/layers_inventory.csv."

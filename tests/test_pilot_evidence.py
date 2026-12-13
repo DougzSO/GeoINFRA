@@ -1,4 +1,4 @@
-"""Checks on the versioned Lote 8B tables: hypotheses stay apart from evidence."""
+"""Checks on the versioned pilot tables: hypotheses stay apart from evidence."""
 
 import csv
 import json
@@ -22,16 +22,24 @@ def test_connectivity_claims_are_classified_and_sourced():
             assert row["urls"]
 
 
-def test_corridors_are_hypothetical_and_respect_exclusions():
+def test_corridors_are_hypothetical_and_consistently_classified():
     parameters = json.loads((HYPOTHETICAL / "parameters.json").read_text("utf-8"))
+    mandatory = [k for k, v in parameters["classes"].items() if v["group"] == "A"]
     corridors = read(HYPOTHETICAL / "corridors.csv")
     assert corridors
     for row in corridors:
         assert row["status"] == "HYPOTHETICAL"
         assert row["corridor_id"].startswith("HYP-")
+        assert row["classification"] in {
+            "SCREENING_PASS",
+            "RESTRICTED",
+            "REJECTED",
+            "INSUFFICIENT_DATA",
+        }
         assert not any("cost_brl" in k or "capex" in k.lower() for k in row)
-        for name in parameters["exclusion"]:
-            assert float(row.get(f"km_{name}") or 0) == 0
+        if row["classification"] != "REJECTED":
+            for name in mandatory:
+                assert float(row.get(f"km_{name}") or 0) == 0
     features = json.loads((HYPOTHETICAL / "corridors.geojson").read_text("utf-8"))
     assert all(
         f["properties"]["status"] == "HYPOTHETICAL" for f in features["features"]

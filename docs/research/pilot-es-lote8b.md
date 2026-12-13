@@ -1,5 +1,8 @@
 # Lote 8B — conectividade, emissões, restrições e corredores hipotéticos (ES)
 
+> Os resultados dos corredores foram revistos no [Lote 8C](pilot-es-lote8c.md);
+> os originais estão em `data/networks/pilot_es_hypothetical/baseline_8B/`.
+
 Data: 2026-12-13. Continua o [relatório do Lote 8A](pilot-es-network.md). Dados
 do IPR/PUCRS: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma
 GIS CCUS Brasil. Porto Alegre: IPR, 2024.
@@ -51,9 +54,9 @@ verdadeiro. A marcação de inconsistência usa o limiar de triagem de 1% do esc
 ## 3. Restrições territoriais e ambientais
 
 Inventário com instituição, serviço, data de referência, escala, licença e
-limitações: [layers_inventory.csv](../../data/networks/pilot_es_hypothetical/layers_inventory.csv).
+limitações: [layers_inventory.csv](../../data/networks/pilot_es_hypothetical/baseline_8B/layers_inventory.csv).
 Classes e tratamento: [ADR-0006](../decisions/ADR-0006-hypothetical-corridors.md).
-Área por classe: [constraint_classes.csv](../../data/networks/pilot_es_hypothetical/constraint_classes.csv).
+Área por classe: [constraint_classes.csv](../../data/networks/pilot_es_hypothetical/baseline_8B/constraint_classes.csv).
 Os arquivos brutos ficam em `data/raw/lote8b/`, fora do Git.
 
 ## 4. Corredores HYPOTHETICAL
@@ -76,10 +79,10 @@ Comprimento em km, cenário base (intervalo entre os quatro cenários):
 | Aracruz | 45 (38–47) | 65 (57–75) |
 | Cachoeiro | 254 (191–259) | 274 (210–286) |
 
-Arquivos: [corridors.csv](../../data/networks/pilot_es_hypothetical/corridors.csv)
+Arquivos: [corridors.csv](../../data/networks/pilot_es_hypothetical/baseline_8B/corridors.csv)
 (quilômetros em cada classe e parcela comum com o cenário base),
-[corridors.geojson](../../data/networks/pilot_es_hypothetical/corridors.geojson)
-e [parameters.json](../../data/networks/pilot_es_hypothetical/parameters.json).
+[corridors.geojson](../../data/networks/pilot_es_hypothetical/baseline_8B/corridors.geojson)
+e [parameters.json](../../data/networks/pilot_es_hypothetical/baseline_8B/parameters.json).
 
 Não gerados: trechos marítimos até campos ou aquíferos no mar, onde estão
 candidatos relevantes, por falta de camadas marinhas.

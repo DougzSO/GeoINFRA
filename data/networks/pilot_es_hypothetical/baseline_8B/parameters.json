@@ -1,0 +1,40 @@
+{
+  "status": "HYPOTHETICAL",
+  "note": "Screening hypotheses, not sourced engineering or legal criteria. No cost, capacity or feasibility result.",
+  "crs_grid": "EPSG:31984",
+  "cell_m": 250,
+  "domain": "onshore area of Espirito Santo (IPR layer 21 polygon); offshore is not routed",
+  "exclusion": ["uc_protecao_integral", "uc_rppn", "terra_indigena", "territorio_quilombola", "fora_do_dominio"],
+  "slope_percent_breaks": [8, 15, 30],
+  "colocation_distance_m": 500,
+  "origins": {
+    "O1": {"name": "ArcelorMittal Tubarao", "asset_id": "provisional:ipr-ccus/2/FID/114"},
+    "O2": {"name": "Suzano Aracruz", "asset_id": "provisional:ipr-ccus/3/FID/227"},
+    "O3": {"name": "Joao Santos Cachoeiro", "asset_id": "provisional:ipr-ccus/2/FID/43"}
+  },
+  "destinations": {
+    "D1": {"name": "campo terrestre candidato de menor custo", "kind": "onshore_fields"},
+    "D2": {"name": "UTGC Cacimbas (porta de entrada hipotetica)", "asset_id": "provisional:ipr-ccus/33/FID/3"}
+  },
+  "scenarios": {
+    "S_dist": {"description": "apenas exclusoes", "penalties": {}, "colocation_pipeline": 1.0, "colocation_road_rail": 1.0},
+    "S_base": {
+      "description": "restricoes e fisiografia",
+      "penalties": {"uc_apa": 1.0, "uc_uso_sustentavel_outras": 3.0, "urbana_densa": 10.0, "urbana_outras": 4.0, "massa_dagua": 8.0, "travessia_drenagem": 1.5, "declividade_8_15": 0.5, "declividade_15_30": 2.0, "declividade_30": 6.0},
+      "colocation_pipeline": 1.0,
+      "colocation_road_rail": 1.0
+    },
+    "S_amb": {
+      "description": "penalidades ambientais triplicadas",
+      "penalties": {"uc_apa": 3.0, "uc_uso_sustentavel_outras": 9.0, "urbana_densa": 10.0, "urbana_outras": 4.0, "massa_dagua": 24.0, "travessia_drenagem": 4.5, "declividade_8_15": 0.5, "declividade_15_30": 2.0, "declividade_30": 6.0},
+      "colocation_pipeline": 1.0,
+      "colocation_road_rail": 1.0
+    },
+    "S_coloc": {
+      "description": "S_base com preferencia por faixas existentes",
+      "penalties": {"uc_apa": 1.0, "uc_uso_sustentavel_outras": 3.0, "urbana_densa": 10.0, "urbana_outras": 4.0, "massa_dagua": 8.0, "travessia_drenagem": 1.5, "declividade_8_15": 0.5, "declividade_15_30": 2.0, "declividade_30": 6.0},
+      "colocation_pipeline": 0.7,
+      "colocation_road_rail": 0.85
+    }
+  }
+}

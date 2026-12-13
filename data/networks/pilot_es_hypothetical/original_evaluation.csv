@@ -1,0 +1,25 @@
+corridor_id,status,classification,reasons,length_km,km_group_a,km_group_b,watercourse_crossings
+HYP-ES-O1-D1-S_dist,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,87.5,0.0,0.3,40
+HYP-ES-O1-D2-S_dist,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,106.8,0.0,0.65,46
+HYP-ES-O2-D1-S_dist,HYPOTHETICAL,RESTRICTED,a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,37.5,0.0,0.0,10
+HYP-ES-O2-D2-S_dist,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,56.8,0.0,0.35,14
+HYP-ES-O3-D1-S_dist,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,190.8,0.0,1.78,68
+HYP-ES-O3-D2-S_dist,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,210.1,0.0,2.13,75
+HYP-ES-O1-D1-S_base,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,106.0,0.0,1.35,31
+HYP-ES-O1-D2-S_base,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,126.2,0.0,2.25,32
+HYP-ES-O2-D1-S_base,HYPOTHETICAL,RESTRICTED,a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,44.6,0.0,0.0,13
+HYP-ES-O2-D2-S_base,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,64.8,0.0,0.9,14
+HYP-ES-O3-D1-S_base,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,250.1,0.0,3.75,79
+HYP-ES-O3-D2-S_base,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,270.3,0.0,4.68,81
+HYP-ES-O1-D1-S_amb,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,109.3,0.0,1.23,28
+HYP-ES-O1-D2-S_amb,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,136.8,0.0,1.2,28
+HYP-ES-O2-D1-S_amb,HYPOTHETICAL,RESTRICTED,a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,46.1,0.0,0.0,8
+HYP-ES-O2-D2-S_amb,HYPOTHETICAL,RESTRICTED,a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,74.7,0.0,0.0,9
+HYP-ES-O3-D1-S_amb,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,254.0,0.0,3.5,65
+HYP-ES-O3-D2-S_amb,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,281.6,0.0,3.53,64
+HYP-ES-O1-D1-S_coloc,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,105.5,0.0,1.1,36
+HYP-ES-O1-D2-S_coloc,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,127.4,0.0,1.1,44
+HYP-ES-O2-D1-S_coloc,HYPOTHETICAL,RESTRICTED,a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,45.6,0.0,0.0,12
+HYP-ES-O2-D2-S_coloc,HYPOTHETICAL,RESTRICTED,a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,67.7,0.0,0.0,16
+HYP-ES-O3-D1-S_coloc,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,252.4,0.0,3.88,86
+HYP-ES-O3-D2-S_coloc,HYPOTHETICAL,RESTRICTED,cruza área de forte restrição (grupo B); a 5 km ou menos de terra indígena ou quilombola; cruza concessão de lavra ou licenciamento mineral,274.3,0.0,3.8,91

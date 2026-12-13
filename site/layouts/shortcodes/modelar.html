@@ -1,0 +1,63 @@
+<div id="modelar" class="modelar" data-base="{{ "data/modelar/pilot-es/" | relURL }}">
+  <p class="modelar-path">Estudos espaciais preliminares → Piloto Espírito Santo → Corredores hipotéticos</p>
+  <div class="modelar-warning">
+    <strong>Alternativas hipotéticas e exploratórias.</strong>
+    Nenhum corredor está construído, autorizado, em operação ou demonstrado como viável. Não há traçado de engenharia, custo, LCOT nem resultado de otimização técnico-econômica. <code>SCREENING_PASS</code> significa apenas que os critérios espaciais avaliados não dispararam nesta triagem.
+  </div>
+
+  <div class="modelar-filters">
+    <label>Origem <select data-filter="origin_id"></select></label>
+    <label>Destino <select data-filter="destination_id"></select></label>
+    <label>Cenário <select data-filter="scenario"></select></label>
+    <label>Classificação <select data-filter="classification"></select></label>
+  </div>
+
+  <div class="modelar-layout">
+    <div class="modelar-map" id="modelar-map" role="region" aria-label="Mapa dos corredores hipotéticos"></div>
+    <div class="modelar-side">
+      <fieldset class="modelar-layers">
+        <legend>Camadas</legend>
+        <label><input type="checkbox" data-layer="original"> Traçados originais (Lote 8B)</label>
+        <label><input type="checkbox" data-layer="constraints" checked> UC, terras indígenas, quilombolas e outras áreas</label>
+        <label><input type="checkbox" data-layer="rivers" checked> Rios principais (ANA, ordem ≥ 4)</label>
+        <label><input type="checkbox" data-layer="app"> APP do CAR cruzadas pelos corredores</label>
+        <label><input type="checkbox" data-layer="land_use"> Uso e cobertura do solo (IJSN)</label>
+        <label><input type="checkbox" data-layer="slope"> Declividade</label>
+        <label><input type="checkbox" data-layer="other"> Mineração, planícies e setores de risco</label>
+      </fieldset>
+      <div class="modelar-legend" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <p class="modelar-status" role="status">Carregando dados…</p>
+  <div class="modelar-table-wrap">
+    <table class="modelar-table">
+      <thead>
+        <tr>
+          <th>Corredor</th><th>Origem</th><th>Destino</th><th>Cenário</th><th>Classificação</th>
+          <th>Extensão (km)</th><th>Δ vs. 8B</th><th>Travessias</th><th>APP CAR (km)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="modelar-detail" aria-live="polite"></div>
+
+  <h2>Limitações desta triagem</h2>
+  <ul>
+    <li>Pesos de resistência são hipóteses exploratórias, não calibradas; o índice de resistência não é custo econômico.</li>
+    <li>Grade de 250 m: não representa traçado executivo, faixa de servidão nem método de travessia.</li>
+    <li>APP vêm do CAR (autodeclarado, apenas imóveis cadastrados) e são medidas ao longo dos traçados, sem entrar na superfície de resistência. Ausência de APP no mapa não significa ausência de APP.</li>
+    <li>Lacunas: camada da FUNAI (acesso recusado, usada a base do IBGE), MapBiomas (acesso recusado, usado o mapeamento IJSN 2019–2020), geotecnia de detalhe, cavidades e sítios não cadastrados, zonas de amortecimento federais e municipais, fundiário e faixas de servidão.</li>
+    <li>A triagem de 5 km em relação a terras indígenas e quilombos usa a distância do Anexo da Lei 15.190/2025 (gatilho de consulta, não exclusão), objeto de ações no STF.</li>
+    <li>Licenças das camadas obtidas no GeoBases-ES não foram verificadas.</li>
+    <li>Sem rotas marítimas e sem avaliação offshore.</li>
+  </ul>
+
+  <h2>Próximas capacidades do módulo</h2>
+  <p>Planejadas, ainda não disponíveis: configuração de fontes e destinos, fluxos e características do CO₂, modais, parâmetros econômicos e operacionais, execução de modelos e registro de cenários reproduzíveis. Controles técnico-econômicos só serão exibidos quando houver parâmetros com fonte rastreável.</p>
+  <p class="modelar-sources">
+    Fontes: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024. MMA/CNUC; IBGE; IEMA, INCRA, IPHAN, ICMBio/CECAV, ANM, SGB/CPRM, ANA e IJSN (via GeoBases-ES ou serviços oficiais); CAR; SRTM (Terrain Tiles). Tabelas, parâmetros e proveniência no
+    <a href="{{ site.Params.repository }}/tree/main/data/networks/pilot_es_hypothetical">repositório</a>.
+  </p>
+</div>
