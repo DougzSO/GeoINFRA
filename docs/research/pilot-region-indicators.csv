@@ -1,0 +1,95 @@
+region,theme,metric,value,unit
+Bacia do Paraná,emissores:industria_dificil_abatimento,unidades,35,unidades
+Bacia do Paraná,emissores:industria_dificil_abatimento,unidades_co2_zero,26,unidades
+Bacia do Paraná,emissores:industria_dificil_abatimento,co2,9733.3,kt (ano não declarado)
+Bacia do Paraná,emissores:outras_industrias,unidades,141,unidades
+Bacia do Paraná,emissores:outras_industrias,unidades_co2_zero,134,unidades
+Bacia do Paraná,emissores:outras_industrias,co2,1894.7,kt (ano não declarado)
+Bacia do Paraná,emissores:producao_oleo_gas,unidades,2,unidades
+Bacia do Paraná,emissores:producao_oleo_gas,unidades_co2_zero,1,unidades
+Bacia do Paraná,emissores:producao_oleo_gas,co2,0.3,kt (ano não declarado)
+Bacia do Paraná,emissores:termeletricas,unidades,214,unidades
+Bacia do Paraná,emissores:termeletricas,unidades_co2_zero,203,unidades
+Bacia do Paraná,emissores:termeletricas,co2,1775.0,kt (ano não declarado)
+Bacia do Paraná,emissores:termeletricas,co2_biogenico,12873.3,kt
+Bacia do Paraná,emissores:usinas_biocombustivel_biogenico,unidades,286,unidades
+Bacia do Paraná,emissores:usinas_biocombustivel_biogenico,unidades_co2_zero,37,unidades
+Bacia do Paraná,emissores:usinas_biocombustivel_biogenico,co2,50133.8,kt (ano não declarado)
+ES,emissores:industria_dificil_abatimento,unidades,4,unidades
+ES,emissores:industria_dificil_abatimento,unidades_co2_zero,0,unidades
+ES,emissores:industria_dificil_abatimento,co2,1989.5,kt (ano não declarado)
+ES,emissores:outras_industrias,unidades,1,unidades
+ES,emissores:outras_industrias,unidades_co2_zero,1,unidades
+ES,emissores:outras_industrias,co2,0,kt (ano não declarado)
+ES,emissores:producao_oleo_gas,unidades,26,unidades
+ES,emissores:producao_oleo_gas,unidades_co2_zero,7,unidades
+ES,emissores:producao_oleo_gas,co2,141.2,kt (ano não declarado)
+ES,emissores:termeletricas,unidades,10,unidades
+ES,emissores:termeletricas,unidades_co2_zero,5,unidades
+ES,emissores:termeletricas,co2,794.5,kt (ano não declarado)
+ES,emissores:termeletricas,co2_biogenico,331.5,kt
+ES,emissores:usinas_biocombustivel_biogenico,unidades,3,unidades
+ES,emissores:usinas_biocombustivel_biogenico,unidades_co2_zero,0,unidades
+ES,emissores:usinas_biocombustivel_biogenico,co2,349.2,kt (ano não declarado)
+PR,emissores:industria_dificil_abatimento,unidades,13,unidades
+PR,emissores:industria_dificil_abatimento,unidades_co2_zero,9,unidades
+PR,emissores:industria_dificil_abatimento,co2,3603.4,kt (ano não declarado)
+PR,emissores:outras_industrias,unidades,26,unidades
+PR,emissores:outras_industrias,unidades_co2_zero,26,unidades
+PR,emissores:outras_industrias,co2,0,kt (ano não declarado)
+PR,emissores:producao_oleo_gas,unidades,2,unidades
+PR,emissores:producao_oleo_gas,unidades_co2_zero,1,unidades
+PR,emissores:producao_oleo_gas,co2,0.3,kt (ano não declarado)
+PR,emissores:termeletricas,unidades,22,unidades
+PR,emissores:termeletricas,unidades_co2_zero,19,unidades
+PR,emissores:termeletricas,co2,71.1,kt (ano não declarado)
+PR,emissores:termeletricas,co2_biogenico,1028.8,kt
+PR,emissores:usinas_biocombustivel_biogenico,unidades,28,unidades
+PR,emissores:usinas_biocombustivel_biogenico,unidades_co2_zero,3,unidades
+PR,emissores:usinas_biocombustivel_biogenico,co2,3328.0,kt (ano não declarado)
+PR,distancia:agua_salina_parana,minima,0.0,km geodésicos
+PR,distancia:agua_salina_parana,mediana,0.0,km geodésicos
+PR,distancia:agua_salina_parana,maxima,102.3,km geodésicos
+PR,distancia:campo_depletado_mais_proximo,minima,89.0,km geodésicos
+PR,distancia:campo_depletado_mais_proximo,mediana,181.4,km geodésicos
+PR,distancia:campo_depletado_mais_proximo,maxima,274.8,km geodésicos
+ES,distancia:campo_depletado_mais_proximo,minima,0.3,km geodésicos
+ES,distancia:campo_depletado_mais_proximo,mediana,53.3,km geodésicos
+ES,distancia:campo_depletado_mais_proximo,maxima,104.2,km geodésicos
+ES,oleodutos,escoamento,16,feições que tocam o estado
+PR,oleodutos,indicativo,3,feições que tocam o estado
+PR,oleodutos,transporte,2,feições que tocam o estado
+ES,gasodutos,distribuição,1,feições que tocam o estado
+ES,gasodutos,escoamento,46,feições que tocam o estado
+ES,gasodutos,indicativo,5,feições que tocam o estado
+ES,gasodutos,transporte,11,feições que tocam o estado
+PR,gasodutos,distribuição,1,feições que tocam o estado
+PR,gasodutos,indicativo,2,feições que tocam o estado
+PR,gasodutos,transporte,2,feições que tocam o estado
+ES,nos_logisticos,instalacoes_portuarias,19,pontos
+PR,nos_logisticos,instalacoes_portuarias,15,pontos
+ES,nos_logisticos,terminais_ferroviarios,32,pontos
+PR,nos_logisticos,terminais_ferroviarios,14,pontos
+ES,nos_logisticos,terminais_oleo_gas,6,pontos
+PR,nos_logisticos,terminais_oleo_gas,14,pontos
+ES,nos_logisticos,processamento_gas,15,pontos
+PR,nos_logisticos,processamento_gas,4,pontos
+ES,rede,ferroviária_existente,516.7,km declarados
+ES,rede,rodoviária_existente,1502.7,km declarados
+ES,rede,rodoviária_outros_status,216.1,km declarados
+PR,rede,ferroviária_existente,2266.7,km declarados
+PR,rede,ferroviária_outros_status,1805.6,km declarados
+PR,rede,rodoviária_existente,5806.6,km declarados
+PR,rede,rodoviária_outros_status,1087.0,km declarados
+ES,armazenamento,depletados_co2,504571.6,kt
+PR,armazenamento,depletados_co2,7142.7,kt
+ES,campos_depletados,registros,60,registros na bacia
+PR,campos_depletados,registros,2,registros na bacia
+ES,recursos_prospectivos,prospect,2,registros na bacia
+PR,recursos_prospectivos,lead,4,registros na bacia
+PR,recursos_prospectivos,play,32,registros na bacia
+PR,recursos_prospectivos,prospect,3,registros na bacia
+PR,armazenamento,poligonos_agua_salina,5,polígonos
+ES,armazenamento,poligonos_agua_salina,0,polígonos
+ES,projetos_ccus,registrados,0,projetos
+PR,projetos_ccus,registrados,0,projetos

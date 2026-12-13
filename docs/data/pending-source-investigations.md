@@ -295,11 +295,11 @@ Evidência em [ipr-ccus-platform.md](./ipr-ccus-platform.md).
 
 ### IPR-QUERY-001 — consultas de agregados indisponíveis
 
-- **Fonte/camada:** `Database_05_set_publico_WFL1`, operação `/query`
-- **Descrição/evidência:** respostas em cerca de 60 s, majoritariamente HTTP 504, com metadados normais.
-- **Estado / prioridade:** bloqueada / alta (impede a comparação por UF do Lote 7B).
-- **Próxima ação:** reexecutar `scripts/audit_ipr_services.py --aggregates` em outro momento.
-- **Critério de encerramento:** contagem, unicidade de ID, extensão, nulos e distribuição por UF das camadas prioritárias.
+- **Fonte/camada:** `Database_05_set_publico_WFL1`, contagem e estatística no `/query`
+- **Descrição/evidência:** respostas em cerca de 60 s, majoritariamente HTTP 504; a leitura paginada de registros funciona.
+- **Estado / prioridade:** contornada em 13/12/2026 por perfil local / baixa.
+- **Próxima ação:** nenhuma obrigatória; repetir `--aggregates` se for preciso comparar com o servidor.
+- **Critério de encerramento:** cumprido para unicidade de ID, extensão, nulos e distribuição por UF, calculados sobre o snapshot.
 
 ### IPR-LIC-001 — escopo dos termos de uso
 
@@ -314,7 +314,8 @@ Evidência em [ipr-ccus-platform.md](./ipr-ccus-platform.md).
 - **Fonte/camada:** camadas 2–6, 7–12, 325, 1375 e 1377
 - **Descrição/evidência:** contagens coincidentes entre "Emissões" e "Unidades Emissoras"; nomes de campo divergentes; ano-base não declarado no schema.
 - **Estado / prioridade:** aberta / alta.
-- **Próxima ação:** consultar a metodologia do atlas e comparar registros por atributos.
+- **Verificado em 13/12/2026:** por nome e coordenada, as camadas 7, 9, 10, 11 e 325 repetem integralmente as unidades; há muitos valores de CO₂ iguais a zero.
+- **Próxima ação:** consultar a metodologia do atlas sobre ano-base, unidade, método e significado dos zeros.
 - **Critério de encerramento:** regra de não duplicação, unidade, ano-base e método documentados.
 
 ### IPR-VERSION-001 — dois serviços públicos

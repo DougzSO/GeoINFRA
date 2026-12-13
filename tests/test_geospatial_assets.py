@@ -285,8 +285,8 @@ def test_existing_catalog_adapts_without_losing_legacy_metadata() -> None:
 
     assert validate_catalog(payload) == []
     assert validate_catalog_entities(sources, layers) == []
-    assert len(payload["sources"]) == 65
-    assert len(layers) == 53
+    assert len(payload["sources"]) == 67
+    assert len(layers) == 55
     assert layers["epe-gasodutos-transporte"].source_id == "source:epe"
     assert layers["epe-gasodutos-transporte"].attributes == ("OBJECTID_1",)
     assert layers["epe-gasodutos-transporte"].catalog_metadata == payload["sources"][0]

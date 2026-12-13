@@ -9,45 +9,42 @@ mantido fora do repositório, na pasta acima dele).
 | Lote | Estado | Evidência ou pendência |
 |---|---|---|
 | Fundação, 0B (auditorias e ingestão 6B), 0D | `[DONE]` | Commit `ee9cb4f`; 69 testes passavam antes do Lote 7A |
-| 7A — fontes, IPR e matriz de dados | `[IN_PROGRESS]` | Ver abaixo |
-| 7B — seleção do piloto | `[PENDING]` | Depende do 7A; exige decisão do usuário |
-| 8A em diante | `[PENDING]` | Depende do piloto |
+| 7A — fontes, IPR e matriz de dados | `[DONE]` | Commit `0fa494a` e o commit de snapshot e comparação |
+| 7B — seleção do piloto | `[DONE]` | ADR-0004: Espírito Santo; Paraná como segundo caso |
+| 8A — ativos e topologia do piloto | `[PENDING]` | Próxima etapa; não iniciada |
+| 8B em diante | `[PENDING]` | Depende do 8A |
 
 ## Lote 7A
 
-Concluído:
+- Metadados de 32 camadas IPR; matriz de 184 camadas em `docs/data/ipr-layer-matrix.csv`.
+- Leitura de 33 camadas (19.508 registros) para `data/raw/ipr_ccus/2026-12-13/`,
+  com SHA-256; `FID` único e sem nulos. Relatório: `docs/data/ipr-ccus-platform.md`.
+- Catálogo: portal IPR, 22 camadas IPR e 9 portais adicionais.
+- Divergência do plano: contagens e estatísticas do servidor deram HTTP 504; o
+  perfil foi calculado localmente sobre os registros.
+- Fica registrado, sem bloquear: os 9 portais novos só tiveram o acesso testado;
+  IBGE e SEEG responderam HTTP 403.
 
-- Coletor reproduzível de metadados ArcGIS: `src/geoinfra/arcgis_audit.py` e
-  `scripts/audit_ipr_services.py`, com testes.
-- Metadados de 32 camadas IPR prioritárias; matriz de 184 camadas em
-  `docs/data/ipr-layer-matrix.csv`.
-- Catálogo: portal IPR, 20 camadas IPR e 9 portais (SGB, Ministério dos
-  Transportes, MMA/CNUC, ICMBio, FUNAI, IBGE, ANA, MapBiomas, SEEG).
-- Relatório: `docs/data/ipr-ccus-platform.md`.
+## Lote 7B
 
-Pendente:
-
-- Unicidade de ID, extensão, valores ausentes e contagem por UF das camadas IPR:
-  `[BLOCKED]` por HTTP 504 no `/query` (IPR-QUERY-001).
-- Inspeção de conjuntos específicos nos 9 portais novos (só o acesso à página foi
-  testado). IBGE e SEEG recusaram a requisição (HTTP 403); não contornar.
-- Amostra de feições das camadas IPR: não obtida.
+- `docs/research/pilot-region-comparison.md` e `pilot-region-indicators.csv`.
+- Decisão de 13/12/2026: Espírito Santo como piloto principal; Paraná como
+  segundo caso para comparação e validação posterior
+  (`docs/decisions/ADR-0004-pilot-region.md`).
 
 ## Decisões em aberto
 
-Nenhuma. Decidido em 13/12/2026: o uso dos dados IPR é pesquisa e
-desenvolvimento não comercial, autorizado com citação (IPR-LIC-001), e o Lote
-7A pode receber commit local, sem push.
+Nenhuma. Registrado em 13/12/2026: o uso dos dados IPR é pesquisa e
+desenvolvimento não comercial, autorizado com citação (IPR-LIC-001).
 
 ## Próxima etapa
 
-Reexecutar os agregados (`python scripts/audit_ipr_services.py --aggregates`) e
-então preparar a comparação Espírito Santo × Paraná do Lote 7B. As camadas de
-usinas de biocombustível não têm campo de UF e exigirão recorte espacial.
+Lote 8A no Espírito Santo: ativos do piloto, nós e arestas com conectividade
+documentada. Antes, avaliar as lacunas listadas na comparação.
 
 ## Verificações (13/12/2026)
 
-- `pytest`: 72 passaram. `ruff check .`: sem erros. Hugo 0.169.0: build concluído.
+- `pytest`: 76 passaram. `ruff check .`: sem erros. Hugo 0.169.0: build concluído.
 - `ruff format --check .`: 12 arquivos anteriores ao Lote 7A fora do padrão; o CI
   não executa essa verificação.
 - Não reverificados nesta sessão: publicação no GitHub Pages, IndexedDB no

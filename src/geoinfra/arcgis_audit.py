@@ -25,15 +25,15 @@ class ArcGISQueryError(RuntimeError):
     """Raised when a service answers with an error payload or not at all."""
 
 
-def http_fetch(
+def http_get(
     url: str,
     params: dict[str, str],
     *,
     attempts: int = 3,
     timeout: float = 90,
     pause: float = 5,
-) -> dict[str, Any]:
-    """GET a JSON document, retrying transient failures a bounded number of times.
+) -> bytes:
+    """GET a response body, retrying transient failures a bounded number of times.
 
     Access refusals (HTTP 401/403) are never retried.
     """
@@ -44,13 +44,21 @@ def http_fetch(
     for attempt in range(1, attempts + 1):
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                return json.load(response)
-        except (OSError, ValueError) as exc:
+                return response.read()
+        except OSError as exc:
             refused = getattr(exc, "code", None) in {401, 403}
             if refused or attempt == attempts:
                 raise ArcGISQueryError(f"{url}: {exc}") from exc
             time.sleep(pause)
     raise ArcGISQueryError(f"{url}: no attempt was made")
+
+
+def http_fetch(url: str, params: dict[str, str], **options: Any) -> dict[str, Any]:
+    """``http_get`` decoded as a JSON document."""
+    try:
+        return json.loads(http_get(url, params, **options))
+    except ValueError as exc:
+        raise ArcGISQueryError(f"{url}: {exc}") from exc
 
 
 def _get(fetch: Fetch, url: str, params: dict[str, str]) -> dict[str, Any]:

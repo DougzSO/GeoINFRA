@@ -81,7 +81,9 @@ def cached_fetch(cache: Path, timeout: float, max_failures: int) -> Fetch:
     return fetch
 
 
-def write_matrix(path: Path, reference: list, other: list, layers: list) -> None:
+def write_matrix(
+    path: Path, reference: list, other: list, layers: list, profile: dict
+) -> None:
     """One row per layer of either service; counts only where actually obtained."""
     audited = {item["layer_id"]: item for item in layers if "fields" in item}
     reference_ids = {row["layer_id"] for row in reference}
@@ -111,8 +113,13 @@ def write_matrix(path: Path, reference: list, other: list, layers: list) -> None
                     row["geometry_type"],
                     layer_id in reference_ids,
                     layer_id in other_ids,
-                    "metadata_inspected" if item else "identified",
-                    item.get("feature_count", "") if item else "",
+                    "features_queried"
+                    if str(layer_id) in profile
+                    else "metadata_inspected"
+                    if item
+                    else "identified",
+                    profile.get(str(layer_id), {}).get("records")
+                    or (item or {}).get("feature_count", ""),
                 ]
             )
 
@@ -157,7 +164,14 @@ def main() -> None:
         args.report.write_text(
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        write_matrix(args.matrix, reference, other, layers)
+        profile_path = args.report.parent / "ipr-layer-profile.json"
+        profile = (
+            json.loads(profile_path.read_text(encoding="utf-8"))
+            if profile_path.exists()
+            else {}
+        )
+        profile = {key: value for key, value in profile.items() if "records" in value}
+        write_matrix(args.matrix, reference, other, layers, profile)
 
     for position, layer_id in enumerate(PRIORITY_LAYERS, start=1):
         layers.append(

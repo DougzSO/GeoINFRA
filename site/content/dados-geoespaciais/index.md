@@ -15,7 +15,7 @@ O catálogo YAML do projeto é a referência para os registros abaixo. Cada fich
 
 ## Plataforma GIS CCUS Brasil (IPR/PUCRS)
 
-As fichas com a sigla **IPR** descrevem camadas publicadas pela Plataforma GIS CCUS Brasil. Até agora foram lidos apenas metadados e contagens: nenhuma feição foi consultada, integrada ao mapa ou validada. Os termos do portal admitem reprodução para fins não comerciais com a citação abaixo.
+As fichas com a sigla **IPR** descrevem camadas publicadas pela Plataforma GIS CCUS Brasil. Os registros das camadas prioritárias foram lidos para verificar estrutura e apoiar a triagem da região-piloto; nenhuma foi integrada ao mapa ou validada quanto ao conteúdo, e os dados não são produção do GeoINFRA. Os termos do portal admitem reprodução para fins não comerciais com a citação abaixo.
 
 PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.
 

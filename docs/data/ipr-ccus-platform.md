@@ -1,7 +1,8 @@
 # Plataforma GIS CCUS Brasil (IPR/PUCRS): inspeção do Lote 7A
 
-**Consulta:** 13/12/2026. **Alcance:** metadados e contagens. Nenhuma feição ou
-geometria foi materializada, e nenhuma camada foi integrada ou validada.
+**Consulta:** 13/12/2026. **Alcance:** metadados de 32 camadas e leitura dos
+registros de 33 (19.508 registros). Nenhuma camada foi integrada ao mapa ou
+validada quanto ao conteúdo.
 
 **Citação institucional:** PUCRS. Instituto do Petróleo e dos Recursos
 Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024.
@@ -44,8 +45,7 @@ referência dos dados. Contagens observadas em 13/12/2026:
 | Dutos | 366 (oleodutos): 347; 367 (gasodutos): 581 |
 | Armazenamento e projetos | 47: 9; 50: 72; 885: 72; 1057: 251; 518: 18; 520: 504; 52: 5 |
 
-Essas contagens vêm de uma única consulta e não foram repetidas, pelo bloqueio
-descrito abaixo.
+As contagens coincidem com o número de registros depois baixados.
 
 ## Observações que afetam o uso
 
@@ -62,18 +62,35 @@ descrito abaixo.
 - **Armazenamento.** Recursos e reservatórios publicados não são capacidade
   operacional, licenciada ou injetável.
 
-## Bloqueio: consultas de agregados
+## Snapshot e perfil local
 
-Na tarde de 13/12/2026 o endpoint `/query` passou a levar cerca de 60 s e a
-responder HTTP 504 na maior parte das chamadas, inclusive em camada de 9 pontos,
-enquanto os metadados respondiam em menos de 1 s. Ficaram pendentes: unicidade de
-ID, extensão, valores ausentes e contagem por UF. Reexecutar quando o serviço se
-recuperar:
+As consultas de contagem e estatística do `/query` responderam HTTP 504 em
+13/12/2026, mas a leitura paginada de registros funcionou. O snapshot fica em
+`data/raw/ipr_ccus/2026-12-13/` (ignorado pelo Git), com bytes originais,
+manifesto, parâmetros e SHA-256 por página. Limites estaduais foram pedidos com
+`maxAllowableOffset=0.001` e os polígonos de apoio com `0.005` (graus); rede de
+transporte e demais polígonos só com atributos.
+
+Resultado nas 33 camadas: `FID` único e sem nulos; valores ausentes e extensão
+em `data/interim/lote7a/ipr-layer-profile.json`. Lacunas relevantes:
+
+| Camada | Campos com ausências |
+|---|---|
+| Gasodutos (581) | `P_Max_Op` 564, `Fonte` 499, `Cap_m3d` 133 |
+| Rede de transporte (12.527) | `Municipio` 8.452, `Situacao` 8.452, `Status` 5.007, `UF` 934 |
+| Emissoras (2, 3) | `Fonte_CO2` 119 e 231, `Fonte_E` 163 e 221 |
+| Campos depletados (504) | `Situacao` 99, `FLUIDO_PRI` 95, `AMBIENTE` 81 |
+
+Muitos emissores têm CO₂ igual a zero (camada 2: 119 de 221; UTE: 308 de 405),
+o que deve ser tratado como possivelmente ausente, não como emissão nula.
+
+## Reprodução
 
 ```powershell
-python scripts/audit_ipr_services.py --aggregates
+python scripts/audit_ipr_services.py
+python scripts/snapshot_ipr_layers.py
+python scripts/compare_pilot_regions.py
 ```
 
-O coletor grava cache em `data/interim/lote7a/cache` (ignorado pelo Git), retoma
-de onde parou e interrompe as consultas após três falhas seguidas. Apague o
-cache para forçar nova coleta.
+Um snapshot completo não é baixado de novo. A opção `--aggregates` do primeiro
+script continua disponível para quando as estatísticas do servidor voltarem.

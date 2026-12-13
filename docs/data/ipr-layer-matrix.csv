@@ -1,33 +1,33 @@
 layer_id,name,geometry_type,in_database_05,in_database_08,state,feature_count_database_05
 1,IPR - PUCRS,esriGeometryPoint,True,True,identified,
-2,Unidades Emissoras - Indústrias de Difícil Abatimento,esriGeometryPoint,True,True,metadata_inspected,221
-3,Unidades Emissoras - Outras Indústrias,esriGeometryPoint,True,True,metadata_inspected,238
-4,Unidades Emissoras - Usinas de Biocombustíveis,esriGeometryPoint,True,True,metadata_inspected,
-5,Unidades Emissoras - Energia - UTE,esriGeometryPoint,True,True,metadata_inspected,
-6,Unidades Emissoras - Energia - Sistema Isolado,esriGeometryPoint,True,True,metadata_inspected,
-7,Emissões - Usinas de Biocombustíveis,esriGeometryPoint,True,True,metadata_inspected,
-8,Emissões - Energia,esriGeometryPoint,True,True,metadata_inspected,
-9,Emissões - Siderurgia,esriGeometryPoint,True,True,metadata_inspected,
-10,Emissões - Cimento,esriGeometryPoint,True,True,metadata_inspected,
-11,Emissões - Refino,esriGeometryPoint,True,True,metadata_inspected,
-12,Emissões - Petroquímica,esriGeometryPoint,True,True,metadata_inspected,
+2,Unidades Emissoras - Indústrias de Difícil Abatimento,esriGeometryPoint,True,True,features_queried,221
+3,Unidades Emissoras - Outras Indústrias,esriGeometryPoint,True,True,features_queried,238
+4,Unidades Emissoras - Usinas de Biocombustíveis,esriGeometryPoint,True,True,features_queried,445
+5,Unidades Emissoras - Energia - UTE,esriGeometryPoint,True,True,features_queried,405
+6,Unidades Emissoras - Energia - Sistema Isolado,esriGeometryPoint,True,True,features_queried,212
+7,Emissões - Usinas de Biocombustíveis,esriGeometryPoint,True,True,features_queried,445
+8,Emissões - Energia,esriGeometryPoint,True,True,features_queried,617
+9,Emissões - Siderurgia,esriGeometryPoint,True,True,features_queried,36
+10,Emissões - Cimento,esriGeometryPoint,True,True,features_queried,100
+11,Emissões - Refino,esriGeometryPoint,True,True,features_queried,18
+12,Emissões - Petroquímica,esriGeometryPoint,True,True,features_queried,23
 13,Blocos Exploratórios,esriGeometryPolygon,True,True,identified,
-21,Limites Estaduais,esriGeometryPolygon,True,True,identified,
+21,Limites Estaduais,esriGeometryPolygon,True,True,features_queried,27
 22,Limite Brasil,esriGeometryPolygon,False,True,identified,
 24,Bases de Distribuição,esriGeometryPoint,True,True,identified,
 26,Faixa de Segurança - Linhas de Transmissão,esriGeometryPolygon,True,True,identified,
-29,Rede de Transporte,esriGeometryPolyline,True,True,metadata_inspected,
+29,Rede de Transporte,esriGeometryPolyline,True,True,features_queried,12527
 32,Linhas de Transmissão de Energia,esriGeometryPolyline,True,True,identified,
-33,Entrega e Processamento de Gás Natural,esriGeometryPoint,True,True,metadata_inspected,
+33,Entrega e Processamento de Gás Natural,esriGeometryPoint,True,True,features_queried,195
 36,Subestações de Energia,esriGeometryPoint,True,True,identified,
-37,Terminais de O&G e Derivados,esriGeometryPoint,True,True,metadata_inspected,
+37,Terminais de O&G e Derivados,esriGeometryPoint,True,True,features_queried,138
 41,Bacia do Acre - Geologia,esriGeometryPolygon,True,True,identified,
 44,Densidade de Sísmica 2D,esriGeometryPolygon,True,True,identified,
 46,Densidade de Poços,esriGeometryPolygon,True,True,identified,
-47,Projetos CCUS - Brasil,esriGeometryPoint,True,True,metadata_inspected,
+47,Projetos CCUS - Brasil,esriGeometryPoint,True,True,features_queried,9
 49,Carvão (ocorrência),esriGeometryPoint,True,True,identified,
-50,Recursos de Armazenamento Não Descobertos,esriGeometryPolygon,True,True,metadata_inspected,
-52,Reservatórios de Água Salina - Bacia do Paraná (Supersequências),esriGeometryPolygon,True,True,metadata_inspected,
+50,Recursos de Armazenamento Não Descobertos,esriGeometryPolygon,True,True,features_queried,72
+52,Reservatórios de Água Salina - Bacia do Paraná (Supersequências),esriGeometryPolygon,True,True,features_queried,5
 55,Carvão (jazidas),esriGeometryPolygon,True,True,identified,
 59,Sísmica 2D,esriGeometryPolyline,True,True,identified,
 60,Sísmica 3D,esriGeometryPolygon,True,True,identified,
@@ -96,22 +96,22 @@ layer_id,name,geometry_type,in_database_05,in_database_08,state,feature_count_da
 268,Bacia de Marajó - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 271,Bacia do Pantanal - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 274,Bacia do Paraná - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
-275,Unidades de Conservação,esriGeometryPolygon,True,True,metadata_inspected,
+275,Unidades de Conservação,esriGeometryPolygon,True,True,features_queried,2
 277,Bacia dos Parecis - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 280,Bacia do Parnaíba - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
-281,Terras Indígenas,esriGeometryPolygon,True,True,metadata_inspected,
+281,Terras Indígenas,esriGeometryPolygon,True,True,features_queried,3
 283,Bacia Potiguar - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 286,Bacia do Recôncavo - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
-287,Territórios Quilombolas,esriGeometryPolygon,True,True,metadata_inspected,
+287,Territórios Quilombolas,esriGeometryPolygon,True,True,features_queried,4
 289,Bacia do São Francisco - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 292,Bacia de São Luis - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
-293,Áreas de Preservação Permanente,esriGeometryPolygon,True,True,metadata_inspected,
+293,Áreas de Preservação Permanente,esriGeometryPolygon,True,True,features_queried,5
 295,Bacia de Sergipe - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 296,Títulos Minerários (ANM),esriGeometryPolygon,True,True,identified,
 297,Aerogeofísica,esriGeometryPolygon,True,True,identified,
-319,Instalações Portuárias,esriGeometryPoint,True,True,metadata_inspected,
+319,Instalações Portuárias,esriGeometryPoint,True,True,features_queried,942
 321,Estrutural - Falhas,esriGeometryPolyline,True,True,identified,
-325,Emissões - Fertilizantes,esriGeometryPoint,True,True,metadata_inspected,
+325,Emissões - Fertilizantes,esriGeometryPoint,True,True,features_queried,44
 326,Classificação de Poços Exploratórios,esriGeometryPoint,True,True,identified,
 327,Bacia do Tacutu - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 328,Bacia de Bagança-Vizeu - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
@@ -129,17 +129,17 @@ layer_id,name,geometry_type,in_database_05,in_database_08,state,feature_count_da
 340,Bacia de Jequitinhonha - Cota (m) - Profundidade do poço,esriGeometryPolygon,True,True,identified,
 349,Aeródromos,esriGeometryPoint,True,True,identified,
 364,Praças de Pedágio,esriGeometryPoint,True,True,identified,
-365,Terminais Ferroviários,esriGeometryPoint,True,True,metadata_inspected,
-366,Oleodutos,esriGeometryPolyline,True,True,metadata_inspected,
-367,Gasodutos,esriGeometryPolyline,True,True,metadata_inspected,
+365,Terminais Ferroviários,esriGeometryPoint,True,True,features_queried,396
+366,Oleodutos,esriGeometryPolyline,True,True,features_queried,347
+367,Gasodutos,esriGeometryPolyline,True,True,features_queried,581
 471,Limite Pré-Sal,esriGeometryPolygon,True,True,identified,
 478,Bacia de Santos - Fm. Itajaí-Açu - Número de Ocorrências,esriGeometryPolygon,True,True,identified,
 484,Bacia de Santos - Fm. Itajaí-Açu - Espessura (m),esriGeometryPolygon,True,True,identified,
 490,Bacia de Santos - Fm. Santos - Número de Ocorrências,esriGeometryPolygon,True,True,identified,
 496,Bacia de Santos - Fm. Santos - Espessura (m),esriGeometryPolygon,True,True,identified,
 504,Poços Exploratórios - Tipo de Fluido,esriGeometryPoint,True,True,identified,
-518,Reservatórios Depletados - Bacia Sedimentar,esriGeometryPolygon,True,True,metadata_inspected,
-520,Reservatórios Depletados - Campos,esriGeometryPolygon,True,True,metadata_inspected,
+518,Reservatórios Depletados - Bacia Sedimentar,esriGeometryPolygon,True,True,features_queried,18
+520,Reservatórios Depletados - Campos,esriGeometryPolygon,True,True,features_queried,504
 524,Bacia de Campos - Fm. Cabiúnas - Espessura (m),esriGeometryPolygon,True,True,identified,
 530,Bacia de Campos - Fm. Lagoa Feia - Espessura (m),esriGeometryPolygon,True,True,identified,
 534,Bacia do Paraná - Fm. Serra Geral - Espessura (m),esriGeometryPolygon,True,True,identified,
@@ -151,10 +151,10 @@ layer_id,name,geometry_type,in_database_05,in_database_08,state,feature_count_da
 588,Bacia Potiguar (offshore) - Fm. Macau - Número de Ocorrências,esriGeometryPolygon,True,True,identified,
 594,Bacia Potiguar (offshore) - Fm. Macau - Espessura (m),esriGeometryPolygon,True,True,identified,
 596,Basalto - Ocorrência Pontual (Poços Exploratórios),esriGeometryPoint,True,True,identified,
-885,Recursos de Armazenamento Inacessíveis,esriGeometryPolygon,True,True,metadata_inspected,
+885,Recursos de Armazenamento Inacessíveis,esriGeometryPolygon,True,True,features_queried,72
 1050,Campos de Produção,esriGeometryPolygon,True,True,identified,
 1056,Regiões Geográficas,esriGeometryPolygon,True,True,identified,
-1057,Recursos de Armazenamento Prospectivos,esriGeometryPolygon,True,True,metadata_inspected,
+1057,Recursos de Armazenamento Prospectivos,esriGeometryPolygon,True,True,features_queried,251
 1058,Faixa de Costa 50km,esriGeometryPolygon,True,True,identified,
 1059,Faixa de Costa 100km,esriGeometryPolygon,True,True,identified,
 1060,Poços de Abastecimento de Água - Total,esriGeometryPoint,True,True,identified,
@@ -169,8 +169,8 @@ layer_id,name,geometry_type,in_database_05,in_database_08,state,feature_count_da
 1367,Reservatórios de Água Salina - Bacia do São Francisco (Supersequências),esriGeometryPolygon,True,True,identified,
 1372,Reservatórios de Água Salina - Bacia de Potiguar - Onshore (Supersequências),esriGeometryPolygon,True,True,identified,
 1373,Reservatórios de Água Salina - Bacia de Potiguar - Offshore (Supersequências),esriGeometryPolygon,True,True,identified,
-1375,Unidades Emissoras - Produção de Óleo e Gás,esriGeometryPoint,True,True,metadata_inspected,
-1377,Emissões - Produção de Óleo e Gás,esriGeometryPoint,True,True,metadata_inspected,
+1375,Unidades Emissoras - Produção de Óleo e Gás,esriGeometryPoint,True,True,features_queried,303
+1377,Emissões - Produção de Óleo e Gás,esriGeometryPoint,True,True,features_queried,303
 1447,Mercado de Carbono - Empresas mapeadas,esriGeometryPoint,True,True,identified,
 1449,Limite Brasil,esriGeometryPolygon,True,False,identified,
 1450,Vulcanismo,esriGeometryPolygon,False,True,identified,
