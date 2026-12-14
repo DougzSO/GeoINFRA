@@ -16,7 +16,10 @@ mantido fora do repositório, na pasta acima dele).
 | 8C — restrições, classificação e aba Modelar | `[DONE]` como triagem | 36 alternativas, todas `RESTRICTED` |
 | 9 — TTEA | `[DONE]` no escopo do primeiro módulo | Sem barcaça, sem comparação entre bases monetárias, sem validação para o Brasil |
 | 10A — núcleo LP | `[DONE]` | Validado só em redes sintéticas; não aplicado ao piloto |
-| 10B — LP do piloto ES | `[BLOCKED]` | Rede candidata aprovada ou conexões documentadas, oferta capturável, capacidades e parâmetros |
+| 10B-0 — evidências para o LP | `[DONE — EVIDÊNCIAS LEVANTADAS, COM LACUNAS]` | Sem emissão anual por instalação, taxa de injeção nem revisão dos pesos |
+| 10B-1 — cenários candidatos | preparado; A1–A5 aprovadas | 72 combinações hipotéticas, uma origem; sem custo e sem LP |
+| 10B-2 — busca de segunda fonte | concluída | Nenhuma fonte quantitativa adicional qualificada |
+| 10B — LP do piloto ES | `[BLOCKED]` | Falta segunda fonte com oferta fundamentada e decisão de alocação relevante |
 
 ## Lote 7A
 
@@ -113,6 +116,20 @@ mantido fora do repositório, na pasta acima dele).
   absoluta); testes novos de custo nulo, ótimos múltiplos e limites.
 - Commit e push autorizados em 13/12/2026; portal e catálogo não alterados.
 
+## Lote 10B (13/12/2026)
+
+- [Levantamento 10B-0](docs/research/pilot-es-lote10b-evidencias.md),
+  `data/assumptions/lp-evidence-register.csv` e `route-weight-review.csv` (três
+  revisões `pending`).
+- [Cenários](docs/research/pilot-es-lote10b-cenarios.md): 72 combinações (6–16
+  pol); 54 históricos em `v1-54/`, 72 aprovados em `v2-72/`. João Santos →
+  Mucuri é só arco lógico.
+- [Segunda fonte](docs/research/pilot-es-lote10b-segunda-fonte.md): encerrada sem
+  resultado qualificado.
+- 620,53 kt **não** é emissão anual confirmada; as ofertas são hipóteses
+  (`data/assumptions/emitter-emission-classes.csv`).
+- LP não executado, custos não calculados, portal não alterado.
+
 ## Decisões em aberto
 
 - Índice de preços e câmbio para uma base monetária comum do TTEA.
@@ -127,16 +144,14 @@ comercial, autorizado com citação (IPR-LIC-001).
 
 ## Próxima etapa
 
-Os Lotes 9 e 10A estão fechados. O 10B segue `[BLOCKED]` até haver rede
-candidata aprovada ou conectividade documentada, oferta de CO₂ capturável,
-capacidades e custos suficientemente fundamentados. Camadas marinhas continuam
-pré-requisito para rotear até o mar.
+Commit e push do Lote 10B autorizados em 13/12/2026. O 10B fica
+`[BLOCKED]` até surgir evidência nova; camadas marinhas continuam pré-requisito
+para rotear até o mar.
 
 ## Verificações (13/12/2026)
 
-- `pytest` (153 testes) e `ruff check .` aprovados; catálogo válido (72
-  registros); scripts do TTEA e do LP reproduzidos byte a byte; build do Hugo
-  concluído (saída fora do repositório).
+- Fechamento do 10B: `pytest` (164 testes) e `ruff check .` aprovados; manifestos
+  conferidos; build do Hugo concluído (saída fora do repositório).
 - `ruff format --check .`: há arquivos antigos fora do padrão; o CI não executa
   essa verificação.
 - Não reverificados: IndexedDB no navegador e os números das auditorias de

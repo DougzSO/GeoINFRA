@@ -1,0 +1,7 @@
+installation,layer_value_kt_unconfirmed,observed_total_emission,declared_combustion_kt_a,process_emission,estimated_capturable_offer_kt_a,annualisation_assumption,capture_rate,qualified_quantitative_source,evidence_ids
+João Santos (Itabira),620.53,unknown,130.1-167.0 (2021-2025),unknown,229.6/394.0/558.5 (hypothesis only),620.53 taken as annual (approved A1); period not stated,37-90% (literature); applicability to this plant not demonstrated,no: hypothetical scenario only,EMIT-JOAO-SANTOS;EMIT-JOAO-SANTOS-RAPP;CAP-CEMENT
+Samarco Ubu (Anchieta),not in layer,unknown,558.2-567.4 (2023-2025),unknown,unknown,none,unknown: no pelletising reference,no,EMIT-SAMARCO-UBU-RAPP;EMIT-SAMARCO-SCOPE1
+ArcelorMittal Tubarão,5.3 (inconsistent),unknown,unknown (form omits reductant coal),unknown,unknown,none,19-76.3% (literature),no: candidate,EMIT-ARCELOR-BR-SCOPE1;CAP-STEEL
+Suzano Aracruz,0 (contradicted),unknown,140.7-223.3 fossil (2021-2025); biogenic unknown,unknown,unknown,none,66.5-74% of total mill CO2 (literature),no: candidate,EMIT-SUZANO-RAPP;CAP-PULP
+Lafarge Holcim Serra,681.85,unknown,not consulted,no clinker kiln reported; other emissions unknown,unknown,none,cement range not applicable,no,EMIT-LAFARGE-SERRA;PLANT-HOLCIM-GRINDING
+Mizu Vitória,681.85,unknown,not consulted,no clinker kiln reported; other emissions unknown,unknown,none,cement range not applicable,no,EMIT-MIZU-VITORIA;PLANT-MIZU-GRINDING

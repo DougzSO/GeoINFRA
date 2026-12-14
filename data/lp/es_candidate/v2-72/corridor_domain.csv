@@ -1,0 +1,13 @@
+corridor_id,source_id,length_km,length_in_cost_domain,design_flow_t_d_low,flow_in_cost_domain_low,design_flow_t_d_central,flow_in_cost_domain_central,design_flow_t_d_high,flow_in_cost_domain_high,reaches_destination,cost
+HYP-ES-O3-D1-S_dist,O3,191.0,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D2-S_dist,O3,210.3,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D1-S_base,O3,252.7,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D2-S_base,O3,276.3,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D1-S_amb,O3,260.9,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D2-S_amb,O3,301.5,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D1-S_coloc,O3,256.0,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D2-S_coloc,O3,278.3,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D1-S_afast,O3,266.2,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D2-S_afast,O3,280.5,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D1-S_perm,O3,252.7,True,786,False,1349,True,1913,True,not_established,not_computed
+HYP-ES-O3-D2-S_perm,O3,276.3,True,786,False,1349,True,1913,True,not_established,not_computed

@@ -1,0 +1,10 @@
+destination_id,kind,theoretical_storage_Gt,injection_rate,geometry_in_repository,capture_level,receiving_share,receiving_limit_kt_a_hypothetical
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,low,0.25,57.4
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,low,0.5,114.8
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,low,1.0,229.6
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,central,0.25,98.5
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,central,0.5,197.0
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,central,1.0,394.0
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,high,0.25,139.6
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,high,0.5,279.2
+D-MUCURI,regional candidate saline aquifer (Mucuri Member),0.25,not_available,none,high,1.0,558.5

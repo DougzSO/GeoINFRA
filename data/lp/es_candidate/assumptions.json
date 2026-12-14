@@ -1,0 +1,38 @@
+{
+  "status": "INPUTS_APPROVED_LP_BLOCKED",
+  "approvals": {
+    "date": "2026-12-13",
+    "A1": "620.53 kt as a hypothetical annual basis, scenarios only; reference year not stated",
+    "A2": "C1 and C2 without offer; other site emissions are not ruled out",
+    "A3": "receiving limits 25/50/100% are artificial sensitivity values, not geology or injectivity",
+    "A4": "O3 to D-MUCURI as a logical arc only",
+    "A5": "6, 8, 12 and 16 in with PCOR ranges; not a design",
+    "A6": "LP not executed: one source, one destination, one arc, no allocation or route choice"
+  },
+  "lp_execution": "BLOCKED",
+  "second_source_investigation": "closed 2026-12-13: no additional installation with a sufficiently supported capturable offer",
+  "value_classes_file": "data/assumptions/emitter-emission-classes.csv",
+  "logical_arcs": [
+    {"from": "O3", "to": "D-MUCURI", "kind": "hypothetical logical arc", "physical_connection": "not_demonstrated"}
+  ],
+  "evidence_class": "hypothetical_planning_scenario",
+  "network": "candidate, hypothetical; not existing infrastructure, not an engineering route",
+  "mode": "pipeline (assumed)",
+  "configuration": "one dedicated candidate duct per quantified source to one regional destination (assumed)",
+  "annual_basis_assumed": true,
+  "capture_percent": {
+    "cement": {"evidence_id": "CAP-CEMENT"},
+    "steel": {"evidence_id": "CAP-STEEL"},
+    "pulp_and_paper": {"evidence_id": "CAP-PULP"}
+  },
+  "receiving_limit_share_of_offer": [0.25, 0.5, 1.0],
+  "diameters_in": [6, 8, 12, 16],
+  "destination": {"id": "D-MUCURI", "evidence_id": "STO-ES-AQUIFER"},
+  "sources": [
+    {"id": "O1", "corridor_origin": "ArcelorMittal Tubarão", "asset_id": "provisional:ipr-ccus/2/FID/114", "name": "ArcelorMittal Tubarão", "sector": "steel", "set": "corridor_origin", "quantified": false, "reason": "layer value inconsistent with the record"},
+    {"id": "O2", "corridor_origin": "Suzano Aracruz", "asset_id": "provisional:ipr-ccus/3/FID/227", "name": "Suzano Aracruz", "sector": "pulp_and_paper", "set": "corridor_origin", "quantified": false, "reason": "layer value zero, contradicted"},
+    {"id": "O3", "corridor_origin": "João Santos Cachoeiro", "asset_id": "provisional:ipr-ccus/2/FID/43", "name": "João Santos Cachoeiro (Cimento Nassau)", "sector": "cement", "set": "corridor_origin;cement_alternative", "quantified": true, "reason": "kiln reported (2013) and coal declared 2021-2025 (IBAMA RAPP); 620.53 kt is not a confirmed annual emission of the installation; offers are hypotheses; period not stated"},
+    {"id": "C1", "asset_id": "provisional:ipr-ccus/2/FID/57", "name": "Lafarge Holcim Serra", "sector": "cement", "set": "cement_alternative", "quantified": false, "reason": "grinding unit, no clinker kiln: cement capture range does not apply; other site emissions not ruled out"},
+    {"id": "C2", "asset_id": "provisional:ipr-ccus/2/FID/64", "name": "Mizu Vitória", "sector": "cement", "set": "cement_alternative", "quantified": false, "reason": "grinding unit, no clinker kiln: cement capture range does not apply; other site emissions not ruled out"}
+  ]
+}

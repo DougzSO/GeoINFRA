@@ -1,0 +1,6 @@
+source_id,name,asset_id,sector,set,layer_co2_kt,layer_source_label,period,quantified,reason,capture_percent_low,captured_kt_per_unstated_period_low,capture_percent_central,captured_kt_per_unstated_period_central,capture_percent_high,captured_kt_per_unstated_period_high,central_is
+O1,ArcelorMittal Tubarão,provisional:ipr-ccus/2/FID/114,steel,corridor_origin,5.3,Calculado_,not_stated,False,layer value inconsistent with the record,19,,47.65,,76.3,,computed midpoint
+O2,Suzano Aracruz,provisional:ipr-ccus/3/FID/227,pulp_and_paper,corridor_origin,0,,not_stated,False,"layer value zero, contradicted",66.5,,70.25,,74,,computed midpoint
+O3,João Santos Cachoeiro (Cimento Nassau),provisional:ipr-ccus/2/FID/43,cement,corridor_origin;cement_alternative,620.53,ClimateTrace_2023,not_stated,True,"kiln reported (UFES, 2013); emission period and provenance not confirmed",37,229.6,63.5,394.0,90,558.5,computed midpoint
+C1,Lafarge Holcim Serra,provisional:ipr-ccus/2/FID/57,cement,cement_alternative,681.85,ClimateTrace_2023,not_stated,False,"grinding unit, no kiln: cement capture range does not apply",37,,63.5,,90,,computed midpoint
+C2,Mizu Vitória,provisional:ipr-ccus/2/FID/64,cement,cement_alternative,681.85,ClimateTrace_2023,not_stated,False,"grinding unit, no kiln: cement capture range does not apply",37,,63.5,,90,,computed midpoint

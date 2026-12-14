@@ -1,0 +1,22 @@
+{
+  "status": "INPUTS_APPROVED_LP_BLOCKED",
+  "evidence_class": "hypothetical_planning_scenario",
+  "lp_executed": false,
+  "lp_execution": "BLOCKED",
+  "cost_computed": false,
+  "inputs_sha256": {
+    "assumptions.json": "4e47d2a0c86841cf9567d0a1e465afe94cac32c0aa6d777b49754b95a584b883",
+    "lp-evidence-register.csv": "e2dcbcd5e431e102ad19569edd141fc6acb11167c51e5573fcb709290cff988e",
+    "parameter-register.csv": "138b315fe9e7dc8597fe69cbf63adaeb9bf12fc2b22a080f432891008cbc29c2",
+    "assets.csv": "d74ccf4c86de20eaf4253d7bbf7e3b3ba82ec9ea9342ab0f1e4a6814ec77c156",
+    "corridors.csv": "75f744349b88329d6a0857fa741b23e08cfccf2512ffe939d88968affe3e7086"
+  },
+  "outputs_sha256": {
+    "sources.csv": "28a6de15da742681e4e389a2131f7651672d56799196953c84990b5b1252053c",
+    "destinations.csv": "b5f4fb7fc718824833df7ce9ff20540cc552469ecdf70c05d69a78e0d2c02aff",
+    "pipeline_capacity.csv": "cc225cb87e03babfbaf61a9a447e483bd76b2b6150ef43361ce4892378f0731d",
+    "scenarios.csv": "18b4730eccd12c2a0faa64cdcc44bccc3168f5e389bde79d9b6743e1df502308",
+    "corridor_domain.csv": "e69bc17e35eaaddf4d0af37c6d2d91c9ec7ca321803e0b3f49c2e60204509a15",
+    "logical_arcs.csv": "460c6926bfa9827e197854e7992c138a2fbf21718c41528ae9b7f5f768c6fc34"
+  }
+}

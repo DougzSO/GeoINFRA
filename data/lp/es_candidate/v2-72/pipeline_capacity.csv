@@ -1,0 +1,9 @@
+diameter_in,bound,capacity_kt_a,source_id,reference_year,pressure,limitation
+6,lower,190,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+6,upper,540,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+8,lower,540,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+8,upper,1130,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+12,lower,1130,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+12,upper,3250,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+16,lower,3250,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length
+16,upper,6860,lit-pcor-2011,2011,"1200-2700 psi, dense phase",US design estimate; no hydraulics; no route length

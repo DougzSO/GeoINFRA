@@ -6,7 +6,9 @@
 > tarefas pendentes.
 >
 > Situação em 13/12/2026: Lote 9 `[DONE]` (primeiro módulo TTEA); Lote 10A
-> `[DONE]` (núcleo LP em redes sintéticas); Lote 10B `[BLOCKED]`.
+> `[DONE]` (núcleo LP em redes sintéticas); 10B-0 `[DONE — EVIDÊNCIAS
+> LEVANTADAS, COM LACUNAS]`; busca de segunda fonte concluída sem fonte
+> qualificada; Lote 10B `[BLOCKED]`.
 
 **Atualização:** 03/12/2026  
 **Referência de código:** commit inicial `287e3f7` (M1)  

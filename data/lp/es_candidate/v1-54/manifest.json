@@ -1,0 +1,20 @@
+{
+  "status": "PENDING_APPROVAL",
+  "evidence_class": "hypothetical_planning_scenario",
+  "lp_executed": false,
+  "cost_computed": false,
+  "inputs_sha256": {
+    "assumptions.json": "d72a74d4919567d63461cda06d2c7a740dd4034fd7f53f942fb4fef31d3e8c92",
+    "lp-evidence-register.csv": "b1d7199978c41e819140d3f63dec88f009b27ba5bc87e0378b2cd2ef9f7a1a45",
+    "parameter-register.csv": "138b315fe9e7dc8597fe69cbf63adaeb9bf12fc2b22a080f432891008cbc29c2",
+    "assets.csv": "d74ccf4c86de20eaf4253d7bbf7e3b3ba82ec9ea9342ab0f1e4a6814ec77c156",
+    "corridors.csv": "75f744349b88329d6a0857fa741b23e08cfccf2512ffe939d88968affe3e7086"
+  },
+  "outputs_sha256": {
+    "sources.csv": "484229389088f8a9748ebeb3c41e72020ae444d186543bd6d7bfec5526a1f7e4",
+    "destinations.csv": "eab79d390bb74c787e22b06d241f701b4278491a3157e95dfb40de7ad0bd20b0",
+    "pipeline_capacity.csv": "a5f4f7e4c43dc7e554788d6f3e41bf1b71242b64cd639c2e34ac6131b61ef9df",
+    "scenarios.csv": "e2d789856252608c6fee45ee7d8b09dbda6bfa95414986b12652d7ede8a2a323",
+    "corridor_domain.csv": "e69bc17e35eaaddf4d0af37c6d2d91c9ec7ca321803e0b3f49c2e60204509a15"
+  }
+}
