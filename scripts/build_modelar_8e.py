@@ -26,7 +26,7 @@ from build_hypothetical_corridors import INTERIM, OUTPUT, ROOT, projector
 from export_modelar_data import geojson, write_png
 from pyproj import Transformer
 
-from geoinfra.parameters import default_value, engine_settings
+from geoinfra.parameters import default_value, engine_settings, scenario_policy
 from geoinfra.screening import CATEGORY_LABELS, assess
 from geoinfra.stability import overlap
 
@@ -421,8 +421,13 @@ def build(
         reference_scenario=run.REFERENCE,
         frequency_bounds=bounds,
     )
-    if app_tables:
+    if app_tables:  # the published variant; the reference 8E files stay as they are
         meta["app_retrieved"] = source["retrieved"]
+        for name, shown in meta["scenarios"].items():
+            policy = scenario_policy(name)
+            if policy["diagnostic_only"]:
+                shown["name"] = "Diagnóstico permissivo (não é alternativa)"
+                shown["description"] = policy["notice"]
     meta["legend"]["frequency"] = [
         ["Usado em 20% a 50% das rodadas", "#9ecae1"],
         ["50% a 90%", "#4292c6"],

@@ -16,7 +16,8 @@ mantido fora do repositório, na pasta acima dele).
 | 8C — restrições, classificação e aba Modelar | `[DONE]` como triagem | 36 alternativas, todas `RESTRICTED` |
 | 8E-1 — fundamentação dos critérios (VMBE) | `[DONE]`; aprovado em 14/12/2026 | ADR-0011 ACCEPTED |
 | 8E-2 — aplicação da VMBE e corredores 8E | `[DONE]` como triagem; fechado em 14/12/2026 | Nenhum par estável; corredores exploratórios; publicados no portal em 14/12/2026 com a APP do CAR |
-| P0 — esquema único de parâmetros | implementado e publicado | 8E reproduzida; sem interface nova; P1–P7 não iniciados |
+| P0 — esquema único de parâmetros | implementado e publicado | 8E reproduzida; sem interface nova |
+| P1 — execução imutável | implementado; aguarda revisão; sem commit | 8E reproduzida por execuções; P2–P7 não iniciados |
 | 9 — TTEA | `[DONE]` no escopo do primeiro módulo | Sem barcaça, sem comparação entre bases monetárias, sem validação para o Brasil |
 | 10A — núcleo LP | `[DONE]` | Validado só em redes sintéticas; não aplicado ao piloto |
 | 10B-0 — evidências para o LP | `[DONE — EVIDÊNCIAS LEVANTADAS, COM LACUNAS]` | Sem emissão anual por instalação, taxa de injeção nem revisão dos pesos |
@@ -116,10 +117,20 @@ mantido fora do repositório, na pasta acima dele).
 - P0: registro único em `data/assumptions/parameter-registry.json`, lido pelo
   motor; 56 parâmetros consumidos pelo motor, 19 pelos CSVs do TTEA, 11
   reservados. 8E reproduzida com os mesmos hashes (`scripts/reproduce_8e.py`).
-- Decisão pendente: `S_perm` penaliza, em vez de bloquear, sítios arqueológicos e
-  cavernas, classificados como protegidos.
+- `S_perm`: decidido como cenário permissivo de diagnóstico e sensibilidade
+  ([ADR-0013](docs/decisions/ADR-0013-s-perm-diagnostic-scenario.md)). Rotulado na
+  aba Modelar localmente; **o portal público ainda não foi republicado**.
 - Hoje **nada é recalculado pela interface**; a aba Modelar só filtra resultados.
-- Próximo incremento: P1 (execução imutável), não autorizado.
+
+## P1 — execução imutável (14/12/2026)
+
+- `python scripts/geoinfra_run.py run --scenario S_ref` grava uma execução selada em
+  `data/runs/local/` (fora do Git); `verify` e `compare` conferem integridade e
+  reprodução.
+- 8E reproduzida nos 11 cenários (132 linhas e 66 geometrias). 336 testes e
+  `ruff check` aprovados.
+- Cobre só roteamento: classificação, APP, sensibilidade e portal ficam fora.
+- P2 a P7 não iniciados nem autorizados.
 
 ## Lote 9 — TTEA `[DONE]`
 
@@ -181,6 +192,22 @@ Registrado em 13/12/2026: o uso dos dados IPR é pesquisa e desenvolvimento não
 comercial, autorizado com citação (IPR-LIC-001).
 
 ## Próxima etapa
+
+Estudo de caso SP, **não iniciado**, depois da revisão do P1 e com instrução
+específica:
+
+- SP-0: inventário e qualificação de dados (usinas e fontes de CO₂, REPLAN,
+  corredores OSBRA e GASBOL, proveniência e ano-base; separar emissão bruta,
+  captura e oferta transportável).
+- SP-1: ramais de coleta, troncos hipotéticos, alternativas OSBRA, GASBOL, híbrida
+  e independente, extensões e conectividade.
+- SP-2: oferta por origem, fluxos agregados, gargalos; capacidade só com base
+  técnica.
+- SP-3: custos, só depois de qualificar parâmetros e dados.
+
+SP-0 não depende de P2 a P7; scripts e configurações versionados devem rodar pelo
+modelo de execução imutável. O comando atual cobre o piloto do ES: outro recorte
+exige adaptar o preparo das grades.
 
 Commit e push do Lote 10B autorizados em 13/12/2026. O 10B fica
 `[BLOCKED]` até surgir evidência nova; camadas marinhas continuam pré-requisito

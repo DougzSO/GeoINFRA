@@ -1,6 +1,19 @@
 {
- "version": "1.0",
+ "version": "1.1",
  "note": "Single source for parameter metadata. A value lives in exactly one place, named by 'binding': the configuration file, 'default' here, or a CSV register. parameter-inventory.csv is the historical inventory it came from.",
+ "scenario_policies": {
+  "S_perm": {
+   "role": "permissive_diagnostic",
+   "diagnostic_only": true,
+   "purpose": "sensitivity",
+   "operational_reference": false,
+   "recommendable": false,
+   "implementation_basis": false,
+   "compliance_evidence": false,
+   "notice": "S_perm é cenário permissivo de diagnóstico e sensibilidade: não é referência operacional nem recomendação, não se destina a implantação e não comprova conformidade legal ou ambiental.",
+   "decision": "docs/decisions/ADR-0013-s-perm-diagnostic-scenario.md"
+  }
+ },
  "reference_preparation": {
   "crs": "EPSG:31984",
   "colocation_distance_m": 500,

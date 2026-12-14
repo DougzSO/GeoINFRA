@@ -84,3 +84,25 @@ def test_a_weight_changed_in_the_file_changes_the_route(context, tmp_path) -> No
     again = other.route(other.scenario("S_ref"))
     assert any(not before[k]["line"].equals(after[k]["line"]) for k in before)
     assert all(after[k]["line"].equals_exact(again[k]["line"], 0) for k in after)
+
+
+@needs_data
+def test_p1_execution_reproduces_8e_without_touching_references(tmp_path) -> None:
+    import geoinfra_run
+
+    from geoinfra.execution import execute, sha256_file
+
+    references = [*run.V8E.glob("*.*"), *run.METRICS.glob("*.*")]
+    before = {p: sha256_file(p) for p in references}
+    folder, record = execute(
+        scenario_id="S_ref",
+        configuration_path=run.CONFIGURATION,
+        engine=geoinfra_run.engine,
+        sources=geoinfra_run.grid_files,
+        code_files=geoinfra_run.CODE_FILES,
+        cells=[500],
+        store=tmp_path / "runs",
+    )
+    assert record["status"] == "completed", record["errors"]
+    assert geoinfra_run.compare(folder) == []
+    assert {p: sha256_file(p) for p in references} == before

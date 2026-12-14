@@ -31,6 +31,9 @@ Somente o **P0**. P1 a P7 continuam futuros e **não implementados**. Aceitar es
 ADR não autoriza serviço local, APIs, backend remoto, autenticação nem interface
 dinâmica.
 
+Em 14/12/2026, depois de revisar o P0, o responsável autorizou **somente o P1**
+(execução imutável). P2 a P7 seguem não autorizados. O portal não mudou com o P1.
+
 ## Alternativas
 
 - **Catálogo pré-calculado maior:** simples e estático, mas cobre poucas

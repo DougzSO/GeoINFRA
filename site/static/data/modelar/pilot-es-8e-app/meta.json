@@ -96,8 +96,8 @@
    "description": "Atração por dutos, rodovias e ferrovias existentes."
   },
   "S_perm": {
-   "name": "Somente proteção integral bloqueada",
-   "description": "Restrições fortes viram penalidade alta."
+   "name": "Diagnóstico permissivo (não é alternativa)",
+   "description": "S_perm é cenário permissivo de diagnóstico e sensibilidade: não é referência operacional nem recomendação, não se destina a implantação e não comprova conformidade legal ou ambiental."
   }
  },
  "reference_scenario": "S_ref",

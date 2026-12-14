@@ -1,6 +1,6 @@
 # Parametrização do GeoINFRA — especificação funcional e técnica
 
-Versão 0.2, 14/12/2026. Estado: **P0 implementado (§9); P1 a P7 não
+Versão 0.3, 14/12/2026. Estado: **P0 (§9) e P1 (§11) implementados; P2 a P7 não
 implementados.** Decisão de arquitetura em
 [ADR-0012](../decisions/ADR-0012-parametrizacao-e-mapa-reativo.md) (ACCEPTED).
 
@@ -254,10 +254,9 @@ há geometria histórica gravada; a comparação é pelas tabelas e pelas 132 ro
 
 ### 9.6. Limitações e pendências
 
-- `S_perm` troca o bloqueio de sítios arqueológicos e cavernas por penalidade 30,
-  embora o inventário os classifique como protegidos. Mantido como exceção
-  registrada do cenário histórico; **precisa de decisão** antes de o usuário poder
-  criar cenários (P2).
+- `S_perm` troca o bloqueio de sítios arqueológicos e cavernas por penalidade 30.
+  Decidido no [ADR-0013](../decisions/ADR-0013-s-perm-diagnostic-scenario.md):
+  cenário permissivo de diagnóstico e sensibilidade, nunca operacional.
 - O limite de declividade "46,6%" do inventário é exatamente 100·tan(25°).
   Alterar limites não renomeia as classes `declividade_*` nem seus rótulos.
 - Alterar um peso muda `S_ref` e os cenários que o herdam; cenários com valor
@@ -269,4 +268,114 @@ há geometria histórica gravada; a comparação é pelas tabelas e pelas 132 ro
   camada 8E.
 - A consulta à APP do CAR nos traçados 8E e a publicação do portal foram feitas
   depois do P0, em 14/12/2026, sem alterar os artefatos de referência.
-- Execução imutável com manifesto e comando único é o P1.
+- Execução imutável com manifesto e comando único é o P1 (§11).
+
+## 10. Reconciliação dos 96 parâmetros
+
+Categoria metodológica (o que o parâmetro é) e editabilidade efetiva (o que o
+esquema aceita alterar hoje) são coisas diferentes. Os 48 editáveis **não** são os
+42 da categoria "editável" mais 6: são **30 editáveis e 18 avançados**.
+
+| Categoria | Situação | Aceita alteração | Lido por | Itens | Quais | Componente |
+|---|---|---|---|---:|---|---|
+| Editável | consumido | sim | motor espacial | 30 | 25 `peso.*`, 2 `fator.colocation_*`, `penalidade.entorno_duto`, `cenario.origem`, `cenario.destino` | rotas e métricas |
+| Editável | reservado | não | ninguém | 11 | `cenario.modal`, `.vazao`, `.horizonte`, `.fluido`, `.periodos`, 3 `tecnico.*`, `lp.oferta_demanda`, `lp.objetivo`, `eco.energia` | nenhum |
+| Editável | só no portal | não | filtro da Modelar | 1 | `cenario.selecao` | exibição |
+| Avançado | consumido | sim, com justificativa | motor espacial | 18 | `bloqueio.` `terra_indigena`, `quilombola`, `uc_mona_rvs`, `mangue`, `rppn`; `malha.resolucao`; 7 `regra.*`; 5 `sens.*` | rotas, grades, sensibilidade |
+| Avançado | consumido pelo TTEA | não pelo esquema (muda no CSV) | `run_ttea.py` | 19 | `ttea.*` | custos, sem ligação com os corredores |
+| Fixo ou protegido | consumido | não | motor e limites do TTEA | 8 | `bloqueio.uc_exclusao`, `.sitio_arqueologico`, `.caverna`; `malha.crs`; `regra.entorno_duto`; 3 `dominio.*` | restrições e validade |
+| Dado externo | externo | não (nova versão da fonte) | preparo das grades | 4 | `fonte.*` | fontes |
+| Derivado | derivado | não | saída | 5 | `res.*` | resultados |
+
+Aceitos: 30 + 18 = 48. Recusados: 11 + 1 + 19 + 8 + 4 + 5 = 48.
+
+### 10.1. Quatro níveis, que não se confundem
+
+1. **Aceito e validado pelo esquema:** os 48. A validação é estrutural.
+2. **Consumido pelo motor:** 56 pelo motor espacial ou pelos limites do TTEA
+   (inclui os 48 e os 8 protegidos) e 19 pelo TTEA a partir dos CSVs.
+3. **Influência sobre um resultado já demonstrada** (com os valores testados, não
+   em geral):
+
+| Parâmetro | Evidência |
+|---|---|
+| 18 dos 25 `peso.*` | `sensitivity_oat.csv`: a 250 m, com 0,5× ou 2×, algum traçado muda |
+| 2 `fator.colocation_*` (em conjunto) | `S_coloc` difere de `S_ref` |
+| `penalidade.entorno_duto` | `S_duto` difere de `S_ref` |
+| `malha.resolucao` | 250 e 500 m dão traçados diferentes |
+| `sens.limiar` | muda o veredito de estabilidade (teste com dados sintéticos) |
+
+   **Sem influência demonstrada:** os pesos de `assentamento`,
+   `uc_uso_sustentavel`, `restinga_campo`, `escarpa`, `declividade_25_45g`,
+   `declividade_45g` e `uso_desconhecido` não mudaram traçado entre 0,5× e 2×; os
+   cinco bloqueios avançados (`S_rppn` e `S_perm` não mudaram traçado); origem e
+   destino por edição; `regra.*` de rasterização (mudam as grades, o efeito na rota
+   não foi medido); `travessia_ref`, `origem_bloqueada`, semente, rodadas, faixa e
+   proximidade.
+4. **Reservado ou não implementado:** 11 reservados e `cenario.selecao`.
+
+Observação: `fonte.app_car` aponta para `layers_inventory.csv`, que descreve a
+consulta da 8C; a proveniência da consulta da 8E está em
+`v8E/app/app_source.json`.
+
+## 11. P1 — implementado em 14/12/2026
+
+### 11.1. Comando
+
+```powershell
+python scripts/geoinfra_run.py run --scenario S_ref
+python scripts/geoinfra_run.py run --scenario S_perm --diagnostic
+python scripts/geoinfra_run.py verify data/runs/local/<run_id>
+python scripts/geoinfra_run.py compare data/runs/local/<run_id>   # contra a 8E
+```
+
+`--configuration` escolhe outra configuração, `--cell` uma resolução e `--store`
+outra pasta. O núcleo é [`execution.py`](../../src/geoinfra/execution.py), sem
+dependência geoespacial; o motor é o mesmo de `vmbe_v8e.py`.
+
+### 11.2. Estrutura de uma execução
+
+```text
+data/runs/local/<AAAAMMDDThhmmssffffffZ-xxxxxx>/     (fora do Git)
+  run.json        formato de run-result.schema.json: estado, datas, avisos,
+                  política do cenário, erros, artefatos com hash
+  inputs/configuration.json        cópia exata, a única que o motor lê
+  inputs/parameter-registry.json   cópia do registro
+  inputs/snapshot.json             96 parâmetros com valor e unidade, cenário
+                  resolvido, resoluções, semente, fontes com hash e estado, commit,
+                  árvore suja, hashes do código, versões das bibliotecas, impressão
+  results/        routes_<célula>.geojson e metrics.csv
+  seal.json       SHA-256 de todos os arquivos
+  error.log       só em falha
+```
+
+- **Identificador** único por execução; a **impressão** (hash de cenário,
+  resoluções, configuração, registro, fontes e código) é igual quando as entradas
+  são iguais, e não inclui data nem commit.
+- A pasta é criada uma vez; os arquivos ficam somente leitura depois do selo.
+- Fonte necessária ausente faz a execução falhar. Fonte diferente do hash
+  registrado gera aviso (`differs_from_record`). Fonte alterada durante o cálculo
+  faz a execução falhar.
+- Falha grava diagnóstico na própria pasta; "último resultado válido" é a execução
+  concluída e íntegra mais recente, calculada na leitura, sem ponteiro a
+  sobrescrever.
+- A pasta de execuções não pode ficar em `data/networks`, `data/raw` ou `site`.
+
+### 11.3. Limitações
+
+- **Só roteamento:** não calcula classificação de triagem, APP do CAR,
+  sensibilidade, custos nem os arquivos do portal. Isso continua em
+  `build_modelar_8e.py` e `vmbe_sensitivity.py`.
+- Somente leitura e selo detectam alteração acidental; não são assinatura. Quem
+  apaga ou reescreve arquivos e selo não é impedido.
+- Não há execução cancelável nem fila; interrupção pelo teclado grava `cancelled`.
+- As grades são lidas prontas: o P1 não as reconstrói, e não prova que vieram das
+  fontes brutas listadas. A reconstrução é verificada por `reproduce_8e.py grids`.
+
+### 11.4. Aceite (14/12/2026)
+
+- 11 cenários, 6 pares, 250 e 500 m pelo comando `run`: 132 linhas iguais às de
+  `scenarios.csv` e 66 geometrias iguais às de `v8E/corridors.geojson`. Execuções
+  em `data/runs/local/p1-acceptance/`.
+- Testes em `tests/test_execution.py` (sem bibliotecas geoespaciais, rodam no CI) e
+  um teste com o motor real em `tests/test_parameters_engine.py`.

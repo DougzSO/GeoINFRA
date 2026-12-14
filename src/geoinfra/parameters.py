@@ -287,6 +287,64 @@ def validate_configuration(configuration: Mapping[str, Any]) -> None:
         check_value(identifier, value)
 
 
+def scenario_policy(name: str) -> dict[str, Any]:
+    """How a scenario may be used; only listed scenarios are restricted."""
+    policies = load_registry_document()["scenario_policies"]
+    return copy.deepcopy(
+        policies.get(name, {"role": "screening", "diagnostic_only": False})
+    )
+
+
+def resolved_scenario(configuration: Mapping[str, Any], name: str) -> dict[str, Any]:
+    """A scenario with everything it inherits, as the engine applies it."""
+    return copy.deepcopy(_resolve(configuration["scenarios"], name))
+
+
+def resolved_parameters(configuration: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Every registry parameter with the value this configuration gives it.
+
+    Class weights and exclusions are those of the reference scenario. TTEA,
+    reserved, external and derived entries have no value here (``None``).
+    """
+    reference = reference_scenario(configuration)
+    base = _resolve(configuration["scenarios"], reference)
+    overrides = configuration.get("engine", {})
+
+    def bound(identifier: str, binding: str | None) -> Any:
+        if binding == "default":
+            return copy.deepcopy(overrides.get(identifier, default_value(identifier)))
+        if not binding or not binding.startswith("config:"):
+            return None
+        path = binding.removeprefix("config:").split("/")
+        if path[:2] == ["reference", "block"]:
+            name = path[2]
+            if name not in configuration["classes"]:
+                return None
+            group = configuration["classes"][name]["group"]
+            if group in base["block"] and name not in base.get("unblock", ()):
+                return BLOCKED
+            return base["penalties"].get(name, 0)
+        value: Any = configuration
+        if path[0] == "reference":
+            value, path = base, path[1:]
+        for key in path:
+            if not isinstance(value, Mapping) or key not in value:
+                return None
+            value = value[key]
+        return copy.deepcopy(value)
+
+    return [
+        {
+            "id": identifier,
+            "value": bound(identifier, entry["binding"]),
+            "unit": entry["unit"],
+            "category": entry["category"],
+            "status": entry["status"],
+        }
+        for identifier, entry in registry().items()
+    ]
+
+
 def engine_settings(configuration: Mapping[str, Any]) -> EngineSettings:
     """Validate a configuration and resolve every value the engine reads."""
     validate_configuration(configuration)
