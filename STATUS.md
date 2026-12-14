@@ -2,7 +2,8 @@
 
 **Atualização:** 14/12/2026. Registro central do estado. A sequência e a
 metodologia estão no plano metodológico v2 (`GEOINFRA_PLANO_METODOLOGICO_ROADMAP_CCUS_v2_2026-12-11.md`,
-mantido fora do repositório, na pasta acima dele).
+mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
 ## Lotes
 
@@ -205,19 +206,52 @@ necessidade.
 - Limitações: emissões brutas sem ano-base; capturável e disponível não
   estimados; faltam em SP terras indígenas, quilombolas, APP, hidrografia,
   relevo, uso do solo e patrimônio.
-- [ADR-0014](docs/decisions/ADR-0014-multi-pilot-architecture.md) (PROPOSED):
+- [ADR-0014](docs/decisions/ADR-0014-multi-pilot-architecture.md) (ACCEPTED):
   registro de pilotos, seletor na aba Modelar, `pilot_id` nas execuções P1.
 - Validação: testes, `ruff check`, `node --check` e build do Hugo; conteúdo do
   ES igual ao anterior em teste sem navegador; `S_ref` idêntico à 8E.
 - Publicado em 14/12/2026 (`bdbeeaf`): “Quality checks” e “Build and deploy”
   aprovados; 39 arquivos de dados e scripts do portal iguais aos do commit.
-- **Pendente:** inspeção visual no navegador pelo responsável.
+- Inspeção visual aprovada pelo responsável em 14/12/2026.
 - Conteúdo não publicável fica fora do Git (`data/private/`).
+
+## SP-1a — camadas, matriz e grade-base (14/12/2026), aguarda revisão
+
+- 14 camadas em `data/raw/sp1a/` (2,7 GB, fora do Git), contagens iguais às dos
+  serviços: [registro](data/networks/pilot_sp/sp1a/layer_register.csv),
+  [validação](data/networks/pilot_sp/sp1a/validation.json) e
+  [terras indígenas](data/networks/pilot_sp/sp1a/ti_reconciliation.csv).
+- [Matriz SP](data/assumptions/pilot-sp/criteria-matrix.csv): 34 critérios,
+  **proposta, sem pesos**.
+- Grade de 500 m (992.426 células em SP), um array por camada, sem superfície
+  ponderada nem rota ([manifesto](data/networks/pilot_sp/sp1a/grid_manifest.json)).
+- Lacunas: uso do solo, mineração, assentamentos, arqueologia, zonas de
+  amortecimento, APP e fundiário. A camada do DataGEO chamada “sítios
+  arqueológicos” é de sítios geológicos e paleontológicos.
+- Nomes das unidades de conservação do SP-0 corrigidos e publicados (`sp-0.3`,
+  `37177c3`).
+- O SP-1a segue sem commit, push ou publicação.
+
+### Publicação (14/12/2026)
+
+- Responsável autorizou publicar, com commit e push em `main`, e informou que os
+  mapas de conferência foram inspecionados visualmente e estão bons.
+- Matriz SP `PROPOSED`; [matriz ES](data/assumptions/pilot-es/README.md) no
+  mesmo formato, sem alterar valores, grade ou rotas da 8E.
+- Referências legais corrigidas no `meta.json` público do ES (só textos); hashes
+  atualizados nos manifestos com registro de errata. As configurações
+  congeladas 8B–8E mantêm os textos antigos, listados na errata.
+- Licenças pesquisadas ([METHODOLOGY E.1](docs/METHODOLOGY.md#e1-data-licences)):
+  DataGEO-SP e GeoBases-ES **sem licença localizada**; IBGE e ANA sem licença
+  nomeada.
+- Pendências: polígonos de sítios e cavernas do ES no histórico público do Git
+  (`329917c`); revisão jurídica das matrizes; ADPF 935 em fonte secundária.
 
 ## Próxima etapa
 
-SP-1 (ramais, troncos e alternativas OSBRA, GASBOL, híbrida e independente),
-**não autorizada**. Antes: camadas territoriais de SP e base das emissões.
+**SP-1b** (ponderação, superfície de resistência e rotas das alternativas
+OSBRA, GASBOL, híbrida e independente): **não autorizada**. Depende da revisão
+do handbook, da matriz SP e da grade. A base das emissões segue pendente.
 Depois, SP-2 (oferta e fluxos) e SP-3 (custos, só com parâmetros qualificados).
 
 Commit e push do Lote 10B autorizados em 13/12/2026. O 10B fica

@@ -1,0 +1,1102 @@
+{
+  "dem": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi",
+    "layer": "skadi",
+    "expected": 37,
+    "features": 37,
+    "complete": true,
+    "files": [
+      {
+        "name": "S26W049.hgt.gz",
+        "bytes": 9400670,
+        "sha256": "3e03ee8bcabbc0fe2778de732e0cafea11d4828576f3609cd39d480cc2678f8d"
+      },
+      {
+        "name": "S26W048.hgt.gz",
+        "bytes": 494917,
+        "sha256": "66a1e95f9fbbc8305e345604aaa4ced77d3c324c2998528e18f6f3ce1fbd1245"
+      },
+      {
+        "name": "S25W050.hgt.gz",
+        "bytes": 12972242,
+        "sha256": "93c1dc8e445d86b249a2404f63cd20e6298ea202cae560904b33255bc5db2725"
+      },
+      {
+        "name": "S25W049.hgt.gz",
+        "bytes": 14364637,
+        "sha256": "7cc179a07270e1d7de828a042488fb4d580b98d4933c094592d37dcaf9537aab"
+      },
+      {
+        "name": "S25W048.hgt.gz",
+        "bytes": 9054293,
+        "sha256": "6f0146caa112b994ab7b933d12631eb0426bf8775a74599e16caca4a1c83b6f1"
+      },
+      {
+        "name": "S25W047.hgt.gz",
+        "bytes": 1421768,
+        "sha256": "5149477b4e3e5a3ae00b55353f16241a9498826ccce04521d830d2d6e7eab5dd"
+      },
+      {
+        "name": "S24W050.hgt.gz",
+        "bytes": 10717017,
+        "sha256": "d4607a7327cb95d3abca16752eb6e95ca8734422d20c74ab4a203c594731a505"
+      },
+      {
+        "name": "S24W049.hgt.gz",
+        "bytes": 10172528,
+        "sha256": "93ed0efa865eac61b83fccd8afed6cd0cf0acd372c97afe2500507e336d5b04b"
+      },
+      {
+        "name": "S24W048.hgt.gz",
+        "bytes": 11192677,
+        "sha256": "2120590cf98361048d748a548cf7cc0c42c12017fe3023eda5028ed701d7fec5"
+      },
+      {
+        "name": "S24W047.hgt.gz",
+        "bytes": 11934130,
+        "sha256": "8fcc73b5dbd8dfd7359dbb638c9a0d7397d11fcf4dce32174ad726e76dfece1f"
+      },
+      {
+        "name": "S24W046.hgt.gz",
+        "bytes": 10516702,
+        "sha256": "7f26d4201c1ea19e88b4c4cc3f9275daaf28c59b8dcd5c19606b1305bddf721e"
+      },
+      {
+        "name": "S24W045.hgt.gz",
+        "bytes": 3470927,
+        "sha256": "e272926673ddfb380009d1c747d247e2e740aeeb7568833c6e63ef641ca393b0"
+      },
+      {
+        "name": "S23W054.hgt.gz",
+        "bytes": 7525372,
+        "sha256": "f1dd9dde579d106fae46df42fef03062c61a9a6bc2842c636ff8abc96cb68ae5"
+      },
+      {
+        "name": "S23W053.hgt.gz",
+        "bytes": 7552939,
+        "sha256": "eeaff13781ac1d5d62ebbd2b96a7d90f3c8b238eb781032947e284bf309cd65d"
+      },
+      {
+        "name": "S23W052.hgt.gz",
+        "bytes": 8546836,
+        "sha256": "92288466668e816bf3bc80ca2242dfc789bc4e7a1e03d6609133f70ab788dcde"
+      },
+      {
+        "name": "S23W051.hgt.gz",
+        "bytes": 9076040,
+        "sha256": "42af23db1883fd36196badbcc56e76eb5b156ef1852d2b0512755dbdf39a54d5"
+      },
+      {
+        "name": "S23W050.hgt.gz",
+        "bytes": 9888469,
+        "sha256": "720cbbf8c60f6a628cf09315f1dcf9d4ecfbae8565055d6b7043d40f75a1868c"
+      },
+      {
+        "name": "S23W049.hgt.gz",
+        "bytes": 10162256,
+        "sha256": "f6766ef9b8575289272fc0ac78acb520b2e86386a76adb22de45f91e4a54a248"
+      },
+      {
+        "name": "S23W048.hgt.gz",
+        "bytes": 9727649,
+        "sha256": "95e3217d1dec10e2c47c29ad5a168d5a0bc7ab048575d0a5474e330dcf716c88"
+      },
+      {
+        "name": "S23W047.hgt.gz",
+        "bytes": 13606554,
+        "sha256": "09611bc731360cb5811163a935ba87f585c0da3c22ed62eb74b7e58c4319bf11"
+      },
+      {
+        "name": "S23W046.hgt.gz",
+        "bytes": 14228145,
+        "sha256": "514d595c61ab979b02c5cf090c67fea46e75943df2748f90311a33f1cdc776b3"
+      },
+      {
+        "name": "S23W045.hgt.gz",
+        "bytes": 15330236,
+        "sha256": "47a01830ef4366cb5075d8e9049efcdce1c53073deacadc98a0029d9e89f3248"
+      },
+      {
+        "name": "S22W053.hgt.gz",
+        "bytes": 7463682,
+        "sha256": "b36e0edc55cb1643d72fff82a1cfb88c65ab9fb4e256959340d88550ca112031"
+      },
+      {
+        "name": "S22W052.hgt.gz",
+        "bytes": 8402644,
+        "sha256": "e6dad1a958742e64e55f18c110641d91434b1c213c58c776a42687648ba1337e"
+      },
+      {
+        "name": "S22W051.hgt.gz",
+        "bytes": 8492990,
+        "sha256": "ad84a3454900645a8a0276d2d38a7b520b70cc8fbacf9cf16b8a3d2026bf1a1b"
+      },
+      {
+        "name": "S22W050.hgt.gz",
+        "bytes": 8547461,
+        "sha256": "7e269a969d5cb6749a1346910dd8b3511b5f264c40d6335532481534d79b68c4"
+      },
+      {
+        "name": "S22W049.hgt.gz",
+        "bytes": 8607186,
+        "sha256": "7b2e8f0135c2a45c5c6655d84cb3a2bcb4c993d855f67989c7b3bbac2e3b5969"
+      },
+      {
+        "name": "S22W048.hgt.gz",
+        "bytes": 10287956,
+        "sha256": "4d9c91afd7fcf215b4312735cd9cd525b75271e794935c3dc7c1f01e31c946a8"
+      },
+      {
+        "name": "S22W047.hgt.gz",
+        "bytes": 12353680,
+        "sha256": "70315165c7ecfa6942236a7f6861219677ea593a3a379ac65aee3fcb9bbc5717"
+      },
+      {
+        "name": "S21W052.hgt.gz",
+        "bytes": 7687472,
+        "sha256": "c3f368b09889ba37f38bb1b7c2a56a72276d592308bbc7a73e8e84a3381c5bc5"
+      },
+      {
+        "name": "S21W051.hgt.gz",
+        "bytes": 8533768,
+        "sha256": "c2538d6709573739d4e767eefcf041fe916d03892cd7fb5d1cbb4236445f72e6"
+      },
+      {
+        "name": "S21W050.hgt.gz",
+        "bytes": 8174838,
+        "sha256": "d87d25738beed28b8332041097e37f5829fd9c6ed5ac8909ad0461366fdc371f"
+      },
+      {
+        "name": "S21W049.hgt.gz",
+        "bytes": 7728907,
+        "sha256": "0e9ada5b133d6f886c4a9a6c0783cd3f3c132ca8715fd7d992fd8265ff94c006"
+      },
+      {
+        "name": "S21W048.hgt.gz",
+        "bytes": 10816257,
+        "sha256": "a9a0adf3afddadeb917cf0bee2e83634c85675f787e4ff766c979852fbb7065e"
+      },
+      {
+        "name": "S20W051.hgt.gz",
+        "bytes": 8246569,
+        "sha256": "76d886b9e33267fdac3b0a130f1e32908188b18150d0d5634378cd56c6a094a4"
+      },
+      {
+        "name": "S20W050.hgt.gz",
+        "bytes": 8868143,
+        "sha256": "4aaa2e16c0b6872a55796bdae04604af5c2e97a3ee018d937dde504d423d3c83"
+      },
+      {
+        "name": "S20W048.hgt.gz",
+        "bytes": 10068415,
+        "sha256": "a26e2d8d58a8212c92cc95ece7c842c35cf6c01ca4a1ed5cadcae8f43931d911"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:39:52+00:00"
+  },
+  "ibge_ti": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CGMAT:qg_2022_610_terraindigena__v02",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CGMAT:qg_2022_610_terraindigena__v02",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 1000,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 39,
+    "features": 39,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 4972473,
+        "sha256": "e08500fb3722b5688e4096c99f8bb614b85d9023f7118425a993de22ae05d285"
+      }
+    ],
+    "retrieved_at": "2026-12-14T19:31:11+00:00"
+  },
+  "ibge_quilombola": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CGMAT:qg_2022_620_territorioquilombola__v02",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CGMAT:qg_2022_620_territorioquilombola__v02",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 1000,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 50,
+    "features": 50,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 615913,
+        "sha256": "6f8fa28c665725a161d2e5b6baa9e6dbf5785e7c4288c2d11cdb0ba0446ec546"
+      }
+    ],
+    "retrieved_at": "2026-12-14T19:31:13+00:00"
+  },
+  "ibge_rail": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CCAR:BC250_2023_Trecho_Ferroviario_L",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CCAR:BC250_2023_Trecho_Ferroviario_L",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 2000,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 156,
+    "features": 156,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 3313423,
+        "sha256": "82d3bc47fa7a60fd71cf69896a5856fce207d60c74ee04780c6d82c0b081af2a"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:40:57+00:00"
+  },
+  "ibge_water": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CCAR:BC250_2025_hid_massa_dagua_a",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CCAR:BC250_2025_hid_massa_dagua_a",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 500,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 1753,
+    "features": 1753,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 2466303,
+        "sha256": "0a802134f60df888f2efd04f6a521b64574bec55a158ab8c18a89ec09c0e6920"
+      },
+      {
+        "name": "page-0001.geojson",
+        "bytes": 2374307,
+        "sha256": "a701c4defcae38f35340799626d9ced1a9e1dd6f258d13717bc2e9fec19cdc75"
+      },
+      {
+        "name": "page-0002.geojson",
+        "bytes": 2315375,
+        "sha256": "bed8fa295dd35adccdf01bd224c07da9002ece537b12e2cdba37925a6d959804"
+      },
+      {
+        "name": "page-0003.geojson",
+        "bytes": 6295386,
+        "sha256": "bc1f4835f14cdc71ffdb38035ffc2f8b3007463a68e2d581b0a1f8a33be6fcb6"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:41:05+00:00"
+  },
+  "ibge_urban": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CGEO:AU_2026_AreasUrbanizadas2022_Brasil",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CGEO:AU_2026_AreasUrbanizadas2022_Brasil",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 5000,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 36670,
+    "features": 36670,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 12401939,
+        "sha256": "402d49de006c8d08f13b203192d91fb3021fd511582e768760fea2271303e2cd"
+      },
+      {
+        "name": "page-0001.geojson",
+        "bytes": 4429746,
+        "sha256": "64eda6053fc0e0d197fbc46aa8b3f0f2d5dbf579cf02abc84d2f5f8330468a65"
+      },
+      {
+        "name": "page-0002.geojson",
+        "bytes": 3411746,
+        "sha256": "80035748b73574aab9c5aebc6ab3dc80374053813f05156d41057176cc9501bb"
+      },
+      {
+        "name": "page-0003.geojson",
+        "bytes": 4788446,
+        "sha256": "f29a02664cf4cb7809327bbd35349e1bc9a749276934993f359e65e6b8002f7b"
+      },
+      {
+        "name": "page-0004.geojson",
+        "bytes": 4813540,
+        "sha256": "79e3df2c490e2ea0701afc87838fc6476f1374e51409db730ba893f0b1e8d11d"
+      },
+      {
+        "name": "page-0005.geojson",
+        "bytes": 3750561,
+        "sha256": "a71601240488ed206b670404ca9ba45134dfecf7cc237f0fb45d5c033b016ba9"
+      },
+      {
+        "name": "page-0006.geojson",
+        "bytes": 3627277,
+        "sha256": "01d72ba248599d53f9e25190b00b08066f2e355e8e3679c09b2834c5f0702eb2"
+      },
+      {
+        "name": "page-0007.geojson",
+        "bytes": 1190748,
+        "sha256": "cac53b237b1fe5e2162cdb33c7c67dcb1ff42b54a9487bdabe437aaa8e03cf8d"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:41:33+00:00"
+  },
+  "ibge_road": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CCAR:BC250_2023_Trecho_Rodoviario_L",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CCAR:BC250_2023_Trecho_Rodoviario_L",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 5000,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 20879,
+    "features": 20879,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 5923376,
+        "sha256": "ffbd774da87dbfd821118cfdd29581c96a23a53e436f3d5e17a99f5fa4b5579b"
+      },
+      {
+        "name": "page-0001.geojson",
+        "bytes": 6339135,
+        "sha256": "380c35dc90ce5fde8ef43f2b6673933aa573ee360b51bc31f527a54a2c8ec733"
+      },
+      {
+        "name": "page-0002.geojson",
+        "bytes": 6619079,
+        "sha256": "129acfc30bddee8be2ab204b2d2fd68bcee2c7153bac8d26c15271878c46eff4"
+      },
+      {
+        "name": "page-0003.geojson",
+        "bytes": 6826588,
+        "sha256": "86ee9ac8c1d2499b5a8d5914b9e799a618c302f36e22da93816dea5e5bca7e57"
+      },
+      {
+        "name": "page-0004.geojson",
+        "bytes": 1428091,
+        "sha256": "37c85513a02ce6198aa2ca9926e80cf3da9216d0abae01fb91eaf5473b50ed25"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:41:45+00:00"
+  },
+  "ibge_river": {
+    "url": "https://geoservicos.ibge.gov.br/geoserver/ows",
+    "layer": "CCAR:BC250_2023_Trecho_Drenagem_L",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "CCAR:BC250_2023_Trecho_Drenagem_L",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 5000,
+      "bbox": "-53.10860,-25.31230,-44.16090,-19.77970,EPSG:4674"
+    },
+    "expected": 85243,
+    "features": 85243,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 7190875,
+        "sha256": "ca6aad1c0180fac3ffc1aae24c6afc3c60c11a4521d5cf7201fba15fe35a9d3b"
+      },
+      {
+        "name": "page-0001.geojson",
+        "bytes": 6830727,
+        "sha256": "77b646ad66d42c96eaa8fce66ffb3d34d390088d88398ed3058532c7dc9645dd"
+      },
+      {
+        "name": "page-0002.geojson",
+        "bytes": 6986830,
+        "sha256": "a1806e2206c7acf80be7e7207070ffa756f55a7d02bcfde6e4146ecadfa3db81"
+      },
+      {
+        "name": "page-0003.geojson",
+        "bytes": 6810138,
+        "sha256": "729bb6714f2199909e81ea7d633ddbef754ae99655288c7d9f7dfbb7ba7ab618"
+      },
+      {
+        "name": "page-0004.geojson",
+        "bytes": 6601047,
+        "sha256": "62b81c63fc33d21f5ed0451f62f93c77d82c02bfb98c97a9d3a14cbe9b534ad3"
+      },
+      {
+        "name": "page-0005.geojson",
+        "bytes": 6890275,
+        "sha256": "81cd7ce32ac215d714a6d898dfbbab2bbe41be7002a37e7e1781b67880267d2b"
+      },
+      {
+        "name": "page-0006.geojson",
+        "bytes": 7143290,
+        "sha256": "e652b301984af1ef65b605c8ff8d3a2e3b5cbac77b08a48001093f14ab116fb0"
+      },
+      {
+        "name": "page-0007.geojson",
+        "bytes": 7212547,
+        "sha256": "0c64cf11c248f361eb69b020397d2d4065f11701f8d2f4bfa6b2f0c1125b73d1"
+      },
+      {
+        "name": "page-0008.geojson",
+        "bytes": 6852545,
+        "sha256": "b65b6b17dd51546b5905d54b00ab0aed5ea0a38a5d1493ec1e143d0a72ceba9f"
+      },
+      {
+        "name": "page-0009.geojson",
+        "bytes": 7127980,
+        "sha256": "8841fd50f554cdb4f513d2c88865ded72d6ad9934140edf34b567c0a9cc1ac64"
+      },
+      {
+        "name": "page-0010.geojson",
+        "bytes": 7152965,
+        "sha256": "26515bd4b97e94162302866e4a5708a855c882b6b29d297793cffc3c0cec8cfe"
+      },
+      {
+        "name": "page-0011.geojson",
+        "bytes": 6897134,
+        "sha256": "257a004b29cf1b0ee12e452a77fc2985cbead04b1f287e98d0989c1eda0de681"
+      },
+      {
+        "name": "page-0012.geojson",
+        "bytes": 7353672,
+        "sha256": "b65351eb28d34d165f2dcc34fa1638379a579c63980171784022adc15f2e2fcf"
+      },
+      {
+        "name": "page-0013.geojson",
+        "bytes": 6872976,
+        "sha256": "9462b50c4635a6d10425b0deadff01151ac0cf6edbf6957f2155d786de28256f"
+      },
+      {
+        "name": "page-0014.geojson",
+        "bytes": 7096884,
+        "sha256": "56d2d1c8065673bcef4fdf660efcd896ba096b0cb242a5b3fa455ca0307252c0"
+      },
+      {
+        "name": "page-0015.geojson",
+        "bytes": 7112611,
+        "sha256": "58d3353f5545976c8ae2a1e12d0da7097dadc87adb4d3489e5ec9860b2d5135d"
+      },
+      {
+        "name": "page-0016.geojson",
+        "bytes": 6791200,
+        "sha256": "86a7c73e2c1dae6c0b9f7ea9ff613c396efeeaaf2535dddd053dabe90b8650c1"
+      },
+      {
+        "name": "page-0017.geojson",
+        "bytes": 354159,
+        "sha256": "da8c0eeb4f464e248d784d00ae90f7141e736b0807143f3dbb090aaaef227ed3"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:42:51+00:00"
+  },
+  "ana_bho_50k": {
+    "url": "https://www.snirh.gov.br/arcgis/rest/services/SPR/BHO2017_50K_TRECHODRENAGEM/MapServer/0",
+    "layer": "BHO2017_50K_TRECHODRENAGEM",
+    "expected": 5701,
+    "features": 5701,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 16500955,
+        "sha256": "038da452f646c87acb4344ae48f9c169c18ba238b2458e70e75a2422b3fcbaae"
+      },
+      {
+        "name": "page-0001.geojson",
+        "bytes": 6122870,
+        "sha256": "3bd88ba527e4296564587e28df17e90097846c7a3fb4ca8c7f8272449d15a911"
+      },
+      {
+        "name": "page-0002.geojson",
+        "bytes": 10046456,
+        "sha256": "d0054d384149ed3201872a437caf5186fb1919721bad660858b9b8f077226b26"
+      },
+      {
+        "name": "page-0003.geojson",
+        "bytes": 16933756,
+        "sha256": "54340d04511d0e7db74afe156d48ba9980d07fc19953132c4802a227d940700a"
+      },
+      {
+        "name": "page-0004.geojson",
+        "bytes": 13723021,
+        "sha256": "b0b20d1f109498ddb90f3b5b7acc6b05580e6cc8eb1228bfcb323685b6986814"
+      },
+      {
+        "name": "page-0005.geojson",
+        "bytes": 12824565,
+        "sha256": "86665271f86affeb719f5745a2f3ed0d5638b2e1741ab5de7f5b33e1291e5b7c"
+      },
+      {
+        "name": "page-0006.geojson",
+        "bytes": 8420537,
+        "sha256": "74697f45817ce15ed443811ae9ed57115b16151431002cc9094f1dd0ba69ac51"
+      },
+      {
+        "name": "page-0007.geojson",
+        "bytes": 11965463,
+        "sha256": "4ab0a33949d0a013883790165eabc75bbd1623e6b83ba05760c8d9aca1de9d28"
+      },
+      {
+        "name": "page-0008.geojson",
+        "bytes": 6883762,
+        "sha256": "68c3f12d7780c91397d9143624afcfa958fe3926a4881e8f491b08f2574d60a5"
+      },
+      {
+        "name": "page-0009.geojson",
+        "bytes": 1671863,
+        "sha256": "47a5cffdd4341a03544a9d43d3b51099ac8969163216164c032060404b0209d5"
+      },
+      {
+        "name": "page-0010.geojson",
+        "bytes": 3058932,
+        "sha256": "7bb4ee9e0e8742e6fd3530cedf4403b02eb2f08d7f985927612e5f08863f59b7"
+      },
+      {
+        "name": "page-0011.geojson",
+        "bytes": 3051729,
+        "sha256": "0600dabfb7316ca1e3f75fe2c99100db95e7f6a3606e4c4a20aaa17aed7f4d79"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:46:24+00:00"
+  },
+  "datageo_cavidades": {
+    "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows",
+    "layer": "datageo:CavidadesCecav",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "datageo:CavidadesCecav",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 1000
+    },
+    "expected": 693,
+    "features": 693,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 329264,
+        "sha256": "9dcadca66fea79f2983fea375f9c0254817145a160981c53b8e320c4a9fa0bbb"
+      }
+    ],
+    "retrieved_at": "2026-12-14T19:31:14+00:00"
+  },
+  "datageo_sitios": {
+    "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows",
+    "layer": "datageo:SitiosArqueologicos",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "datageo:SitiosArqueologicos",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 1000
+    },
+    "expected": 15,
+    "features": 15,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 11090,
+        "sha256": "9e320f0ca2a0b2555a1814092660c9a2b4a7e3eda5cacf243821ae9d2db5509f"
+      }
+    ],
+    "retrieved_at": "2026-12-14T19:31:15+00:00"
+  },
+  "datageo_terras_indigenas": {
+    "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows",
+    "layer": "datageo:TERRASINDIGENAS",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "datageo:TERRASINDIGENAS",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 1000
+    },
+    "expected": 29,
+    "features": 29,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 674386,
+        "sha256": "3851b1fffb50460665364fd51488bb5c9387c90067ebaadba25a9ecde3f91986"
+      }
+    ],
+    "retrieved_at": "2026-12-14T18:47:28+00:00"
+  },
+  "datageo_escorregamento": {
+    "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows",
+    "layer": "datageo:VWM_AREA_RISCO_ESCORREGAMENTO_IG_2014_POL",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "datageo:VWM_AREA_RISCO_ESCORREGAMENTO_IG_2014_POL",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 1000
+    },
+    "expected": 920,
+    "features": 920,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 1108620,
+        "sha256": "adc7d161872cdd85f578610641a76a339a4c7ad7169328e7bdf5f03b55c17fd8"
+      }
+    ],
+    "retrieved_at": "2026-12-14T19:31:18+00:00"
+  },
+  "datageo_inventario_florestal_2020": {
+    "url": "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows",
+    "layer": "datageo:InventarioFlorestal2020",
+    "query": {
+      "service": "WFS",
+      "version": "2.0.0",
+      "request": "GetFeature",
+      "typeNames": "datageo:InventarioFlorestal2020",
+      "outputFormat": "application/json",
+      "srsName": "EPSG:4674",
+      "count": 5000
+    },
+    "expected": 386014,
+    "features": 386014,
+    "complete": true,
+    "files": [
+      {
+        "name": "page-0000.geojson",
+        "bytes": 19949977,
+        "sha256": "6ea4c6069fdd56b5f8c46d6305f089d1c30abb57751017fa031eef9e12078811"
+      },
+      {
+        "name": "page-0001.geojson",
+        "bytes": 19997627,
+        "sha256": "62069abe100fcd239acfcce75b4d39b93c6a20549bd98d053ac3634a977590c0"
+      },
+      {
+        "name": "page-0002.geojson",
+        "bytes": 21465505,
+        "sha256": "9f8f21978f0ba463c1eb099440545e195deca3cc0d7c49738ac30760e97da2d4"
+      },
+      {
+        "name": "page-0003.geojson",
+        "bytes": 21482290,
+        "sha256": "eb7f193234b0e0cf3b9cc37c9600d111e69fcb380537df59b6addfb85b2036a9"
+      },
+      {
+        "name": "page-0004.geojson",
+        "bytes": 24172310,
+        "sha256": "fce38e6bab0b1a51f215764cf2a8ceb2f3df7c6169aff9ae6dcaa1865df6e2d9"
+      },
+      {
+        "name": "page-0005.geojson",
+        "bytes": 21543524,
+        "sha256": "c2a2fc9679eb9eb6fc58669b99757a378d56170c01d2d2b4feb88428e1f9d0e8"
+      },
+      {
+        "name": "page-0006.geojson",
+        "bytes": 18765768,
+        "sha256": "a4d1af8f2e682c662c8ff8ffaa213bd15a9704ac9474df1204aae742c1c1d7d3"
+      },
+      {
+        "name": "page-0007.geojson",
+        "bytes": 26615615,
+        "sha256": "6d3a8c8b8d917e682dab6885f71e515b57137d4d8f0a77b1156aeb3e03f0add6"
+      },
+      {
+        "name": "page-0008.geojson",
+        "bytes": 20233470,
+        "sha256": "6002921971aa54942eadefd67b750821d6b19549daf57b67593f8ce05b269a33"
+      },
+      {
+        "name": "page-0009.geojson",
+        "bytes": 18753849,
+        "sha256": "d73cd60bad44725e2596da799e01e659e272f8bb82534dcd7fa886aea3b7e811"
+      },
+      {
+        "name": "page-0010.geojson",
+        "bytes": 20315450,
+        "sha256": "854089b620e72ee954eff2956970b922f7aae3b619c92c8a41ff2af5598001d2"
+      },
+      {
+        "name": "page-0011.geojson",
+        "bytes": 26689020,
+        "sha256": "4f8c06d524b2163dd71768d2af7ffbb23626cd7781aa354a2183e63e6e7f1167"
+      },
+      {
+        "name": "page-0012.geojson",
+        "bytes": 26682063,
+        "sha256": "96b9e3b02afa2ace2051d2d9db912971f1bade78419dd71b9a371a2e705acca4"
+      },
+      {
+        "name": "page-0013.geojson",
+        "bytes": 26717940,
+        "sha256": "442f211faa296d8393c932cb99aca8d69cada4fd906762ea26816356d3c1a916"
+      },
+      {
+        "name": "page-0014.geojson",
+        "bytes": 24712465,
+        "sha256": "2851c2b657acf99d7e16a258f5677f36c76660794fc280f8fb0ff5229d724485"
+      },
+      {
+        "name": "page-0015.geojson",
+        "bytes": 24958452,
+        "sha256": "f9702385906ff62b537f0551e03aaf415a0f10bbf4c04dc5dcbbddc507de816b"
+      },
+      {
+        "name": "page-0016.geojson",
+        "bytes": 26622194,
+        "sha256": "6507f8eb1a7e74bc89afe58e38fd7651585019ed70d5eeb42f47afa2c143edbf"
+      },
+      {
+        "name": "page-0017.geojson",
+        "bytes": 57192248,
+        "sha256": "4400c306dd3ccd6ec8e23a2747a6d9ef2b0fea09f055d1cf08dba8684d80e809"
+      },
+      {
+        "name": "page-0018.geojson",
+        "bytes": 20527235,
+        "sha256": "9cacb3ebf959e6157afe15b0ec7b79b155c1d94259c8988885c5effa97b8af1d"
+      },
+      {
+        "name": "page-0019.geojson",
+        "bytes": 24754494,
+        "sha256": "f58f4356571ba93f6573b84add4d6733f3019cec68e0349b1f1fac5d30b8f80e"
+      },
+      {
+        "name": "page-0020.geojson",
+        "bytes": 17043155,
+        "sha256": "09223cf3890cb1e1a2034cced4ab87b61428f11f09392f21457fcbda49fae029"
+      },
+      {
+        "name": "page-0021.geojson",
+        "bytes": 17855792,
+        "sha256": "898c87bbe50440cb0f9766f1f0f203740ac6c5663fcdc73635e0805f6edb0f4a"
+      },
+      {
+        "name": "page-0022.geojson",
+        "bytes": 22774762,
+        "sha256": "cdc0366109c64d99b91b5294f10387dcb10f6e478ea8c67f715863217589490b"
+      },
+      {
+        "name": "page-0023.geojson",
+        "bytes": 27430413,
+        "sha256": "75d31e5b3d04e1198c03fca3067c935f6332720abff69a1a16ab41b535178449"
+      },
+      {
+        "name": "page-0024.geojson",
+        "bytes": 23881986,
+        "sha256": "692ff4819217e5fedc2cad750fec4f9b2547c56de748dc4005ee4b40949c3541"
+      },
+      {
+        "name": "page-0025.geojson",
+        "bytes": 23975319,
+        "sha256": "18b417e2eb1d928602640374a2211fa42c15303ef0b44fc86b11a89851a92a91"
+      },
+      {
+        "name": "page-0026.geojson",
+        "bytes": 30296459,
+        "sha256": "3734589e0578f33e5cc2053ab75739d818ecd662b52ff7f36f59e44b12425144"
+      },
+      {
+        "name": "page-0027.geojson",
+        "bytes": 18693105,
+        "sha256": "865e8265618ae859beae45b5f1a8a48133b9a3ccf8ab40266ab6156668282584"
+      },
+      {
+        "name": "page-0028.geojson",
+        "bytes": 24114535,
+        "sha256": "9370acdbdd61db745ac92267e311d42e273e3cadde06527b4ce8c9dcd9a37264"
+      },
+      {
+        "name": "page-0029.geojson",
+        "bytes": 19440842,
+        "sha256": "7ac4205389147706ca8ed61c367a0a6aa7e9c93b7d1ac000efeabad875227e3a"
+      },
+      {
+        "name": "page-0030.geojson",
+        "bytes": 23734333,
+        "sha256": "a9176ba1bbd8677d2330fd36785aef6c262c9c76f28f3521b7858effaab2be74"
+      },
+      {
+        "name": "page-0031.geojson",
+        "bytes": 20712762,
+        "sha256": "9e7253239616cb7fd125321f8da3053fba0cf592e21c1e766fac8943d757e574"
+      },
+      {
+        "name": "page-0032.geojson",
+        "bytes": 26931392,
+        "sha256": "112e2b470f9a8701916563737ef1975e8ae73056ef469e413bc9db05b66bb47f"
+      },
+      {
+        "name": "page-0033.geojson",
+        "bytes": 29550279,
+        "sha256": "9fce72a7f9235b8c68877b36d11e900de77a237f1c54163285f32702ab1ebb7b"
+      },
+      {
+        "name": "page-0034.geojson",
+        "bytes": 23294454,
+        "sha256": "747c4bae585e3721ef1e9fece04d15347d108d4d37ccb5fbc5f99a96689adedc"
+      },
+      {
+        "name": "page-0035.geojson",
+        "bytes": 23025362,
+        "sha256": "8781b2acaa1d697c99894556620858b2b30e695db5c6786b7df5efadd2b6c449"
+      },
+      {
+        "name": "page-0036.geojson",
+        "bytes": 21067345,
+        "sha256": "5db56a918d3e455969f597a88f5d429c3a62d17b8160dce49f8017454bead67e"
+      },
+      {
+        "name": "page-0037.geojson",
+        "bytes": 21610279,
+        "sha256": "7da029abcf99cebcb6225f4be2c5e8e241e4a0d2e260f8bc6118bc356ffa9738"
+      },
+      {
+        "name": "page-0038.geojson",
+        "bytes": 22821108,
+        "sha256": "0b9f06002b5d72143c14835f6b01be5abd0c5b946647c11e59f9e1f6be07b05a"
+      },
+      {
+        "name": "page-0039.geojson",
+        "bytes": 19686825,
+        "sha256": "a9522840b5d459ce5b184a6d72760ae0dc8eaf09b978009c05503239484c0f5f"
+      },
+      {
+        "name": "page-0040.geojson",
+        "bytes": 23842890,
+        "sha256": "b916f6bff8d77da428f01566b1ab3914f976b9488d8797dc5eca4a2d939f60ce"
+      },
+      {
+        "name": "page-0041.geojson",
+        "bytes": 20550579,
+        "sha256": "fbeb930f510f295afe6be1b60527c7b9ddff3b050639699a50ee4563eaf727e9"
+      },
+      {
+        "name": "page-0042.geojson",
+        "bytes": 16754102,
+        "sha256": "90bae1ed922e28a92b481d95151d99e176bd4ad6ef114cb01d7803fdec807e00"
+      },
+      {
+        "name": "page-0043.geojson",
+        "bytes": 17175591,
+        "sha256": "95dc6903cbafdebb4ee5754e01f6e089c823a4bfee6f35c07839d10cb43d1cbf"
+      },
+      {
+        "name": "page-0044.geojson",
+        "bytes": 21059615,
+        "sha256": "42b30436902bfd6e7f4b414faab60a110935c529902ace61c2a4b36b62e360c6"
+      },
+      {
+        "name": "page-0045.geojson",
+        "bytes": 20915091,
+        "sha256": "560f10567df53da60ba7a54ce61e2aebd4e18bf347a515285ac70d0f1253d21a"
+      },
+      {
+        "name": "page-0046.geojson",
+        "bytes": 23422146,
+        "sha256": "0c53f254e0a1f5a894ada133baa46b8a6fcdedd6598fa8ce902facb768671fda"
+      },
+      {
+        "name": "page-0047.geojson",
+        "bytes": 22696891,
+        "sha256": "34c81aec95fdb3de036dd5aed914f84a0b617ff5fb8798fe78c931a1e931c481"
+      },
+      {
+        "name": "page-0048.geojson",
+        "bytes": 21698367,
+        "sha256": "f99f75281037f3d0249128e5a08c8ff4a08f7fdcb460cda7d4073f35fc1bfa8d"
+      },
+      {
+        "name": "page-0049.geojson",
+        "bytes": 26284591,
+        "sha256": "3b3bb8447660add8199e42a5a3c53dd4993c831d4a6a023f6375606dbdf6f88e"
+      },
+      {
+        "name": "page-0050.geojson",
+        "bytes": 27509514,
+        "sha256": "2b09433ef8821f435a898e938d57cc20753181be28c0bdc35bb34726b0a8f4b3"
+      },
+      {
+        "name": "page-0051.geojson",
+        "bytes": 25488086,
+        "sha256": "9dac28b7c53b1d8f9def79eea4dbf646c95359c63e0e2ea5559f61012cc0fdef"
+      },
+      {
+        "name": "page-0052.geojson",
+        "bytes": 23763631,
+        "sha256": "edeed22e1d7c68bde967a5db8c42314233aef141a44adb3cf1486812eed5346a"
+      },
+      {
+        "name": "page-0053.geojson",
+        "bytes": 24895147,
+        "sha256": "cd5d00e94f8dd732224da3a6e1712f90d22a068bb2ca83dd20cb1c01ad8a088f"
+      },
+      {
+        "name": "page-0054.geojson",
+        "bytes": 24064869,
+        "sha256": "8238b51ef9fb145e4214718784462996449d733803dade74b38f789e8fa9d890"
+      },
+      {
+        "name": "page-0055.geojson",
+        "bytes": 22742672,
+        "sha256": "2020f4af8387adeca3e9006e7aa4f30a5cb54d1c399a0b78b6579458f2b41477"
+      },
+      {
+        "name": "page-0056.geojson",
+        "bytes": 29499050,
+        "sha256": "456df2552906a71c7de646b4d7c3850fe46cb5a2ff43215406dd13f78a9ac60a"
+      },
+      {
+        "name": "page-0057.geojson",
+        "bytes": 23393959,
+        "sha256": "ba3a6968332f225be64205f889cea4dcfe190d92d85b766062e511abc6788613"
+      },
+      {
+        "name": "page-0058.geojson",
+        "bytes": 25864852,
+        "sha256": "9a102be3da8b4587423c4a07cba8220271a7d0145ae491703ffccfa121f22144"
+      },
+      {
+        "name": "page-0059.geojson",
+        "bytes": 26424658,
+        "sha256": "d8d346a6a15c2fcc23e89a3525cddac4df51cf54fcad9fbaaeb062828ca52fa3"
+      },
+      {
+        "name": "page-0060.geojson",
+        "bytes": 22791689,
+        "sha256": "c68f8d6e4117c3fabc15fbefcf4d405c83c1403e812649114dcac271af4ea7ba"
+      },
+      {
+        "name": "page-0061.geojson",
+        "bytes": 22815698,
+        "sha256": "4a014dc5fe7e4b4b737bcacc7d986aeb0350ef481e9f6519301591eda1fac5e7"
+      },
+      {
+        "name": "page-0062.geojson",
+        "bytes": 23545571,
+        "sha256": "3042a7d16c308f3b4dbd0c0dacf4a7850033680cfd0ac87dfb8f982d4c5b5b5c"
+      },
+      {
+        "name": "page-0063.geojson",
+        "bytes": 104481091,
+        "sha256": "dd7175c4e363c18cdcd37e88a28303bee864cfd4e2b3d90b9d95fc66eda55ae6"
+      },
+      {
+        "name": "page-0064.geojson",
+        "bytes": 44359383,
+        "sha256": "eff1d85749b96760bf68d09551d7afd43df2217a88293cccdb597c85f7647c22"
+      },
+      {
+        "name": "page-0065.geojson",
+        "bytes": 50688742,
+        "sha256": "eafd98e7d69fdf19be566dd05d48e95056e07b55577ed2bc602618554b46d537"
+      },
+      {
+        "name": "page-0066.geojson",
+        "bytes": 30706466,
+        "sha256": "6fc6fad96864b8c8e715e4376034d2d6db18c8ec673bc09ca64fe37b456c8bc0"
+      },
+      {
+        "name": "page-0067.geojson",
+        "bytes": 30552136,
+        "sha256": "eae0cdb4678028fa8bf727aa410d29a2f48a9f5d06d3f103c78fe4feaa1976b3"
+      },
+      {
+        "name": "page-0068.geojson",
+        "bytes": 37339329,
+        "sha256": "635868fdfe6e79aa5aa11afc913e8ef835696e7535a749decad54aae2700f221"
+      },
+      {
+        "name": "page-0069.geojson",
+        "bytes": 26994774,
+        "sha256": "6a7d978a1e0256c0e5f28a0f781365a07731069aa037a9a0071f050a51f9812d"
+      },
+      {
+        "name": "page-0070.geojson",
+        "bytes": 29464921,
+        "sha256": "8caa0f487ac249a55beb772c8869289bc3ca1704666218892b9dd076bd61d410"
+      },
+      {
+        "name": "page-0071.geojson",
+        "bytes": 21691871,
+        "sha256": "941d06bed1198221e52edf1e7bc1aa39df784fb7fa89a03463a6850a196093b9"
+      },
+      {
+        "name": "page-0072.geojson",
+        "bytes": 25402356,
+        "sha256": "8cb615d2ac8f1455b6e4f9a1b10c476965f586c0a09f3316cabed426749c60d3"
+      },
+      {
+        "name": "page-0073.geojson",
+        "bytes": 34440550,
+        "sha256": "22a551c763f1ceedff43be9be249cd7edb9a938f334e69f93ce17a979341329c"
+      },
+      {
+        "name": "page-0074.geojson",
+        "bytes": 33848571,
+        "sha256": "cae1a9d9dd5a46cd845a3a37ef4102a1f58103dbf0adddc4785acbad53aa8bcf"
+      },
+      {
+        "name": "page-0075.geojson",
+        "bytes": 31382323,
+        "sha256": "06d11b4d12a738144f8ad4859153704b2095836705d0cfa1c7126a244de529dc"
+      },
+      {
+        "name": "page-0076.geojson",
+        "bytes": 39432183,
+        "sha256": "943044fb93c7b538fce39f6fee69665501631e2e4bdd008d49ba1b1b0f67d1c1"
+      },
+      {
+        "name": "page-0077.geojson",
+        "bytes": 3826331,
+        "sha256": "bfc70946eb9fc1f85520d3ee9e5aabeeff5127ea6ba8e014f0c31e78e6ece693"
+      }
+    ],
+    "retrieved_at": "2026-12-14T19:30:55+00:00"
+  }
+}

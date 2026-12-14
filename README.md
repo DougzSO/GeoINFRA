@@ -2,6 +2,11 @@
 
 Plataforma de pesquisa, dados geoespaciais e desenvolvimento de métodos para modelagem logística multimodal de transporte de fluidos. O foco inicial é CO₂ com contaminantes, começando por cenários dutoviários.
 
+## Metodologia
+
+A metodologia vigente e a proveniência dos dados estão em
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md) (em inglês).
+
 ## Portal
 
 - Site público planejado: <https://dougzso.github.io/GeoINFRA/>

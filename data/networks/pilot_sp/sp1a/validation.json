@@ -1,0 +1,505 @@
+{
+  "dem": {
+    "tiles": 37,
+    "resolution": "1 arc second (about 30 m)",
+    "unit": "metre",
+    "nodata": -32768,
+    "void_samples": 0,
+    "min_m": -149,
+    "max_m": 2792,
+    "adjacent_tile_pairs": 56,
+    "shared_edge_samples_that_differ": 0,
+    "overlap": "one shared row or column between neighbours, dropped on reading",
+    "state_area_without_tile_deg2": 0.0,
+    "declared_crs": [
+      "EPSG:4326 (HGT convention)"
+    ],
+    "files_hash_verified": 37,
+    "service_count": 37,
+    "count_matches_service": true
+  },
+  "ibge_ti": {
+    "features": 39,
+    "unique_ids": 39,
+    "geometry_types": {
+      "MultiPolygon": 4,
+      "Polygon": 35
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 1,
+    "invalid_reasons": {
+      "Ring Self-intersection": 1
+    },
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 20,
+    "bounds_lonlat": [
+      -52.84359,
+      -25.35365,
+      -44.34673,
+      -20.46721
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "cd_funai",
+      "cd_recorte",
+      "cd_ti",
+      "fase",
+      "nm_funai",
+      "nm_ti",
+      "quadro"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 39,
+    "count_matches_service": true
+  },
+  "ibge_quilombola": {
+    "features": 50,
+    "unique_ids": 50,
+    "geometry_types": {
+      "Polygon": 44,
+      "MultiPolygon": 6
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 41,
+    "bounds_lonlat": [
+      -50.61393,
+      -25.0235,
+      -44.16911,
+      -22.34781
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "cd_recorte",
+      "cd_tq",
+      "cd_uf",
+      "nm_tq",
+      "quadro",
+      "sg_uf",
+      "status"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 50,
+    "count_matches_service": true
+  },
+  "ibge_rail": {
+    "features": 156,
+    "unique_ids": 156,
+    "geometry_types": {
+      "LineString": 156
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 78,
+    "bounds_lonlat": [
+      -53.72031,
+      -25.60976,
+      -43.82484,
+      -16.28434
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "administracao",
+      "bitola",
+      "cargasuportmaxima",
+      "codtrechoferrov",
+      "concessionaria",
+      "eletrificada",
+      "emarruamento",
+      "geometriaaproximada",
+      "jurisdicao",
+      "nome",
+      "nrlinhas",
+      "operacional",
+      "posicaorelativa",
+      "situacaofisica",
+      "tipotrechoferrov"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 156,
+    "count_matches_service": true
+  },
+  "ibge_water": {
+    "features": 1753,
+    "unique_ids": 1753,
+    "geometry_types": {
+      "Polygon": 1753
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 1232,
+    "bounds_lonlat": [
+      -55.00053,
+      -38.02726,
+      -24.89737,
+      9.05313
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "artificial",
+      "dominialidade",
+      "geometriaaproximada",
+      "nome",
+      "possuitrechodrenagem",
+      "regime",
+      "salgada",
+      "tipomassadagua"
+    ],
+    "files_hash_verified": 4,
+    "service_count": 1753,
+    "count_matches_service": true
+  },
+  "ibge_urban": {
+    "features": 36670,
+    "unique_ids": 36670,
+    "geometry_types": {
+      "MultiPolygon": 36670
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 16,
+    "invalid_reasons": {
+      "Ring Self-intersection": 7,
+      "Too few points in geometry component": 1,
+      "Self-intersection": 8
+    },
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 23095,
+    "bounds_lonlat": [
+      -53.11626,
+      -25.59022,
+      -43.86879,
+      -19.70937
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "Area_ha",
+      "Area_km2",
+      "Comparacao",
+      "DataImagem",
+      "Densidade",
+      "Tipo",
+      "fid"
+    ],
+    "files_hash_verified": 8,
+    "service_count": 36670,
+    "count_matches_service": true
+  },
+  "ibge_road": {
+    "features": 20879,
+    "unique_ids": 20879,
+    "geometry_types": {
+      "LineString": 20879
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 1,
+    "features_intersecting_state": 13149,
+    "bounds_lonlat": [
+      -53.5579,
+      -25.45387,
+      -44.02621,
+      -19.23642
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "acostamento",
+      "administracao",
+      "canteirodivisorio",
+      "codtrechorod",
+      "concessionaria",
+      "emperimetrourbano",
+      "geometriaaproximada",
+      "jurisdicao",
+      "limitevelocidade",
+      "nrfaixas",
+      "nrpistas",
+      "operacional",
+      "revestimento",
+      "sigla",
+      "situacaofisica",
+      "tipopavimentacao",
+      "tipovia",
+      "trafego"
+    ],
+    "files_hash_verified": 5,
+    "service_count": 20879,
+    "count_matches_service": true
+  },
+  "ibge_river": {
+    "features": 85243,
+    "unique_ids": 85243,
+    "geometry_types": {
+      "LineString": 85243
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 40044,
+    "bounds_lonlat": [
+      -53.25966,
+      -25.38126,
+      -44.09699,
+      -19.68955
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "encoberto",
+      "geometriaaproximada",
+      "larguramedia",
+      "navegavel",
+      "nome",
+      "regime",
+      "tipotrechodrenagem"
+    ],
+    "files_hash_verified": 18,
+    "service_count": 85243,
+    "count_matches_service": true
+  },
+  "ana_bho_50k": {
+    "features": 5701,
+    "unique_ids": 5701,
+    "geometry_types": {
+      "LineString": 5701
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 2914,
+    "bounds_lonlat": [
+      -53.30338,
+      -25.64116,
+      -43.80543,
+      -19.51818
+    ],
+    "declared_crs": [
+      "EPSG:4674"
+    ],
+    "fields": [
+      "COBACIA",
+      "COCDADESAG",
+      "COCURSODAG",
+      "COTRECHO",
+      "DEDOMINIAL",
+      "DSVERSAO",
+      "ID",
+      "NOESPECIF",
+      "NOGENERICO",
+      "NOLIGACAO",
+      "NOORIGINAL",
+      "NORIOCOMP",
+      "NUAREABACC",
+      "NUAREACONT",
+      "NUAREAMONT",
+      "NUCOMPCDA",
+      "NUCOMPTREC",
+      "NUDISTBACC",
+      "NUDISTBACT",
+      "NUDISTCDAG",
+      "NUNIVOTCDA",
+      "NUNIVOTTO",
+      "NUORDEMCDA",
+      "NUSTRAHLER",
+      "NUTRJUS",
+      "OBJECTID",
+      "SHAPE.LEN"
+    ],
+    "files_hash_verified": 12,
+    "service_count": 5701,
+    "count_matches_service": true
+  },
+  "datageo_cavidades": {
+    "features": 693,
+    "unique_ids": 693,
+    "geometry_types": {
+      "Point": 693
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 6,
+    "features_intersecting_state": 689,
+    "bounds_lonlat": [
+      -53,
+      -25,
+      -44,
+      -20
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "CNC_SBE",
+      "CODEX",
+      "Litologia",
+      "Localidade",
+      "Municipio",
+      "Nome",
+      "Situacao"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 693,
+    "count_matches_service": true
+  },
+  "datageo_sitios": {
+    "features": 15,
+    "unique_ids": 15,
+    "geometry_types": {
+      "Point": 15
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 15,
+    "bounds_lonlat": [
+      -53,
+      -25,
+      -45,
+      -20
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "Codigo",
+      "Descricao",
+      "LinkHTML",
+      "LinkPDF",
+      "Municipio",
+      "Nome",
+      "Observacao",
+      "Parte",
+      "Poligono",
+      "Volume"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 15,
+    "count_matches_service": true
+  },
+  "datageo_terras_indigenas": {
+    "features": 29,
+    "unique_ids": 29,
+    "geometry_types": {
+      "MultiPolygon": 29
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 29,
+    "bounds_lonlat": [
+      -50.40003,
+      -25.14343,
+      -44.9504,
+      -21.55375
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "Fase",
+      "Nome",
+      "Tipo"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 29,
+    "count_matches_service": true
+  },
+  "datageo_escorregamento": {
+    "features": 920,
+    "unique_ids": 920,
+    "geometry_types": {
+      "MultiPolygon": 920
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 0,
+    "invalid_reasons": {},
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 920,
+    "bounds_lonlat": [
+      -47.51532,
+      -24.43303,
+      -44.81831,
+      -22.70211
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "Ano",
+      "Cod_Area",
+      "Municipio",
+      "Risco"
+    ],
+    "files_hash_verified": 1,
+    "service_count": 920,
+    "count_matches_service": true
+  },
+  "datageo_inventario_florestal_2020": {
+    "features": 386014,
+    "unique_ids": 386014,
+    "geometry_types": {
+      "MultiPolygon": 386014
+    },
+    "empty_or_null_geometries": 0,
+    "invalid_geometries": 759,
+    "invalid_reasons": {
+      "Ring Self-intersection": 759
+    },
+    "duplicate_geometries": 0,
+    "features_intersecting_state": 385204,
+    "bounds_lonlat": [
+      -53.10293,
+      -25.30228,
+      -44.1634,
+      -19.78615
+    ],
+    "declared_crs": [
+      "urn:ogc:def:crs:EPSG::4674"
+    ],
+    "fields": [
+      "AREAHA",
+      "FITOFISION",
+      "IBGE"
+    ],
+    "files_hash_verified": 78,
+    "service_count": 386014,
+    "count_matches_service": true
+  },
+  "indigenous_lands_reconciliation": {
+    "ibge_features": 39,
+    "datageo_features": 29,
+    "status": {
+      "boundary_divergence": 4,
+      "equivalent_iou_ge_0.90": 15,
+      "only_ibge_outside_sp": 19,
+      "only_ibge_in_sp": 1,
+      "only_datageo": 10
+    },
+    "overlapping_pairs": 35,
+    "matching_rule": "greedy one-to-one by intersection over union"
+  }
+}

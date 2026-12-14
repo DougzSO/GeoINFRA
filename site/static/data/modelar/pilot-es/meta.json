@@ -159,7 +159,7 @@
   "uc_mona_rvs": {
    "group": "B",
    "label": "Monumento natural e refúgio de vida silvestre",
-   "basis": "Lei 9.985/2000 arts. 12, 13 e 46"
+   "basis": "Lei 9.985/2000 arts. 8º, 12 e 13 (proteção integral); Lei 15.190/2025 arts. 43 III e 44 III; bloqueio é escolha de triagem"
   },
   "mangue": {
    "group": "B",
@@ -174,7 +174,7 @@
   "caverna": {
    "group": "B",
    "label": "Cavidade natural cadastrada",
-   "basis": "Decreto 99.556/1990; área de influência não avaliada"
+   "basis": "Decreto 10.935/2022 (revogou o Decreto 99.556/1990); ADPF 935: medida cautelar, sem julgamento de mérito; área de influência não avaliada"
   },
   "zona_amortecimento": {
    "group": "C",
@@ -189,17 +189,17 @@
   "entorno_ti_quilombola": {
    "group": "C",
    "label": "Entorno de 5 km de terra indígena ou quilombola",
-   "basis": "Lei 15.190/2025, Anexo (gatilho de consulta)"
+   "basis": "Lei 15.190/2025 art. 43 I e Anexo (gatilho de consulta para dutos): só terra indígena homologada, área interditada de povos isolados e quilombo titulado; nesta versão a camada não separa o status"
   },
   "uc_apa": {
    "group": "C",
    "label": "APA",
-   "basis": "exploratório; Lei 9.985/2000 art. 46"
+   "basis": "exploratório; Lei 9.985/2000 art. 15; a Lei 15.190/2025 (arts. 43 III e 44 III) exclui a APA da manifestação"
   },
   "uc_uso_sustentavel": {
    "group": "C",
    "label": "Outras UC de uso sustentável",
-   "basis": "exploratório; Lei 9.985/2000 art. 46"
+   "basis": "exploratório; Lei 15.190/2025 arts. 43 III e 44 III; Lei 9.985/2000 art. 14"
   },
   "urbana_densa": {
    "group": "C",

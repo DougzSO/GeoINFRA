@@ -1,0 +1,310 @@
+# GeoINFRA — Methodology and Data Provenance Handbook
+
+Central description of the methods in force. Detailed reports, decisions and
+registers stay where they are and are linked from here; when this file and a
+register disagree, the register holds the values. Last revision: 2026-12-14
+(SP-1A).
+
+Status words used below: **implemented** (code or data exists and was checked),
+**partial**, **planned** (described, not built), **proposed** (awaiting approval).
+
+## A. Purpose and scope
+
+GeoINFRA discovers geospatial infrastructure data and models multimodal
+logistics, starting with the transport of CO2 containing contaminants.
+
+| Supports | Does not support |
+|---|---|
+| Finding and qualifying public data | Engineering design or route approval |
+| Exploratory comparison of hypothetical corridors | Environmental or legal compliance statements |
+| Screening of transport options with traceable parameters | Investment decisions or bankable costs |
+
+Levels of analysis, not to be mixed: **exploratory analysis** (current),
+**preliminary planning** (needs qualified supply, parameters and validated
+layers), **engineering** (out of scope).
+
+Pilots: **São Paulo (SP)** is the first applied case; **Espírito Santo (ES)** is
+preserved as the second ([ADR-0014](decisions/ADR-0014-multi-pilot-architecture.md)).
+
+## B. Conceptual workflow
+
+| # | Stage | Status | Where |
+|---|---|---|---|
+| 1 | Source discovery and acquisition | implemented | `scripts/fetch_*.py`, `scripts/snapshot_ipr_layers.py` |
+| 2 | Raw data preservation | implemented | `data/raw/`, SHA-256 manifests |
+| 3 | Validation and quality assessment | implemented per batch | `scripts/register_sp1a.py`, `src/geoinfra/geojson_qc.py` |
+| 4 | Spatial harmonisation and transformation | implemented per pilot | `scripts/build_*.py`, `src/geoinfra/grid.py` |
+| 5 | Spatial criteria and constraints | ES implemented; SP proposed | criteria matrices |
+| 6 | Network and corridor modelling | ES screening; SP planned | `src/geoinfra/least_cost.py` |
+| 7 | Transport cost modelling (TTEA) | partial, no Brazilian parameters | `src/geoinfra/ttea.py` |
+| 8 | Optimisation and scenario analysis | LP on synthetic data only; MILP planned | `src/geoinfra/lp.py` |
+| 9 | Immutable execution and provenance | implemented for ES routing | `src/geoinfra/execution.py` |
+| 10 | Visualisation and publication | implemented (static portal) | `site/` |
+
+A source moves through separate states: discovered → accessible → inspected →
+validated → integrated ([catalogue standard](data/catalog-standard.md)).
+Public availability is not technical validation.
+
+## C. Data architecture
+
+| Category | Location | In Git | Public |
+|---|---|---|---|
+| Raw downloads | `data/raw/` | no | no |
+| Source catalogue | `site/data/catalog/sources.yaml` | yes | yes |
+| Parameters, criteria, evidence | `data/assumptions/` | yes | yes (repository) |
+| Small derived data and registers | `data/networks/`, `data/ttea/`, `data/lp/` | yes | yes (repository) |
+| Large derived data (grids) | `data/processed/`, `data/interim/` | no | no |
+| Scenario drafts | `data/scenarios/` (`local/` ignored) | partly | no |
+| Execution snapshots and outputs | `data/runs/local/` | no | no |
+| Portal datasets | `site/static/data/` | yes | yes (portal) |
+| Protected material | `data/private/` | **never** | **never** |
+| Canonical roadmap | outside the repository | no | no |
+
+The repository is public: anything tracked is published. Raw data are never
+edited; repairs (for example invalid polygons) happen in memory.
+
+## D. Spatial methodology
+
+Decisions are **per pilot**, not universal.
+
+| Topic | ES (8E) | SP (SP-1A) |
+|---|---|---|
+| Source CRS | EPSG:4674 (some EPSG:31984) | EPSG:4674; elevation EPSG:4326 |
+| Processing CRS | EPSG:31984 (UTM 24S) | SIRGAS 2000 Lambert conformal conic, parallels −20.8/−24.2, centre −22.5, −48.6 |
+| Cell | 250 m (500 m sensitivity) | 500 m |
+| Domain | onshore ES | cell centre inside the state |
+| Polygon rule | cell centre; boundary cells added for groups A/B | cover fraction, 5×5 samples per cell |
+| Line rule | cells touched | cells touched |
+| Slope | 1″ elevation averaged to about 120 m | same, voids kept as missing |
+
+- **Why Lambert for SP:** the state spans two UTM zones; the conformal conic
+  keeps one metric system with a small scale error (value in `grid_manifest.json`).
+- **NoData is not zero.** Outside the domain: 255 (integers) or NaN. An empty
+  cell means "nothing mapped in that layer", not "absence on the ground".
+- **Connectivity** is never inferred from proximity
+  ([ADR-0005](decisions/ADR-0005-connectivity-rules.md)).
+- **Distances:** geodesic (GRS80) for reported lengths of source geometries;
+  projected metres inside the grid.
+- **Proxies:** existing lines, vegetation classes and mean slope are indicators.
+  They do not prove right-of-way, wetness or legal slope classes.
+- **Sensitivity** (weights, resolution, endpoints) is mandatory before any
+  preference statement ([VMBE](modeling/vmbe.md)).
+
+## E. Criteria methodology
+
+| Nature | Meaning | Allowed effect |
+|---|---|---|
+| Mandatory exclusion | Legal basis demonstrated | block |
+| Legal or procedural trigger | Consultation or authorisation needed | flag; no exclusion by itself |
+| Environmental or territorial constraint | Needs study, licensing or a specific solution | penalty, or block declared as a screening choice |
+| Resistance or cost factor | Comparative spatial influence | penalty or reducing factor |
+| Uncertain or missing information | Coverage or classification insufficient | warning; penalty only if also tested at zero |
+| Scenario hypothesis | Explicit assumption | varies by scenario |
+
+Each criterion records four separate statements: **why** it exists (law,
+standard, literature, hypothesis), **how** it is measured (layer, date, rule,
+limitation), **what** it does, and **how much** it weighs. Weights are always
+uncalibrated hypotheses. Proximity does not become prohibition; unknown does not
+become low risk. A source that could not be read supports nothing.
+
+| Matrix | Scope | Status |
+|---|---|---|
+| [`vmbe-criteria-matrix.csv`](../data/assumptions/vmbe-criteria-matrix.csv) 0.2 | ES | accepted ([ADR-0011](decisions/ADR-0011-vmbe.md)) |
+| [`vmbe-v0.1/`](../data/assumptions/vmbe-v0.1/) | ES, history | preserved |
+| [`pilot-sp/criteria-matrix.csv`](../data/assumptions/pilot-sp/criteria-matrix.csv) | SP | **proposed**, no weights |
+
+ES weights and exclusions are not transferred to SP.
+
+**Common rules for both pilots:** legal rule and modelling assumption are
+written separately; a block is a screening choice unless a prohibition is
+demonstrated; a legal distance applies only to the statuses the text names;
+missing data are unknown, never low risk; sensitive locations are not
+published. The ES matrix in this format is
+[`pilot-es/criteria-matrix.csv`](../data/assumptions/pilot-es/criteria-matrix.csv)
+([notes and errata](../data/assumptions/pilot-es/README.md)); it changes no 8E
+value or route. Still different: ES has accepted weights and computed
+corridors on a 250 m grid; SP is proposed, unweighted, on a 500 m grid.
+
+## E.1 Data licences
+
+Searched on 2026-12-14. **No layer below has a named open licence unless
+stated.** Public access is not a licence; confirm terms before redistributing
+data.
+
+| Source | Licence situation |
+|---|---|
+| CNUC (MMA) | CC-BY |
+| IBGE layers | **no named licence**; federal data, [Decree 8.777/2016](https://planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) art. 4 (free use); IBGE pages refused automated access |
+| ANA BHO 2017 50K | **no named licence**; same decree; metadata states that access is free |
+| SRTM terrain tiles | public domain; [attribution required](https://github.com/tilezen/joerd/blob/master/docs/attribution.md): "SRTM data courtesy of the U.S. Geological Survey" |
+| DataGEO-SP (vegetation, caves, sites, indigenous lands, risk areas) | **WITHOUT LICENCE**: no terms of use found |
+| GeoBases-ES (ES layers, including IPHAN, ANM, CECAV and IJSN copies) | **WITHOUT LICENCE**: no terms of use found |
+| SGB, IEMA, IJSN direct services | not searched in this round |
+
+The SP matrix is **PROPOSED** ([reading notes](../data/assumptions/pilot-sp/README.md)):
+exploratory screening only, no approved weights, not an environmental license,
+legal opinion or engineering approval. It separates the legal rule read in the
+text from the modelling assumption. No SP row is classified as a mandatory
+exclusion: blocking a full-protection unit is a conservative screening choice,
+not a demonstrated prohibition of pipelines.
+
+## F. Network and transport modelling
+
+| Method | Answers | Status |
+|---|---|---|
+| Spatial routing (least cost, 8 neighbours) | Where could a line go between two points? | ES screening; SP planned |
+| Network construction (trunks and branches) | Which topology connects many sources? | planned ([data contract](modeling/network-topology.md)) |
+| Flow optimisation (LP) | How much flows on each arc of a given network? | [synthetic only](modeling/lp-transport.md), [ADR-0010](decisions/ADR-0010-lp-core-and-synthetic-validation.md) |
+| Investment optimisation (MILP) | What should be built? | planned |
+| TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; currencies not mixed |
+| Simulation | How does the system behave over time? | planned |
+
+A shortest or cheapest path is **not** flow optimisation and **not** an
+investment decision.
+
+## G. Scenario and execution management
+
+- **Parameter registry:** [`parameter-registry.json`](../data/assumptions/parameter-registry.json),
+  read by the engine ([specification](architecture/parametrizacao.md),
+  [ADR-0012](decisions/ADR-0012-parametrizacao-e-mapa-reativo.md)). Pilot values
+  are never shared implicitly.
+- **Scenarios:** incomplete ones stay `draft`
+  ([workflow](modeling/scenario-workflow.md),
+  [lifecycle](architecture/scenario-lifecycle.md)).
+- **Immutable execution (P1):** identity `pilot_id → scenario_id → run_id →
+  parameter snapshot → source snapshot → outputs`.
+  `python scripts/geoinfra_run.py run --scenario S_ref`, then `verify` and
+  `compare`. Only the ES pilot is runnable.
+- **Diagnostic scenarios:** `S_perm` is diagnostic only, never an operational
+  alternative ([ADR-0013](decisions/ADR-0013-s-perm-diagnostic-scenario.md)).
+- The static portal filters precomputed results; it does not recalculate.
+
+## H. Pilot methodology
+
+### H.1 São Paulo
+
+**Question:** how to move CO2 from interior sugar-cane mills to the REPLAN
+refinery through hypothetical collection lines and trunk pipelines.
+
+| Element | State |
+|---|---|
+| Sources | 161 biofuel units (IPR layers); gross emissions, no reference year; not captured or available CO2 ([SP-0 report](research/pilot-sp-sp0.md)) |
+| Destination | REPLAN point; no receiving facility demonstrated |
+| OSBRA, GASBOL | geographic references only; no reuse or right-of-way |
+| Alternatives | A OSBRA, B GASBOL, C hybrid, D independent — designed, not computed |
+| Branches and trunks | planned (SP-1B) |
+| Territorial layers | 14 layers downloaded and validated (SP-1A) |
+| Criteria matrix | proposed |
+| Base grid | 500 m, individual arrays, no weights |
+
+SP-1A records:
+
+| Record | File |
+|---|---|
+| SP-1A report | [`pilot-sp-sp1a.md`](research/pilot-sp-sp1a.md) |
+| Criteria matrix and reading notes (proposed) | [`pilot-sp/`](../data/assumptions/pilot-sp/README.md) |
+| Source catalogue (one record per publisher) | [`sources.yaml`](../site/data/catalog/sources.yaml) |
+| Layer register (source, endpoint, date, terms, counts, hashes, limits) | [`layer_register.csv`](../data/networks/pilot_sp/sp1a/layer_register.csv) |
+| File-level hashes | [`raw_manifest.json`](../data/networks/pilot_sp/sp1a/raw_manifest.json) |
+| Geometry and integrity checks | [`validation.json`](../data/networks/pilot_sp/sp1a/validation.json) |
+| Indigenous land cross-check | [`ti_reconciliation.csv`](../data/networks/pilot_sp/sp1a/ti_reconciliation.csv) |
+| Grid definition, inputs, array hashes | [`grid_manifest.json`](../data/networks/pilot_sp/sp1a/grid_manifest.json) |
+| Coverage per array | [`grid_summary.csv`](../data/networks/pilot_sp/sp1a/grid_summary.csv) |
+
+Results of SP-1A (2026-12-14):
+
+- Grid of 1,224 × 1,839 cells; 992,426 inside the state (about 248,100 km²).
+  Arrays are stored in `data/processed/pilot_sp/grid500/` (local, rebuild with
+  `python scripts/build_sp1a_grid.py`; check maps with `scripts/map_sp1a.py`).
+- Two complete builds gave identical array hashes, except the conservation unit
+  arrays that were corrected between them.
+- Indigenous lands: of 39 IBGE and 29 DataGEO features, 15 are equivalent
+  (IoU ≥ 0.90), 4 differ in boundary, 19 IBGE features lie outside SP, 1 is a
+  border sliver and 10 exist only in DataGEO (declared or delimited phases).
+
+Reading rules specific to SP:
+
+- **Fluvial influence vegetation** is a land-cover indicator. It is not a
+  floodplain, a confirmed marsh, a flood extent or an APP.
+- **Drainage:** IBGE (detailed) detects crossings; ANA (coarser) gives Strahler
+  order. They are not merged. ANA reaches without order are flagged in
+  `ana_order_missing`, never read as order zero.
+- **Indigenous lands:** IBGE and DataGEO are kept separately; counts are not
+  added.
+- **Sites layer:** the DataGEO layer named `SitiosArqueologicos` holds
+  geological and palaeontological sites. Archaeology is a gap.
+- **Landslide layer:** mapped local risk areas, not regional susceptibility.
+- **Licences:** see [E.1](#e1-data-licences); DataGEO-SP layers have none.
+- **Check maps:** visually inspected by the project owner (2026-12-14).
+- **Gaps:** land use (MapBiomas refused access), mining, settlements,
+  archaeology, buffer zones, APP, land tenure and easements.
+
+### H.2 Espírito Santo
+
+| Batch | Content | Report |
+|---|---|---|
+| 8A | assets and pipeline topology; no confirmed CO2 connection | [network](research/pilot-es-network.md) |
+| 8B | connectivity classes, first hypothetical corridors | [8B](research/pilot-es-lote8b.md) |
+| 8C, 8D | restriction groups, classification reasons | [8C](research/pilot-es-lote8c.md), [8D](research/pilot-es-lote8d.md) |
+| 8E | VMBE, matrix 0.1 → 0.2, 66 corridors, sensitivity | [8E](research/pilot-es-lote8e.md), [8E-2](research/pilot-es-lote8e2.md), [method](modeling/vmbe.md) |
+| 9 | TTEA | [report](research/pilot-es-lote9.md) |
+| 10A, 10B | LP core; pilot LP blocked for lack of evidence | [10B](research/pilot-es-lote10b-evidencias.md) |
+
+Sources are emitters and candidate fields are destinations; all corridors are
+`HYPOTHETICAL`. No corridor pair met the 90%/90% stability indicator, and no
+cost was applied to them. CAR APP areas are self-declared and measured along
+corridors, outside the cost surface. `S_perm` is diagnostic only.
+
+## I. Reproducibility and limitations
+
+- **Versioning:** data versions (`sp-0.3`, `8E`), Git commits, ADRs.
+- **Hashes:** raw files, derived outputs and, for grids, array content.
+- **Provenance:** every technical value needs source, unit, reference date and
+  scope; no invented CAPEX, OPEX, fluid specification or asset property.
+- **Execution identifiers:** P1 `run_id` with sealed inputs.
+- **Uncertainty:** licences of several public layers are not verified;
+  reference dates are missing for some; scales range up to 1:250,000.
+- **Prohibited inferences:** proximity as connection; existing pipeline as CO2
+  readiness; gross emission as capturable supply; empty cell as free land;
+  public data as validated data.
+- **Disclosure:** no precise cave or heritage locations in public outputs;
+  protected material stays in `data/private/`. Git history before 8D still
+  contains ES cave and site positions.
+
+### Traceability
+
+| Method | Code | Inputs | Outputs | Tests |
+|---|---|---|---|---|
+| IPR snapshot | `scripts/snapshot_ipr_layers.py`, `arcgis_snapshot.py` | IPR services | `data/raw/ipr_ccus/` | `test_arcgis_snapshot.py` |
+| SP inventory | `scripts/build_sp0.py` | IPR, CNUC | `data/networks/pilot_sp/`, portal | `test_pilots.py` |
+| SP layers | `scripts/fetch_sp1a.py`, `register_sp1a.py` | public services | `data/raw/sp1a/`, registers | none (checked at run time) |
+| SP grid | `scripts/build_sp1a_grid.py`, `grid.py` | SP-1A, CNUC | `data/processed/pilot_sp/grid500/` | `test_grid.py`, `test_pilot_sp_matrix.py` |
+| ES corridors | `scripts/build_hypothetical_corridors.py`, `vmbe_v8e.py` | ES layers, `v8E/parameters.json` | `data/networks/pilot_es_hypothetical/` | `test_vmbe.py`, `test_screening.py` |
+| Execution | `execution.py`, `geoinfra_run.py` | registry, sources | `data/runs/local/` | `test_execution.py` |
+| TTEA | `ttea.py`, `run_ttea.py` | `data/ttea/` | TTEA outputs | `test_ttea.py` |
+| LP | `lp.py`, `build_lp_scenarios.py` | synthetic and candidate sets | `data/lp/` | `test_lp.py`, `test_lp_scenarios.py` |
+
+`scripts/` paths are relative to the repository root; other modules are in
+`src/geoinfra/`.
+
+## Document map and known overlaps
+
+| Kind | Documents |
+|---|---|
+| Decisions | [`decisions/`](decisions/) (ADR-0006 is revised by ADR-0007) |
+| Data sources | [source register](data/source-register.md), [multimodal audit](data/multimodal-source-audit.md), [IPR](data/ipr-ccus-platform.md), [pending](data/pending-source-investigations.md), [licensing](governance/licensing.md) |
+| Contracts | [domain model](modeling/domain-model.md), [asset model](data/geospatial-asset-model.md), [asset scenarios](architecture/asset-centric-scenarios.md) |
+| Economics | [assumption register](economics/assumption-register.md) |
+| Legal and literature files | [`references/`](references/README.md) |
+| Historical, not the current plan | [research plan](research/research-plan.md), [early roadmap](research/roadmap-and-open-questions.md), [architecture overview](architecture/overview.md) |
+
+Overlaps to consolidate later (nothing was deleted):
+
+1. Source information lives in `sources.yaml` (catalogue), `source-register.md`
+   (2026-12-04 summary), `pilot_sp/sources.csv`, the SP-1A layer register and ES
+   `layers_inventory.csv` files. `sources.yaml` holds one record per publisher;
+   the SP-1A layer register is canonical for layer detail and its `source_id`
+   values are catalogue ids.
+2. `roadmap-and-open-questions.md` predates the external canonical roadmap;
+   current state is in [`STATUS.md`](../STATUS.md).
+3. ES layer inventories exist for both `baseline_8B/` and the current version.

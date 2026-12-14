@@ -1,0 +1,146 @@
+{
+  "grid": {
+    "crs": "+proj=lcc +lat_1=-20.8 +lat_2=-24.2 +lat_0=-22.5 +lon_0=-48.6 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs +type=crs",
+    "cell": 500.0,
+    "x0": -463500.0,
+    "y0": 300000.0,
+    "cols": 1839,
+    "rows": 1224
+  },
+  "source_crs": "EPSG:4674",
+  "domain_rule": "cell centre inside the Sao Paulo state outline",
+  "domain_cells": 992426,
+  "domain_area_km2": 248106.5,
+  "max_abs_scale_error_on_border": 0.000766,
+  "encoding": {
+    "polygon_layers": "uint8 count of 25 samples per cell (0..25)",
+    "line_layers": "uint8 presence (1) of at least one line",
+    "nodata": "255 for integers, NaN for floats, outside the domain",
+    "ana_strahler_max": "0 = no ANA reach or reach without order; read with ana_order_missing"
+  },
+  "vegetation_legend": {
+    "veg_semideciduous_forest": "Floresta Estacional Semidecidual",
+    "veg_deciduous_forest": "Floresta Estacional Decidual",
+    "veg_dense_rainforest": "Floresta Ombrófila Densa",
+    "veg_dense_rainforest_lowland": "Floresta Ombrófila Densa das Terras Baixas",
+    "veg_mixed_rainforest": "Floresta Ombrófila Mista",
+    "veg_savanna_forested": "Savana Florestada",
+    "veg_savanna_wooded": "Savana Arborizada",
+    "veg_savanna_grassy": "Savana Gramíneo-lenhosa",
+    "veg_pioneer_fluvial_influence": "Formação Pioneira com Influência Fluvial",
+    "veg_pioneer_fluviomarine": "Formação Pioneira com Influência Fluviomarinha",
+    "veg_ecological_refuge": "Refúgio Ecológico"
+  },
+  "products": {
+    "domain": {
+      "file": "domain.npz",
+      "bytes": 13402,
+      "arrays": {
+        "domain": "0fbe9cb4e90c4b229457dc43316db49c994fcf9f068f5cbdf2a9afce4e1aa8e9"
+      }
+    },
+    "terrain": {
+      "file": "terrain.npz",
+      "bytes": 6817737,
+      "arrays": {
+        "slope_mean_pct": "c2149d97f39009d146376a45bef97314b5cf511c1f652bf1018f2f73b1485738",
+        "elevation_mean_m": "d5416ef78c04a608548f671d5160513d3fa59e3466cb908d4c59b2a4b58fd37a",
+        "dem_sample_count": "894ff6bf576861a39f577e42829606e5149409732a05162fd7cb375176d1ca02"
+      }
+    },
+    "vegetation": {
+      "file": "vegetation.npz",
+      "bytes": 831119,
+      "arrays": {
+        "veg_dense_rainforest": "5c8ef3ab6b5cee57abd336fd1258634b8966bd4976f257845a920721e42e2249",
+        "veg_mixed_rainforest": "172f35f8e9c54a790879a2dfb88b716ce619680bbf5ba4e78bd4cb0504a812d0",
+        "veg_semideciduous_forest": "27d7dd80eb73056201f668c30c13fb7422b6a5a335e147e1bced2a2e96bb5772",
+        "veg_deciduous_forest": "456d0c9a58e8ccd455dd568391d2b99a93f61d5492f5b3aecabc09fc89762db7",
+        "veg_savanna_wooded": "c180dc0b01c18281708f1fb901dbe83765639fd6d268a994e99bc742b9de7528",
+        "veg_savanna_forested": "25a3082c14d49ce73e28ccdadf58729c176e144f61a8f1a7991b7e45189033c7",
+        "veg_pioneer_fluvial_influence": "04a635028563a4672f99237cf2161e574f3568067fc7a311086f691c3c3e1ed4",
+        "veg_ecological_refuge": "72cfb5217002422221d45c6f8419dc901dea434e51841bc459bee7e76d77603d",
+        "veg_pioneer_fluviomarine": "1e3821729a3417638e101f0ba89a7e6cb27bda71da326c81303f209b63fa4c94",
+        "veg_dense_rainforest_lowland": "225de934a96e7f96ae7fb99233fafceef42c025f705c9944d7edb672abb86ae9",
+        "veg_savanna_grassy": "c9f21b5274123bf4dd147676c9c4d59cc968f0712e808f1701bdbf7c5aef6233"
+      }
+    },
+    "land": {
+      "file": "land.npz",
+      "bytes": 210082,
+      "arrays": {
+        "water_body": "624deb529a0abc961c377ec2d3bfaf61571b6733d09dd19f95965e17c1b24b1b",
+        "urban_dense": "b81f528108ddfbba51869440431efaa405720be069f39d22b5b4f7c29d6074e3",
+        "urban_sparse": "87e7cfaca8b3db163a35c0af146394be46e7f2ca3233713e3455fb2e8ab38328",
+        "urban_vacant_lots": "9318686cc54127020f6e414002b5f37506caadccf6af2d94fb82fb68f9c917d4"
+      }
+    },
+    "territorial": {
+      "file": "territorial.npz",
+      "bytes": 168574,
+      "arrays": {
+        "ti_ibge": "eb255344206e379f54a99b6fc632bacb8a9823c3903592487d1960a311a38961",
+        "ti_datageo": "47c0b342f47ba4995d666abca5b0eeec935dc0b5644c326c544d538ed08ed845",
+        "quilombola": "b948523f546b5303550b4934a4c2406bdfd44df1daaaa03012bf4c23f19cb7bb",
+        "uc_apa": "1be79121c5132e80cb604616789ca8f5c51b6ef9a0ad5d557620c7bedaf37c0c",
+        "uc_park_reserve_station": "069ed6cf089871eb422758c226cc13e5b0daae2acceb9a333fb7e20d9ce0ffb8",
+        "uc_sustainable_use_other": "2602a945e406f4759273bc84f2fa217fff4aff6ec223f25d337b0da4531a790e",
+        "uc_monument_wildlife_refuge": "62c4e079f9812d8bbc9d1e8387df3e92cd22dadbe9e0a61a37e6f4551b122308",
+        "uc_rppn": "34b685fe72585d41510a07138ebd4aed6aa769874f6282ee8fd8e412421837cd"
+      }
+    },
+    "risk": {
+      "file": "risk.npz",
+      "bytes": 54819,
+      "arrays": {
+        "slide_risk_high": "77511856657c4708c943a8c3eb9688ee6a9591f9e459c4f9e2a2edcc43a78c19",
+        "slide_risk_medium": "ba6d35d358cc18b6cab1cff52cd3e5e6513538ea0f3bc057881a585b75f8b1e3",
+        "slide_risk_low": "73080253a3b679f6d367618efee096384ace72f11af49bb841c2a891e4ba82ed",
+        "slide_risk_very_high": "d1066b2611b670b3188ab285543907f6e9f278fd228d8a10b1f2cb09afffbb4b"
+      }
+    },
+    "hydrography": {
+      "file": "hydrography.npz",
+      "bytes": 280362,
+      "arrays": {
+        "ibge_drainage": "538451ea9325d5e9a7a6ffe943b7ee67c318c3691156e60df9707995647cf775",
+        "ana_strahler_max": "f488f3e6e6ed1624a2f5ca9dffd6bd151db5a384118b44e232d1bb8f3efffeed",
+        "ana_order_missing": "ef004891077b1ffa6556a44b860a0e0ad0f029c4d17a0303d3e981124ef9059a"
+      }
+    },
+    "transport": {
+      "file": "transport.npz",
+      "bytes": 140096,
+      "arrays": {
+        "road": "464cd7cb6d4dbbca497213bd825a703e0fe03bce4fb373aa6e4eddae1e07d5e5",
+        "rail": "f19db05432b7f1948f648b74d1f0c2222a14ee0d9cf0721e488e0d66104086cb"
+      }
+    },
+    "sensitive": {
+      "file": "sensitive.npz",
+      "bytes": 27860,
+      "arrays": {
+        "cave_count": "303804766b903f4437fa9f5ea7b5aada3cee9c716e35ef55a469be5263ac229a",
+        "geo_palaeo_site_count": "dfaee02e46965ca4cbf55e9aae39c9080d8312315dfa2400d1362e92e29ec350"
+      }
+    },
+    "reference": {
+      "file": "reference.npz",
+      "bytes": 28921,
+      "arrays": {
+        "ref_osbra": "9a489af153eecdbb7ea7258274dcb290f703b857baa6af9cf59f8af226a8d467",
+        "ref_gasbol": "bfb2f79528a365d334905313c813ebc9332d727607f40df3788d6382ef1707fa"
+      }
+    }
+  },
+  "inputs": {
+    "raw_manifest_sha256": "c58b0aebd60125fdc8199a2ce38a9e4bacd329f728183a72866cd90e3e317b2d",
+    "cnuc_sha256": "97d754c1e01881d5f94e2f9e465fa95fe37b58c24a3df46989c7b30a9bb93fc6"
+  },
+  "run": {
+    "executed_at": "2026-12-14T19:59:11+00:00",
+    "git_head": "54d33defec92b47c6f003783dad41267ce08cd2c",
+    "script_sha256": "a025aa593bcfefda93b92aa9888183d47481964bb90b2a6a403535cdb07b2b09",
+    "wall_seconds": 465
+  }
+}

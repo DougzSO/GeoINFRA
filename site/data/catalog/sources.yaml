@@ -2750,7 +2750,7 @@ sources:
     crs: null
     license: null
     formats: []
-    last_checked: '2026-12-13'
+    last_checked: "2026-12-14"
     metadata_status: not_inspected
     access_status: http_200
     query_status: not_tested
@@ -2758,7 +2758,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: "Em 13/12/2026 a API CKAN listou os recursos e o polígono CNUC 2025_08 (ZIP, 45.856.979 bytes) foi baixado; 180 unidades na janela do ES."
-    notes: "CC-BY. O recorte é usado só na triagem de corredores hipotéticos do Lote 8B (data/networks/pilot_es_hypothetical/). Polígonos 2026_07 só em link externo, não baixados. Camada não validada."
+    notes: "CC-BY. Arquivo 2025_08 usado na triagem do ES e na grade de SP (SP-1a). Polígonos 2026_07 só em link externo, não baixados. Camada não validada."
   - id: icmbio-portal
     record_kind: source_portal
     title: ICMBio — portal institucional
@@ -2778,16 +2778,15 @@ sources:
     crs: null
     license: null
     formats: []
-    last_checked: '2026-12-13'
+    last_checked: "2026-12-14"
     metadata_status: not_inspected
     access_status: http_200
     query_status: not_tested
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
-    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
-      e seus termos antes de usar.
+    test_evidence: "Em 14/12/2026 a página do CECAV/CANIE respondeu HTTP 403; não contornado."
+    notes: "Cavernas de SP vieram do DataGEO-SP (compilação anterior a 2015). Localizações não são publicadas."
   - id: funai-geoprocessamento
     record_kind: source_portal
     title: FUNAI — geoprocessamento e mapas de terras indígenas
@@ -2858,22 +2857,22 @@ sources:
     endpoint: https://metadados.snirh.gov.br/
     portal_url: https://metadados.snirh.gov.br/
     status: discovered
-    status_label: Em investigação
+    status_label: "Consultado no SP-1a"
     priority: P1
     geometry: null
     crs: null
-    license: null
+    license: "Sem licença nomeada. Dado federal: Decreto 8.777/2016, art. 4º (livre utilização); metadado da BHO 2017 50K: 'O acesso ao dado é livre'"
     formats: []
-    last_checked: '2026-12-13'
+    last_checked: "2026-12-14"
     metadata_status: not_inspected
     access_status: http_200
-    query_status: not_tested
+    query_status: feature_sampled
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples.
-    notes: Nenhuma camada, licença, CRS ou campo foi examinado. Identificar o conjunto específico
-      e seus termos antes de usar.
+    test_evidence: "Em 14/12/2026 (SP-1a), trechos da BHO 2017 50K baixados pelo MapServer do SNIRH (SPR/BHO2017_50K_TRECHODRENAGEM)."
+    notes: "O serviço informa apenas o texto de direitos 'ANA'. Registro em data/networks/pilot_sp/sp1a/layer_register.csv."
+    license_status: license_not_confirmed
   - id: mapbiomas-brasil
     record_kind: source_portal
     title: MapBiomas Brasil — cobertura e uso da terra
@@ -2887,21 +2886,21 @@ sources:
     endpoint: https://brasil.mapbiomas.org/
     portal_url: https://brasil.mapbiomas.org/
     status: discovered
-    status_label: Em investigação
+    status_label: "Raster inacessível (HTTP 403)"
     priority: P1
     geometry: null
     crs: null
     license: null
     formats: []
-    last_checked: '2026-12-13'
+    last_checked: "2026-12-14"
     metadata_status: not_inspected
     access_status: http_200
-    query_status: not_tested
+    query_status: blocked
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: "Em 13/12/2026, a página respondeu HTTP 200 a uma requisição simples."
-    notes: "Não incorporada no Lote 8B: a leitura do raster exige dependência nova. Vegetação nativa é informação insuficiente na triagem."
+    test_evidence: "A página respondeu 200; o arquivo raster público respondeu HTTP 403 (13/12 e 14/12/2026). O bloqueio não foi contornado."
+    notes: "Uso do solo é lacuna nos dois pilotos."
   - id: seeg-emissoes
     record_kind: source_portal
     title: SEEG — estimativas agregadas de emissões
@@ -2945,21 +2944,22 @@ sources:
     endpoint: "https://geoservicos.ibge.gov.br/geoserver/ows"
     portal_url: "https://geoservicos.ibge.gov.br/geoserver/ows"
     status: discovered
-    status_label: Consultado no Lote 8B
+    status_label: "Consultado nos Lotes 8B e SP-1a"
     priority: P1
     geometry: null
     crs: EPSG:4674
-    license: null
+    license: "Sem licença nomeada. Dado federal: Decreto 8.777/2016, art. 4º (livre utilização); capacidades do serviço: Fees e AccessConstraints NONE; termos por produto não localizados para estas camadas"
     formats: []
-    last_checked: '2026-12-13'
+    last_checked: "2026-12-14"
     metadata_status: not_inspected
     access_status: http_200
-    query_status: not_tested
+    query_status: feature_sampled
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: "Em 13/12/2026 foram baixados recortes do ES: terras indígenas, quilombolas, áreas urbanizadas 2022, massas d'água, drenagem, rodovias e ferrovias."
-    notes: "Licença não verificada. Lista de camadas, datas e limitações em data/networks/pilot_es_hypothetical/layers_inventory.csv."
+    test_evidence: "Em 13/12/2026, recortes do ES. Em 14/12/2026 (SP-1a), 7 camadas para SP: terras indígenas, quilombolas, ferrovias, massas d'água, áreas urbanizadas, rodovias e drenagem, com contagens iguais às do serviço."
+    notes: "As capacidades do serviço declaram Fees e AccessConstraints NONE, o que não é licença. Camadas, datas e hashes de SP em data/networks/pilot_sp/sp1a/layer_register.csv."
+    license_status: license_not_confirmed
   - id: anp-documentos-es
     record_kind: source_portal
     title: "ANP — tabela de gasodutos e planos de desenvolvimento"
@@ -3029,21 +3029,22 @@ sources:
     endpoint: "https://s3.amazonaws.com/elevation-tiles-prod/skadi/"
     portal_url: "https://s3.amazonaws.com/elevation-tiles-prod/skadi/"
     status: discovered
-    status_label: Consultado no Lote 8B
+    status_label: "Consultado nos Lotes 8B e SP-1a"
     priority: P1
     geometry: null
     crs: EPSG:4326
-    license: null
+    license: "SRTM em domínio público (NASA/USGS); atribuição exigida: 'SRTM data courtesy of the U.S. Geological Survey' (Tilezen Joerd, attribution.md)"
     formats: []
-    last_checked: '2026-12-13'
+    last_checked: "2026-12-14"
     metadata_status: not_inspected
     access_status: http_200
     query_status: not_tested
     integration_status: not_integrated
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
-    test_evidence: "Em 13/12/2026 foram baixados 15 blocos que cobrem o ES."
-    notes: "Usado só para declividade de triagem. Termos de atribuição não revisados em detalhe."
+    test_evidence: "Em 13/12/2026, 15 blocos do ES. Em 14/12/2026 (SP-1a), 37 blocos que cobrem SP."
+    notes: "Usado só para declividade de triagem. Exige atribuição; termos não revisados em detalhe. Registro de SP em data/networks/pilot_sp/sp1a/layer_register.csv."
+    license_status: license_not_confirmed
   - id: geobases-es-wfs
     record_kind: source_portal
     title: "GeoBases-ES — serviço WFS estadual"
@@ -3061,7 +3062,7 @@ sources:
     priority: P1
     geometry: null
     crs: EPSG:31984
-    license: null
+    license: "SEM LICENÇA: termos de uso não localizados em 14/12/2026 (capacidades: Fees e AccessConstraints NONE)"
     formats: []
     last_checked: '2026-12-13'
     metadata_status: not_inspected
@@ -3072,3 +3073,109 @@ sources:
     operational_validation_status: not_assessed
     test_evidence: "Em 13/12/2026 foram baixadas camadas de uso do solo, UC estaduais, amortecimento, assentamentos, sítios, cavernas, quilombos, mineração, relevo, risco e drenagem."
     notes: "Página de termos respondeu 404; licença não verificada. Inventário e hashes em data/networks/pilot_es_hypothetical/layers_inventory.csv."
+  - id: datageo-sp-wfs
+    record_kind: source_portal
+    title: "DataGEO-SP — WFS estadual"
+    agency: "DataGEO — Sistema Ambiental Paulista"
+    short_name: "DataGEO-SP"
+    producer: null
+    publisher: "DataGEO — Sistema Ambiental Paulista"
+    source_role: "Redistribui camadas estaduais e federais (IPA, IG, FUNAI, CECAV)"
+    modality: "ambiental"
+    service_type: "OGC WFS"
+    endpoint: "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows"
+    portal_url: "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows"
+    status: tested
+    status_label: "Consultado no SP-1a"
+    priority: P1
+    geometry: null
+    license: "SEM LICENÇA: termos de uso não localizados em 14/12/2026 (capacidades: Fees e AccessConstraints NONE, o que não é licença)"
+    license_status: license_not_confirmed
+    formats: []
+    last_checked: '2026-12-14'
+    metadata_status: partially_inspected
+    access_status: http_200
+    query_status: feature_sampled
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 14/12/2026 (SP-1a), 5 camadas: Inventário Florestal 2020, cavidades, sítios geológicos e paleontológicos (camada denominada SitiosArqueologicos), terras indígenas e áreas de risco de escorregamento."
+    notes: "Localizações de cavidades e sítios não são publicadas. Registro em data/networks/pilot_sp/sp1a/layer_register.csv."
+  - id: anm-sigmine
+    record_kind: source_portal
+    title: "ANM — SIGMINE, processos minerários"
+    agency: "Agência Nacional de Mineração (ANM)"
+    short_name: "ANM"
+    producer: null
+    publisher: "Agência Nacional de Mineração (ANM)"
+    source_role: "Fonte primária pretendida; nenhum dado obtido"
+    modality: "ambiental"
+    service_type: "Portal / geosserviço"
+    endpoint: "https://app.anm.gov.br/dadosabertos/SIGMINE/"
+    portal_url: "https://app.anm.gov.br/dadosabertos/SIGMINE/"
+    status: unavailable
+    status_label: "Inacessível em 14/12/2026"
+    priority: P1
+    geometry: null
+    license: null
+    license_status: license_not_confirmed
+    formats: []
+    last_checked: '2026-12-14'
+    metadata_status: not_inspected
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 14/12/2026, duas tentativas de obter o arquivo de SP terminaram sem resposta (conexão interrompida)."
+    notes: "Lacuna do piloto SP; ausência de dado não significa ausência de restrição."
+  - id: iphan-geoserver
+    record_kind: source_portal
+    title: "IPHAN — geosserviço de bens culturais"
+    agency: "Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)"
+    short_name: "IPHAN"
+    producer: null
+    publisher: "Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)"
+    source_role: "Fonte primária pretendida; nenhum dado obtido"
+    modality: "ambiental"
+    service_type: "Portal / geosserviço"
+    endpoint: "http://portal.iphan.gov.br/geoserver/wfs"
+    portal_url: "http://portal.iphan.gov.br/geoserver/wfs"
+    status: unavailable
+    status_label: "Inacessível em 14/12/2026"
+    priority: P1
+    geometry: null
+    license: null
+    license_status: license_not_confirmed
+    formats: []
+    last_checked: '2026-12-14'
+    metadata_status: not_inspected
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 14/12/2026, o pedido de contagem de sítios arqueológicos não retornou resposta utilizável."
+    notes: "Lacuna do piloto SP; ausência de dado não significa ausência de restrição."
+  - id: incra-acervo-fundiario
+    record_kind: source_portal
+    title: "INCRA — acervo fundiário"
+    agency: "Instituto Nacional de Colonização e Reforma Agrária (INCRA)"
+    short_name: "INCRA"
+    producer: null
+    publisher: "Instituto Nacional de Colonização e Reforma Agrária (INCRA)"
+    source_role: "Fonte primária pretendida; nenhum dado obtido"
+    modality: "ambiental"
+    service_type: "Portal / geosserviço"
+    endpoint: "https://acervofundiario.incra.gov.br/i3geo/ogc.htm"
+    portal_url: "https://acervofundiario.incra.gov.br/i3geo/ogc.htm"
+    status: unavailable
+    status_label: "Inacessível em 14/12/2026"
+    priority: P1
+    geometry: null
+    license: null
+    license_status: license_not_confirmed
+    formats: []
+    last_checked: '2026-12-14'
+    metadata_status: not_inspected
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 14/12/2026, a página não respondeu."
+    notes: "Lacuna do piloto SP; ausência de dado não significa ausência de restrição."

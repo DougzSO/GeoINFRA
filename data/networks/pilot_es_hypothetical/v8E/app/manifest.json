@@ -1,4 +1,5 @@
 {
+ "errata": [{"file": "site/static/data/modelar/pilot-es/meta.json", "date": "2026-12-14", "previous_sha256": "cbedef13a4dfcecd873e092e9358ef40b133a22a6a1cb7e9979f0944231aba44", "change": "legal basis texts only; no value or geometry changed"}],
  "version": "8E",
  "method": "rerouted with VMBE 0.2; not published",
  "preserved_earlier_sha256": {
@@ -18,7 +19,7 @@
   "site/static/data/modelar/pilot-es/app.geojson": "44a93b6ca8c566fca704d3878d17b7446050c990d90e694c9bafcdd47285d201",
   "site/static/data/modelar/pilot-es/corridors.geojson": "6654e4c2f3d63a4e38f558cf1b513e06354669edc44a56d4be4a663239d6d53c",
   "site/static/data/modelar/pilot-es/land_use.png": "16dc0dbd271d40e16aee93ef1f0b9f3880acc7b5e5ffe89275077c8e32856a49",
-  "site/static/data/modelar/pilot-es/meta.json": "cbedef13a4dfcecd873e092e9358ef40b133a22a6a1cb7e9979f0944231aba44",
+  "site/static/data/modelar/pilot-es/meta.json": "6cd2e0d75df7f9ad84db556987e9e8a3f725012eee034a8e4baf480e043c4735",
   "site/static/data/modelar/pilot-es/original.geojson": "47b936c5dd1896da16f52f6d2efbd3a14d8c65189b643b47363ea227f91a72d9",
   "site/static/data/modelar/pilot-es/other.png": "3b7cd354f502642baa512ee7e3c0b1fa79de7cea1103a310ce6dfe3adc1b04a3",
   "site/static/data/modelar/pilot-es/rivers.geojson": "cf35df4225bd7eabb6200c2e31d40342d8c5bd6dae307fce691202c1bf3603e7",

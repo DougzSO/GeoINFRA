@@ -1,0 +1,50 @@
+ibge_feature_id,ibge_name,ibge_phase,ibge_area_km2,ibge_area_in_sp_km2,datageo_feature_id,datageo_name,datageo_phase,datageo_area_km2,iou,name_match,status
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_155c,Ribeirão Silveira,Declarada,75.16,75.16,TERRASINDIGENAS.15,Ribeirão Silveira,Declarada,84.63,0.886,True,boundary_divergence
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_155d,Rio Branco Itanhaém,Regularizada,29.37,29.37,TERRASINDIGENAS.16,Rio Branco Itanhaém,Regularizada,28.54,0.952,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_155e,Icatu,Regularizada,3.11,3.11,TERRASINDIGENAS.6,Icatu,Regularizada,3.01,0.967,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_155f,Peruíbe,Regularizada,4.81,4.81,TERRASINDIGENAS.12,Peruíbe,Regularizada,4.8,0.998,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1560,Rio das Cobras,Regularizada,190.94,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1561,Guarani do Aguapeu,Regularizada,43.83,43.83,TERRASINDIGENAS.5,Guarani do Aguapeu,Regularizada,43.52,0.974,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1562,Yvyporã Laranjinha,Declarada,12.39,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1563,Boa Vista - PR,Declarada,66.03,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1564,Jaraguá,Declarada,5.41,5.41,TERRASINDIGENAS.9,Jaraguá,Declarada,5.12,0.933,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1565,Takuari,Encaminhada RI,21.86,21.86,TERRASINDIGENAS.28,Takuari,Encaminhada RI,21.61,0.988,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1566,Guarani do Ribeirão Silveira,Regularizada,9.55,9.55,TERRASINDIGENAS.14,Guarani do Ribeirão Silveira,Regularizada,9.53,0.981,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1567,Laranjinha,Regularizada,2.91,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1568,Queimadas,Regularizada,30.32,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1569,Barão de Antonina,Regularizada,37.62,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_156a,Ivai,Regularizada,72.99,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_156b,Vanuire,Regularizada,7.07,7.07,TERRASINDIGENAS.18,Vanuire,Regularizada,7.07,0.958,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_156c,Boa Vista Sertão do Promirim,Regularizada,9.52,9.52,TERRASINDIGENAS.2,Boa Vista Sertão do Promirim,Regularizada,9.52,1.0,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_156d,Jaraguá,Regularizada,0.02,0.02,TERRASINDIGENAS.8,Jaraguá,Regularizada,0.02,0.799,True,boundary_divergence
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_156e,Krukutu,Regularizada,0.32,0.32,TERRASINDIGENAS.10,Krukutu,Regularizada,0.27,0.777,True,boundary_divergence
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_156f,Pinhalzinho,Regularizada,6.02,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1570,Itaóca,Declarada,5.35,5.35,TERRASINDIGENAS.7,Itaóca,Declarada,5.29,0.922,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1571,Faxinal,Regularizada,20.19,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1572,Apucarana,Regularizada,56.89,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1573,Parati-Mirim,Regularizada,1.04,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1574,Guarani da Barragem,Regularizada,0.31,0.31,TERRASINDIGENAS.4,Guarani da Barragem,Regularizada,0.29,0.721,True,boundary_divergence
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1575,Serra do Itatins,Regularizada,12.14,12.14,TERRASINDIGENAS.17,Serra do Itatins,Regularizada,11.93,0.983,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1576,Piaçaguera,Regularizada,27.73,27.73,TERRASINDIGENAS.13,Piaçaguera,Regularizada,27.73,1.0,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1577,Fazenda Boa Vista - MG,Regularizada,1.3,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1578,Tenondé Porã,Declarada,158.84,158.84,TERRASINDIGENAS.11,Tenondé Porã,Declarada,159.53,0.958,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1579,Tekoa Gwyra Pepo,Regularizada,3.32,3.32,TERRASINDIGENAS.29,Tekoa Gwyra Pepo,Regularizada,3.3,0.993,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_157a,Muã Mimatxi (Fazenda Modelo Diniz),Regularizada,0.98,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_157b,Marrecas,Regularizada,167.85,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_157c,São Jerônimo,Regularizada,13.44,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_157d,Tibagy/Mococa,Regularizada,8.74,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_157e,Guarani Araponga,Regularizada,2.18,0.05,,,,,,,only_ibge_in_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_157f,Guarani de Bracuí,Regularizada,21.33,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1580,Araribá,Regularizada,20.4,20.4,TERRASINDIGENAS.1,Araribá,Regularizada,19.19,0.94,True,equivalent_iou_ge_0.90
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1581,Ofayé-Xavante,Declarada,19.15,0.0,,,,,,,only_ibge_outside_sp
+qg_2022_610_terraindigena__v02.fid--47d49df4_1a276079e16_1582,Ofayé-Xavante,Regularizada,4.77,0.0,,,,,,,only_ibge_outside_sp
+,,,,,TERRASINDIGENAS.19,Pindoty/Araçá-Mirim,Declarada,10.3,,,only_datageo
+,,,,,TERRASINDIGENAS.20,Tapyi/Rio Branquinho,Declarada,11.53,,,only_datageo
+,,,,,TERRASINDIGENAS.21,Guaviraty,Declarada,12.48,,,only_datageo
+,,,,,TERRASINDIGENAS.22,Ka´aguy Mirim,Declarada,11.87,,,only_datageo
+,,,,,TERRASINDIGENAS.23,Djaiko-Aty,Declarada,12.13,,,only_datageo
+,,,,,TERRASINDIGENAS.24,Amba Porã,Declarada,71.76,,,only_datageo
+,,,,,TERRASINDIGENAS.25,Peguaoty,Declarada,62.21,,,only_datageo
+,,,,,TERRASINDIGENAS.26,Pakurity,Declarada,57.3,,,only_datageo
+,,,,,TERRASINDIGENAS.27,Ka´aguy Hovy,Declarada,19.5,,,only_datageo
+,,,,,TERRASINDIGENAS.3,Boa Vista Sertão do Promirim,Delimitada,54.2,,,only_datageo

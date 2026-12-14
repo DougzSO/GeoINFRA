@@ -1,7 +1,7 @@
 # ADR-0014 — Arquitetura multipiloto
 
-**Status:** PROPOSED. **Data:** 14/12/2026. A primeira implementação está
-disponível para revisão visual; a aceitação depende dessa revisão.
+**Status:** ACCEPTED. **Data:** 14/12/2026. Aceito pelo responsável após a
+revisão visual da primeira implementação.
 
 ## Contexto
 
