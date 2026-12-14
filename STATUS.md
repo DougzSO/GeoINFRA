@@ -191,23 +191,32 @@ mantido fora do repositório, na pasta acima dele).
 Registrado em 13/12/2026: o uso dos dados IPR é pesquisa e desenvolvimento não
 comercial, autorizado com citação (IPR-LIC-001).
 
+## Prioridade (14/12/2026)
+
+SP definido como primeiro piloto aplicado; ES preservado como segundo piloto.
+Depois: Modelar multipiloto e parametrização incremental, conforme a
+necessidade.
+
+## SP-0 e Modelar multipiloto — versão para revisão visual
+
+- [Relatório SP-0](docs/research/pilot-sp-sp0.md), conjunto `sp-0.2`: 161
+  unidades de biocombustíveis, REPLAN, OSBRA, GASBOL e ligações esquemáticas em
+  reta; sem traçado, rede, custo ou capacidade.
+- Limitações: emissões brutas sem ano-base; capturável e disponível não
+  estimados; faltam em SP terras indígenas, quilombolas, APP, hidrografia,
+  relevo, uso do solo e patrimônio.
+- [ADR-0014](docs/decisions/ADR-0014-multi-pilot-architecture.md) (PROPOSED):
+  registro de pilotos, seletor na aba Modelar, `pilot_id` nas execuções P1.
+- Validação: testes, `ruff check`, `node --check` e build do Hugo; conteúdo do
+  ES igual ao anterior em teste sem navegador; `S_ref` idêntico à 8E.
+- **Pendente:** inspeção visual no navegador pelo responsável.
+- Conteúdo não publicável fica fora do Git (`data/private/`).
+
 ## Próxima etapa
 
-Estudo de caso SP, **não iniciado**, depois da revisão do P1 e com instrução
-específica:
-
-- SP-0: inventário e qualificação de dados (usinas e fontes de CO₂, REPLAN,
-  corredores OSBRA e GASBOL, proveniência e ano-base; separar emissão bruta,
-  captura e oferta transportável).
-- SP-1: ramais de coleta, troncos hipotéticos, alternativas OSBRA, GASBOL, híbrida
-  e independente, extensões e conectividade.
-- SP-2: oferta por origem, fluxos agregados, gargalos; capacidade só com base
-  técnica.
-- SP-3: custos, só depois de qualificar parâmetros e dados.
-
-SP-0 não depende de P2 a P7; scripts e configurações versionados devem rodar pelo
-modelo de execução imutável. O comando atual cobre o piloto do ES: outro recorte
-exige adaptar o preparo das grades.
+SP-1 (ramais, troncos e alternativas OSBRA, GASBOL, híbrida e independente),
+**não autorizada**. Antes: camadas territoriais de SP e base das emissões.
+Depois, SP-2 (oferta e fluxos) e SP-3 (custos, só com parâmetros qualificados).
 
 Commit e push do Lote 10B autorizados em 13/12/2026. O 10B fica
 `[BLOCKED]` até surgir evidência nova; camadas marinhas continuam pré-requisito

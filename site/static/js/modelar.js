@@ -1,10 +1,8 @@
-(() => {
-  const root = document.getElementById("modelar");
-  if (!root || !window.L) return;
-
-  const base = root.dataset.base;
-  const shared = root.dataset.shared; // layers unchanged since 8C
-  const previous = root.dataset.previous; // 8D: redacted constraints and old traces
+// Corridor screening view. One instance per selection; `destroy` discards it.
+(window.GeoInfraViews ??= {}).corridors = (root, context, saved) => {
+  const { pilot, load: fetchData, isCurrent } = context;
+  const { base, shared, previous } = pilot.data; // shared: unchanged since 8C
+  let alive = true;
   const status = root.querySelector(".modelar-status");
   const tbody = root.querySelector("tbody");
   const detail = root.querySelector(".modelar-detail");
@@ -41,13 +39,10 @@
       ? "indisponível"
       : Number(value).toLocaleString("pt-BR", { maximumFractionDigits: digits });
   const signed = (value) => `${value > 0 ? "+" : ""}${number(value)}`;
-  const load = async (name, from = base) => {
-    const response = await fetch(from + name);
-    if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
-    return response.json();
-  };
+  const load = (name, from = base) => fetchData(from + name);
+  const live = () => alive && isCurrent();
 
-  const map = L.map("modelar-map", { preferCanvas: true });
+  const map = L.map(root.querySelector(".modelar-map"), { preferCanvas: true });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 16,
     opacity: 0.55,
@@ -67,7 +62,7 @@
   let selected = null;
   const filters = {};
 
-  const key = (p) => p.corridor_id.replace("HYP-ES-", "");
+  const key = (p) => p.corridor_id.replace(pilot.id_prefix, "");
   const originName = (p) => meta.origins[p.origin_id];
   const destinationName = (p) => meta.destinations[p.destination_id];
   const scenarioName = (p) => meta.scenarios[p.scenario].name;
@@ -85,12 +80,12 @@
   const originalLayer = L.layerGroup().addTo(map);
   let originals = null;
 
-  // 8D scenario that each 8E scenario replaces; the others are new.
-  const BEFORE = { S_ref: "S_base", S_duto: "S_afast", S_dist: "S_dist", S_amb: "S_amb", S_coloc: "S_coloc", S_perm: "S_perm" };
+  // Earlier scenario that each current one replaces; the others are new.
+  const BEFORE = pilot.previous_scenarios ?? {};
   const drawOriginals = () => {
     originalLayer.clearLayers();
     if (!originals || !root.querySelector('[data-layer="original"]').checked) return;
-    const shown = new Set(visible().map(({ properties: p }) => `HYP-ES-${p.origin_id}-${p.destination_id}-${BEFORE[p.scenario]}`));
+    const shown = new Set(visible().map(({ properties: p }) => `${pilot.id_prefix}${p.origin_id}-${p.destination_id}-${BEFORE[p.scenario]}`));
     originals.features
       .filter((feature) => shown.has(feature.properties.corridor_id))
       .forEach((feature) => {
@@ -279,6 +274,7 @@
   const toggle = async (name, on) => {
     if (name === "original") {
       originals ??= await load("corridors.geojson", previous);
+      if (!live()) return;
       drawOriginals();
       drawLegend();
       return;
@@ -293,12 +289,13 @@
           interactive: false
         }));
       } else if (name === "frequency") {
-        overlays[name] = Promise.resolve(L.imageOverlay(`${base}frequency.png`, meta.frequency_bounds, { pane: "water", opacity: 0.9 }));
+        overlays[name] = Promise.resolve(L.imageOverlay(`${context.root}${base}frequency.png`, meta.frequency_bounds, { pane: "water", opacity: 0.9 }));
       } else {
-        overlays[name] = Promise.resolve(L.imageOverlay(`${shared}${name}.png`, meta.bounds, { pane: "rasters", opacity: 0.8 }));
+        overlays[name] = Promise.resolve(L.imageOverlay(`${context.root}${shared}${name}.png`, meta.bounds, { pane: "rasters", opacity: 0.8 }));
       }
     }
     const layer = await overlays[name];
+    if (!live()) return;
     const current = root.querySelector(`[data-layer="${name}"]`).checked;
     if (on && current) layer.addTo(map);
     else layer.remove();
@@ -309,6 +306,7 @@
     const [loadedMeta, data, state] = await Promise.all([
       load("meta.json"), load("corridors.geojson"), load("state.geojson", shared)
     ]);
+    if (!live()) return;
     meta = loadedMeta;
     corridors = data.features;
     root.querySelector(".modelar-adi").replaceChildren(
@@ -317,8 +315,8 @@
     );
     const outline = L.geoJSON(state, { pane: "areas", style: { color: "#071a2b", weight: 1.5, fill: false }, interactive: false }).addTo(map);
     map.fitBounds(outline.getBounds(), { padding: [8, 8] });
-    // Optional shareable view: ?view=lat,lon,zoom
-    const view = new URLSearchParams(window.location.search).get("view")?.split(",").map(Number);
+    // `saved` holds what this pilot last showed, or the shareable link parameters.
+    const view = saved?.get("view")?.split(",").map(Number);
     if (view?.length === 3 && view.every(Number.isFinite)) map.setView([view[0], view[1]], view[2]);
     meta.points.forEach((point) => {
       const origin = point.kind === "origin";
@@ -327,7 +325,7 @@
       }).bindTooltip(meta[origin ? "origins" : "destinations"][point.id]).addTo(map);
     });
 
-    const params = new URLSearchParams(window.location.search);
+    const params = saved ?? new URLSearchParams();
     const shorts = new Set(corridors.flatMap((feature) => feature.properties.reasons.map((reason) => reason.short)));
     const choices = {
       origin_id: Object.entries(meta.origins),
@@ -352,13 +350,31 @@
     const wantedLayers = params.get("layers")?.split(",");
     root.querySelectorAll("[data-layer]").forEach((input) => {
       if (wantedLayers) input.checked = wantedLayers.includes(input.dataset.layer);
-      input.addEventListener("change", () => toggle(input.dataset.layer, input.checked));
-      if (input.checked) toggle(input.dataset.layer, true);
+      input.addEventListener("change", () => toggle(input.dataset.layer, input.checked).catch(fail));
+      if (input.checked) toggle(input.dataset.layer, true).catch(fail);
     });
     drawLegend();
   };
 
-  start().catch((error) => {
+  const fail = (error) => {
+    if (error instanceof window.GeoInfraPilots.StaleSelection || !live()) return;
     status.textContent = `Não foi possível carregar os dados do estudo (${error.message}).`;
-  });
-})();
+  };
+  start().catch(fail);
+
+  const state = () => {
+    if (!meta) return saved;
+    const params = new URLSearchParams();
+    Object.entries(filters).forEach(([name, value]) => params.set(name, value));
+    if (selected) params.set("corridor", key(selected.properties));
+    params.set("layers", [...root.querySelectorAll("[data-layer]:checked")].map((input) => input.dataset.layer).join(","));
+    const center = map.getCenter();
+    params.set("view", `${center.lat},${center.lng},${map.getZoom()}`);
+    return params;
+  };
+  const destroy = () => {
+    alive = false;
+    map.remove();
+  };
+  return { state, destroy };
+};

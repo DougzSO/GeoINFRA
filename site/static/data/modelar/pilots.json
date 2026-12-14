@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "note": "Central registry of pilots, read by the Modelar page and by src/geoinfra/pilots.py. Data paths are relative to this folder. Parameter definitions stay in data/assumptions/parameter-registry.json.",
+  "default_pilot": "sp",
+  "legacy_link_pilot": "es",
+  "pilots": [
+    {
+      "id": "sp",
+      "name": "São Paulo",
+      "description": "CO₂ de usinas do interior paulista até a REPLAN, com OSBRA e GASBOL como referências geográficas para carbodutos hipotéticos.",
+      "status": "SP-0 · INVENTÁRIO PRELIMINAR · SEM TRAÇADOS",
+      "priority": 1,
+      "view": "inventory",
+      "data_version": "sp-0.2",
+      "bounds": [[-25.4, -53.2], [-19.7, -44.1]],
+      "crs": "EPSG:4674",
+      "data": { "base": "pilot-sp-0/" },
+      "modules": ["inventory", "map", "selection_filters"],
+      "parameters": null,
+      "scenarios_source": null,
+      "runs": {
+        "published": [],
+        "reference": null,
+        "note": "Nenhum cenário definido e nenhuma execução: o piloto está no inventário."
+      },
+      "validation": "Não validado. Dados públicos sem ano-base de emissão.",
+      "protected_content": "Dados não publicáveis não integram este conjunto.",
+      "sources": [
+        "PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024 (camadas 4, 7, 11, 21, 37, 366 e 367; consulta de 13/12/2026).",
+        "MMA. Cadastro Nacional de Unidades de Conservação (CNUC), 2025-08."
+      ],
+      "limitations": [
+        "Emissões brutas preliminares publicadas pelo IPR, sem ano-base confirmado nem método no esquema; não são oferta capturável, capacidade ou fluxo garantido.",
+        "As ligações tracejadas são retas esquemáticas até o ponto mais próximo do duto: não são traçado, ramal projetado nem conexão.",
+        "A camada de usinas não traz município, fração de captura nem perfil sazonal.",
+        "OSBRA e GASBOL são dutos existentes usados como referência geográfica. Não se presume faixa disponível, reutilização ou conversão para CO₂.",
+        "Distâncias são geodésicas em linha reta até o traçado mapeado: não são comprimento de ramal.",
+        "Faltam para SP: terras indígenas, quilombolas, APP/CAR, cavernas, sítios arqueológicos, hidrografia, relevo, uso do solo, áreas urbanas e mineração. Ausência no mapa não significa ausência de restrição."
+      ]
+    },
+    {
+      "id": "es",
+      "name": "Espírito Santo",
+      "description": "Corredores terrestres hipotéticos entre emissores e campos candidatos, com triagem de restrições.",
+      "status": "PRELIMINAR · CORREDORES HIPOTÉTICOS",
+      "priority": 2,
+      "view": "corridors",
+      "data_version": "8E",
+      "bounds": null,
+      "crs": "EPSG:4674",
+      "id_prefix": "HYP-ES-",
+      "data": { "base": "pilot-es-8e-app/", "previous": "pilot-es-8d/", "shared": "pilot-es/" },
+      "previous_scenarios": {
+        "S_ref": "S_base", "S_duto": "S_afast", "S_dist": "S_dist",
+        "S_amb": "S_amb", "S_coloc": "S_coloc", "S_perm": "S_perm"
+      },
+      "modules": ["map", "corridors", "screening", "scenario_filters", "routing_runs"],
+      "parameters": "data/networks/pilot_es_hypothetical/v8E/parameters.json",
+      "scenarios_source": "meta.json do conjunto publicado",
+      "runs": {
+        "published": [],
+        "reference": null,
+        "note": "Resultados publicados: versão 8E. Execuções imutáveis ficam no computador local e não são publicadas."
+      },
+      "validation": "Triagem científica; sem validação de campo, engenharia, licenciamento ou custo.",
+      "protected_content": "Posições de sítios arqueológicos e cavidades não são publicadas.",
+      "sources": [],
+      "limitations": []
+    }
+  ]
+}

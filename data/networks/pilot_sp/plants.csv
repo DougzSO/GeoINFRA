@@ -1,0 +1,162 @@
+plant_id,name,subsector,municipality,lat,lon,co2_fermentation_kt,co2_cogeneration_kt,co2_total_kt,reference_year,capture_fraction,temporal_profile,ethanol_anhydrous_m3d,ethanol_hydrated_m3d,dist_replan_km,dist_osbra_km,dist_gasbol_km,quality_flags,source,retrieved
+SP-IPR4-312,RAIZEN - Barra,Etanol,,-22.4777,-48.5347,496.91,196.23,693.14,não informado,não informada,não informado,1710,2200,145.3,128.3,64.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-389,São Martinho,Etanol,,-21.3147,-48.123,494.37,162.32,656.69,não informado,não informada,não informado,1700,2190,186.2,25.0,69.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-418,Usina Madhu(Equipav),Etanol,,-21.6342,-49.8402,320.26,199.69,519.95,não informado,não informada,não informado,920,1600,303.0,205.6,4.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-314,RAIZEN - Bonfim,Etanol,,-21.4178,-48.2881,346.95,160.16,507.11,não informado,não informada,não informado,1110,1620,186.9,45.5,54.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-240,Ipê,Etanol,,-21.1658,-51.4697,419.39,79.36,498.75,não informado,não informada,não informado,1300,2000,478.8,369.4,11.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-128,Buriti,Etanol,,-20.2184,-47.6535,368.55,108.22,476.77,não informado,não informada,não informado,1200,1700,282.9,20.7,199.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-319,RAIZEN - Gasa,Etanol,,-20.7699,-51.2587,352.03,112.54,464.58,não informado,não informada,não informado,1330,1440,477.3,346.0,37.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-81,Alta Mogiana,Etanol,,-20.48,-47.8744,355.84,72.14,427.99,não informado,não informada,não informado,1100,1700,260.2,0.8,165.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-239,Interlagos,Etanol,,-20.5299,-51.247,343.13,57.72,400.85,não informado,não informada,não informado,1250,1450,489.2,345.5,63.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-316,RAIZEN - Costa Pinto,Etanol,,-22.6397,-47.6844,289.89,108.22,398.1,não informado,não informada,não informado,865,1416,56.0,53.0,20.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-190,Da Pedra,Etanol,,-21.1787,-47.6253,246.55,151.5,398.05,não informado,não informada,não informado,740,1200,178.7,22.8,100.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-168,Colorado,Etanol,,-20.2832,-48.185,313.9,81.83,395.74,não informado,não informada,não informado,720,1750,291.4,33.1,179.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-161,Cocal - Unidade Narandiba,Etanol,,-22.5323,-51.5065,203.34,189.45,392.79,não informado,não informada,não informado,800,800,448.6,399.5,150.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-166,Colombo,Etanol,,-21.2156,-48.8391,177.92,209.94,387.86,não informado,não informada,não informado,0,1400,242.1,96.3,64.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-121,BIOSEV - Unidade Vale do Rosário,Etanol,,-20.6158,-48.0004,228.76,139.96,368.72,não informado,não informada,não informado,600,1200,250.1,7.3,147.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-348,Santa Cruz,Etanol,,-21.7545,-48.0793,235.11,124.66,359.78,não informado,não informada,não informado,750,1100,144.5,55.7,23.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-385,São José ZL,Etanol,,-22.4875,-48.7805,235.11,122.36,357.47,não informado,não informada,não informado,750,1100,170.0,152.9,70.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-164,COFCO BRASIL S.A.,Etanol,,-21.1003,-48.9799,247.82,108.22,356.04,não informado,não informada,não informado,750,1200,261.5,111.4,77.8,nome repetido em outro registro,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-162,COFCO BRASIL S.A.,Etanol,,-20.457,-50.205,219.86,129.86,349.72,não informado,não informada,não informado,630,1100,404.4,237.7,105.5,nome repetido em outro registro,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-409,UMOE Bioenergy,Etanol,,-22.5579,-51.8274,254.17,86.57,340.75,não informado,não informada,não informado,700,1300,481.4,431.5,166.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-208,ETH - Conquista do Pontal,Etanol,,-22.3991,-52.1002,177.92,158.72,336.64,não informado,não informada,não informado,0,1400,510.6,452.8,161.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-384,São José da Estiva,Etanol,,-21.4856,-49.1871,271.97,61.32,333.29,não informado,não informada,não informado,1000,1140,251.5,135.9,33.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-163,COFCO BRASIL S.A.,Etanol,,-20.5821,-49.9519,203.34,129.86,333.2,não informado,não informada,não informado,600,1000,375.2,210.3,101.5,nome repetido em outro registro,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-276,Moema,Etanol,,-20.2352,-49.3598,203.34,128.42,331.76,não informado,não informada,não informado,500,1100,358.9,154.0,157.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-110,Biopav(Revati),Etanol,,-21.2174,-50.2069,237.65,93.79,331.44,não informado,não informada,não informado,920,950,357.5,238.3,26.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-100,Barra Grande,Etanol,,-22.6253,-48.7568,228.76,95.14,323.9,não informado,não informada,não informado,700,1100,165.7,155.1,85.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-281,Moreno,Etanol,,-21.4819,-47.7702,305.01,14.43,319.44,não informado,não informada,não informado,1200,1200,152.3,13.3,63.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-379,São João de Araras,Etanol,,-22.4264,-47.3575,228.76,84.77,313.53,não informado,não informada,não informado,800,1000,39.9,12.6,20.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-311,Quatá,Etanol,,-22.2621,-50.648,218.59,93.79,312.38,não informado,não informada,não informado,700,1020,363.8,306.3,97.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-179,Coplasa,Etanol,,-20.9925,-49.8945,292.3,14.43,306.73,não informado,não informada,não informado,1100,1200,342.9,206.0,60.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-282,Nardini,Etanol,,-21.1855,-48.6542,216.05,77.92,293.96,não informado,não informada,não informado,650,1050,231.2,77.1,71.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-120,BIOSEV - Unidade Santa Elisa,Etanol,,-21.1097,-48.0775,209.69,83.69,293.38,não informado,não informada,não informado,500,1150,203.4,19.1,92.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-230,Iacanga,Etanol,,-21.7981,-49.0118,209.69,76.47,286.17,não informado,não informada,não informado,700,950,218.0,131.5,2.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-227,Guarani - Unidade Mandu Guaíra,Etanol,,-20.483,-48.411,155.05,129.86,284.91,não informado,não informada,não informado,120,1100,281.0,51.3,153.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-333,Raizen Energia - Santa Candida,Etanol,,-22.1056,-48.4817,152.5,122.64,275.15,não informado,não informada,não informado,600,600,153.7,108.8,24.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-135,Caeté - Unidade Paulicéia,Etanol,,-21.2785,-51.7751,222.4,48.7,271.1,não informado,não informada,não informado,550,1200,504.1,401.1,33.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-424,Vale do Paraná S/A Álcool e Açúcar,Etanol,,-20.3895,-51.0325,199.53,69.98,269.51,não informado,não informada,não informado,500,1070,478.5,324.4,85.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-388,São Manoel,Etanol,,-22.6703,-48.5429,247.82,21.35,269.17,não informado,não informada,não informado,750,1200,143.5,136.3,85.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-244,Iracema,Etanol,,-22.5864,-47.5311,247.82,20.2,268.02,não informado,não informada,não informado,850,1100,42.4,36.2,4.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-330,RAIZEN - TARUMÃ,Etanol,,-22.7865,-50.5506,228.76,34.63,263.39,não informado,não informada,não informado,760,1040,349.5,323.4,149.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-213,Ferrari / São Marino,Etanol,,-21.8455,-47.3631,146.15,116.15,262.3,não informado,não informada,não informado,350,800,100.4,8.8,58.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-433,Viralcool,Etanol,,-20.9385,-48.2501,155.68,105.33,261.01,não informado,não informada,não informado,600,625,228.7,36.1,106.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-90,Andrade,Etanol,,-21.0023,-48.2853,189.36,67.82,257.17,não informado,não informada,não informado,240,1250,224.5,39.3,99.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-104,Bazan,Etanol,,-21.0003,-48.021,241.47,14.72,256.18,não informado,não informada,não informado,1000,900,211.7,11.8,105.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-436,Virgolino de Oliveira - Catanduva,Etanol,,-21.1294,-48.8343,237.65,12.99,250.64,não informado,não informada,não informado,560,1310,248.5,96.1,74.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-103,Batatais - Unidade Lins,Etanol,,-21.6005,-49.54,222.4,23.09,245.49,não informado,não informada,não informado,650,1100,276.6,174.5,10.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-105,Bela Vista,Etanol,,-20.9418,-48.0843,231.3,14.14,245.44,não informado,não informada,não informado,1000,820,220.3,19.0,110.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-353,Santa Isabel,Etanol,,-21.5105,-49.2099,177.92,63.49,241.41,não informado,não informada,não informado,700,700,251.9,138.9,29.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-341,Rio Vermelho,Etanol,,-21.339,-51.366,125.82,115.43,241.25,não informado,não informada,não informado,500,490,461.9,358.8,24.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-286,Nova Moreno,Etanol,,-20.7493,-49.7179,218.59,22.37,240.96,não informado,não informada,não informado,820,900,344.6,185.5,91.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-323,RAIZEN - Junqueira,Etanol,,-19.9888,-47.7972,218.59,21.21,239.8,não informado,não informada,não informado,750,970,310.8,9.1,219.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-344,Santa Adélia,Etanol,,-21.2795,-48.1729,175.38,60.6,235.98,não informado,não informada,não informado,680,700,192.3,28.4,71.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-324,RAIZEN - Maracaí,Etanol,,-22.5751,-50.6536,168.39,67.56,235.95,não informado,não informada,não informado,690,635,360.7,321.3,130.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-228,Guarani - Unidade Tanabi,Etanol,,-20.4871,-49.5406,127.09,103.89,230.97,não informado,não informada,não informado,280,720,350.7,168.3,125.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-431,Vertente,Etanol,,-20.4055,-49.0006,153.14,76.47,229.61,não informado,não informada,não informado,325,880,321.0,113.4,151.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-189,Da Mata,Etanol,,-21.0514,-50.8446,228.76,0.17,228.93,não informado,não informada,não informado,800,1000,424.8,304.9,26.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-306,Pitangueiras,Etanol,,-21.0522,-48.2626,118.19,101.0,219.19,não informado,não informada,não informado,330,600,218.5,37.3,94.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-102,Batatais,Etanol,,-20.7451,-47.5698,203.34,12.12,215.46,não informado,não informada,não informado,600,1000,224.0,36.5,146.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-153,Cevasa,Etanol,,-20.7518,-47.4313,135.6,77.92,213.52,não informado,não informada,não informado,517,550,220.9,50.6,151.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-167,Colombo (Unidade Palestina),Etanol,,-20.2097,-49.6154,190.63,21.64,212.27,não informado,não informada,não informado,500,1000,378.4,180.7,151.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-321,RAIZEN - Ipaussu,Etanol,,-23.1032,-49.5929,101.67,109.66,211.33,não informado,não informada,não informado,400,400,254.2,253.6,149.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-305,Pioneiros,Etanol,,-20.7295,-50.9621,114.38,96.67,211.05,não informado,não informada,não informado,300,600,452.5,315.1,54.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-373,Santo Antonio - AB,Etanol,,-21.1203,-47.9608,176.65,33.19,209.84,não informado,não informada,não informado,680,710,197.0,7.4,94.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-331,RAIZEN - Univalem,Etanol,,-21.3295,-50.9551,132.17,76.47,208.64,não informado,não informada,não informado,320,720,422.5,316.2,6.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-225,Guaíra,Etanol,,-20.4184,-48.2114,124.55,79.36,203.9,não informado,não informada,não informado,480,500,278.6,33.8,164.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-66,Abengoa - São Luiz,Etanol,,-21.8853,-47.3059,101.67,101.58,203.25,não informado,não informada,não informado,200,600,94.9,12.7,60.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-65,Abengoa - São João Bv,Etanol,,-21.9275,-46.9248,99.13,101.0,200.13,não informado,não informada,não informado,0,780,91.7,48.0,88.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-345,Santa Albertina,Etanol,,-20.0395,-50.676,127.09,72.14,199.23,não informado,não informada,não informado,0,1000,471.7,293.0,135.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-242,Ipiranga II - Santo Alexandre,Etanol,,-21.3441,-47.1555,133.44,64.93,198.37,não informado,não informada,não informado,350,700,153.4,47.3,113.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-157,Clealco - Unidade Queiroz,Etanol,,-21.805,-50.215,127.09,64.93,192.02,não informado,não informada,não informado,500,500,332.3,247.8,35.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-226,Guarani - Unidade Cruz Alta,Etanol,,-20.6884,-49.1113,61.0,129.57,190.57,não informado,não informada,não informado,0,480,303.9,122.3,118.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-383,São José Cia Energ.,Etanol,,-20.662,-48.535,69.9,119.76,189.66,não informado,não informada,não informado,0,550,270.2,62.4,130.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-434,Viralcool / Castilho,Etanol,,-21.0875,-51.5839,114.38,72.14,186.52,não informado,não informada,não informado,300,600,493.1,381.6,6.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-165,COFCO BRASIL S.A.,Etanol,,-21.1051,-49.3271,127.09,58.0,185.09,não informado,não informada,não informado,500,500,288.2,147.3,67.7,nome repetido em outro registro,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-349,Santa Fé,Etanol,,-21.8184,-48.6137,149.96,31.74,181.71,não informado,não informada,não informado,180,1000,181.7,97.7,4.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-332,Raizen Energia - Paraíso,Etanol,,-22.3493,-48.1055,79.43,101.0,180.43,não informado,não informada,não informado,0,625,107.1,81.9,33.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-75,Alcoeste,Etanol,,-20.2364,-50.3453,155.05,23.66,178.71,não informado,não informada,não informado,420,800,431.2,255.0,126.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-439,Vista Alegre,Etanol,,-23.4889,-48.1033,88.96,86.57,175.53,não informado,não informada,não informado,350,350,129.0,130.9,115.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-327,RAIZEN - Rafard,Etanol,,-23.0013,-47.5297,97.86,72.14,170.0,não informado,não informada,não informado,370,400,49.4,51.3,41.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-435,Virgolino de Oliveira,Etanol,,-22.926,-48.9241,134.71,34.63,169.34,não informado,não informada,não informado,530,530,183.6,182.5,121.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-420,Usina Santa Isabel S/A - Fartura,Etanol,,-21.1531,-49.6115,76.25,89.46,165.71,não informado,não informada,não informado,0,600,308.6,176.5,53.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-279,Monterey,Etanol,,-21.2117,-49.7419,158.86,5.77,164.63,não informado,não informada,não informado,600,650,316.3,190.0,42.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-414,Unidade Tietê,Etanol,,-21.0449,-48.7203,109.93,51.94,161.87,não informado,não informada,não informado,330,535,247.4,84.6,85.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-114,BIOSEV - Unidade Leme,Etanol,,-22.1615,-47.2591,102.94,57.14,160.08,não informado,não informada,não informado,300,510,63.9,7.3,46.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-116,BIOSEV - Unidade MB,Etanol,,-20.7827,-48.2013,133.44,23.66,157.1,não informado,não informada,não informado,350,700,241.5,28.4,124.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-340,Rio Pardo,Etanol,,-22.9141,-49.0002,69.9,86.57,156.47,não informado,não informada,não informado,0,550,191.2,189.3,120.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-326,RAIZEN - Paraguaçú,Etanol,,-22.4658,-50.492,134.71,20.2,154.91,não informado,não informada,não informado,580,480,345.1,301.0,113.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-421,Usina Zanin,Etanol,,-21.8593,-48.1845,129.63,23.09,152.71,não informado,não informada,não informado,400,620,143.9,70.9,9.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-387,São Luiz - Ourinhos,Etanol,,-22.9372,-49.7689,139.8,11.54,151.34,não informado,não informada,não informado,0,1100,270.0,264.6,137.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-107,Bioenergia,Etanol,,-21.5661,-50.9598,127.09,22.65,149.74,não informado,não informada,não informado,400,600,413.8,318.7,31.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-215,Figueira - Alcoazul,Etanol,,-21.0761,-50.5441,146.15,0,146.15,não informado,não informada,não informado,450,700,395.8,273.7,31.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-291,Ouroeste,Etanol,,-19.952,-50.4352,127.09,17.31,144.4,não informado,não informada,não informado,500,500,459.1,269.6,154.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-160,Cocal,Etanol,,-22.474,-50.7888,101.67,40.69,142.36,não informado,não informada,não informado,200,600,375.4,328.9,125.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-375,São Domingos,Etanol,,-21.0983,-49.0206,120.73,17.31,138.05,não informado,não informada,não informado,450,500,264.7,115.7,78.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-207,Ester,Etanol,,-22.6573,-47.2109,57.19,66.95,124.14,não informado,não informada,não informado,0,450,10.3,8.3,4.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-361,Santa Rita,Etanol,,-21.7198,-47.6395,114.38,9.23,123.61,não informado,não informada,não informado,300,600,122.8,12.6,48.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-247,Itajobi,Etanol,,-21.1942,-49.1387,106.75,12.91,119.67,não informado,não informada,não informado,300,540,266.8,127.4,65.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-95,Avaré,Etanol,,-22.9141,-49.0002,76.25,43.29,119.54,não informado,não informada,não informado,0,600,191.2,189.3,120.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-80,Alta Floresta (Alto Alegre),Etanol,,-21.8651,-51.2587,82.61,36.36,118.97,não informado,não informada,não informado,300,350,434.3,354.4,72.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-438,Virgolino Nossa Sra Aparecida,Etanol,,-22.4121,-46.8053,106.75,8.37,115.12,não informado,não informada,não informado,400,440,49.8,39.1,47.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-83,Alta Paulista II,Etanol,,-21.5891,-51.6758,114.38,0,114.38,não informado,não informada,não informado,400,500,483.8,392.7,61.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-97,Baldin Bioenergia,Etanol,,-22.0115,-47.445,45.75,64.93,110.68,não informado,não informada,não informado,180,180,85.2,5.6,40.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-267,Londra,Etanol,,-23.5289,-48.9378,100.4,5.6,106.0,não informado,não informada,não informado,380,410,203.6,205.5,180.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-233,Ibéria,Etanol,,-22.1656,-50.4839,81.34,23.84,105.17,não informado,não informada,não informado,160,480,349.0,286.6,81.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-317,RAIZEN - Destivale,Etanol,,-21.0578,-50.4656,95.32,7.21,102.53,não informado,não informada,não informado,250,500,389.6,265.7,34.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-318,RAIZEN - Diamante,Etanol,,-22.3697,-48.6929,90.23,10.1,100.33,não informado,não informada,não informado,160,550,163.8,139.4,56.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-359,Santa Maria - Cerquilho,Etanol,,-23.1615,-47.7832,94.04,5.48,99.53,não informado,não informada,não informado,160,580,80.8,82.7,67.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-412,Unialco,Etanol,,-21.4572,-50.7886,88.96,9.81,98.77,não informado,não informada,não informado,350,350,401.2,299.8,16.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-142,Carolo (N.Sra. Aparecida - BC Pontal),Etanol,,-21.0096,-47.9953,78.79,15.87,94.67,não informado,não informada,não informado,240,380,209.6,9.2,105.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-125,Branco Peres,Etanol,,-21.4898,-51.0297,71.17,21.64,92.81,não informado,não informada,não informado,180,380,423.4,325.0,25.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-313,RAIZEN - Benálcool,Etanol,,-21.2316,-50.775,80.7,6.06,86.76,não informado,não informada,não informado,285,350,409.6,297.3,8.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-328,RAIZEN - Santa Helena,Etanol,,-22.8008,-47.6625,78.79,6.93,85.72,não informado,não informada,não informado,250,370,53.4,55.3,28.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-355,Santa Lúcia,Etanol,,-22.3353,-47.4054,78.79,6.35,85.14,não informado,não informada,não informado,310,310,51.1,13.5,23.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-112,BIOSEV - UNIDADE COLOMBIA,Etanol,,-20.2363,-48.6236,69.9,11.54,81.44,não informado,não informada,não informado,0,550,315.6,79.1,175.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-229,Guariroba,Etanol,,-20.1144,-49.7594,63.54,17.31,80.86,não informado,não informada,não informado,0,500,396.4,197.9,157.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-216,Figueira - Generalco,Etanol,,-20.5751,-50.3844,72.44,5.48,77.92,não informado,não informada,não informado,0,570,411.2,255.4,88.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-320,RAIZEN - Ibaté,Etanol,,-22.0135,-48.0021,54.65,21.64,76.29,não informado,não informada,não informado,80,350,118.4,58.6,1.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-290,Onda Verde (Usina Vale),Etanol,,-20.602,-49.1995,59.73,14.43,74.16,não informado,não informada,não informado,120,350,317.1,132.0,124.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-82,Alta Paulista (Usalpa),Etanol,,-21.5893,-51.456,69.26,4.33,73.59,não informado,não informada,não informado,200,345,461.9,370.0,53.8,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-245,Irmãos Malosso,Etanol,,-21.6277,-48.8305,66.09,5.77,71.86,não informado,não informada,não informado,120,400,212.1,106.1,19.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-195,Della Coletta,Etanol,,-22.0576,-48.7116,71.17,0,71.17,não informado,não informada,não informado,150,410,177.4,122.5,22.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-437,Virgolino de Oliveira - Unid. Monções,Etanol,,-20.8765,-50.1277,41.94,28.86,70.8,não informado,não informada,não informado,0,330,370.2,228.9,64.3,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-74,Água Bonita,Etanol,,-22.746,-50.6015,44.48,24.53,69.01,não informado,não informada,não informado,0,350,354.7,325.7,146.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-221,Furlan,Etanol,,-22.7616,-47.4784,63.54,5.19,68.74,não informado,não informada,não informado,250,250,34.1,35.9,14.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-202,Diana,Etanol,,-21.4013,-49.8935,57.19,8.66,65.85,não informado,não informada,não informado,100,350,319.3,206.8,17.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-169,Comanche Canitar,Etanol,,-22.9794,-49.7932,63.54,0,63.54,não informado,não informada,não informado,0,500,272.9,268.5,142.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-241,Ipiranga,Etanol,,-21.8318,-47.7505,57.19,5.77,62.96,não informado,não informada,não informado,0,450,117.2,27.4,31.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-136,Cafealcool,Etanol,,-21.7736,-49.6114,60.24,0,60.24,não informado,não informada,não informado,0,474,275.1,187.0,9.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-224,Grizzo,Etanol,,-22.2398,-48.4747,57.19,2.84,60.03,não informado,não informada,não informado,120,330,146.9,113.1,37.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-325,RAIZEN - Mundial,Etanol,,-21.198,-51.2157,45.75,6.71,52.46,não informado,não informada,não informado,0,360,453.1,343.0,4.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-376,São Francisco (Barrinha),Etanol,,-21.1738,-48.1205,50.83,0,50.83,não informado,não informada,não informado,0,400,199.4,21.8,84.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-352,Santa Inês,Etanol,,-21.0861,-48.0343,49.56,0,49.56,não informado,não informada,não informado,0,390,203.7,14.7,96.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-380,São Joaquim,Etanol,,-22.9083,-50.2787,44.48,0,44.48,não informado,não informada,não informado,0,350,322.0,307.3,151.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-94,Atena Tecnologias - Fazendo Bartira,Etanol,,-22.1507,-51.0286,38.13,4.04,42.17,não informado,não informada,não informado,0,300,404.6,339.1,96.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-310,Pyles,Etanol,,-22.6637,-50.2167,29.23,2.19,31.42,não informado,não informada,não informado,60,170,315.4,287.0,124.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-170,Comanche-Tatuí,Etanol,,-23.4172,-47.7847,30.12,0,30.12,não informado,não informada,não informado,117,120,100.3,102.0,93.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-268,Lopes da Silva,Etanol,,-21.2008,-48.0413,25.42,1.01,26.43,não informado,não informada,não informado,0,200,192.8,13.4,83.6,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-360,Santa Maria - Manduri,Etanol,,-23.0442,-49.2573,24.15,0,24.15,não informado,não informada,não informado,0,190,219.2,219.1,137.5,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-206,Engenho Meneghetti,Etanol,,-22.3005,-48.0913,22.88,0,22.88,não informado,não informada,não informado,0,180,108.1,79.0,29.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-298,Pederneiras,Etanol,,-22.9736,-47.7946,15.25,3.46,18.71,não informado,não informada,não informado,0,120,71.7,73.6,51.2,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-342,Rosa S/A,Etanol,,-23.2392,-47.6141,15.25,1.85,17.1,não informado,não informada,não informado,0,120,74.0,75.7,69.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-155,Citrosuco,Outro,,-21.5884,-48.4412,5.08,10.1,15.18,não informado,não informada,não informado,0,40,183.7,68.6,32.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-283,Nova Era,Etanol,,-21.9655,-48.0878,14.36,0,14.36,não informado,não informada,não informado,28,85,128.6,65.3,1.9,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-200,DESTILARIA IPANEMA LTDA,Etanol,,-21.2962,-50.0,12.71,0,12.71,não informado,não informada,não informado,0,100,334.5,217.0,24.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-442,ENGEP AMBIENTAL LTDA,Biometano,,-23.277,-45.748,0,0,10.11,não informado,não informada,não informado,0,0,155.8,154.3,154.8,total difere de fermentação + cogeração,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-444,METAGÁS BIOGÁS E ENERGIA S.A.,Biometano,,-23.621,-46.423,0,0,10.11,não informado,não informada,não informado,0,0,123.5,123.1,123.5,total difere de fermentação + cogeração,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-150,Cereale,Etanol,,-22.3388,-48.4066,7.63,0,7.63,não informado,não informada,não informado,0,60,136.5,111.2,46.7,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-214,Figueira,Etanol,,-21.1034,-50.2294,0,6.35,6.35,não informado,não informada,não informado,0,0,365.8,240.9,37.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-259,José Granelli,Etanol,,-22.5185,-47.7139,6.1,0,6.1,não informado,não informada,não informado,0,48,62.7,50.4,13.1,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-329,RAIZEN - São Francisco,Etanol,,-23.0244,-47.457,0,6.06,6.06,não informado,não informada,não informado,0,0,45.5,47.3,41.4,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-441,COCAL ENERGIA S.A.,Biometano,,-22.53,-51.507,0,0,5.34,não informado,não informada,não informado,0,0,448.6,399.5,150.0,total difere de fermentação + cogeração,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-246,Itaiquara-Un. Tapiratiba,Etanol,,-21.4757,-46.8052,0,4.62,4.62,não informado,não informada,não informado,0,0,143.3,77.5,129.0,,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-234,Ibirá,Etanol,,-21.4387,-47.3466,0,0,0,não informado,não informada,não informado,0,0,144.4,24.8,92.0,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-297,Pau D'Alho,Etanol,,-22.7681,-50.1118,0,0,0,não informado,não informada,não informado,0,0,304.4,284.4,130.9,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-377,São Francisco AB,Etanol,,-21.1363,-48.0613,0,0,0,não informado,não informada,não informado,0,0,200.1,16.7,89.9,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-382,São José - Rio das Pedras,Etanol,,-22.8186,-47.5682,0,0,0,não informado,não informada,não informado,0,0,44.3,46.1,23.9,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-58,BIO PETRO PRODUÇÃO E COMERCIALIZAÇÃO DE BIOCOMBUSTÍVEIS LTDA,Biodiesel,,-21.777265,-48.228881,0,0,0,não informado,não informada,não informado,0,0,153.4,66.1,16.9,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-59,FUGA COUROS S.A.,Biodiesel,,-20.304601,-50.54523,0,0,0,não informado,não informada,não informado,0,0,442.7,274.6,113.4,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-60,JBS S/A,Biodiesel,,-21.109606,-48.967704,0,0,0,não informado,não informada,não informado,0,0,259.8,110.1,76.6,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-61,PRISMA COMERCIAL EXPORTADORA DE OLEOQUÍMICOS LTDA.,Biodiesel,,-20.721871,-47.881683,0,0,0,não informado,não informada,não informado,0,0,234.9,5.0,139.0,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13
+SP-IPR4-62,PRODUTOS ALIMENTÍCIOS ORLÂNDIA S/A - COMÉRCIO E INDÚSTRIA,Biodiesel,,-21.6694,-49.7886,0,0,0,não informado,não informada,não informado,0,0,296.5,201.3,6.5,emissão zero ou não informada,"IPR-CCUS, camadas 4 e 7",2026-12-13

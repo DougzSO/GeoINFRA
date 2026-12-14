@@ -1,0 +1,8 @@
+segment_id,corridor,role,name,origin,destination,diameter_in,fluid,published_extent_km,length_in_sp_km,status,right_of_way,co2_reuse
+IPR366-13,OSBRA,trunk,TRANSPETRO PAULINIA-TRANSPETRO BRASÍLIA (OSBRA),REPLAN,Transpetro Brasilia,20 e 12,"Diesel, Gas Liq, Gasolina, Querosene",964,205.5,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido
+IPR366-14,OSBRA,trunk,TRANSPETRO PAULINIA-TRANSPETRO BRASÍLIA (OSBRA),REPLAN,Transpetro Brasilia,20 e 12,"Diesel, Gas Liq, Gasolina, Querosene",964,128.1,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido
+IPR367-540,GASBOL,trunk,Bolívia-Brasil,EMOP Corumbá,EMED Paulínia,32,Gás,630,415.9,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido
+IPR367-541,GASBOL,other_branch,Bolívia-Brasil,EMED Paulínia,EREC Araucária,24,Gás,311,185.6,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido
+IPR367-545,GASBOL,other_branch,Bolívia-Brasil,EMED Paulínia,EREC Araucária,24,Gás,149,152.9,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido
+IPR367-546,GASBOL,other_branch,Bolívia-Brasil,EMED Paulínia,EMED Guararema,24,Gás,148,153.1,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido
+IPR367-547,GASBOL,trunk,Bolívia-Brasil,EMOP Corumbá,EMED Paulínia,32,Gás,126,130.0,EXISTING_PIPELINE_MAPPED,não comprovada,não presumido

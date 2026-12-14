@@ -30,6 +30,7 @@ from geoinfra.parameters import (
     resolved_scenario,
     scenario_policy,
 )
+from geoinfra.pilots import LEGACY_PILOT_ID, runnable_pilot
 from geoinfra.runs import validate_run
 
 STORE = ROOT / "data" / "runs" / "local"  # ignored by Git
@@ -170,12 +171,14 @@ def execute(
     store: Path = STORE,
     diagnostic: bool = False,
     environment: Mapping[str, str] | None = None,
+    pilot_id: str = LEGACY_PILOT_ID,
 ) -> tuple[Path, dict[str, Any]]:
     """Run once into a new folder; a failure is recorded, never raised away.
 
     ``sources`` receives the engine settings and lists the files the run reads.
     A non-operational scenario runs only with ``diagnostic=True``.
     """
+    pilot = runnable_pilot(pilot_id)
     policy = scenario_policy(scenario_id)
     if policy["diagnostic_only"] and not diagnostic:
         raise ValueError(f"{scenario_id}: {policy['notice']} Use --diagnostic.")
@@ -192,6 +195,7 @@ def execute(
     now = datetime.now(UTC).isoformat()
     record: dict[str, Any] = {
         "run_id": folder.name,
+        "pilot_id": pilot_id,
         "scenario_id": scenario_id,
         "status": "running",
         "created_at": now,
@@ -226,6 +230,8 @@ def execute(
         found = source_records(paths, recorded or {})
         code = code_version(code_files)
         snapshot = {
+            "pilot_id": pilot_id,
+            "data_version": pilot["data_version"],
             "scenario_id": scenario_id,
             "cells_m": cells,
             "configuration_sha256": record["inputs_snapshot"]["configuration_sha256"],
@@ -321,12 +327,18 @@ def verify(folder: Path) -> list[str]:
     return problems
 
 
-def latest_completed(scenario_id: str, store: Path = STORE) -> Path | None:
+def latest_completed(
+    scenario_id: str, store: Path = STORE, pilot_id: str = LEGACY_PILOT_ID
+) -> Path | None:
     """Newest completed and intact execution; failed ones never replace it."""
     for folder in sorted(Path(store).glob("*"), reverse=True):
         if not (folder / "run.json").is_file() or verify(folder):
             continue
         record = json.loads((folder / "run.json").read_text("utf-8"))
-        if record["scenario_id"] == scenario_id and record["status"] == "completed":
+        if (
+            record.get("pilot_id", LEGACY_PILOT_ID) == pilot_id
+            and record["scenario_id"] == scenario_id
+            and record["status"] == "completed"
+        ):
             return folder
     return None

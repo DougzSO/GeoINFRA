@@ -27,6 +27,7 @@ from build_hypothetical_corridors import INTERIM, IPR, ROOT
 from pyproj import Transformer
 
 from geoinfra.execution import STORE, execute, verify
+from geoinfra.pilots import LEGACY_PILOT_ID
 
 RAW = ROOT / "data" / "raw"
 CODE_FILES = [
@@ -192,6 +193,7 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     start = commands.add_parser("run", help="execute one scenario")
     start.add_argument("--scenario", required=True)
+    start.add_argument("--pilot", default=LEGACY_PILOT_ID)
     start.add_argument("--configuration", type=Path, default=run.CONFIGURATION)
     start.add_argument("--cell", type=int, action="append", help="default: all")
     start.add_argument("--store", type=Path, default=STORE)
@@ -217,6 +219,7 @@ def main() -> None:
                 store=args.store,
                 diagnostic=args.diagnostic,
                 environment=environment(),
+                pilot_id=args.pilot,
             )
         except ValueError as refused:  # refused before any folder is created
             parser.error(str(refused))

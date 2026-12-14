@@ -214,3 +214,19 @@ def test_only_s_perm_is_diagnostic_and_no_other_scenario_opens_heritage() -> Non
     configuration["scenarios"]["S_new"] = {"extends": "S_perm", "penalties": {}}
     with pytest.raises(ParameterError, match="protected"):
         validate_configuration(configuration)
+
+
+def test_a_run_is_bound_to_its_pilot_and_data_version(setup) -> None:
+    folder, record = execute(**setup)
+    snapshot = json.loads((folder / "inputs" / "snapshot.json").read_text("utf-8"))
+    assert record["pilot_id"] == snapshot["pilot_id"] == "es"
+    assert snapshot["data_version"] == "8E"
+    scenario, store = setup["scenario_id"], setup["store"]
+    assert latest_completed(scenario, store, "es") == folder
+    assert latest_completed(scenario, store, "sp") is None
+
+
+def test_a_pilot_without_routing_inputs_is_refused_before_writing(setup) -> None:
+    with pytest.raises(ValueError, match="no routing"):
+        execute(**setup, pilot_id="sp")
+    assert not setup["store"].exists()

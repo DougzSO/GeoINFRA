@@ -1,0 +1,9 @@
+source_id,classification,institution,layer_or_dataset,retrieved,crs,geometry,license_or_use,limitations
+IPR-4-7,third_party,PUCRS/IPR CCUS Brasil,layers 4 and 7 (biofuel units and emissions),2026-12-13,EPSG:4674 (layer 7 attributes only),point,"non-commercial research with citation (IPR-LIC-001)","no reference year, method, municipality or capture fraction"
+IPR-11,third_party,PUCRS/IPR CCUS Brasil,layer 11 (refinery emissions; REPLAN coordinates from attributes),2026-12-13,attributes in decimal degrees; datum not stated,point,"non-commercial research with citation (IPR-LIC-001)",facility point only
+IPR-21,third_party,PUCRS/IPR CCUS Brasil,layer 21 (state limits),2026-12-13,EPSG:4674,polygon,"non-commercial research with citation (IPR-LIC-001)",generalised to 0.001 degree
+IPR-37,third_party,PUCRS/IPR CCUS Brasil,layer 37 (oil and product terminals),2026-12-13,EPSG:4674,point,"non-commercial research with citation (IPR-LIC-001)",context only
+IPR-366,third_party,PUCRS/IPR CCUS Brasil,layer 366 (oil pipelines; OSBRA),2026-12-13,EPSG:4674,polyline,"non-commercial research with citation (IPR-LIC-001)","mapping date and accuracy not stated; no right-of-way"
+IPR-367,third_party,PUCRS/IPR CCUS Brasil,layer 367 (gas pipelines; Bolivia-Brazil),2026-12-13,EPSG:4674,polyline,"non-commercial research with citation (IPR-LIC-001)","mapping date and accuracy not stated; no right-of-way"
+CNUC-2025-08,official,MMA,Cadastro Nacional de Unidades de Conservação 2025-08,2026-12-13,EPSG:4674,polygon,public federal register; terms not re-verified,simplified to 0.002 degree for display
+DERIVED-DIST,geometric_inference,GeoINFRA,straight-line distances to mapped traces and REPLAN,2026-12-14,GRS80 geodesic,none,derived,not branch length and not connectivity

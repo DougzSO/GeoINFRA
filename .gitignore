@@ -87,3 +87,6 @@ expand_geoinfra_site.ps1
 /advance_geoinfra_phase6_3.py
 /repair_geoinfra_anp_layer.py
 /README_ANP_MAP_FIX.md
+
+# Protected material: never publish
+/data/private/

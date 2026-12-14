@@ -1,0 +1,219 @@
+{
+  "pilot_id": "sp",
+  "version": "sp-0.2",
+  "retrieved": "2026-12-13",
+  "crs": "EPSG:4674 (SIRGAS 2000); distâncias geodésicas no elipsoide GRS80",
+  "destination": {
+    "name": "Refinaria de Paulinia - REPLAN",
+    "municipality": "Paulinia",
+    "lat": -22.72946,
+    "lon": -47.14792,
+    "source": "IPR-CCUS, camada 11 (Emissões - Refino)",
+    "note": "Ponto da refinaria; não representa recebimento, compressão, armazenamento ou injeção de CO₂."
+  },
+  "indicators": [
+    [
+      "Unidades de biocombustíveis em SP",
+      161,
+      ""
+    ],
+    [
+      "Unidades com emissão informada",
+      152,
+      ""
+    ],
+    [
+      "CO₂ de fermentação: emissão bruta preliminar, sem ano-base",
+      21318.2,
+      "kt/ano"
+    ],
+    [
+      "CO₂ de cogeração: emissão bruta preliminar, sem ano-base",
+      7819.3,
+      "kt/ano"
+    ],
+    [
+      "CO₂ potencialmente capturável",
+      "não estimado",
+      ""
+    ],
+    [
+      "CO₂ disponível para transporte",
+      "não estimado",
+      ""
+    ],
+    [
+      "OSBRA medido em SP, de Paulínia à divisa com MG",
+      333.6,
+      "km"
+    ],
+    [
+      "GASBOL medido em SP, da divisa com MS a Paulínia",
+      545.9,
+      "km"
+    ]
+  ],
+  "rings_km": [
+    100,
+    200,
+    300
+  ],
+  "highlight_default": 25,
+  "trunk_labels": [
+    [
+      -22.0337,
+      -47.3791,
+      "Tronco OSBRA: 333,6 km em SP (medido)"
+    ],
+    [
+      -21.699,
+      -49.4847,
+      "Tronco GASBOL: 545,9 km em SP (medido)"
+    ]
+  ],
+  "layers": [
+    {
+      "id": "plants",
+      "file": "plants.geojson",
+      "kind": "points",
+      "label": "Usinas e outras unidades (área ∝ emissão bruta)",
+      "color": "#e0a800",
+      "on": true
+    },
+    {
+      "id": "ties",
+      "file": "ties.json",
+      "kind": "ties",
+      "label": "Ligações esquemáticas em reta até o duto (não são traçado)",
+      "color": "#6a1b9a",
+      "on": true
+    },
+    {
+      "id": "corridors",
+      "file": "corridors.geojson",
+      "kind": "lines",
+      "label": "Dutos existentes OSBRA e GASBOL (referência geográfica)",
+      "on": true,
+      "styles": {
+        "OSBRA": [
+          "#0097a7",
+          "OSBRA: oleoduto existente"
+        ],
+        "GASBOL": [
+          "#e07b00",
+          "GASBOL: gasoduto existente"
+        ]
+      },
+      "style_key": "corridor"
+    },
+    {
+      "id": "rings",
+      "kind": "rings",
+      "label": "Anéis de distância da REPLAN",
+      "color": "#5f6b7a",
+      "on": true
+    },
+    {
+      "id": "facilities",
+      "file": "facilities.geojson",
+      "kind": "facilities",
+      "label": "Refinarias e terminais (contexto)",
+      "color": "#b3261e",
+      "on": true
+    },
+    {
+      "id": "conservation",
+      "file": "conservation.geojson",
+      "kind": "areas",
+      "label": "Unidades de conservação (CNUC 2025-08)",
+      "color": "#4a1486",
+      "on": false
+    }
+  ],
+  "table": {
+    "layer": "plants",
+    "id": "plant_id",
+    "title": "name",
+    "columns": [
+      [
+        "name",
+        "Unidade"
+      ],
+      [
+        "subsector",
+        "Tipo"
+      ],
+      [
+        "co2_fermentation_kt",
+        "Fermentação (kt/ano, bruto)"
+      ],
+      [
+        "co2_cogeneration_kt",
+        "Cogeração (kt/ano, bruto)"
+      ],
+      [
+        "co2_total_kt",
+        "Total (kt/ano, bruto)"
+      ],
+      [
+        "dist_osbra_km",
+        "Até OSBRA (km)"
+      ],
+      [
+        "dist_gasbol_km",
+        "Até GASBOL (km)"
+      ],
+      [
+        "dist_replan_km",
+        "Até REPLAN (km)"
+      ],
+      [
+        "quality_flags",
+        "Ressalvas"
+      ]
+    ]
+  },
+  "selection": {
+    "emission_fields": [
+      [
+        "co2_fermentation_kt",
+        "Fermentação (bruta)"
+      ],
+      [
+        "co2_total_kt",
+        "Total (bruto)"
+      ],
+      [
+        "co2_cogeneration_kt",
+        "Cogeração (bruta)"
+      ]
+    ],
+    "distance_fields": [
+      [
+        [
+          "dist_osbra_km",
+          "dist_gasbol_km"
+        ],
+        "OSBRA ou GASBOL"
+      ],
+      [
+        [
+          "dist_osbra_km"
+        ],
+        "OSBRA"
+      ],
+      [
+        [
+          "dist_gasbol_km"
+        ],
+        "GASBOL"
+      ],
+      [
+        [
+          "dist_replan_km"
+        ],
+        "REPLAN"
+      ]
+    ]
+  }
+}

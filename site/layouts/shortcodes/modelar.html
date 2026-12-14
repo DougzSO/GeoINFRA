@@ -1,10 +1,30 @@
-<div id="modelar" class="modelar" data-base="{{ "data/modelar/pilot-es-8e-app/" | relURL }}" data-previous="{{ "data/modelar/pilot-es-8d/" | relURL }}" data-shared="{{ "data/modelar/pilot-es/" | relURL }}">
+<div id="modelar" class="modelar" data-root="{{ "data/modelar/" | relURL }}">
+  <div class="modelar-pilot">
+    <label for="modelar-pilot-select">Piloto em análise</label>
+    <select id="modelar-pilot-select" disabled></select>
+    <span class="modelar-pilot-status" aria-live="polite"></span>
+  </div>
+  <header class="modelar-pilot-info"></header>
+  <p class="modelar-loading" role="status">Carregando dados…</p>
+  <div class="modelar-stage"></div>
+
+  <template data-pilot-intro="es">
   <p class="modelar-path">Estudos espaciais preliminares → Piloto Espírito Santo → Corredores hipotéticos</p>
   <div class="modelar-warning">
     <strong>Corredores terrestres preliminares — modal ainda não definido.</strong>
     Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental</strong>. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho. Esta triagem não é parecer jurídico.
   </div>
 
+  </template>
+
+  <template data-pilot-intro="sp">
+  <div class="modelar-warning">
+    <strong>Estudo preliminar de São Paulo até a REPLAN — inventário, sem traçados.</strong>
+    Emissões são brutas, preliminares e sem ano-base confirmado: não são oferta capturável nem fluxo garantido. As ligações tracejadas do mapa são retas esquemáticas, não ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.
+  </div>
+  </template>
+
+  <template data-view="corridors">
   <div class="modelar-filters">
     <label>Origem <select data-filter="origin_id"></select></label>
     <label>Destino <select data-filter="destination_id"></select></label>
@@ -13,7 +33,7 @@
   </div>
 
   <div class="modelar-layout">
-    <div class="modelar-map" id="modelar-map" role="region" aria-label="Mapa dos corredores hipotéticos"></div>
+    <div class="modelar-map" role="region" aria-label="Mapa dos corredores hipotéticos"></div>
     <div class="modelar-side">
       <fieldset class="modelar-layers">
         <legend>Camadas</legend>
@@ -45,6 +65,9 @@
   </div>
   <div class="modelar-detail" aria-live="polite"></div>
 
+  </template>
+
+  <template data-pilot-notes="es">
   <h2>Limitações desta triagem</h2>
   <ul>
     <li>Pesos de resistência são hipóteses exploratórias, não calibradas. As cores do mapa identificam categorias; não representam custo.</li>
@@ -66,4 +89,28 @@
     Fontes: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024. MMA/CNUC; IBGE; IEMA, INCRA, IPHAN, ICMBio/CECAV, ANM, SGB/CPRM, ANA e IJSN (via GeoBases-ES ou serviços oficiais); CAR; SRTM (Terrain Tiles). Método, parâmetros e proveniência no
     <a href="{{ site.Params.repository }}/tree/main/data/networks/pilot_es_hypothetical">repositório</a>.
   </p>
+  </template>
+
+  <template data-view="inventory">
+  <div class="modelar-indicators"></div>
+  <div class="modelar-filters">
+    <label>Emissão considerada <select data-select="emission"></select></label>
+    <label>Acima de (kt CO₂/ano) <input data-select="min_kt" type="number" min="0" step="10" placeholder="sem mínimo"></label>
+    <label>Distância até <select data-select="target"></select></label>
+    <label>A menos de (km, linha reta) <input data-select="max_km" type="number" min="0" step="10" placeholder="sem limite"></label>
+    <label>Destacar no mapa (maiores emissoras) <input data-select="top" type="number" min="0" step="5"></label>
+  </div>
+  <div class="modelar-layout">
+    <div class="modelar-map" role="region" aria-label="Mapa do inventário do piloto"></div>
+    <div class="modelar-side">
+      <fieldset class="modelar-layers"><legend>Camadas</legend></fieldset>
+      <div class="modelar-legend" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="modelar-status" role="status">Carregando dados…</p>
+  <div class="modelar-table-wrap">
+    <table class="modelar-table"><thead><tr></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="modelar-detail" aria-live="polite"></div>
+  </template>
 </div>

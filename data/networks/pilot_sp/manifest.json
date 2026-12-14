@@ -1,0 +1,28 @@
+{
+  "pilot_id": "sp",
+  "data_version": "sp-0.2",
+  "script": "scripts/build_sp0.py",
+  "inputs": {
+    "data/raw/ipr_ccus/2026-12-13/layer_0004/page_0000.json": "3a82897184a8154853f4a47976ec6ad9250f977932fc65acdc3b597d7f9e99e1",
+    "data/raw/ipr_ccus/2026-12-13/layer_0007/page_0000.json": "41d83fafbb1ba2dd87fe74a4e3fa4154fa0ec81ee90e62d70dd96d28b6e270f1",
+    "data/raw/ipr_ccus/2026-12-13/layer_0011/page_0000.json": "ec454acbf1d1638c5f360e5365cfce46961dc54ac99e07ae91457d64886f203e",
+    "data/raw/ipr_ccus/2026-12-13/layer_0021/page_0000.json": "d73bc642ba8de35c86580f7998689f122ab5d6a4e25cf1d3bd9604e24d2f536a",
+    "data/raw/ipr_ccus/2026-12-13/layer_0037/page_0000.json": "8342fb101587a4c0b3162c5a4803ae92a603f3e082af7885af9a04fd29f374ca",
+    "data/raw/ipr_ccus/2026-12-13/layer_0366/page_0000.json": "d63c036056b1c6d7d98f372be321caa7dfccc7afc8b85ef6f2fabdda7ce0a892",
+    "data/raw/ipr_ccus/2026-12-13/layer_0367/page_0000.json": "82f06676c013cb0fc3e78b2efc9ace684c198d875aefeafa9bee97471344f270",
+    "data/raw/lote8b/layers/cnuc_2025_08.zip": "97d754c1e01881d5f94e2f9e465fa95fe37b58c24a3df46989c7b30a9bb93fc6"
+  },
+  "outputs": {
+    "data/networks/pilot_sp/corridor_segments.csv": "3d0cb478330fc12b0a6bcee037833bb78d2c70afbd9fc0c754f1376a4588fe00",
+    "data/networks/pilot_sp/plants.csv": "3550fe755910aa86682bfdc758123aba88d9882bccc3a8a25176494057968c4c",
+    "data/networks/pilot_sp/replan.json": "3f6e5794ad324e5364f2525a9bf956d0b4a176de7f6b83e364528a120830e548",
+    "data/networks/pilot_sp/summary.json": "a83f44a05cb8b4a199820cb030c3f088c973b9a47246043416eda01ca63a08d8",
+    "site/static/data/modelar/pilot-sp-0/conservation.geojson": "bcbd307d8ffd1041f4bf3cad002e357e9642f09a0a9d8c2b3537e14c6cb47a9c",
+    "site/static/data/modelar/pilot-sp-0/corridors.geojson": "970294254e4c0df5784a726dde3026a50f96724317fdd9265a4012ae52ae97e8",
+    "site/static/data/modelar/pilot-sp-0/facilities.geojson": "d68947855b930ab4b8a0be2253598c8a6ce20035485e85901e522cc6a017184c",
+    "site/static/data/modelar/pilot-sp-0/meta.json": "893a210a0bac4d87065b0fb9952efbda2b2bbf01b896366f87edcc988d3d34c7",
+    "site/static/data/modelar/pilot-sp-0/plants.geojson": "c23c07ee46dd5fdfe4f26d418b4be0cbc068f7afa473114f0b9e7dda5639000c",
+    "site/static/data/modelar/pilot-sp-0/state.geojson": "04774854fd75460a3d645d83469e915b7a4bdfaf9ade313654beef7b517412c0",
+    "site/static/data/modelar/pilot-sp-0/ties.json": "5e1a3d516704bd1f061c1c89178fcc05f9249850b58201b2edef16f8d6f3c5bd"
+  }
+}

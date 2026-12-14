@@ -934,3 +934,19 @@
 .modelar-detail dd{margin:0}
 .modelar-sources{font-size:12px;color:var(--muted)}
 @media(max-width:850px){.modelar-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.modelar-layout{grid-template-columns:1fr}.modelar-map{height:480px}.modelar-detail dl{grid-template-columns:1fr}}
+.modelar-pilot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--navy);color:var(--white);padding:12px 16px}
+.modelar-pilot label{font-family:var(--mono);font-size:12px}
+.modelar-pilot select{font-family:var(--sans);font-size:15px;font-weight:600;padding:7px 10px;border:0;background:var(--white);color:var(--ink)}
+.modelar-pilot-status{font-family:var(--mono);font-size:11px}
+.modelar-pilot-info{border:1px solid var(--line);border-top:0;background:var(--white);padding:12px 16px;margin-bottom:14px;font-size:13px}
+.modelar-pilot-info h2{margin:0 0 6px;font-size:18px}
+.modelar-pilot-info p{margin:4px 0}
+.modelar-indicators{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.modelar-indicators div{border:1px solid var(--line);background:var(--white);padding:8px 12px;font-size:11px;color:var(--muted);max-width:200px}
+.modelar-indicators strong{display:block;font-size:18px;color:var(--ink)}
+.modelar-filters input{font-family:var(--sans);font-size:13px;padding:7px;border:1px solid var(--line);background:var(--white);color:var(--ink);min-width:0}
+.leaflet-tooltip.modelar-mill,.leaflet-tooltip.modelar-facility,.leaflet-tooltip.modelar-trunk,.leaflet-tooltip.modelar-ring{background:rgba(255,255,255,.85);border:0;box-shadow:none;padding:1px 4px;font-size:10px;color:var(--navy)}
+.leaflet-tooltip.modelar-mill::before,.leaflet-tooltip.modelar-facility::before,.leaflet-tooltip.modelar-trunk::before,.leaflet-tooltip.modelar-ring::before{display:none}
+.leaflet-tooltip.modelar-facility{color:#b3261e;font-weight:700}
+.leaflet-tooltip.modelar-trunk{background:var(--navy);color:var(--white);font-weight:600;font-size:11px}
+.modelar-filters label{justify-content:space-between}

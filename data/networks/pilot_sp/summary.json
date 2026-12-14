@@ -1,0 +1,54 @@
+{
+  "version": "sp-0.2",
+  "units": 161,
+  "by_subsector": {
+    "Etanol": 152,
+    "Outro": 1,
+    "Biometano": 3,
+    "Biodiesel": 5
+  },
+  "units_with_emissions": 152,
+  "units_flagged": 16,
+  "co2_fermentation_kt": 21318.2,
+  "co2_cogeneration_kt": 7819.3,
+  "co2_total_kt": 29163.2,
+  "trunk_length_in_sp_km": {
+    "OSBRA": 333.6,
+    "GASBOL": 545.9
+  },
+  "trunk_components": {
+    "OSBRA": 1,
+    "GASBOL": 1
+  },
+  "replan_to_trunk_km": {
+    "OSBRA": 1.89,
+    "GASBOL": 1.51
+  },
+  "conservation_units": 295,
+  "trunk_endpoints_lon_lat": {
+    "OSBRA": {
+      "at_replan_side": [
+        -47.1312,
+        -22.7223
+      ],
+      "farthest": [
+        -47.8607,
+        -20.0493
+      ]
+    },
+    "GASBOL": {
+      "at_replan_side": [
+        -47.1332,
+        -22.72
+      ],
+      "farthest": [
+        -51.7169,
+        -20.974
+      ]
+    }
+  },
+  "context_facilities": {
+    "refinery": 4,
+    "terminal": 37
+  }
+}
