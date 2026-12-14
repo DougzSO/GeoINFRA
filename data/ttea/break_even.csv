@@ -1,0 +1,4 @@
+pair,annual_mtpa,break_even_km,method,domain_km,caveat
+"offshore_pipeline x ship+liquefaction (ZEP, EUR 2009)",2.5,317,linear interpolation between published points,180-1500,pipeline excludes capture compression; ship includes liquefaction
+"offshore_pipeline x ship+liquefaction (ZEP, EUR 2009)",20.0,1471,linear interpolation between published points,180-1500,pipeline excludes capture compression; ship includes liquefaction
+"road x rail (Stolaroff, USD year not stated)",any,30,bisection on unit rates,1-800,boundaries not equivalent: 2 USD/t handling on rail only; not for decisions

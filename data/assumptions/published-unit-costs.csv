@@ -1,0 +1,25 @@
+point_id,mode,capacity_mtpa,distance_km,value,unit,reference_year,source_id,source_table,notes,geography,status
+ZEP-ONSHORE-PIPELINE-2.5-180,onshore_pipeline,2.5,180,5.4,EUR/t,2009,lit-zep-2011,Table 1,point-to-point; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-2.5-180,offshore_pipeline,2.5,180,9.3,EUR/t,2009,lit-zep-2011,Table 1,point-to-point; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-2.5-500,offshore_pipeline,2.5,500,20.4,EUR/t,2009,lit-zep-2011,Table 1,point-to-point; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-2.5-750,offshore_pipeline,2.5,750,28.7,EUR/t,2009,lit-zep-2011,Table 1,point-to-point; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-2.5-1500,offshore_pipeline,2.5,1500,51.7,EUR/t,2009,lit-zep-2011,Table 1,point-to-point; compression excluded,Europe,checked
+ZEP-SHIP-2.5-180,ship,2.5,180,8.2,EUR/t,2009,lit-zep-2011,Table 1,liquefaction excluded,Europe,checked
+ZEP-SHIP-2.5-500,ship,2.5,500,9.5,EUR/t,2009,lit-zep-2011,Table 1,liquefaction excluded,Europe,checked
+ZEP-SHIP-2.5-750,ship,2.5,750,10.6,EUR/t,2009,lit-zep-2011,Table 1,liquefaction excluded,Europe,checked
+ZEP-SHIP-2.5-1500,ship,2.5,1500,14.5,EUR/t,2009,lit-zep-2011,Table 1,liquefaction excluded,Europe,checked
+ZEP-LIQUEFACTION-2.5-180,liquefaction,2.5,180,5.3,EUR/t,2009,lit-zep-2011,Table 1,for ship transport,Europe,checked
+ZEP-LIQUEFACTION-2.5-500,liquefaction,2.5,500,5.3,EUR/t,2009,lit-zep-2011,Table 1,for ship transport,Europe,checked
+ZEP-LIQUEFACTION-2.5-750,liquefaction,2.5,750,5.3,EUR/t,2009,lit-zep-2011,Table 1,for ship transport,Europe,checked
+ZEP-LIQUEFACTION-2.5-1500,liquefaction,2.5,1500,5.3,EUR/t,2009,lit-zep-2011,Table 1,for ship transport,Europe,checked
+ZEP-ONSHORE-PIPELINE-20-180,onshore_pipeline,20,180,1.5,EUR/t,2009,lit-zep-2011,Table 2,network with 10 km feeders and distribution; compression excluded,Europe,checked
+ZEP-ONSHORE-PIPELINE-20-500,onshore_pipeline,20,500,3.7,EUR/t,2009,lit-zep-2011,Table 2,network with 10 km feeders and distribution; compression excluded,Europe,checked
+ZEP-ONSHORE-PIPELINE-20-750,onshore_pipeline,20,750,5.3,EUR/t,2009,lit-zep-2011,Table 2,network with 10 km feeders and distribution; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-20-180,offshore_pipeline,20,180,3.4,EUR/t,2009,lit-zep-2011,Table 2,network; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-20-500,offshore_pipeline,20,500,6.0,EUR/t,2009,lit-zep-2011,Table 2,network; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-20-750,offshore_pipeline,20,750,8.2,EUR/t,2009,lit-zep-2011,Table 2,network; compression excluded,Europe,checked
+ZEP-OFFSHORE-PIPELINE-20-1500,offshore_pipeline,20,1500,16.3,EUR/t,2009,lit-zep-2011,Table 2,network; compression excluded,Europe,checked
+ZEP-SHIP-20-180,ship,20,180,11.1,EUR/t,2009,lit-zep-2011,Table 2,liquefaction included,Europe,checked
+ZEP-SHIP-20-500,ship,20,500,12.2,EUR/t,2009,lit-zep-2011,Table 2,liquefaction included,Europe,checked
+ZEP-SHIP-20-750,ship,20,750,13.2,EUR/t,2009,lit-zep-2011,Table 2,liquefaction included,Europe,checked
+ZEP-SHIP-20-1500,ship,20,1500,16.1,EUR/t,2009,lit-zep-2011,Table 2,liquefaction included,Europe,checked

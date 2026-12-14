@@ -14,7 +14,9 @@ mantido fora do repositório, na pasta acima dele).
 | 8A — ativos e topologia do piloto | `[DONE]` com limitações | Rede só de dutos |
 | 8B — conectividade e corredores hipotéticos | `[DONE]` como triagem | Nenhuma conexão de CO₂ confirmada |
 | 8C — restrições, classificação e aba Modelar | `[DONE]` como triagem | 36 alternativas, todas `RESTRICTED` |
-| 9 — TTEA | `[NEXT]` | Parâmetros com fonte rastreável |
+| 9 — TTEA | `[DONE]` no escopo do primeiro módulo | Sem barcaça, sem comparação entre bases monetárias, sem validação para o Brasil |
+| 10A — núcleo LP | `[DONE]` | Validado só em redes sintéticas; não aplicado ao piloto |
+| 10B — LP do piloto ES | `[BLOCKED]` | Rede candidata aprovada ou conexões documentadas, oferta capturável, capacidades e parâmetros |
 
 ## Lote 7A
 
@@ -78,10 +80,42 @@ mantido fora do repositório, na pasta acima dele).
   separados. 8B e 8C preservados (hashes em `v8D/manifest.json`).
 - Sítios e cavernas fora da camada pública a partir desta publicação. **O
   histórico do Git ainda contém as posições** (commit `329917c`).
-- Próxima etapa: Lote 9 — TTEA.
+
+## Lote 9 — TTEA `[DONE]`
+
+- [Relatório](docs/research/pilot-es-lote9.md), ADR-0009 (ACCEPTED), `data/ttea/`.
+- LCOT de duto em terra com CAPEX/O&M e aviso fora de 1.000–20.000 t/d e
+  100–500 km; caminhão e ferrovia por tarifa linear; navio só em pontos
+  publicados; **barcaça NÃO IMPLEMENTADA**.
+- Cada resultado mantém moeda e ano originais; comparações entre moedas ou anos
+  diferentes desabilitadas.
+- Stolaroff e McCollum & Ogden conferidos nos PDFs originais (leitura assistida
+  por IA, sem revisão especializada).
+- Limitações: nenhum parâmetro brasileiro; `PIPE-FL` e `PIPE-FT` são hipóteses;
+  sem compressão; volumes e distâncias hipotéticos; nenhum custo aplicado aos
+  corredores.
+
+## Lote 10A — núcleo do LP `[DONE]`
+
+- [Método](docs/modeling/lp-transport.md), ADR-0010 (ACCEPTED),
+  `src/geoinfra/lp.py`, `data/lp/synthetic/`.
+- Uma commodity, um período, rede fixa e contínua; sem decisões inteiras, custos
+  fixos ou aplicação multimodal real.
+- Rede sintética: 1 caso ótimo e 4 inviáveis; busca exaustiva em redes
+  aleatórias. Sem dado do Espírito Santo.
+
+## Fechamento dos Lotes 9 e 10A (13/12/2026)
+
+- TTEA: parâmetros não conferidos passam a ser bloqueados em comparações; pontos
+  publicados exigem uma única base verificada; manifesto com hashes das saídas.
+  Os três valores de Stolaroff passaram de `extracted` a `checked`, sem mudar.
+- LP: corrigido laço infinito com custos unitários grandes (tolerância de custo
+  absoluta); testes novos de custo nulo, ótimos múltiplos e limites.
+- Commit e push autorizados em 13/12/2026; portal e catálogo não alterados.
 
 ## Decisões em aberto
 
+- Índice de preços e câmbio para uma base monetária comum do TTEA.
 - Pesos e exclusões dos cenários: hipóteses sem calibração; precisam de revisão
   por especialista antes de qualquer uso além de triagem.
 - Acesso ao MapBiomas e à FUNAI (hoje respondem HTTP 403).
@@ -93,13 +127,16 @@ comercial, autorizado com citação (IPR-LIC-001).
 
 ## Próxima etapa
 
-Lote 9 (parâmetros do TTEA com evidência rastreável) depois de revisar as
-hipóteses do 8C. Camadas marinhas são pré-requisito para rotear até o mar.
+Os Lotes 9 e 10A estão fechados. O 10B segue `[BLOCKED]` até haver rede
+candidata aprovada ou conectividade documentada, oferta de CO₂ capturável,
+capacidades e custos suficientemente fundamentados. Camadas marinhas continuam
+pré-requisito para rotear até o mar.
 
 ## Verificações (13/12/2026)
 
-- `pytest`, `ruff check .`, `validate-assets` e build do Hugo 0.169.0:
-  concluídos (catálogo com 72 registros).
+- `pytest` (153 testes) e `ruff check .` aprovados; catálogo válido (72
+  registros); scripts do TTEA e do LP reproduzidos byte a byte; build do Hugo
+  concluído (saída fora do repositório).
 - `ruff format --check .`: há arquivos antigos fora do padrão; o CI não executa
   essa verificação.
 - Não reverificados: IndexedDB no navegador e os números das auditorias de

@@ -2,7 +2,11 @@
 
 > Documento histórico. A sequência de implementação vigente está no plano
 > metodológico v2 (mantido fora do repositório) e o estado atual em
-> [STATUS.md](../../STATUS.md).
+> [STATUS.md](../../STATUS.md). O conteúdo abaixo não foi atualizado e não indica
+> tarefas pendentes.
+>
+> Situação em 13/12/2026: Lote 9 `[DONE]` (primeiro módulo TTEA); Lote 10A
+> `[DONE]` (núcleo LP em redes sintéticas); Lote 10B `[BLOCKED]`.
 
 **Atualização:** 03/12/2026  
 **Referência de código:** commit inicial `287e3f7` (M1)  

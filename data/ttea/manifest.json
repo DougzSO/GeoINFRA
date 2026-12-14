@@ -1,0 +1,19 @@
+{
+  "status": "SCREENING",
+  "boundary": "transport only; capture, storage and injection excluded",
+  "volumes_and_distances": "hypothetical grid, not emitter or route data",
+  "not_evaluated": {
+    "barge": "no parameter source registered",
+    "pipeline_compression": "not implemented",
+    "cross_mode_ranking": "monetary bases differ and are not normalized"
+  },
+  "inputs_sha256": {
+    "cost-assumptions.csv": "98851ab0a9e68ba062192ffa29dd3f093ae7c4b3958a2a640c22514fb07e9a7a",
+    "parameter-register.csv": "138b315fe9e7dc8597fe69cbf63adaeb9bf12fc2b22a080f432891008cbc29c2",
+    "published-unit-costs.csv": "4dee16a1cc6f7b7dd51a3d05455e6b868556be25e2477044755329d5895bfe72"
+  },
+  "outputs_sha256": {
+    "lcot_curves.csv": "66e48adef652c612f2346659f185bff31b01c0892519aab064d832d55f0dc38e",
+    "break_even.csv": "f6cded9b2a39a228dfd76ed4ef58a1bd59a845663312f67998c4fd1b62fee2ed"
+  }
+}

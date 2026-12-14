@@ -1,0 +1,161 @@
+{
+  "evidence_class": "synthetic_test",
+  "flow_unit": "t/a",
+  "cost_unit": "UM/t (synthetic currency)",
+  "input_sha256": "7411765bc21ac9eeb4ad6b9772b45f7717caebf13c3a13deb50677f57bf6cea7",
+  "cases": {
+    "base": {
+      "target": 1200000,
+      "status": "optimal",
+      "reason": "",
+      "flows": {
+        "A01": 600000.0,
+        "A02": 0.0,
+        "A03": 0.0,
+        "A04": 600000.0,
+        "A05": 600000.0,
+        "A06": 0.0,
+        "A07": 300000.0,
+        "A08": 300000.0,
+        "A09": 0.0
+      },
+      "supplied": {
+        "S1": 600000.0,
+        "S2": 600000.0
+      },
+      "delivered": {
+        "D1": 900000.0,
+        "D2": 300000.0
+      },
+      "total_cost": 6900000.0,
+      "max_deliverable": 1600000.0,
+      "binding": [
+        "D1",
+        "S2",
+        "A04",
+        "A07"
+      ],
+      "violations": [],
+      "cost_optimal": true,
+      "capacity_value": {
+        "A04": 0.0,
+        "A07": 0.0
+      }
+    },
+    "network_shortfall": {
+      "target": 1500000,
+      "status": "infeasible",
+      "reason": "insufficient_network_capacity",
+      "flows": {
+        "A01": 0.0,
+        "A02": 0.0,
+        "A03": 0.0,
+        "A04": 0.0,
+        "A05": 0.0,
+        "A06": 0.0,
+        "A07": 0.0,
+        "A08": 0.0,
+        "A09": 0.0
+      },
+      "supplied": {
+        "S1": 0.0,
+        "S2": 0.0
+      },
+      "delivered": {
+        "D1": 0.0,
+        "D2": 0.0
+      },
+      "total_cost": null,
+      "max_deliverable": 1200000.0,
+      "binding": [
+        "A01",
+        "A03",
+        "A07",
+        "A08"
+      ]
+    },
+    "supply_shortfall": {
+      "target": 1700000,
+      "status": "infeasible",
+      "reason": "insufficient_supply",
+      "flows": {
+        "A01": 0.0,
+        "A02": 0.0,
+        "A03": 0.0,
+        "A04": 0.0,
+        "A05": 0.0,
+        "A06": 0.0,
+        "A07": 0.0,
+        "A08": 0.0,
+        "A09": 0.0
+      },
+      "supplied": {
+        "S1": 0.0,
+        "S2": 0.0
+      },
+      "delivered": {
+        "D1": 0.0,
+        "D2": 0.0
+      },
+      "total_cost": null,
+      "max_deliverable": 1600000.0,
+      "binding": [
+        "S1",
+        "S2"
+      ]
+    },
+    "receiving_shortfall": {
+      "target": 1500000,
+      "status": "infeasible",
+      "reason": "insufficient_receiving",
+      "flows": {
+        "A01": 0.0,
+        "A02": 0.0,
+        "A03": 0.0,
+        "A04": 0.0,
+        "A05": 0.0,
+        "A06": 0.0,
+        "A07": 0.0,
+        "A08": 0.0,
+        "A09": 0.0
+      },
+      "supplied": {
+        "S1": 0.0,
+        "S2": 0.0
+      },
+      "delivered": {
+        "D1": 0.0,
+        "D2": 0.0
+      },
+      "total_cost": null,
+      "max_deliverable": 1300000.0,
+      "binding": [
+        "D1",
+        "D2"
+      ]
+    },
+    "disconnected": {
+      "target": 1200000,
+      "status": "infeasible",
+      "reason": "insufficient_network_capacity",
+      "flows": {
+        "A01": 0.0,
+        "A02": 0.0,
+        "A03": 0.0,
+        "A04": 0.0,
+        "A09": 0.0
+      },
+      "supplied": {
+        "S1": 0.0,
+        "S2": 0.0
+      },
+      "delivered": {
+        "D1": 0.0,
+        "D2": 0.0
+      },
+      "total_cost": null,
+      "max_deliverable": 0.0,
+      "binding": []
+    }
+  }
+}

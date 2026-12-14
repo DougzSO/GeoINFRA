@@ -1,1 +1,7 @@
 parameter_id,name,value,unit,lower_bound,upper_bound,currency,reference_year,geography,technology,source_id,source_url,accessed_on,method,notes,status
+PIPE-CRF,capital recovery factor,0.15,1/year,,,,2005,USA/international literature,onshore CO2 pipeline,lit-mccollum-ogden-2006,https://itspubs.ucdavis.edu/download_pdf.php?id=1047,2026-12-13,literature,fixed value used by the source,checked
+PIPE-CF,capacity factor,0.8,1,,,,2005,USA/international literature,onshore CO2 pipeline,lit-mccollum-ogden-2006,https://itspubs.ucdavis.edu/download_pdf.php?id=1047,2026-12-13,literature,annual volume = m*365*CF,checked
+PIPE-FL,location factor,1.0,1,,,,2026,Espirito Santo,onshore CO2 pipeline,geoinfra-hypothesis,,2026-12-13,hypothesis,source has no Brazil value; 1.0 assumed,to_research
+PIPE-FT,terrain factor,1.1,1,1.0,1.3,,2026,Espirito Santo,onshore CO2 pipeline,geoinfra-hypothesis,,2026-12-13,hypothesis,"central=cultivated land, low=grassland, high=below 20% mountainous; source table values, choice not mapped to any route",to_research
+ZEP-RATE,discount rate,0.08,1/year,,,,2009,Europe,CO2 transport,lit-zep-2011,https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/,2026-12-13,literature,basis of ZEP published unit costs; used as sensitivity,checked
+ZEP-LIFE,economic life,40,year,,,,2009,Europe,CO2 transport,lit-zep-2011,https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/,2026-12-13,literature,basis of ZEP published unit costs,checked

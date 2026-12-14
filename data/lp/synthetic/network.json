@@ -1,0 +1,36 @@
+{
+  "network_id": "synthetic-lp-01",
+  "evidence_class": "synthetic_test",
+  "status": "to_research",
+  "source_id": "geoinfra-hypothesis-lp-test",
+  "note": "Invented values to validate the method. No relation to Espirito Santo or any real asset. No transport mode.",
+  "flow_unit": "t/a",
+  "cost_unit": "UM/t (synthetic currency)",
+  "target": 1200000,
+  "nodes": [
+    {"id": "S1", "kind": "source", "limit": 1000000},
+    {"id": "S2", "kind": "source", "limit": 600000},
+    {"id": "N1", "kind": "transship"},
+    {"id": "N2", "kind": "transship"},
+    {"id": "D1", "kind": "sink", "limit": 900000},
+    {"id": "D2", "kind": "sink", "limit": 800000}
+  ],
+  "arcs": [
+    {"id": "A01", "tail": "S1", "head": "N1", "capacity": 800000, "unit_cost": 2},
+    {"id": "A02", "tail": "S1", "head": "N2", "capacity": 400000, "unit_cost": 5},
+    {"id": "A03", "tail": "S2", "head": "N1", "capacity": 500000, "unit_cost": 3},
+    {"id": "A04", "tail": "S2", "head": "N2", "capacity": 600000, "unit_cost": 2},
+    {"id": "A05", "tail": "N1", "head": "D1", "capacity": 700000, "unit_cost": 4},
+    {"id": "A06", "tail": "N1", "head": "D2", "capacity": 300000, "unit_cost": 6},
+    {"id": "A07", "tail": "N2", "head": "D1", "capacity": 300000, "unit_cost": 3},
+    {"id": "A08", "tail": "N2", "head": "D2", "capacity": 500000, "unit_cost": 4},
+    {"id": "A09", "tail": "N1", "head": "N2", "capacity": 200000, "unit_cost": 1}
+  ],
+  "cases": [
+    {"id": "base"},
+    {"id": "network_shortfall", "target": 1500000, "capacities": {"A01": 300000, "A03": 100000}},
+    {"id": "supply_shortfall", "target": 1700000},
+    {"id": "receiving_shortfall", "target": 1500000, "limits": {"D1": 600000, "D2": 700000}},
+    {"id": "disconnected", "remove_arcs": ["A05", "A06", "A07", "A08"]}
+  ]
+}
