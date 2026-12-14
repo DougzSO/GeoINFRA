@@ -1,8 +1,8 @@
-<div id="modelar" class="modelar" data-base="{{ "data/modelar/pilot-es-8d/" | relURL }}" data-shared="{{ "data/modelar/pilot-es/" | relURL }}">
+<div id="modelar" class="modelar" data-base="{{ "data/modelar/pilot-es-8e-app/" | relURL }}" data-previous="{{ "data/modelar/pilot-es-8d/" | relURL }}" data-shared="{{ "data/modelar/pilot-es/" | relURL }}">
   <p class="modelar-path">Estudos espaciais preliminares → Piloto Espírito Santo → Corredores hipotéticos</p>
   <div class="modelar-warning">
     <strong>Corredores terrestres preliminares — modal ainda não definido.</strong>
-    Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental</strong>. Esta triagem não é parecer jurídico.
+    Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental</strong>. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho. Esta triagem não é parecer jurídico.
   </div>
 
   <div class="modelar-filters">
@@ -23,7 +23,8 @@
         <label><input type="checkbox" data-layer="land_use"> Uso e cobertura do solo (IJSN)</label>
         <label><input type="checkbox" data-layer="slope"> Declividade</label>
         <label><input type="checkbox" data-layer="other"> Mineração, planícies e setores de risco</label>
-        <label><input type="checkbox" data-layer="original"> Traçados da primeira versão (referência histórica)</label>
+        <label><input type="checkbox" data-layer="frequency"> Frequência de uso nos testes de pesos (cenário de referência)</label>
+        <label><input type="checkbox" data-layer="original"> Traçados da versão anterior (8D, referência histórica)</label>
       </fieldset>
       <div class="modelar-legend" aria-live="polite"></div>
     </div>
@@ -36,7 +37,7 @@
         <tr>
           <th>Origem</th><th>Destino</th><th>Modal</th><th>Cenário</th>
           <th>Distância estimada (km)</th><th>Variação sobre a referência</th>
-          <th>Classificação da triagem</th><th>Principais condicionantes</th>
+          <th>Classificação da triagem</th><th>Estabilidade nos testes</th><th>Principais condicionantes</th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -47,6 +48,9 @@
   <h2>Limitações desta triagem</h2>
   <ul>
     <li>Pesos de resistência são hipóteses exploratórias, não calibradas. As cores do mapa identificam categorias; não representam custo.</li>
+    <li>Estabilidade: em 200 sorteios dos pesos (0,5× a 2×), “alta” exige que 90% das rodadas mantenham 90% do traçado a até 1 km do de referência, nos dois sentidos. É um indicador do projeto, não um padrão científico.</li>
+    <li>Travessias são contadas como eventos sobre a drenagem mapeada, sem largura, vazão ou método construtivo.</li>
+    <li>“Planície” reúne várzeas e planícies flúvio-marinhas do mapa de relevo; não é mapa de inundação. A camada de planícies do mapa ainda mostra também a planície marinha.</li>
     <li>Grade de 250 m: não representa traçado executivo, faixa de servidão nem método de travessia.</li>
     <li>APP vêm do CAR, informação declarada cuja situação de validação não foi confirmada. Ausência no CAR não significa ausência de APP.</li>
     <li>A distância a terras indígenas e quilombolas não classifica os corredores. Os 5 km da Lei 15.190/2025 para dutos são parâmetro de manifestação de autoridades em hipóteses específicas, a avaliar apenas com modal definido.</li>

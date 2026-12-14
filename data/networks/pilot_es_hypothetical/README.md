@@ -27,3 +27,10 @@ Método: [ADR-0007](../../../docs/decisions/ADR-0007-restriction-groups-and-mode
 Os arquivos na raiz desta pasta são os resultados 8C, preservados. O portal usa
 a versão 8D ([ADR-0008](../../../docs/decisions/ADR-0008-classification-reasons-and-heritage.md)),
 gerada por `scripts/build_modelar_8d.py`.
+
+A versão **8E** (`v8E/`, Lote 8E-2) reroteia os traçados pela VMBE 0.2 com
+`scripts/vmbe_v8e.py` e `scripts/build_modelar_8e.py`. É exploratória e não
+substitui as versões anteriores, preservadas. O portal publica `v8E/app/`: os
+mesmos traçados com a APP do CAR consultada em 14/12/2026 (`app_source.json`). Ver o
+[relatório](../../../docs/research/pilot-es-lote8e2.md). Sensibilidade em
+`vmbe/v8E/`.

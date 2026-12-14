@@ -23,8 +23,20 @@ ano-base.
    publicados também precisam ter uma única fonte, unidade e ano.
 4. Volumes e distâncias são uma grade hipotética. Emissões dos emissores do piloto
    não são tratadas como CO₂ capturável.
-5. Custos não são atribuídos aos corredores do 8D enquanto os pesos de
-   roteamento não passarem por revisão especializada.
+5. **Uso dos corredores em estimativas exploratórias** (revisto em 14/12/2026
+   pelo [ADR-0011](ADR-0011-vmbe.md); substitui a exigência de revisão
+   especializada). Um custo só pode ser atribuído a um corredor se houver, ao
+   mesmo tempo:
+   (a) registro VMBE com o hash vigente dos parâmetros da versão;
+   (b) resultados de sensibilidade dessa versão, publicados junto do custo;
+   (c) comprimento e vazão dentro do domínio das funções (duto terrestre:
+   100–500 km e 1.000–20.000 t/d), sem extrapolação;
+   (d) premissas suficientes e rastreáveis, inclusive volume de CO₂;
+   (e) aprovação explícita pelo responsável do projeto.
+   Corredor sem estabilidade é apresentado como alternativa exploratória, com o
+   custo por faixa de alternativas, nunca como localização preferida.
+   Situação em 14/12/2026: nenhum custo calculado; falta (d) para todos, e os
+   pares de Aracruz (47–73 km) falham em (c).
 6. Caminhão e trem usam tarifa linear por t·km, marcada como sem efeito de escala.
    Serve de referência, não de modelo de frota (critério 10 do roadmap).
 7. Valor publicado que não esteja `checked` ou `approved` marca o resultado com

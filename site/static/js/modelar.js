@@ -3,7 +3,8 @@
   if (!root || !window.L) return;
 
   const base = root.dataset.base;
-  const shared = root.dataset.shared; // layers unchanged since the previous version
+  const shared = root.dataset.shared; // layers unchanged since 8C
+  const previous = root.dataset.previous; // 8D: redacted constraints and old traces
   const status = root.querySelector(".modelar-status");
   const tbody = root.querySelector("tbody");
   const detail = root.querySelector(".modelar-detail");
@@ -52,6 +53,7 @@
     opacity: 0.55,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
+  L.control.scale({ imperial: false, maxWidth: 160 }).addTo(map);
   // Draw order: rasters, polygons, rivers, originals, corridors.
   [["rasters", 350], ["areas", 360], ["water", 370], ["originals", 410], ["corridors", 420]].forEach(
     ([name, zIndex]) => {
@@ -83,10 +85,12 @@
   const originalLayer = L.layerGroup().addTo(map);
   let originals = null;
 
+  // 8D scenario that each 8E scenario replaces; the others are new.
+  const BEFORE = { S_ref: "S_base", S_duto: "S_afast", S_dist: "S_dist", S_amb: "S_amb", S_coloc: "S_coloc", S_perm: "S_perm" };
   const drawOriginals = () => {
     originalLayer.clearLayers();
     if (!originals || !root.querySelector('[data-layer="original"]').checked) return;
-    const shown = new Set(visible().map((feature) => feature.properties.corridor_id));
+    const shown = new Set(visible().map(({ properties: p }) => `HYP-ES-${p.origin_id}-${p.destination_id}-${BEFORE[p.scenario]}`));
     originals.features
       .filter((feature) => shown.has(feature.properties.corridor_id))
       .forEach((feature) => {
@@ -133,8 +137,8 @@
           ? "referência"
           : `${signed(p.delta_km)} km (${signed(p.delta_pct)}%)`;
         [
-          originName(p), destinationName(p), "Ainda não definido", scenarioName(p),
-          number(p.length_km), change, badge, summary || "nenhum"
+          originName(p), destinationName(p), p.mode === "pipeline" ? "Duto (hipótese)" : "Ainda não definido", scenarioName(p),
+          number(p.length_km), change, badge, stability(p), summary || "nenhum"
         ].forEach((value) => {
           const cell = element("td");
           cell.append(value);
@@ -150,6 +154,13 @@
     status.textContent = `${rows.length} de ${corridors.length} alternativas. Selecione uma linha ou um traçado para ver evidências e limitações.`;
     describe();
     drawOriginals();
+    drawLegend();
+  };
+
+  const stability = (p) => {
+    if (!p.robustness) return "não testada neste cenário";
+    const r = p.robustness;
+    return `${r.stable ? "alta" : "sensível aos pesos"} · ${number(r.runs_ge_90, 0)}% das rodadas`;
   };
 
   const describe = () => {
@@ -166,7 +177,7 @@
     detail.append(element("h2", route(p)));
     section("Alternativa", [
       ["Classificação da triagem", `${meta.classifications[p.classification]}. Não é confirmação de impedimento legal nem de inviabilidade.`],
-      ["Modal", "Ainda não definido (corredor terrestre preliminar)"],
+      ["Modal", p.mode === "pipeline" ? "Hipótese de duto, só neste cenário" : "Ainda não definido (corredor terrestre preliminar)"],
       ["Cenário", `${scenarioName(p)}. ${meta.scenarios[p.scenario].description}`]
     ]);
     Object.entries(meta.categories).forEach(([category, title]) => {
@@ -178,6 +189,21 @@
           return [reason.short, `${reason.text} Extensão ${source}: ${number(reason.km, 2)} km${small}.`];
         }));
     });
+    if (p.pipeline_triggers.length) {
+      section("Gatilhos legais se o modal for duto (manifestação, não proibição)", p.pipeline_triggers.map((text) => ["Situação identificada", text]));
+    }
+    if (p.robustness) {
+      const r = p.robustness;
+      section("Robustez do traçado de referência", [
+        ["Estabilidade", r.stable ? "alta, pelo indicador 90%/90%" : "sensível aos pesos: trate como alternativa exploratória, não como localização preferida"],
+        ["Rodadas que mantêm o traçado", `80% do traçado: ${number(r.runs_ge_80, 0)}% das rodadas · 90%: ${number(r.runs_ge_90, 0)}% · 95%: ${number(r.runs_ge_95, 0)}%`],
+        ["Sobreposição mediana", `${number(r.median_near, 0)}% de cada novo traçado fica a até 1 km deste`],
+        ["Trechos recorrentes", `${number(r.cells_90, 0)}% das células deste traçado aparecem em 90% ou mais das rodadas`],
+        ["Comprimento nas rodadas", `de ${number(r.length_p05)} a ${number(r.length_p95)} km (percentis 5 e 95)`],
+        ["Resolução da grade (500 m)", `comprimento ${signed(r.resolution_length_pct)}% · ${number(r.resolution_near, 0)}% deste traçado a até 1 km · rodadas estáveis a 500 m: ${number(r.runs_ge_90_500m, 0)}%`],
+        ["Condicionantes presentes em 90% ou mais das rodadas", r.persistent.join("; ") || "nenhuma"]
+      ]);
+    }
     section("Penalização espacial aplicada no roteamento", [
       ["Classes atravessadas", p.penalised.join("; ") || "nenhuma"]
     ]);
@@ -186,13 +212,14 @@
       ["Variação sobre a referência", p.scenario === meta.reference_scenario ? "este é o cenário de referência" : `${signed(p.delta_km)} km (${signed(p.delta_pct)}%)`],
       ["Declividade (modelo de superfície)", `média ${number(p.slope_mean_pct)}% · máxima ${number(p.slope_max_pct)}% · ${number(p.km_slope_30)} km com 30% ou mais`],
       ["Vegetação e ocupação", `mata nativa ou em regeneração ${number(p.km_native_vegetation)} km · área urbanizada ${number(p.km_urban)} km`],
-      ["Terreno", `planície ${number(p.km_floodplain)} km · setor de risco ${number(p.km_risk_sector)} km`],
-      ["Cursos d'água", `${number(p.watercourse_crossings, 0)} travessias estimadas na grade`],
+      ["Terreno", `planície de várzea ou flúvio-marinha ${number(p.km_floodplain)} km · setor de risco ${number(p.km_risk_sector)} km`],
+      ["Cursos d'água", `${number(p.watercourse_crossings, 0)} eventos de travessia (${number(p.crossings_minor, 0)} pequenos, ${number(p.crossings_medium, 0)} médios, ${number(p.crossings_major, 0)} grandes) · ${number(p.km_water)} km em massa d'água`],
+      ["Proximidade ao cenário de referência", p.scenario === meta.reference_scenario ? "este é o traçado de referência" : `${number(p.near_reference_pct, 0)}% deste traçado a até 1 km da referência · ${number(p.reference_near_pct, 0)}% da referência a até 1 km deste`],
       ["Distâncias (não classificam)", `terra indígena ${number(p.distance_ti_km)} km · território quilombola ${number(p.distance_quilombo_km)} km`],
       ["Autorizações de pesquisa mineral", `${number(p.km_mining_research)} km (informativo)`]
     ]);
     section("Informação declarada", [
-      ["APP no CAR", `${number(p.car_app_km, 2)} km sobre geometrias declaradas; validação não confirmada`]
+      ["APP no CAR", p.car_app_km === "" ? "não consultada para este traçado novo; não significa ausência de APP" : `${number(p.car_app_km, 2)} km sobre geometrias declaradas; validação não confirmada`]
     ]);
     section("Informação insuficiente", [
       ["Uso do solo não mapeado", `${number(p.unknown_pct)}% do traçado`],
@@ -216,6 +243,11 @@
 
   const drawLegend = () => {
     legend.replaceChildren(element("strong", "Legenda"));
+    const chosen = meta.scenarios[filters.scenario]?.name ?? "todos os cenários";
+    legend.append(
+      element("span", `Versão ${meta.version} · grade de 250 m · cenário: ${chosen}`, "modelar-key"),
+      element("span", "Linhas: corredores hipotéticos calculados. Áreas e rios: dados de referência.", "modelar-key")
+    );
     const present = new Set(corridors.map((feature) => feature.properties.classification));
     Object.entries(STYLES)
       .filter(([name]) => present.has(name))
@@ -224,29 +256,29 @@
       legend.append(element("span", `${point.kind === "origin" ? "●" : "■"} ${point.marker} · ${point.kind === "origin" ? "Origem" : "Destino"}: ${meta[point.kind === "origin" ? "origins" : "destinations"][point.id]}`, "modelar-key"));
     });
     const on = (name) => root.querySelector(`[data-layer="${name}"]`).checked;
-    if (on("original")) legend.append(swatch("#111", "Primeira versão (pontilhado preto)"));
+    if (on("original")) legend.append(swatch("#111", "Versão anterior 8D (pontilhado preto)"));
     if (on("constraints")) {
       Object.values(CONSTRAINTS)
         .filter(([, text]) => text)
         .forEach(([colour, text]) => legend.append(swatch(colour, text)));
     }
     if (on("app")) legend.append(swatch("#00a6b5", "APP declarada no CAR"));
-    ["land_use", "slope", "other"].filter(on).forEach((name) => {
+    ["frequency", "land_use", "slope", "other"].filter(on).forEach((name) => {
       meta.legend[name].forEach(([text, colour]) => legend.append(swatch(colour, text)));
     });
   };
 
   const vectorOptions = {
-    constraints: ["areas", base, (feature) => ({
+    constraints: ["areas", previous, (feature) => ({
       color: CONSTRAINTS[feature.properties.class][0], weight: 1, fillOpacity: feature.properties.group === "C" ? 0.12 : 0.4
     })],
-    app: ["water", shared, () => ({ color: "#00a6b5", weight: 1, fillOpacity: 0.7 })],
-    rivers: ["water", shared, () => ({ color: "#2b83ba", weight: 1.2, opacity: 0.8 })]
+    app: ["water", base, () => ({ color: "#00a6b5", weight: 1, fillOpacity: 0.7 })],
+    rivers: ["water", base, () => ({ color: "#2b83ba", weight: 1.2, opacity: 0.8 })]
   };
 
   const toggle = async (name, on) => {
     if (name === "original") {
-      originals ??= await load("original.geojson", shared);
+      originals ??= await load("corridors.geojson", previous);
       drawOriginals();
       drawLegend();
       return;
@@ -260,6 +292,8 @@
           renderer: L.canvas({ pane }),
           interactive: false
         }));
+      } else if (name === "frequency") {
+        overlays[name] = Promise.resolve(L.imageOverlay(`${base}frequency.png`, meta.frequency_bounds, { pane: "water", opacity: 0.9 }));
       } else {
         overlays[name] = Promise.resolve(L.imageOverlay(`${shared}${name}.png`, meta.bounds, { pane: "rasters", opacity: 0.8 }));
       }

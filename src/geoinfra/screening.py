@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+from geoinfra.parameters import default_value
+
 SCREENING_PASS = "SCREENING_PASS"
 RESTRICTED = "RESTRICTED"
 REJECTED = "REJECTED"
@@ -11,12 +13,15 @@ INSUFFICIENT_DATA = "INSUFFICIENT_DATA"
 
 # Lei 15.190/2025, Anexo: new pipelines outside the Amazônia biome (art. 43, I:
 # consultation trigger, not an exclusion). Constitutional challenges are pending.
-TI_QUILOMBOLA_KM = 5.0
+TI_QUILOMBOLA_KM = float(default_value("regra.entorno_duto"))
 UNKNOWN_SHARE_LIMIT = 0.05
 
 
 def classify(metrics: Mapping[str, float]) -> tuple[str, list[str]]:
     """Return the class and every reason that applies.
+
+    Historical rule of Lote 8C, kept to reproduce it. New corridor versions use
+    :func:`assess`: with the transport mode undefined, distance does not classify.
 
     ``metrics`` needs ``length_km``, ``km_group_a``, ``km_group_b``,
     ``km_mining_concession``, ``km_unknown`` and ``distance_ti_quilombola_km``.

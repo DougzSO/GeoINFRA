@@ -25,7 +25,13 @@ from shapely.geometry import LineString, Point, Polygon
 
 from geoinfra.arcgis_snapshot import read_features
 from geoinfra.least_cost import least_cost_paths
-from geoinfra.screening import TI_QUILOMBOLA_KM, classify
+from geoinfra.parameters import (
+    EngineSettings,
+    default_value,
+    engine_settings,
+    load_configuration,
+)
+from geoinfra.screening import classify
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "networks" / "pilot_es_hypothetical"
@@ -272,8 +278,21 @@ def vector_layers(crs: str) -> dict[str, shapely.Geometry]:
     }
 
 
-def build_classes(crs: str, cell: float, vectors: dict) -> tuple[Grid, dict, dict]:
-    cache = INTERIM / f"classes_{int(cell)}.npz"
+def build_classes(
+    crs: str,
+    cell: float,
+    vectors: dict,
+    settings: EngineSettings | None = None,
+    interim: Path = INTERIM,
+) -> tuple[Grid, dict, dict]:
+    """Rasterise the criteria, or read them back for the same preparation.
+
+    ``settings`` defaults to the historical ``parameters.json``. A preparation
+    that differs from the reference one is cached under its own name.
+    """
+    if settings is None:
+        settings = engine_settings(load_configuration(OUTPUT / "parameters.json"))
+    cache = interim / f"classes_{int(cell)}{settings.cache_suffix()}.npz"
     grid = Grid(vectors["state"].bounds, cell)
     if cache.exists():
         stored = np.load(cache)
@@ -325,9 +344,12 @@ def build_classes(crs: str, cell: float, vectors: dict) -> tuple[Grid, dict, dic
     drainage = read_zip("geoft_bho_trecho_drenagem_es", ["nustrahler"])
     order = drainage.nustrahler.fillna(0)
     ibge = grid.lines(read_geojson("ibge_river.geojson", crs).geometry)
-    major = grid.lines(drainage[order >= 5].geometry)
-    medium = grid.lines(drainage[(order >= 3) & (order < 5)].geometry) & ~major
-    minor = (ibge | grid.lines(drainage[order < 3].geometry)) & ~major & ~medium
+    second, third = settings.strahler_orders
+    major = grid.lines(drainage[order >= third].geometry)
+    between = (order >= second) & (order < third)
+    medium = grid.lines(drainage[between].geometry) & ~major
+    lowest = grid.lines(drainage[order < second].geometry)
+    minor = (ibge | lowest) & ~major & ~medium
     classes["travessia_maior"] = major
     classes["travessia_media"] = medium
     classes["travessia_menor"] = minor
@@ -347,7 +369,7 @@ def build_classes(crs: str, cell: float, vectors: dict) -> tuple[Grid, dict, dic
             shapely.get_parts(
                 shapely.union(vectors["terra_indigena"], vectors["quilombola"])
             ),
-            TI_QUILOMBOLA_KM * 1000,
+            settings.heritage_buffer_km * 1000,
         )
     )
 
@@ -360,7 +382,7 @@ def build_classes(crs: str, cell: float, vectors: dict) -> tuple[Grid, dict, dic
     classes["caverna"] = grid.lines(caves.to_crs(crs).geometry)
 
     slope = slope_percent(grid, crs)
-    edges = [8, 15, 30, 100 * np.tan(np.radians(25)), 100, np.inf]
+    edges = [*settings.slope_limits_pct, np.inf]
     names = [
         "declividade_8_15",
         "declividade_15_30",
@@ -386,7 +408,11 @@ def build_classes(crs: str, cell: float, vectors: dict) -> tuple[Grid, dict, dic
     ]
 
     def corridor_mask(lines: list) -> np.ndarray:
-        buffers = shapely.buffer(np.asarray(lines, dtype=object), 500, quad_segs=2)
+        buffers = shapely.buffer(
+            np.asarray(lines, dtype=object),
+            settings.colocation_distance_m,
+            quad_segs=2,
+        )
         return grid.centres(buffers)
 
     near = {
@@ -433,11 +459,16 @@ def cost_surface(grid, classes, near, scenario, definitions) -> np.ndarray:
     return cost
 
 
-def free_start(cost: np.ndarray, start: tuple[int, int], cell: float):
-    """Nearest passable cell within 1 km when the origin cell is blocked."""
+def free_start(
+    cost: np.ndarray,
+    start: tuple[int, int],
+    cell: float,
+    reach_m: float = default_value("regra.origem_bloqueada"),
+):
+    """Nearest passable cell within ``reach_m`` when the origin is blocked."""
     if np.isfinite(cost[start]):
         return start, 0.0
-    reach = int(1000 // cell)
+    reach = int(reach_m // cell)
     options = [
         (np.hypot(dr, dc) * cell / 1000, (start[0] + dr, start[1] + dc))
         for dr in range(-reach, reach + 1)
@@ -453,7 +484,8 @@ def free_start(cost: np.ndarray, start: tuple[int, int], cell: float):
 def route(parameters: dict, cell: float, vectors: dict) -> tuple[dict, Grid, dict]:
     crs = parameters["crs_grid"]
     project = projector(crs)
-    grid, classes, near = build_classes(crs, cell, vectors)
+    settings = engine_settings(parameters)
+    grid, classes, near = build_classes(crs, cell, vectors, settings)
     with (ROOT / "data/networks/pilot_es/assets.csv").open(encoding="utf-8") as stream:
         assets = {row["asset_id"]: row for row in csv.DictReader(stream)}
 
@@ -490,7 +522,12 @@ def route(parameters: dict, cell: float, vectors: dict) -> tuple[dict, Grid, dic
         scenario = resolve(parameters["scenarios"], scenario_id)
         cost = cost_surface(grid, classes, near, scenario, parameters["classes"])
         for origin_id, origin in parameters["origins"].items():
-            start, moved = free_start(cost, asset_cell(origin["asset_id"]), cell)
+            start, moved = free_start(
+                cost,
+                asset_cell(origin["asset_id"]),
+                cell,
+                settings.origin_reach_m,
+            )
             found = least_cost_paths(cost, start, goals)
             for destination_id, result in found.items():
                 key = (origin_id, destination_id, scenario_id)
@@ -683,7 +720,7 @@ def main() -> None:
     parser.add_argument("--parameters", type=Path, default=OUTPUT / "parameters.json")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    parameters = json.loads(args.parameters.read_text(encoding="utf-8"))
+    parameters = load_configuration(args.parameters)
     crs = parameters["crs_grid"]
     vectors = vector_layers(crs)
 

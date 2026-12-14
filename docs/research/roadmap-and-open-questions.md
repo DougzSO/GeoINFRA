@@ -1,14 +1,9 @@
 # GeoINFRA — Roadmap, backlog e questões em aberto
 
-> Documento histórico. A sequência de implementação vigente está no plano
-> metodológico v2 (mantido fora do repositório) e o estado atual em
-> [STATUS.md](../../STATUS.md). O conteúdo abaixo não foi atualizado e não indica
-> tarefas pendentes.
->
-> Situação em 13/12/2026: Lote 9 `[DONE]` (primeiro módulo TTEA); Lote 10A
-> `[DONE]` (núcleo LP em redes sintéticas); 10B-0 `[DONE — EVIDÊNCIAS
-> LEVANTADAS, COM LACUNAS]`; busca de segunda fonte concluída sem fonte
-> qualificada; Lote 10B `[BLOCKED]`.
+> **Documento histórico, não atualizado.** Não indica tarefas pendentes. O
+> roadmap vigente é o documento externo ao repositório
+> `GEOINFRA_PLANO_METODOLOGICO_ROADMAP_CCUS_v2_2026-12-11.md` (pasta
+> `PETROBRAS-SOLEAM`), e o estado atual está em [STATUS.md](../../STATUS.md).
 
 **Atualização:** 03/12/2026  
 **Referência de código:** commit inicial `287e3f7` (M1)  

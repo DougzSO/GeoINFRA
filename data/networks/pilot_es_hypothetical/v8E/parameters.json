@@ -1,0 +1,377 @@
+{
+  "status": "HYPOTHETICAL",
+  "note": "Resistance weights are exploratory, uncalibrated hypotheses. Crossing weights are charged per event, not per cell. Not a cost or feasibility measure.",
+  "crs_grid": "EPSG:31984",
+  "cell_m": 250,
+  "sensitivity_cell_m": 500,
+  "domain": "onshore area of Espirito Santo (IPR layer 21 polygon); offshore is not routed",
+  "colocation_distance_m": 500,
+  "origins": {
+    "O1": {
+      "name": "ArcelorMittal Tubarão",
+      "asset_id": "provisional:ipr-ccus/2/FID/114"
+    },
+    "O2": {
+      "name": "Suzano Aracruz",
+      "asset_id": "provisional:ipr-ccus/3/FID/227"
+    },
+    "O3": {
+      "name": "João Santos Cachoeiro",
+      "asset_id": "provisional:ipr-ccus/2/FID/43"
+    }
+  },
+  "destinations": {
+    "D1": {
+      "name": "campo terrestre candidato de menor resistência",
+      "kind": "onshore_fields"
+    },
+    "D2": {
+      "name": "UTGC Cacimbas (porta de entrada hipotética)",
+      "asset_id": "provisional:ipr-ccus/33/FID/3"
+    }
+  },
+  "classes": {
+    "uc_exclusao": {
+      "group": "A",
+      "label": "Parque, reserva biológica e estação ecológica",
+      "basis": "Lei 9.985/2000 art. 7 par. 1"
+    },
+    "terra_indigena": {
+      "group": "B",
+      "label": "Terra indígena",
+      "basis": "CF art. 231; aplicabilidade depende de análise específica"
+    },
+    "quilombola": {
+      "group": "B",
+      "label": "Território quilombola",
+      "basis": "ADCT art. 68; Decreto 4.887/2003"
+    },
+    "uc_mona_rvs": {
+      "group": "B",
+      "label": "Monumento natural e refúgio de vida silvestre",
+      "basis": "Lei 9.985/2000 arts. 12, 13 e 46"
+    },
+    "mangue": {
+      "group": "B",
+      "label": "Manguezal",
+      "basis": "Lei 12.651/2012 art. 4 VII e art. 8"
+    },
+    "sitio_arqueologico": {
+      "group": "B",
+      "label": "Sítio arqueológico cadastrado",
+      "basis": "Lei 3.924/1961; exige avaliação do IPHAN"
+    },
+    "caverna": {
+      "group": "B",
+      "label": "Cavidade natural cadastrada",
+      "basis": "Decreto 10.935/2022 (art. 12 revogou o Decreto 99.556/1990). ADPF 935: cautelar referendada em 26/04/2024 suspende o art. 4, I a IV, e o art. 6, e restaura os efeitos apenas do art. 3 do Decreto 99.556; mérito não confirmado"
+    },
+    "zona_amortecimento": {
+      "group": "C",
+      "label": "Zona de amortecimento de UC estadual",
+      "basis": "exploratório; Lei 9.985/2000 art. 25"
+    },
+    "assentamento": {
+      "group": "C",
+      "label": "Projeto de assentamento",
+      "basis": "exploratório; interferência depende de análise do INCRA"
+    },
+    "entorno_ti_quilombola": {
+      "group": "C",
+      "label": "Entorno de 5 km de terra indígena ou quilombo titulado",
+      "basis": "Lei 15.190/2025 art. 43 I e Anexo; só em cenário de duto. Sem quilombo titulado nas camadas"
+    },
+    "uc_apa": {
+      "group": "C",
+      "label": "APA",
+      "basis": "exploratório; Lei 9.985/2000 art. 46"
+    },
+    "uc_uso_sustentavel": {
+      "group": "C",
+      "label": "Outras UC de uso sustentável",
+      "basis": "exploratório; Lei 9.985/2000 art. 46"
+    },
+    "urbana_densa": {
+      "group": "C",
+      "label": "Área urbanizada densa",
+      "basis": "exploratório"
+    },
+    "urbana_outras": {
+      "group": "C",
+      "label": "Outras áreas urbanizadas e edificadas",
+      "basis": "exploratório"
+    },
+    "massa_dagua": {
+      "group": "C",
+      "label": "Massa d'água",
+      "basis": "exploratório"
+    },
+    "travessia_menor": {
+      "group": "C",
+      "label": "Travessia, Strahler 1-2 ou sem ordem",
+      "basis": "exploratório; APP admite utilidade pública (Lei 12.651 art. 8)",
+      "unit": "por evento de travessia"
+    },
+    "travessia_media": {
+      "group": "C",
+      "label": "Travessia, Strahler 3-4",
+      "basis": "exploratório",
+      "unit": "por evento de travessia"
+    },
+    "travessia_maior": {
+      "group": "C",
+      "label": "Travessia, Strahler 5 ou mais",
+      "basis": "exploratório",
+      "unit": "por evento de travessia"
+    },
+    "vegetacao_nativa": {
+      "group": "C",
+      "label": "Mata nativa",
+      "basis": "exploratório; supressão depende de autorização"
+    },
+    "vegetacao_inicial": {
+      "group": "C",
+      "label": "Mata em estágio inicial",
+      "basis": "exploratório"
+    },
+    "restinga_campo": {
+      "group": "C",
+      "label": "Restinga e campo rupestre",
+      "basis": "exploratório; Lei 12.651/2012 art. 8 par. 1"
+    },
+    "brejo": {
+      "group": "C",
+      "label": "Brejo",
+      "basis": "exploratório"
+    },
+    "afloramento": {
+      "group": "C",
+      "label": "Afloramento rochoso",
+      "basis": "exploratório"
+    },
+    "mineracao_concessao": {
+      "group": "C",
+      "label": "Concessão de lavra, licenciamento ou garimpo",
+      "basis": "exploratório; interferência com título mineral"
+    },
+    "planicie": {
+      "group": "C",
+      "label": "Planícies de inundação e flúvio-marinhas",
+      "basis": "SGB geodiversidade, unidades R1a e R1d (sedimentos aluviais, turfa, argila orgânica); exclui a planície marinha arenosa (R1e); peso não calibrado"
+    },
+    "escarpa": {
+      "group": "C",
+      "label": "Escarpas e inselbergs",
+      "basis": "SGB geodiversidade, relevo; peso exploratório"
+    },
+    "setor_risco": {
+      "group": "C",
+      "label": "Setor de risco geológico ou hidrológico",
+      "basis": "SGB setorização (áreas urbanas)"
+    },
+    "declividade_8_15": {
+      "group": "C",
+      "label": "Declividade 8-15%",
+      "basis": "exploratório"
+    },
+    "declividade_15_30": {
+      "group": "C",
+      "label": "Declividade 15-30%",
+      "basis": "exploratório"
+    },
+    "declividade_30_47": {
+      "group": "C",
+      "label": "Declividade 30% a 25 graus",
+      "basis": "exploratório"
+    },
+    "declividade_25_45g": {
+      "group": "C",
+      "label": "Declividade 25 a 45 graus",
+      "basis": "uso restrito, Lei 12.651/2012 art. 11; peso exploratório"
+    },
+    "declividade_45g": {
+      "group": "C",
+      "label": "Declividade acima de 45 graus",
+      "basis": "APP, Lei 12.651/2012 art. 4 V; peso exploratório"
+    },
+    "uso_desconhecido": {
+      "group": "D",
+      "label": "Uso do solo não mapeado",
+      "basis": "ausência de dado"
+    },
+    "rppn": {
+      "group": "B",
+      "label": "Reserva Particular do Patrimônio Natural (RPPN)",
+      "basis": "Lei 9.985/2000 art. 14 VII e art. 21 par. 2 (só pesquisa e visitação); bloqueio é escolha de triagem"
+    }
+  },
+  "scenarios": {
+    "S_dist": {
+      "description": "apenas exclusões A e B",
+      "block": [
+        "A",
+        "B"
+      ],
+      "penalties": {}
+    },
+    "S_ref": {
+      "description": "Referência: A e B bloqueados, penalidades C e D",
+      "block": [
+        "A",
+        "B"
+      ],
+      "penalties": {
+        "uc_apa": 1,
+        "zona_amortecimento": 1,
+        "assentamento": 3,
+        "uc_uso_sustentavel": 3,
+        "urbana_densa": 10,
+        "urbana_outras": 4,
+        "massa_dagua": 8,
+        "travessia_menor": 1,
+        "travessia_media": 2.5,
+        "travessia_maior": 6,
+        "vegetacao_nativa": 5,
+        "vegetacao_inicial": 2,
+        "restinga_campo": 6,
+        "brejo": 8,
+        "afloramento": 3,
+        "mineracao_concessao": 6,
+        "planicie": 1.5,
+        "escarpa": 6,
+        "setor_risco": 5,
+        "declividade_8_15": 0.5,
+        "declividade_15_30": 2,
+        "declividade_30_47": 6,
+        "declividade_25_45g": 10,
+        "declividade_45g": 20,
+        "uso_desconhecido": 2
+      }
+    },
+    "S_soc": {
+      "description": "Prioridade socioterritorial (x3)",
+      "extends": "S_ref",
+      "penalties": {
+        "assentamento": 9,
+        "urbana_densa": 30,
+        "urbana_outras": 12
+      }
+    },
+    "S_eng": {
+      "description": "Prioridade de engenharia (x3)",
+      "extends": "S_ref",
+      "penalties": {
+        "travessia_menor": 3,
+        "travessia_media": 7.5,
+        "travessia_maior": 18,
+        "afloramento": 9,
+        "planicie": 4.5,
+        "escarpa": 18,
+        "setor_risco": 15,
+        "declividade_8_15": 1.5,
+        "declividade_15_30": 6,
+        "declividade_30_47": 18,
+        "declividade_25_45g": 30,
+        "declividade_45g": 60
+      }
+    },
+    "S_amb": {
+      "description": "Prioridade ambiental (pesos do S_amb histórico)",
+      "extends": "S_ref",
+      "penalties": {
+        "uc_apa": 3,
+        "zona_amortecimento": 3,
+        "uc_uso_sustentavel": 9,
+        "massa_dagua": 24,
+        "travessia_menor": 3,
+        "travessia_media": 7.5,
+        "travessia_maior": 18,
+        "vegetacao_nativa": 15,
+        "vegetacao_inicial": 6,
+        "restinga_campo": 18,
+        "brejo": 24
+      }
+    },
+    "S_igual": {
+      "description": "Penalidades iguais (mediana atual, 4)",
+      "extends": "S_ref",
+      "penalties": {
+        "uc_apa": 4.0,
+        "zona_amortecimento": 4.0,
+        "assentamento": 4.0,
+        "uc_uso_sustentavel": 4.0,
+        "urbana_densa": 4.0,
+        "urbana_outras": 4.0,
+        "massa_dagua": 4.0,
+        "travessia_menor": 4.0,
+        "travessia_media": 4.0,
+        "travessia_maior": 4.0,
+        "vegetacao_nativa": 4.0,
+        "vegetacao_inicial": 4.0,
+        "restinga_campo": 4.0,
+        "brejo": 4.0,
+        "afloramento": 4.0,
+        "mineracao_concessao": 4.0,
+        "planicie": 4.0,
+        "escarpa": 4.0,
+        "setor_risco": 4.0,
+        "declividade_8_15": 4.0,
+        "declividade_15_30": 4.0,
+        "declividade_30_47": 4.0,
+        "declividade_25_45g": 4.0,
+        "declividade_45g": 4.0,
+        "uso_desconhecido": 4.0
+      }
+    },
+    "S_sem_desconhecido": {
+      "description": "Sem penalidade de uso desconhecido (só teste)",
+      "extends": "S_ref",
+      "penalties": {
+        "uso_desconhecido": 0
+      }
+    },
+    "S_rppn": {
+      "description": "RPPN separada: penalidade alta em vez de bloqueio",
+      "extends": "S_ref",
+      "unblock": [
+        "rppn"
+      ],
+      "penalties": {
+        "rppn": 30
+      }
+    },
+    "S_duto": {
+      "description": "Implantação de duto: entorno legal de 5 km penalizado",
+      "extends": "S_ref",
+      "penalties": {
+        "entorno_ti_quilombola": 30
+      }
+    },
+    "S_coloc": {
+      "description": "Preferência por faixas existentes",
+      "extends": "S_ref",
+      "penalties": {},
+      "colocation_pipeline": 0.7,
+      "colocation_road_rail": 0.85
+    },
+    "S_perm": {
+      "description": "Só o grupo A bloqueado; B vira penalidade alta",
+      "extends": "S_ref",
+      "block": [
+        "A"
+      ],
+      "penalties": {
+        "terra_indigena": 30,
+        "quilombola": 30,
+        "uc_mona_rvs": 30,
+        "mangue": 30,
+        "sitio_arqueologico": 30,
+        "caverna": 30,
+        "rppn": 30
+      }
+    }
+  },
+  "version": "8E",
+  "derived_from_sha256": "a86af20b24e13cfee8e12f57076e107df54704b718533964eba11f2e31a9893c",
+  "crossing_reference_length_m": 250
+}

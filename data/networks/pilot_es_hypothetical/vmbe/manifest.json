@@ -1,0 +1,69 @@
+{
+  "status": "EXPLORATORY_ROBUSTNESS_TEST",
+  "note": "Multiplier range is a test hypothesis, not a validated distribution.",
+  "scenario": "S_base",
+  "cell_m": 250,
+  "weights_tested": [
+    "uc_apa",
+    "zona_amortecimento",
+    "assentamento",
+    "uc_uso_sustentavel",
+    "urbana_densa",
+    "urbana_outras",
+    "massa_dagua",
+    "travessia_menor",
+    "travessia_media",
+    "travessia_maior",
+    "vegetacao_nativa",
+    "vegetacao_inicial",
+    "restinga_campo",
+    "brejo",
+    "afloramento",
+    "mineracao_concessao",
+    "planicie",
+    "escarpa",
+    "setor_risco",
+    "declividade_8_15",
+    "declividade_15_30",
+    "declividade_30_47",
+    "declividade_25_45g",
+    "declividade_45g",
+    "uso_desconhecido"
+  ],
+  "multiplier_range": [
+    0.5,
+    2.0
+  ],
+  "joint_sampling": "independent log-uniform, order kept within families",
+  "ordered_families": [
+    [
+      "travessia_menor",
+      "travessia_media",
+      "travessia_maior"
+    ],
+    [
+      "declividade_8_15",
+      "declividade_15_30",
+      "declividade_30_47",
+      "declividade_25_45g",
+      "declividade_45g"
+    ],
+    [
+      "vegetacao_inicial",
+      "vegetacao_nativa"
+    ],
+    [
+      "urbana_outras",
+      "urbana_densa"
+    ]
+  ],
+  "seed": 20261214,
+  "joint_runs": 200,
+  "parameters_sha256_lf": "a86af20b24e13cfee8e12f57076e107df54704b718533964eba11f2e31a9893c",
+  "classes_grid_sha256": "dd2d614ce39f9b57a027cd1d764e7133ed240c9255306886b6be50c6798da1a7",
+  "outputs_sha256_lf": {
+    "sensitivity_joint.csv": "4195293b3761b8e60b506ad2185a3426a58af11c33660719d29cbcbf463d7149",
+    "sensitivity_oat.csv": "2594344cc18d381a72a8baa8dae856ec9c2e401456b0320ab87394aaf8acb3cd",
+    "sensitivity_summary.csv": "f723a57fefd7eb07d4d8b6302442e0f12a687d6bbc3a4764a726c2f0c9b38ab2"
+  }
+}

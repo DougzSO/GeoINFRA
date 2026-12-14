@@ -13,11 +13,13 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from geoinfra.parameters import default_value
+
 DAYS_PER_YEAR = 365
 # Flow and length ranges over which the pipeline equation was derived.
-PIPELINE_FLOW_T_PER_DAY = (1_000.0, 20_000.0)
-PIPELINE_LENGTH_KM = (100.0, 500.0)
-RAIL_MAX_KM = 800.0
+PIPELINE_FLOW_T_PER_DAY = tuple(default_value("dominio.duto_vazao"))
+PIPELINE_LENGTH_KM = tuple(default_value("dominio.duto_comprimento"))
+RAIL_MAX_KM = default_value("dominio.trem_distancia")
 VARIANTS = ("low", "central", "high")
 VERIFIED = ("checked", "approved")
 # Year confirmed as absent from the source document.

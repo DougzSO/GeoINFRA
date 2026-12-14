@@ -11,14 +11,26 @@ import numpy as np
 Cell = tuple[int, int]
 
 
+def edge_key(a: int, b: int, size: int) -> int:
+    """Direction-free key of the step between two flat cell indices."""
+    return min(a, b) * size + max(a, b)
+
+
 def least_cost_paths(
-    cost: np.ndarray, start: Cell, goals: Mapping[str, Iterable[Cell]]
+    cost: np.ndarray,
+    start: Cell,
+    goals: Mapping[str, Iterable[Cell]],
+    edge_cost: Mapping[int, float] | None = None,
 ) -> dict[str, tuple[float, list[Cell]] | None]:
     """Cheapest path from ``start`` to any cell of each goal (8 neighbours).
 
     ``cost`` holds positive multipliers per cell; ``inf`` marks exclusion. A step
     costs its length in cells times the mean of both multipliers. A diagonal step
     cannot squeeze between two excluded cells. Unreachable goals map to ``None``.
+
+    ``edge_cost`` adds a charge to single steps (for events such as watercourse
+    crossings), keyed by :func:`edge_key` and given in cell units. It is added as
+    is: the caller applies any preference factor beforehand.
     """
     rows, cols = cost.shape
     values = cost.ravel().tolist()
@@ -69,6 +81,10 @@ def least_cost_paths(
             ):
                 continue
             candidate = total + length * (values[node] + values[other]) / 2
+            if edge_cost:
+                key = edge_key(node, other, rows * cols)
+                if key in edge_cost:
+                    candidate += edge_cost[key]
             if candidate < best[other]:
                 best[other] = candidate
                 previous[other] = node

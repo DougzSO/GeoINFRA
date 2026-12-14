@@ -1,0 +1,231 @@
+{
+ "version": "8E",
+ "status": "HYPOTHETICAL",
+ "bounds": [
+  [
+   -21.31351757440856,
+   -41.88908929705298
+  ],
+  [
+   -17.877341914659457,
+   -39.66515380472165
+  ]
+ ],
+ "points": [
+  {
+   "id": "O1",
+   "kind": "origin",
+   "name": "ArcelorMittal Tubarão",
+   "lat": -20.230000000299647,
+   "lon": -40.26000000019968,
+   "marker": "1"
+  },
+  {
+   "id": "O2",
+   "kind": "origin",
+   "name": "Suzano Aracruz",
+   "lat": -19.840300000344598,
+   "lon": -40.07930000029461,
+   "marker": "2"
+  },
+  {
+   "id": "O3",
+   "kind": "origin",
+   "name": "João Santos Cachoeiro",
+   "lat": -20.781339999840956,
+   "lon": -41.118469999690596,
+   "marker": "3"
+  },
+  {
+   "id": "D2",
+   "kind": "destination",
+   "name": "UTGC Cacimbas (porta de entrada hipotética)",
+   "lat": -19.459990874978768,
+   "lon": -39.7594886080127,
+   "marker": "B"
+  }
+ ],
+ "origins": {
+  "O1": "ArcelorMittal Tubarão",
+  "O2": "Suzano Aracruz",
+  "O3": "João Santos Cachoeiro"
+ },
+ "destinations": {
+  "D1": "Campo terrestre candidato",
+  "D2": "UTGC Cacimbas"
+ },
+ "scenarios": {
+  "S_dist": {
+   "name": "Menor distância",
+   "description": "Só áreas bloqueadas, sem penalidades."
+  },
+  "S_ref": {
+   "name": "Cenário de referência (8E)",
+   "description": "Pesos anteriores, com RPPN separada, travessias por evento e planície restrita a várzeas e flúvio-marinhas."
+  },
+  "S_soc": {
+   "name": "Prioridade socioterritorial",
+   "description": "Assentamentos e áreas urbanizadas com penalidade triplicada."
+  },
+  "S_eng": {
+   "name": "Prioridade de engenharia",
+   "description": "Declividade, relevo, risco e travessias com penalidade triplicada."
+  },
+  "S_amb": {
+   "name": "Prioridade ambiental",
+   "description": "Penalidades ambientais reforçadas."
+  },
+  "S_igual": {
+   "name": "Pesos iguais",
+   "description": "Todas as penalidades iguais a 4: testa o efeito da diferenciação."
+  },
+  "S_sem_desconhecido": {
+   "name": "Sem penalidade de uso desconhecido (teste)",
+   "description": "Teste de sensibilidade; não é recomendação."
+  },
+  "S_rppn": {
+   "name": "RPPN tratada separadamente",
+   "description": "RPPN recebe penalidade alta em vez de bloqueio."
+  },
+  "S_duto": {
+   "name": "Implantação de duto (gatilhos legais)",
+   "description": "Vale só se o modal for duto: entorno de 5 km de terra indígena penalizado. O gatilho legal é manifestação de autoridade, não proibição."
+  },
+  "S_coloc": {
+   "name": "Preferência por faixas existentes",
+   "description": "Atração por dutos, rodovias e ferrovias existentes."
+  },
+  "S_perm": {
+   "name": "Somente proteção integral bloqueada",
+   "description": "Restrições fortes viram penalidade alta."
+  }
+ },
+ "reference_scenario": "S_ref",
+ "classifications": {
+  "NO_CONFLICT": "Sem conflito identificado nesta triagem",
+  "REQUIRES_ASSESSMENT": "Requer avaliação específica",
+  "INCOMPATIBLE": "Incompatível com critério de exclusão",
+  "INSUFFICIENT_DATA": "Dados insuficientes"
+ },
+ "categories": {
+  "exclusion": "Exclusão documentada",
+  "consultation": "Gatilho de manifestação ou consulta",
+  "condition": "Condicionante ambiental ou territorial",
+  "technical": "Interferência operacional ou técnica"
+ },
+ "not_available": [
+  "Geotecnia, suscetibilidade a movimentos de massa e inundação",
+  "Situação fundiária e faixas de servidão",
+  "Validação das APP declaradas no CAR",
+  "Terras indígenas pela fonte primária (FUNAI)",
+  "Densidade populacional e classe de locação (RTDT)",
+  "Cruzamentos de rodovias e ferrovias",
+  "Custos, capacidade e desempenho do transporte"
+ ],
+ "adi_7913": {
+  "consulted": "2026-12-13",
+  "url": "https://portal.stf.jus.br/processos/detalhe.asp?incidente=7468448",
+  "status": "Andamento não confirmado: o portal do STF recusou o acesso automatizado (HTTP 403). Não se afirma que exista ou não decisão."
+ },
+ "legend": {
+  "land_use": [
+   [
+    "Mata nativa",
+    "#1b5e59"
+   ],
+   [
+    "Mata em estágio inicial",
+    "#6ca09c"
+   ],
+   [
+    "Restinga e campo rupestre",
+    "#aac4be"
+   ],
+   [
+    "Brejo",
+    "#67a9cf"
+   ],
+   [
+    "Manguezal",
+    "#762a83"
+   ],
+   [
+    "Massa d'água",
+    "#2166ac"
+   ],
+   [
+    "Afloramento rochoso",
+    "#8c6b52"
+   ],
+   [
+    "Outras áreas urbanizadas e edificadas",
+    "#969696"
+   ],
+   [
+    "Área urbanizada densa",
+    "#525252"
+   ]
+  ],
+  "slope": [
+   [
+    "Declividade 8-15%",
+    "#ded2be"
+   ],
+   [
+    "Declividade 15-30%",
+    "#bea482"
+   ],
+   [
+    "Declividade 30% a 25 graus",
+    "#967454"
+   ],
+   [
+    "Declividade 25 a 45 graus",
+    "#684a34"
+   ],
+   [
+    "Declividade acima de 45 graus",
+    "#3a261a"
+   ]
+  ],
+  "other": [
+   [
+    "Concessão de lavra, licenciamento ou garimpo",
+    "#bf812d"
+   ],
+   [
+    "Planícies (solo brando ou inundável)",
+    "#9ebcda"
+   ],
+   [
+    "Setor de risco geológico ou hidrológico",
+    "#88419d"
+   ]
+  ],
+  "frequency": [
+   [
+    "Usado em 20% a 50% das rodadas",
+    "#9ecae1"
+   ],
+   [
+    "50% a 90%",
+    "#4292c6"
+   ],
+   [
+    "90% ou mais",
+    "#08306b"
+   ]
+  ]
+ },
+ "frequency_bounds": [
+  [
+   -21.31612740035333,
+   -41.88911404387784
+  ],
+  [
+   -17.641729206577203,
+   -28.79762103209624
+  ]
+ ],
+ "app_retrieved": "2026-12-14"
+}

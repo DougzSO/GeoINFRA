@@ -1,6 +1,6 @@
 # GeoINFRA — Estado do projeto
 
-**Atualização:** 13/12/2026. Registro central do estado. A sequência e a
+**Atualização:** 14/12/2026. Registro central do estado. A sequência e a
 metodologia estão no plano metodológico v2 (`GEOINFRA_PLANO_METODOLOGICO_ROADMAP_CCUS_v2_2026-12-11.md`,
 mantido fora do repositório, na pasta acima dele).
 
@@ -14,6 +14,9 @@ mantido fora do repositório, na pasta acima dele).
 | 8A — ativos e topologia do piloto | `[DONE]` com limitações | Rede só de dutos |
 | 8B — conectividade e corredores hipotéticos | `[DONE]` como triagem | Nenhuma conexão de CO₂ confirmada |
 | 8C — restrições, classificação e aba Modelar | `[DONE]` como triagem | 36 alternativas, todas `RESTRICTED` |
+| 8E-1 — fundamentação dos critérios (VMBE) | `[DONE]`; aprovado em 14/12/2026 | ADR-0011 ACCEPTED |
+| 8E-2 — aplicação da VMBE e corredores 8E | `[DONE]` como triagem; fechado em 14/12/2026 | Nenhum par estável; corredores exploratórios; publicados no portal em 14/12/2026 com a APP do CAR |
+| P0 — esquema único de parâmetros | implementado e publicado | 8E reproduzida; sem interface nova; P1–P7 não iniciados |
 | 9 — TTEA | `[DONE]` no escopo do primeiro módulo | Sem barcaça, sem comparação entre bases monetárias, sem validação para o Brasil |
 | 10A — núcleo LP | `[DONE]` | Validado só em redes sintéticas; não aplicado ao piloto |
 | 10B-0 — evidências para o LP | `[DONE — EVIDÊNCIAS LEVANTADAS, COM LACUNAS]` | Sem emissão anual por instalação, taxa de injeção nem revisão dos pesos |
@@ -84,6 +87,40 @@ mantido fora do repositório, na pasta acima dele).
 - Sítios e cavernas fora da camada pública a partir desta publicação. **O
   histórico do Git ainda contém as posições** (commit `329917c`).
 
+## Lote 8E-1 — VMBE (14/12/2026), aprovado
+
+- [Relatório](docs/research/pilot-es-lote8e.md), preservado como histórico. Matriz
+  aprovada com 35 itens (cópia em `data/assumptions/vmbe-v0.1/`).
+
+## Lote 8E-2 — aplicação da VMBE (14/12/2026), fechado
+
+- [Relatório](docs/research/pilot-es-lote8e2.md), [método 0.2](docs/modeling/vmbe.md),
+  ADR-0011 (**ACCEPTED**), item 5 do ADR-0009 revisto.
+- 36 itens na versão 8E (RPPN separada): 12 fundamentados, 17 parciais, 6
+  hipóteses, 1 lacuna. Planície restrita a várzeas e flúvio-marinhas, peso 1,5
+  mantido; travessias por evento; 5 km só no cenário de duto; cavernas corrigidas.
+- 66 traçados `HYPOTHETICAL`. Indicador 90%/90%: **nenhum par estável** a 250 nem
+  a 500 m. Nenhum custo calculado.
+- 8B, 8C, 8D e `parameters.json` histórico preservados.
+- APP do CAR consultada em 14/12/2026 para os 66 traçados (autodeclarada, licença não
+  verificada): 0,80 a 23,59 km por traçado; no `S_ref`, 1,15 a 19,53 km. Nenhuma
+  classificação mudou. A aba Modelar foi publicada com essa versão (`v8E/app/`).
+- Nenhuma localização preferida, nenhum custo calculado, nenhum traçado de
+  implantação.
+
+## Parametrização — ADR-0012 aceito; P0 implementado (14/12/2026)
+
+- [Especificação](docs/architecture/parametrizacao.md), inventário de 96
+  parâmetros em `data/assumptions/parameter-inventory.csv` e ADR-0012
+  (**ACCEPTED**; só o P0 autorizado).
+- P0: registro único em `data/assumptions/parameter-registry.json`, lido pelo
+  motor; 56 parâmetros consumidos pelo motor, 19 pelos CSVs do TTEA, 11
+  reservados. 8E reproduzida com os mesmos hashes (`scripts/reproduce_8e.py`).
+- Decisão pendente: `S_perm` penaliza, em vez de bloquear, sítios arqueológicos e
+  cavernas, classificados como protegidos.
+- Hoje **nada é recalculado pela interface**; a aba Modelar só filtra resultados.
+- Próximo incremento: P1 (execução imutável), não autorizado.
+
 ## Lote 9 — TTEA `[DONE]`
 
 - [Relatório](docs/research/pilot-es-lote9.md), ADR-0009 (ACCEPTED), `data/ttea/`.
@@ -133,8 +170,9 @@ mantido fora do repositório, na pasta acima dele).
 ## Decisões em aberto
 
 - Índice de preços e câmbio para uma base monetária comum do TTEA.
-- Pesos e exclusões dos cenários: hipóteses sem calibração; precisam de revisão
-  por especialista antes de qualquer uso além de triagem.
+- Volumes de CO₂ antes de custos.
+- Pesos e exclusões dos cenários: hipóteses sem calibração. O ADR-0011 (aceito)
+  substitui as três revisões externas pela VMBE na fase preliminar.
 - Acesso ao MapBiomas e à FUNAI (hoje respondem HTTP 403).
 - Licenças das camadas do GeoBases-ES.
 - Fonte de emissões com ano-base para substituir ou completar a camada atual.

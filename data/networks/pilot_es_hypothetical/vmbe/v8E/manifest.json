@@ -1,0 +1,33 @@
+{
+  "version": "8E",
+  "status": "EXPLORATORY_ROBUSTNESS_TEST",
+  "note": "Multiplier range and thresholds are project choices, not a validated distribution or a scientific standard.",
+  "seed": 20261214,
+  "joint_runs": 200,
+  "multiplier_range": [
+    0.5,
+    2.0
+  ],
+  "cells_m": [
+    250,
+    500
+  ],
+  "parameters_sha256": "032e6ea1b883c76e16dccd7745a8fba835be157dc300a38ee1c5b9305c597a52",
+  "class_grids_sha256": {
+    "classes_250.npz": "dd2d614ce39f9b57a027cd1d764e7133ed240c9255306886b6be50c6798da1a7",
+    "classes_500.npz": "5c3644a29d5cbc22d4b9167f82db26864a24785df1b576377853821891143138",
+    "classes_v8e_250.npz": "3c403ed5227d38956a52ca6d490f6ae9c39d44da72a7f94501dcdf0dd5c7df7a",
+    "classes_v8e_500.npz": "0b26222908d1e73368a3b7f626d9bf9f84b43adf9d12a7c2ad408de9fa769df2",
+    "events_250.npz": "de581a2b9513d8b3ef7e73c2e6f179ba7bc6680ace767d06156c98cfd53ebfc2",
+    "events_500.npz": "d0ac6753bc63e3fdc93e626476cf84fec27b4a923de790494184d8f850fa0c11"
+  },
+  "outputs_sha256": {
+    "criteria_persistence.csv": "7a313d6ccb670e6a6b3a272b225614b7a3ab750f74d3fb1042ae4402fff4eda3",
+    "scenarios.csv": "ae4edc29a8e3ff2d2c4520410e0abc5ebb873eb0f8f8a72064146467d2df84d3",
+    "segment_frequency.csv": "9ba75507a0492790a83c0fe17a0830cf50b6394eb92f7d79457563bdc0c370b2",
+    "sensitivity_joint.csv": "ac54f1d144d3ae7af2dc8f2b1be2af6902c8f62ccdcefdae014c837bab6a6418",
+    "sensitivity_oat.csv": "47299e6518bbe6b96489caf0390bb3e5d073870fe27829a5ba8820cf70b6b6d9",
+    "sensitivity_summary.csv": "3b7981c45f95e80452005c6f7a6f835f1dd5497c3e94278c74354d8994143d8d",
+    "variants.csv": "91a22d2d103dff75357e14bc4f03b18325a43f845cb20cbe91b0db45ef5988bc"
+  }
+}
