@@ -209,6 +209,8 @@ necessidade.
   registro de pilotos, seletor na aba Modelar, `pilot_id` nas execuções P1.
 - Validação: testes, `ruff check`, `node --check` e build do Hugo; conteúdo do
   ES igual ao anterior em teste sem navegador; `S_ref` idêntico à 8E.
+- Publicado em 14/12/2026 (`bdbeeaf`): “Quality checks” e “Build and deploy”
+  aprovados; 39 arquivos de dados e scripts do portal iguais aos do commit.
 - **Pendente:** inspeção visual no navegador pelo responsável.
 - Conteúdo não publicável fica fora do Git (`data/private/`).
 
