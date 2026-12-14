@@ -69,5 +69,4 @@ de conformidade nem base para implantação.
 - Resultados históricos de `S_perm` são mantidos, sem recálculo.
 - A aba Modelar passa a chamá-lo de "Diagnóstico permissivo (não é alternativa)" e
   mostra o aviso no detalhe do corredor (14/12/2026, `meta.json` da versão com APP;
-  a referência 8E não muda). Continua selecionável. **Vale no portal público só
-  depois de nova publicação.**
+  a referência 8E não muda). Continua selecionável. Publicado em 14/12/2026.

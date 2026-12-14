@@ -17,7 +17,7 @@ mantido fora do repositório, na pasta acima dele).
 | 8E-1 — fundamentação dos critérios (VMBE) | `[DONE]`; aprovado em 14/12/2026 | ADR-0011 ACCEPTED |
 | 8E-2 — aplicação da VMBE e corredores 8E | `[DONE]` como triagem; fechado em 14/12/2026 | Nenhum par estável; corredores exploratórios; publicados no portal em 14/12/2026 com a APP do CAR |
 | P0 — esquema único de parâmetros | implementado e publicado | 8E reproduzida; sem interface nova |
-| P1 — execução imutável | implementado; aguarda revisão; sem commit | 8E reproduzida por execuções; P2–P7 não iniciados |
+| P1 — execução imutável | implementado e publicado (`93fd898`) | 8E reproduzida por execuções; P2–P7 não iniciados |
 | 9 — TTEA | `[DONE]` no escopo do primeiro módulo | Sem barcaça, sem comparação entre bases monetárias, sem validação para o Brasil |
 | 10A — núcleo LP | `[DONE]` | Validado só em redes sintéticas; não aplicado ao piloto |
 | 10B-0 — evidências para o LP | `[DONE — EVIDÊNCIAS LEVANTADAS, COM LACUNAS]` | Sem emissão anual por instalação, taxa de injeção nem revisão dos pesos |
@@ -119,7 +119,7 @@ mantido fora do repositório, na pasta acima dele).
   reservados. 8E reproduzida com os mesmos hashes (`scripts/reproduce_8e.py`).
 - `S_perm`: decidido como cenário permissivo de diagnóstico e sensibilidade
   ([ADR-0013](docs/decisions/ADR-0013-s-perm-diagnostic-scenario.md)). Rotulado na
-  aba Modelar localmente; **o portal público ainda não foi republicado**.
+  aba Modelar publicada em 14/12/2026.
 - Hoje **nada é recalculado pela interface**; a aba Modelar só filtra resultados.
 
 ## P1 — execução imutável (14/12/2026)
