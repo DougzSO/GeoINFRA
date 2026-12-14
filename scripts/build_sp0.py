@@ -23,7 +23,7 @@ SNAPSHOT = ROOT / "data/raw/ipr_ccus/2026-12-13"
 CNUC = ROOT / "data/raw/lote8b/layers/cnuc_2025_08.zip"
 TABLES = ROOT / "data/networks/pilot_sp"
 PORTAL = ROOT / "site/static/data/modelar/pilot-sp-0"
-VERSION = "sp-0.2"
+VERSION = "sp-0.3"
 RETRIEVED = "2026-12-13"
 GEOD = Geod(ellps="GRS80")
 
@@ -212,12 +212,12 @@ def conservation_units(state) -> list[tuple[dict, object]]:
         f"/vsizip/{CNUC.as_posix()}/cnuc_2025_08.shp",
         bbox=box(-53.2, -25.4, -44.1, -19.7).bounds,
         columns=["nome_uc", "grupo", "categoria"],
-        # The DBF is UTF-8 with names cut mid-character: read bytes, then decode.
+        # Needed to read the DBF; the values arrive already decoded.
         encoding="latin-1",
     )
 
     def text(value) -> str:
-        return str(value or "").encode("latin-1").decode("utf-8", "replace")
+        return str(value or "")
 
     out = []
     for _, row in frame.iterrows():

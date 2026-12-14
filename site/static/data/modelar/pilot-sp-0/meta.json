@@ -1,6 +1,6 @@
 {
   "pilot_id": "sp",
-  "version": "sp-0.2",
+  "version": "sp-0.3",
   "retrieved": "2026-12-13",
   "crs": "EPSG:4674 (SIRGAS 2000); distâncias geodésicas no elipsoide GRS80",
   "destination": {

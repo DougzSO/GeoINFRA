@@ -1,7 +1,8 @@
 # Piloto SP — SP-0: inventário e primeira base espacial
 
 **Data:** 14/12/2026. **Situação:** estudo preliminar para revisão visual
-(conjunto `sp-0.2`). Nenhum traçado, rede, custo ou capacidade foi produzido.
+(conjunto `sp-0.3`, que corrige os nomes
+das unidades de conservação do `sp-0.2`). Nenhum traçado, rede, custo ou capacidade foi produzido.
 
 **Pergunta:** como transportar o CO₂ de usinas do interior de São Paulo até a
 REPLAN por uma rede de coleta e carbodutos hipotéticos, usando OSBRA e GASBOL

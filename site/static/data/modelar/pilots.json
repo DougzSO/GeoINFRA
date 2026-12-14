@@ -11,7 +11,7 @@
       "status": "SP-0 · INVENTÁRIO PRELIMINAR · SEM TRAÇADOS",
       "priority": 1,
       "view": "inventory",
-      "data_version": "sp-0.2",
+      "data_version": "sp-0.3",
       "bounds": [[-25.4, -53.2], [-19.7, -44.1]],
       "crs": "EPSG:4674",
       "data": { "base": "pilot-sp-0/" },
