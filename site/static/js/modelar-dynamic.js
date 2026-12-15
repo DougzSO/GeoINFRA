@@ -1,0 +1,446 @@
+// Modelar "dynamic" view: parameters -> Calcular -> map, table and chart produced by the
+// engine (Pyodide, in a Web Worker). Results are screening alternatives, never approved routes.
+// Loading the page runs the pilot's default configuration; nothing is restored on F5.
+(() => {
+  const core = window.ModelarDynamicCore;
+  const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  const CLASS_LABEL = { instant: "instantâneo", fast: "rápido", preset: "preset" };
+  const SERIES = [
+    ["capex_annualized", "CAPEX anualizado", "#0b3a66"],
+    ["opex", "OPEX", "#3aa6bd"],
+    ["penalty", "Penalidade de déficit", "#8a96a3"],
+  ];
+
+  const el = (tag, attrs = {}, ...children) => {
+    const node = document.createElement(tag);
+    Object.entries(attrs).forEach(([key, value]) => {
+      if (value === false || value === null || value === undefined) return;
+      if (key === "class") node.className = value;
+      else if (key === "text") node.textContent = value;
+      else if (key === "style") node.setAttribute("style", value);
+      else if (key.startsWith("data-") || key.startsWith("aria-") || key === "role" || key === "title") node.setAttribute(key, value);
+      else node[key] = value;
+    });
+    node.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+    return node;
+  };
+  const svg = (tag, attrs = {}, ...children) => {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+    node.append(...children);
+    return node;
+  };
+
+  const number = (value, digits = 0) =>
+    Number.isFinite(value) ? value.toLocaleString("pt-BR", { maximumFractionDigits: digits, minimumFractionDigits: digits }) : "—";
+  const money = (value, currency) =>
+    Number.isFinite(value) ? `${currency ?? ""} ${new Intl.NumberFormat("pt-BR", { notation: "compact", maximumFractionDigits: 2 }).format(value)}`.trim() : "—";
+  const slug = (text) => String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+  const latlngs = (coordinates) => coordinates.map(([lon, lat]) => [lat, lon]);
+
+  const download = (name, mime, text) => {
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    const link = el("a", { href: url, download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  (window.GeoInfraViews ??= {}).dynamic = (root, context, saved) => {
+    const { pilot, load, isCurrent } = context;
+    const { StaleSelection } = window.GeoInfraPilots;
+    const $ = (name) => root.querySelector(`[data-dyn="${name}"]`);
+    let alive = true;
+    const live = () => alive && isCurrent();
+
+    const store = window.indexedDB ? window.ModelarStore.createStore(window.indexedDB) : null;
+    let controls = [];
+    let notIncluded = [];
+    let values = {};
+    let run = null; // { request, fingerprint, result, timings }
+    let stale = false;
+    let busy = false;
+    let generation = 0;
+    let selected = null;
+    let shown = new Set();
+    const expanded = new Set();
+    const compareSel = new Set();
+
+    const map = L.map($("map"), { preferCanvas: true });
+    L.tileLayer(OSM, { maxZoom: 16, opacity: 0.55, attribution: ATTRIBUTION }).addTo(map);
+    L.control.scale({ imperial: false, maxWidth: 160 }).addTo(map);
+    if (pilot.bounds) map.fitBounds(pilot.bounds);
+    const edgeLayer = L.layerGroup().addTo(map);
+
+    const setState = (text, kind = "") => {
+      const node = $("state");
+      node.textContent = text;
+      node.dataset.kind = kind;
+    };
+
+    /* ---------- panel ---------- */
+    const inputs = new Map();
+
+    const parse = (control, node) => {
+      if (control.kind === "bool") return node.checked;
+      if (control.kind === "number") {
+        if (node.value === "") return control.default;
+        const n = Number(node.value);
+        return Number.isFinite(n) ? n : control.default;
+      }
+      return node.value;
+    };
+
+    const refreshBadge = (control) => {
+      const badge = inputs.get(control.id).badge;
+      const origin = core.originOf(control, values[control.id]);
+      badge.textContent = origin;
+      badge.className = `dyn-origin is-${slug(origin)}`;
+    };
+
+    const onEdit = (control) => {
+      refreshBadge(control);
+      if (control.cls === "instant") {
+        if (run) renderResults();
+        return;
+      }
+      updateStale();
+    };
+
+    const field = (control) => {
+      const entry = { badge: el("span", { class: "dyn-origin" }) };
+      let node;
+      if (control.kind === "select") {
+        node = el("select", {}, control.options.map((o) => el("option", { value: o, text: o })));
+        node.value = values[control.id];
+        node.addEventListener("change", () => { values[control.id] = parse(control, node); onEdit(control); });
+        entry.nodes = [node];
+      } else if (control.kind === "configs") {
+        entry.nodes = control.options.map((letter) => {
+          const box = el("input", { type: "checkbox", checked: values[control.id].includes(letter) });
+          box.addEventListener("change", () => {
+            const chosen = control.options.filter((o) => entry.nodes.find((n) => n.box.dataset.letter === o).box.checked);
+            values[control.id] = chosen.length ? chosen : [letter];
+            if (!chosen.length) box.checked = true;
+            onEdit(control);
+          });
+          box.dataset.letter = letter;
+          const label = el("label", { class: "dyn-check" }, box, ` ${letter}: ${control.labels[letter]}`);
+          return Object.assign(label, { box });
+        });
+      } else if (control.kind === "bool") {
+        node = el("input", { type: "checkbox", checked: Boolean(values[control.id]) });
+        node.addEventListener("change", () => { values[control.id] = parse(control, node); onEdit(control); });
+        entry.nodes = [node];
+      } else {
+        node = el("input", { type: "number", step: control.step, value: values[control.id] ?? "", placeholder: control.default === null ? "padrão" : "" });
+        if (control.min !== undefined) node.min = control.min;
+        if (control.max !== undefined) node.max = control.max;
+        node.addEventListener("input", () => { values[control.id] = parse(control, node); onEdit(control); });
+        entry.nodes = [node];
+      }
+      entry.sync = () => {
+        if (control.kind === "configs") entry.nodes.forEach((n) => { n.box.checked = values[control.id].includes(n.box.dataset.letter); });
+        else if (control.kind === "bool") entry.nodes[0].checked = Boolean(values[control.id]);
+        else entry.nodes[0].value = values[control.id] ?? "";
+      };
+      inputs.set(control.id, entry);
+      const meta = el("span", { class: "dyn-meta" },
+        el("span", { class: "dyn-unit", text: control.unit }),
+        el("span", { class: `dyn-class is-${control.cls}`, text: CLASS_LABEL[control.cls] }),
+        entry.badge);
+      const row = el("div", { class: "dyn-field", title: control.source || control.hint || undefined },
+        el("span", { class: "dyn-label", text: control.label }),
+        el("div", { class: "dyn-inputs" }, entry.nodes),
+        meta,
+        control.hint ? el("small", { text: control.hint }) : null);
+      refreshBadge(control);
+      return row;
+    };
+
+    const buildPanel = () => {
+      const panel = $("panel");
+      const order = [];
+      controls.forEach((c) => { const t = core.groupTitle(c); if (!order.includes(t)) order.push(t); });
+      const blocks = order.map((title, index) => {
+        const block = el("details", { class: "dyn-group", open: index < 2 }, el("summary", { text: title }));
+        controls.filter((c) => core.groupTitle(c) === title).forEach((c) => block.append(field(c)));
+        return block;
+      });
+      const missing = el("details", { class: "dyn-group" },
+        el("summary", { text: `Não incluído no custo (${notIncluded.length})` }),
+        el("p", { class: "dyn-hint", text: "Itens sem valor rastreável: não são estimados nem somados." }),
+        el("ul", {}, notIncluded.map((m) => el("li", {}, el("strong", { text: m.id }), ` — ${m.note || m.unit}`))));
+      panel.replaceChildren(
+        el("p", { class: "dyn-hint", text: "Classes: instantâneo recalcula a exibição; rápido e preset exigem Calcular. Campo editado passa a origem USUÁRIO." }),
+        ...blocks, missing);
+    };
+
+    const request = () => core.toRunRequest(controls, values);
+    const updateStale = () => {
+      stale = Boolean(run) && core.isStale(run.fingerprint, request());
+      $("results").classList.toggle("is-stale", stale);
+      $("calc").classList.toggle("is-pending", stale);
+      if (stale) setState("Parâmetros alterados, resultado desatualizado. Clique em Calcular.", "stale");
+      else if (run) setState(describeRun(), "ok");
+    };
+
+    const describeRun = () => {
+      const t = run.timings || {};
+      return `Resultado de ${run.request.preset}; cálculo ${number((t.solve_ms || 0) / 1000, 1)} s${t.cold ? " (inclui carga do motor)" : ""}.`;
+    };
+
+    /* ---------- run ---------- */
+    const calculate = async () => {
+      if (busy || !controls.length) return;
+      busy = true;
+      const mine = ++generation;
+      const req = request();
+      $("calc").disabled = true;
+      $("results").setAttribute("aria-busy", "true");
+      setState(window.ModelarEngineWarm ? "Calculando…" : "Calculando; a primeira execução carrega o motor Pyodide (pode levar um minuto)…", "busy");
+      try {
+        const started = performance.now();
+        const answer = await window.ModelarEngine.run(pilot.id, req.preset, req.params);
+        if (!live() || mine !== generation) return;
+        const cold = !window.ModelarEngineWarm;
+        window.ModelarEngineWarm = true;
+        run = {
+          request: req, fingerprint: core.fingerprint(req), result: answer.result,
+          values: JSON.parse(JSON.stringify(values)),
+          timings: { ...answer.timings, cold, wall_ms: performance.now() - started },
+        };
+        selected = null;
+        shown = new Set();
+        renderResults();
+        updateStale();
+      } catch (error) {
+        if (error instanceof StaleSelection || !live()) return;
+        setState(`Falha no cálculo: ${error.message}`, "error");
+      } finally {
+        busy = false;
+        $("calc").disabled = false;
+        $("results").removeAttribute("aria-busy");
+      }
+    };
+
+    /* ---------- results ---------- */
+    const sealBadges = (alt) =>
+      el("span", { class: "dyn-seals" }, ((alt.seal && alt.seal.selo) || []).map((s) => el("span", { class: `dyn-origin is-${slug(s)}`, text: s })));
+
+    const drawMap = (ranked) => {
+      edgeLayer.clearLayers();
+      const picked = ranked.filter((a) => shown.has(a.id) && a.geojson);
+      const verdict = core.comparable(picked);
+      const metric = values.map_metric;
+      const value = (f) => (metric === "cost_per_km" ? f.properties.cost / Math.max(f.properties.km, 1e-9) : f.properties.cost);
+      const useCost = picked.length > 0 && verdict.ok;
+      const scale = useCost ? core.colorScale(picked.flatMap((a) => a.geojson.features.map(value))) : null;
+      const neutral = ["#0b3a66", "#c0561b", "#5b7f2b", "#8a3f9a", "#8a96a3"];
+      picked.forEach((alt, index) => {
+        L.geoJSON(alt.geojson, {
+          style: (f) => ({
+            color: useCost ? scale.color(value(f)) : neutral[index % neutral.length],
+            weight: f.properties.reference ? 2 : 3,
+            dashArray: f.properties.reference ? "6 4" : null,
+            opacity: 0.9,
+          }),
+          onEachFeature: (f, layer) => layer.bindTooltip(
+            `${alt.id}: ${number(f.properties.km, 1)} km, custo ${money(f.properties.cost, alt.level1.objective.currency)}/ano — ${f.properties.geometry_kind}`),
+        }).addTo(edgeLayer);
+      });
+      const legend = $("legend");
+      legend.replaceChildren();
+      if (!picked.length) legend.append(el("p", { text: "Nenhuma alternativa no mapa." }));
+      else if (useCost) {
+        const unit = metric === "cost_per_km" ? "/km·ano" : "/ano";
+        const cur = picked[0].level1.objective.currency;
+        legend.append(el("div", { class: "dyn-ramp" }, scale.ramp.map((c) => el("i", { style: `background:${c}` }))),
+          el("p", { text: `Cor por custo de trecho: ${money(scale.lo, cur)} a ${money(scale.hi, cur)} ${unit} (escala comum, alternativas comparáveis; linhas retas esquemáticas, não traçados).` }));
+      } else {
+        legend.append(el("p", { class: "dyn-warn", text: `Cor por custo desativada: alternativas não comparáveis (${verdict.reason}). Cada alternativa usa uma cor própria.` }));
+      }
+      const layer = L.featureGroup(edgeLayer.getLayers());
+      if (layer.getLayers().length && !map._dynFitted) {
+        map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+        map._dynFitted = true;
+      }
+    };
+
+    const drawChart = (ranked) => {
+      const box = $("chart");
+      box.replaceChildren();
+      const rows = ranked.map((a) => ({ a, d: core.decompose(a, controls, run.values) })).filter((r) => r.d);
+      const cur = rows[0]?.a.level1.objective.currency;
+      const max = Math.max(1, ...rows.map((r) => (r.d.capex_annualized ?? r.d.network) + (r.d.opex ?? 0) + r.d.penalty));
+      const left = 120, width = 640, rowH = 34;
+      const chart = svg("svg", { viewBox: `0 0 ${width + 30} ${rows.length * rowH + 40}`, role: "img", class: "dyn-chart",
+        "aria-label": `Custo anual por alternativa, ordenado por ${values.sort_by === "cost_per_t" ? "custo por tonelada" : "objetivo"}: CAPEX anualizado, OPEX e penalidade.` });
+      rows.forEach(({ a, d }, i) => {
+        const y = 8 + i * rowH;
+        chart.append(svg("text", { x: 0, y: y + 16, class: "dyn-axis" }, `${a.id} · ${a.name}`.slice(0, 22)));
+        let x = left;
+        const parts = d.derived ? [d.capex_annualized, d.opex, d.penalty] : [d.network + d.legs, 0, d.penalty];
+        parts.forEach((v, k) => {
+          const w = ((width - left) * v) / max;
+          if (w > 0) {
+            const bar = svg("rect", { x, y, width: w, height: 22, fill: SERIES[k][2] });
+            bar.append(svg("title", {}, `${SERIES[k][1]}: ${money(v, cur)}/ano`));
+            chart.append(bar);
+          }
+          x += w;
+        });
+        chart.append(svg("text", { x: x + 4, y: y + 16, class: "dyn-axis" }, money(parts.reduce((s, v) => s + v, 0), cur)));
+      });
+      box.append(chart, el("div", { class: "dyn-keys" }, SERIES.map(([, label, color]) =>
+        el("span", { class: "modelar-key" }, el("i", { style: `background:${color}` }), label))),
+      el("p", { class: "dyn-hint", text: `Valores em ${cur ?? "—"} por ano. A divisão CAPEX/OPEX deriva do objetivo e dos parâmetros PIPE-CRF e PIPE-OM efetivos; custos de caminhão e ferrovia entram como OPEX.` }));
+    };
+
+    const level2 = (alt) => {
+      const o = alt.level1.objective;
+      const ex = (alt.level1.territorial && alt.level1.territorial.exposed_km) || {};
+      const rows = core.sourcesOfLevel2(alt, values.level2_rows);
+      return el("div", { class: "dyn-l2" },
+        el("p", {}, `Equilíbrio de massa: ${alt.balance && alt.balance.closed ? "fechado" : "NÃO fechado"}; entregue ${number(alt.level1.delivered_kt_per_year, 1)} kt/ano. Custo parcial (itens não incluídos ficam fora do total).`),
+        Object.keys(ex).length ? el("p", { text: "Exposição territorial (km, triagem; não é validação): " + Object.entries(ex).map(([k, v]) => `${k} ${number(v, 1)}`).join("; ") }) : null,
+        el("table", { class: "modelar-table" },
+          el("thead", {}, el("tr", {}, ["Fonte", "Oferta (kt/ano)", "Decisão", "Custo compartilhado", "Custo direto", "Total", `${o.currency}/t`].map((h) => el("th", { text: h })))),
+          el("tbody", {}, rows.map((r) => el("tr", {}, [r.source, number(r.supply_kt, 1), r.decision, money(r.shared_cost, o.currency), money(r.direct_cost, o.currency), money(r.total_cost, o.currency), number(r.cost_per_t, 1)].map((v) => el("td", { text: v })))))),
+        el("p", { class: "dyn-hint", text: `Mostrando ${rows.length} de ${(alt.level2.sources || []).length} fontes (maior custo primeiro).` }));
+    };
+
+    const drawTable = (ranked) => {
+      const body = $("table").querySelector("tbody");
+      body.replaceChildren();
+      ranked.forEach((alt) => {
+        const o = alt.level1.objective;
+        const ood = core.outOfDomain(alt);
+        const open = expanded.has(alt.id);
+        const toggle = el("button", { type: "button", class: "dyn-toggle", "aria-expanded": String(open), text: open ? "▾" : "▸" });
+        const showBox = el("input", { type: "checkbox", checked: shown.has(alt.id), "aria-label": `Mostrar ${alt.id} no mapa` });
+        showBox.addEventListener("change", () => { showBox.checked ? shown.add(alt.id) : shown.delete(alt.id); drawMap(ranked); });
+        toggle.addEventListener("click", () => { open ? expanded.delete(alt.id) : expanded.add(alt.id); drawTable(ranked); });
+        body.append(el("tr", { class: selected === alt.id ? "is-selected" : "" },
+          el("td", {}, toggle), el("td", {}, showBox),
+          el("td", { text: `${alt.id} · ${alt.name}` }),
+          el("td", { text: alt.status }),
+          el("td", { text: money(o.total, o.currency) + (o.partial ? " (parcial)" : "") }),
+          el("td", { text: number(alt.level1.cost_per_t, 1) }),
+          el("td", { text: number(alt.level1.delivered_kt_per_year, 1) }),
+          el("td", { text: number(alt.level1.pipeline_km, 0) }),
+          el("td", {}, sealBadges(alt)),
+          el("td", {}, ood.length ? el("span", { class: "dyn-flag", title: ood.join("\n"), text: `fora do domínio (${ood.length})` }) : "—")));
+        if (open) body.append(el("tr", {}, el("td", { colSpan: 10 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
+      });
+    };
+
+    function renderResults() {
+      const result = run.result;
+      const ranked = core.rank(result, values.sort_by);
+      if (!shown.size && ranked.length) shown.add(ranked[0].id);
+      $("notice").textContent = result.portal_notice || "Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.";
+      const missing = core.notIncluded(result);
+      const box = $("not-included");
+      box.replaceChildren(...missing.map((w) => el("p", { class: "dyn-warn", text: w })));
+      const omitted = Object.entries(result.omitted_configurations || {});
+      if (omitted.length) box.append(el("p", { class: "dyn-hint", text: "Configurações omitidas: " + omitted.map(([k, v]) => `${k} (${v})`).join("; ") }));
+      drawMap(ranked);
+      drawChart(ranked);
+      drawTable(ranked);
+      $("export").hidden = false;
+    }
+
+    /* ---------- saved runs ---------- */
+    const recordNow = (name) => ({
+      id: window.ModelarStore.newId(), name, created: new Date().toISOString(), pilot_id: pilot.id,
+      request: run.request, values: run.values, result: run.result,
+    });
+
+    const loadRecord = (record) => {
+      values = { ...core.defaultValues(controls), ...JSON.parse(JSON.stringify(record.values)) };
+      inputs.forEach((entry, id) => { entry.sync(); refreshBadge(controls.find((c) => c.id === id)); });
+      run = { request: record.request, fingerprint: core.fingerprint(record.request), result: record.result, values: record.values, timings: {} };
+      selected = null;
+      shown = new Set();
+      renderResults();
+      updateStale();
+      setState(`Execução salva “${record.name}” carregada.`, "ok");
+    };
+
+    const renderSaved = async () => {
+      const box = $("saved");
+      if (!store) { box.textContent = "Este navegador não oferece IndexedDB: salvar e comparar indisponíveis."; return; }
+      let records = [];
+      try { records = await store.list(pilot.id); } catch (error) { box.textContent = `IndexedDB indisponível (${error.message}).`; return; }
+      if (!live()) return;
+      const list = el("ul", { class: "dyn-saved" }, records.map((r) => {
+        const check = el("input", { type: "checkbox", checked: compareSel.has(r.id), "aria-label": `Comparar ${r.name}` });
+        check.addEventListener("change", () => { check.checked ? compareSel.add(r.id) : compareSel.delete(r.id); });
+        const act = (label, fn) => { const b = el("button", { type: "button", text: label }); b.addEventListener("click", fn); return b; };
+        return el("li", {}, check, el("span", { text: ` ${r.name} · ${r.request.preset} · ${r.created.slice(0, 16).replace("T", " ")} ` }),
+          act("Carregar", () => loadRecord(r)),
+          act("Duplicar", async () => { await store.put({ ...r, id: window.ModelarStore.newId(), name: `${r.name} (cópia)`, created: new Date().toISOString() }); renderSaved(); }),
+          act("Excluir", async () => { await store.remove(r.id); compareSel.delete(r.id); renderSaved(); }));
+      }));
+      const compare = el("button", { type: "button", text: "Comparar selecionadas (2)" });
+      const out = el("div", { class: "dyn-compare" });
+      compare.addEventListener("click", async () => {
+        const chosen = records.filter((r) => compareSel.has(r.id));
+        if (chosen.length !== 2) { out.textContent = "Marque exatamente duas execuções."; return; }
+        const diff = core.compareRuns(chosen[0], chosen[1]);
+        out.replaceChildren(
+          el("p", { class: diff.comparable_basis ? "dyn-hint" : "dyn-warn", text: diff.comparable_basis ? `A = ${chosen[0].name}; B = ${chosen[1].name}. Objetivo anual.` : "Moeda ou ano-base diferentes: diferença não calculada." }),
+          el("table", { class: "modelar-table" }, el("thead", {}, el("tr", {}, ["Alternativa", "A", "B", "B − A", "%"].map((h) => el("th", { text: h })))),
+            el("tbody", {}, diff.rows.map((r) => el("tr", {}, [r.id, money(r.a), money(r.b), money(r.delta), r.delta_pct === null ? "—" : number(r.delta_pct, 1)].map((v) => el("td", { text: v })))))));
+      });
+      box.replaceChildren(records.length ? list : el("p", { class: "dyn-hint", text: "Nenhuma execução salva neste navegador." }), compare, out);
+    };
+
+    const wire = () => {
+      $("calc").addEventListener("click", calculate);
+      $("reset").addEventListener("click", () => {
+        values = core.defaultValues(controls);
+        inputs.forEach((entry, id) => { entry.sync(); refreshBadge(controls.find((c) => c.id === id)); });
+        calculate();
+      });
+      $("save").addEventListener("click", async () => {
+        if (!run || !store) return;
+        const name = $("save-name").value.trim() || `${pilot.id} ${run.request.preset} ${new Date().toLocaleString("pt-BR")}`;
+        try { await store.put(recordNow(name)); $("save-name").value = ""; renderSaved(); } catch (error) { setState(`Não foi possível salvar: ${error.message}`, "error"); }
+      });
+      $("csv").addEventListener("click", () => run && download(`geoinfra-${pilot.id}-${run.request.preset}.csv`, "text/csv", core.toCsv(recordNow("export"))));
+      $("json").addEventListener("click", () => run && download(`geoinfra-${pilot.id}-${run.request.preset}.json`, "application/json", core.toExportJson(recordNow("export"), controls)));
+    };
+
+    const start = async () => {
+      const [contract, costParams] = await Promise.all([
+        load(`../../modelar/engine/pilots/${pilot.id}.json`),
+        load("../../modelar/engine/cost-parameters.json"),
+      ]);
+      if (!live()) return;
+      ({ controls, notIncluded } = core.buildControls(contract, costParams));
+      values = saved && saved.dynamic ? { ...core.defaultValues(controls), ...saved.values } : core.defaultValues(controls);
+      buildPanel();
+      wire();
+      renderSaved();
+      if (saved && saved.dynamic && saved.run) { run = saved.run; renderResults(); updateStale(); }
+      else await calculate();
+    };
+    start().catch((error) => {
+      if (error instanceof StaleSelection) return;
+      setState(`Piloto sem contrato executável no portal (${error.message}).`, "error");
+    });
+
+    return {
+      state: () => ({ dynamic: true, values, run }),
+      destroy: () => {
+        alive = false;
+        generation += 1;
+        map.remove();
+      },
+    };
+  };
+})();

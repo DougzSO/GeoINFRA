@@ -1,0 +1,374 @@
+/* Modelar "dynamic" view: pure logic (no DOM), shared by the page and by the Node tests.
+ *
+ * Controls are built from the pilot contract (pilots/<id>.json, compiled from pilot.yaml)
+ * and from cost-parameters.json. Every control names the engine key it feeds
+ * (`target`), so a test can prove that no control is an orphan.
+ *
+ * Classes: instant (re-renders the last result, no engine call), fast (an engine option:
+ * needs Calcular), preset (chooses the spatial graph or the configurations: needs Calcular).
+ * Result = screening alternatives, never an approved route.
+ */
+(function (root) {
+  "use strict";
+
+  // Mirror of geoinfra.engine.COST_OPTIONS / MODEL_OPTIONS (tests/js/dynamic.test.cjs checks it against engine.py).
+  const COST_OPTIONS = ["k", "variant", "target_year", "target_currency", "cost_overrides"];
+  const MODEL_OPTIONS = [
+    "supply_case", "supply_override_kt", "target_kt", "shortfall_penalty_per_kt",
+    "reference_reduction", "allocation", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
+  ];
+  // Keys of the view state that the renderer reads (instant controls).
+  const VIEW_KEYS = ["sort_by", "map_metric", "level2_rows"];
+  // Configurations of geoinfra.netopt.CONFIGS; the default is the fast one (ADR-0029/0030).
+  const CONFIG_NAMES = {
+    a: "rotas independentes",
+    b: "rede compartilhada (lenta)",
+    c: "tronco pela infraestrutura de referência com ramais",
+    d: "misto (rede, caminhão ou ferrovia), por MILP",
+    e: "só caminhão",
+  };
+  const DEFAULT_CONFIGS = ["a"];
+  const ENGINE_DEFAULT = "PADRÃO DO MOTOR";
+  const USER = "USUÁRIO";
+
+  const GROUPS = {
+    scenario: "Cenário",
+    model: "Modelo e solver",
+    cost: "Base de custo",
+    view: "Exibição",
+  };
+
+  function overrideGroup(id) {
+    if (id.startsWith("PIPE-")) return "Parâmetros de dutos (literatura e hipóteses)";
+    if (id.startsWith("TRUCK") || id.startsWith("RAIL")) return "Parâmetros de caminhão e ferrovia";
+    return "Outros parâmetros de custo";
+  }
+
+  /* contract: compiled pilot.yaml; costParams: cost-parameters.json.
+   * Returns { controls, notIncluded, presets }. */
+  function buildControls(contract, costParams) {
+    const defaults = (costParams && costParams.defaults) || {};
+    const controls = [];
+    const add = (c) => controls.push({ step: "any", hint: "", ...c });
+
+    const presets = ((contract && contract.spatial_presets) || [])
+      .filter((p) => p.portal_graph !== false)
+      .map((p) => ({ name: p.name, base: Boolean(p.base), note: p.note || "" }));
+    if (presets.length) {
+      const base = presets.find((p) => p.base) || presets[0];
+      add({
+        id: "preset", label: "Grafo espacial (preset)", group: "scenario", cls: "preset",
+        kind: "select", options: presets.map((p) => p.name), default: base.name,
+        unit: "—", origin: "CONTRATO DO PILOTO", target: { type: "preset" },
+        hint: "Rede de triagem pré-calculada do piloto.",
+      });
+    }
+    const allowed = (contract && contract.portal_engine && contract.portal_engine.allowed_configs) || Object.keys(CONFIG_NAMES);
+    add({
+      id: "configs", label: "Configurações de rede", group: "scenario", cls: "preset",
+      kind: "configs", options: allowed.filter((a) => CONFIG_NAMES[a]), labels: CONFIG_NAMES,
+      default: DEFAULT_CONFIGS.filter((a) => allowed.includes(a)),
+      unit: "—", origin: ENGINE_DEFAULT, target: { type: "configs" },
+      hint: "a roda em segundos; b exige minutos.",
+    });
+    add({
+      id: "supply_case", label: "Cenário de oferta", group: "scenario", cls: "fast", kind: "select",
+      options: ["low", "central", "high"], default: "central", unit: "cenário anual (kt CO₂/ano)",
+      origin: ENGINE_DEFAULT, target: { type: "option", key: "supply_case" },
+    });
+    add({
+      id: "variant", label: "Variante de custo de duto (baixo, central, alto)", group: "scenario", cls: "fast",
+      kind: "select", options: ["low", "central", "high"], default: "central", unit: "variante da literatura",
+      origin: "LITERATURA", target: { type: "option", key: "variant" },
+    });
+    add({
+      id: "target_kt", label: "Meta de entrega", group: "model", cls: "fast", kind: "number", min: 0,
+      default: null, unit: "kt CO₂/ano", origin: ENGINE_DEFAULT, target: { type: "option", key: "target_kt" },
+      hint: "Vazio: todas as fontes atendíveis.",
+    });
+    add({
+      id: "shortfall_penalty_per_kt", label: "Penalidade de déficit", group: "model", cls: "fast", kind: "number",
+      min: 0, default: null, unit: "moeda por kt", origin: ENGINE_DEFAULT,
+      target: { type: "option", key: "shortfall_penalty_per_kt" }, hint: "Vazio: entrega obrigatória (igualdade).",
+    });
+    add({
+      id: "reference_reduction", label: "Redução de custo na infraestrutura de referência", group: "model",
+      cls: "fast", kind: "number", min: 0, max: 0.99, step: 0.05, default: 0, unit: "fração (0 a <1)",
+      origin: ENGINE_DEFAULT, target: { type: "option", key: "reference_reduction" },
+    });
+    add({
+      id: "allocation", label: "Rateio do custo da rede compartilhada", group: "model", cls: "fast", kind: "select",
+      options: ["flow_km", "flow"], default: "flow_km", unit: "regra", origin: ENGINE_DEFAULT,
+      target: { type: "option", key: "allocation" },
+    });
+    add({
+      id: "time_limit_s", label: "Limite de tempo do solver", group: "model", cls: "fast", kind: "number", min: 1,
+      default: 60, unit: "s", origin: ENGINE_DEFAULT, target: { type: "option", key: "time_limit_s" },
+    });
+    add({
+      id: "mip_rel_gap", label: "Gap relativo do MILP", group: "model", cls: "fast", kind: "number", min: 0, max: 1,
+      step: 0.001, default: 0.01, unit: "fração", origin: ENGINE_DEFAULT,
+      target: { type: "option", key: "mip_rel_gap" },
+    });
+    add({
+      id: "multiple_optima_check", label: "Verificar ótimos múltiplos", group: "model", cls: "fast", kind: "bool",
+      default: true, unit: "—", origin: ENGINE_DEFAULT, target: { type: "option", key: "multiple_optima_check" },
+    });
+    add({
+      id: "k", label: "Número de classes de capacidade de duto", group: "cost", cls: "fast", kind: "number",
+      min: 1, max: 12, step: 1, default: defaults.classes_k ?? 6, unit: "classes", origin: ENGINE_DEFAULT,
+      target: { type: "option", key: "k" },
+    });
+    add({
+      id: "target_year", label: "Ano-base de harmonização", group: "cost", cls: "fast", kind: "number", step: 1,
+      default: null, unit: "ano", origin: ENGINE_DEFAULT, target: { type: "option", key: "target_year" },
+      hint: "Vazio: último ano completo das séries de índices.",
+    });
+    add({
+      id: "target_currency", label: "Moeda", group: "cost", cls: "fast", kind: "select",
+      options: defaults.currencies || ["USD", "BRL"], default: "USD", unit: "moeda", origin: ENGINE_DEFAULT,
+      target: { type: "option", key: "target_currency" },
+    });
+
+    const notIncluded = [];
+    Object.entries((costParams && costParams.parameters) || {}).forEach(([id, p]) => {
+      if (p.value === null || p.value === undefined) {
+        notIncluded.push({ id, unit: p.unit, origin: p.origin, note: p.note || "" });
+        return;
+      }
+      add({
+        id: `override:${id}`, label: id, group: overrideGroup(id), cls: "fast", kind: "number",
+        default: p.value, unit: p.unit, origin: p.origin, source: p.source_ref || "",
+        base_year: p.base_year ?? null, note: p.note || "",
+        target: { type: "override", key: id },
+      });
+    });
+
+    [
+      ["sort_by", "Ordenar alternativas por", "select", ["objective", "cost_per_t"], "objective", "critério"],
+      ["map_metric", "Cor das linhas do mapa", "select", ["cost", "cost_per_km"], "cost", "métrica"],
+      ["level2_rows", "Linhas do nível 2", "number", null, 25, "linhas"],
+    ].forEach(([id, label, kind, options, def, unit]) => {
+      add({
+        id, label, group: "view", cls: "instant", kind, options: options || undefined, default: def, unit,
+        origin: "EXIBIÇÃO", min: 5, step: 5, target: { type: "view", key: id },
+      });
+    });
+    return { controls, notIncluded, presets };
+  }
+
+  function groupTitle(control) {
+    return GROUPS[control.group] || control.group;
+  }
+
+  function defaultValues(controls) {
+    return Object.fromEntries(controls.map((c) => [c.id, Array.isArray(c.default) ? [...c.default] : c.default]));
+  }
+
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function isEdited(control, value) {
+    return !same(value, control.default);
+  }
+
+  /* Edited fields become origin USUÁRIO, in the panel and in the seal. */
+  function originOf(control, value) {
+    return control.cls === "instant" || !isEdited(control, value) ? control.origin : USER;
+  }
+
+  /* Values -> the exact arguments of ModelarEngine.run: { preset, params: { options?, configs } }. */
+  function toRunRequest(controls, values) {
+    const options = {};
+    const overrides = {};
+    let preset = null;
+    let configs = [...DEFAULT_CONFIGS];
+    controls.forEach((c) => {
+      const value = values[c.id];
+      if (c.target.type === "preset") preset = value;
+      else if (c.target.type === "configs") configs = [...value];
+      else if (c.target.type === "override") {
+        if (isEdited(c, value) && Number.isFinite(Number(value))) overrides[c.target.key] = Number(value);
+      } else if (c.target.type === "option") {
+        if (isEdited(c, value) && value !== null && value !== "" && value !== undefined) {
+          options[c.target.key] = c.kind === "number" ? Number(value) : value;
+        }
+      }
+    });
+    if (Object.keys(overrides).length) options.cost_overrides = overrides;
+    const params = { configs };
+    if (Object.keys(options).length) params.options = options;
+    return { preset, params };
+  }
+
+  /* Engine keys the request uses: every one must be accepted by the engine. */
+  function requestKeys(request) {
+    return Object.keys(request.params.options || {});
+  }
+
+  function fingerprint(request) {
+    return JSON.stringify([request.preset, request.params]);
+  }
+
+  /* The stale rule: only engine-bound controls matter; instant ones never do. */
+  function isStale(lastFingerprint, request) {
+    return lastFingerprint !== null && lastFingerprint !== fingerprint(request);
+  }
+
+  /* ---- results ---- */
+
+  const objectiveOf = (alt) => alt.level1 && alt.level1.objective ? alt.level1.objective.total : Infinity;
+  const perTOf = (alt) => (alt.level1 && Number.isFinite(alt.level1.cost_per_t) ? alt.level1.cost_per_t : Infinity);
+
+  /* Alternatives that solved come first, ordered by the objective (or cost per t). */
+  function rank(result, sortBy) {
+    const key = sortBy === "cost_per_t" ? perTOf : objectiveOf;
+    const solved = (a) => a.status === "optimal" || a.status === "feasible";
+    return [...(result.alternatives || [])].sort((a, b) => (solved(b) - solved(a)) || key(a) - key(b));
+  }
+
+  function paramValue(controls, values, id) {
+    const c = controls.find((x) => x.id === `override:${id}`);
+    return c ? Number(values[c.id]) : null;
+  }
+
+  /* Annualised CAPEX and OPEX, derived from the objective with the effective CRF and O&M
+   * fractions (cost = capex x (CRF + OM)). Direct legs (truck, rail) are OPEX (unit rates).
+   * A derivation from the parameters, not a separate engine output. */
+  function decompose(alt, controls, values) {
+    const o = alt.level1 && alt.level1.objective;
+    if (!o) return null;
+    const crf = paramValue(controls, values, "PIPE-CRF");
+    const om = paramValue(controls, values, "PIPE-OM");
+    const network = o.network_cost || 0;
+    const legs = o.direct_leg_cost || 0;
+    const penalty = o.shortfall_penalty_cost || 0;
+    if (!(crf >= 0) || !(om >= 0) || crf + om <= 0) {
+      return { capex_annualized: null, opex: null, penalty, network, legs, derived: false };
+    }
+    return {
+      capex_annualized: (network * crf) / (crf + om),
+      opex: (network * om) / (crf + om) + legs,
+      penalty, network, legs, derived: true,
+    };
+  }
+
+  /* Alternatives may share a map colour scale only when they answer the same question. */
+  function comparable(alts) {
+    if (alts.length < 2) return { ok: true, reason: "" };
+    const first = alts[0];
+    const o = first.level1.objective;
+    for (const a of alts.slice(1)) {
+      const p = a.level1.objective;
+      if (a.status !== "optimal" || first.status !== "optimal") return { ok: false, reason: "alguma alternativa não é ótima" };
+      if (p.currency !== o.currency || p.base_year !== o.base_year) return { ok: false, reason: "moeda ou ano-base diferentes" };
+      const d1 = first.level1.delivered_kt_per_year;
+      const d2 = a.level1.delivered_kt_per_year;
+      if (Math.abs(d1 - d2) > 1e-6 * Math.max(1, d1)) return { ok: false, reason: "volumes entregues diferentes" };
+      if (first.level1.delivery_rule !== a.level1.delivery_rule) return { ok: false, reason: "regras de entrega diferentes" };
+    }
+    return { ok: true, reason: "" };
+  }
+
+  const RAMP = ["#d9f0f3", "#8fd0da", "#3aa6bd", "#1c6f9a", "#0b3a66"]; // light cyan to navy
+
+  function colorScale(values) {
+    const finite = values.filter(Number.isFinite);
+    const lo = Math.min(...finite);
+    const hi = Math.max(...finite);
+    const color = (v) => {
+      if (!Number.isFinite(v) || !(hi > lo)) return RAMP[RAMP.length >> 1];
+      const t = Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
+      return RAMP[Math.min(RAMP.length - 1, Math.floor(t * RAMP.length))];
+    };
+    return { lo, hi, color, ramp: RAMP };
+  }
+
+  const startsWithText = (text, prefix) => String(text).toLowerCase().startsWith(prefix);
+
+  function outOfDomain(alt) {
+    return (alt.warnings || []).filter((w) => startsWithText(w, "fora do domínio"));
+  }
+
+  function notIncluded(result) {
+    return (result.warnings || []).filter((w) => startsWithText(w, "não incluído"));
+  }
+
+  function sourcesOfLevel2(alt, limit) {
+    const rows = [...((alt.level2 && alt.level2.sources) || [])];
+    rows.sort((a, b) => b.total_cost - a.total_cost);
+    return rows.slice(0, Math.max(1, limit | 0));
+  }
+
+  /* ---- export and comparison ---- */
+
+  const csvCell = (v) => {
+    const s = v === null || v === undefined ? "" : String(v);
+    return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+
+  /* One row per alternative (level 1) with the parameters and the origin seal. */
+  function toCsv(record) {
+    const header = [
+      "pilot_id", "preset", "alternative", "name", "status", "objective_total", "currency", "base_year",
+      "cost_per_t", "delivered_kt_per_year", "pipeline_km", "out_of_domain_warnings", "seal", "params",
+    ];
+    const seal = ((record.result.seal && record.result.seal.selo) || []).join("|");
+    const params = JSON.stringify(record.request.params);
+    const rows = rank(record.result, "objective").map((a) => {
+      const l1 = a.level1 || {};
+      const o = l1.objective || {};
+      return [
+        record.pilot_id, record.request.preset, a.id, a.name, a.status, o.total, o.currency, o.base_year,
+        l1.cost_per_t, l1.delivered_kt_per_year, l1.pipeline_km, outOfDomain(a).length, seal, params,
+      ];
+    });
+    return [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
+  }
+
+  /* JSON: the request, the edited values with origin, the seal and the full result. */
+  function toExportJson(record, controls) {
+    const fields = controls.filter((c) => c.cls !== "instant").map((c) => ({
+      id: c.id, value: record.values[c.id], unit: c.unit, origin: originOf(c, record.values[c.id]),
+    }));
+    return JSON.stringify({
+      schema: "geoinfra.modelar-run/1",
+      name: record.name, created: record.created, pilot_id: record.pilot_id,
+      request: record.request, fields, seal: record.result.seal, notice: record.result.portal_notice || null,
+      result: record.result,
+    }, null, 1);
+  }
+
+  /* Alternatives of two runs side by side (matched by id), with absolute and relative deltas. */
+  function compareRuns(a, b) {
+    const index = (r) => Object.fromEntries((r.result.alternatives || []).map((x) => [x.id, x]));
+    const ia = index(a);
+    const ib = index(b);
+    const ids = [...new Set([...Object.keys(ia), ...Object.keys(ib)])].sort();
+    const same_basis = (() => {
+      const oa = Object.values(ia)[0]?.level1.objective;
+      const ob = Object.values(ib)[0]?.level1.objective;
+      return Boolean(oa && ob && oa.currency === ob.currency && oa.base_year === ob.base_year);
+    })();
+    return {
+      comparable_basis: same_basis,
+      rows: ids.map((id) => {
+        const x = ia[id]?.level1.objective?.total ?? null;
+        const y = ib[id]?.level1.objective?.total ?? null;
+        return {
+          id, a: x, b: y,
+          delta: x !== null && y !== null && same_basis ? y - x : null,
+          delta_pct: x !== null && y !== null && same_basis && x !== 0 ? (100 * (y - x)) / x : null,
+        };
+      }),
+    };
+  }
+
+  const api = {
+    COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
+    buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
+    isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2,
+    toCsv, toExportJson, compareRuns,
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.ModelarDynamicCore = api;
+})(typeof self !== "undefined" ? self : globalThis);

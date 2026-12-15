@@ -1,9 +1,9 @@
-/* Web Worker of the Modelar engine. Pyodide comes from jsDelivr (pinned version).
+/* Web Worker of the Modelar engine (a MODULE worker: Pyodide 314 refuses classic workers).
+ * Pyodide comes from jsDelivr (pinned version).
  * Messages in:  { id, type: "init" } | { id, type: "run", pilot_id, preset, params }
  * Messages out: { id, ok: true, ...} | { id, ok: false, error }
  */
-"use strict";
-importScripts("modelar-engine-core.js");
+import "./modelar-engine-core.js?v=20261215-5"; // sets self.ModelarEngineCore; bump with baseof.html
 
 const here = new URL(".", self.location.href); // .../js/
 const engineBase = new URL("../modelar/engine/", here);
@@ -22,10 +22,10 @@ async function fetchOk(path) {
 }
 
 const core = self.ModelarEngineCore;
-importScripts(core.PYODIDE_INDEX + "pyodide.js"); // defines loadPyodide
+const { loadPyodide } = await import(core.PYODIDE_INDEX + "pyodide.mjs");
 
 const engine = core.createEngine({
-  loadPyodide: (options) => self.loadPyodide(options),
+  loadPyodide: (options) => loadPyodide(options),
   text: async (path) => (await fetchOk(path)).text(),
   bytes: async (path) => new Uint8Array(await (await fetchOk(path)).arrayBuffer()),
   optionalText: async (path) => {

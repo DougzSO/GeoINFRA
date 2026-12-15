@@ -8,9 +8,9 @@
       "id": "sp",
       "name": "São Paulo",
       "description": "CO₂ de usinas do interior paulista até a REPLAN, com OSBRA e GASBOL como referências geográficas para carbodutos hipotéticos.",
-      "status": "SP-1c · OFERTA EM CENÁRIOS · SEM TRAÇADOS",
+      "status": "SP-2 · ALTERNATIVAS DE TRIAGEM · SEM ROTA APROVADA",
       "priority": 1,
-      "view": "inventory",
+      "view": "dynamic",
       "data_version": "sp-1c",
       "bounds": [
         [
@@ -27,16 +27,16 @@
         "base": "pilot-sp-0/"
       },
       "modules": [
-        "inventory",
-        "map",
-        "selection_filters"
+        "dynamic",
+        "engine",
+        "map"
       ],
       "parameters": null,
       "scenarios_source": null,
       "runs": {
         "published": [],
         "reference": null,
-        "note": "Cenários de oferta preliminares; nenhuma execução de fluxo ou custo."
+        "note": "Alternativas de triagem calculadas no navegador pelo motor (ADR-0029); nenhuma rota aprovada."
       },
       "validation": "Não validado. Oferta estimada a partir de produção estadual e capacidade autorizada.",
       "protected_content": "Dados não publicáveis não integram este conjunto.",
@@ -60,8 +60,8 @@
         ],
         "implemented": [
           "Inventário de 161 unidades, com estimativa de oferta de CO₂ em três cenários anuais (baixo, central e alto) para as unidades mapeadas.",
-          "Mapa com distâncias em linha reta até OSBRA, GASBOL e REPLAN e filtros de seleção.",
-          "Documentado no repositório, fora do mapa: balanço de oferta, nós por célula e vazão requerida em árvores de rede de referência (SP-2). Não há traçado publicado."
+          "Motor de triagem no navegador (ADR-0029): alternativas exploratórias de duto sobre grafos pré-calculados, com parâmetros editáveis, mapa, tabela de dois níveis e gráfico de custo anual.",
+          "Os grafos vêm do SP-2; as linhas do mapa são retas esquemáticas entre nós, não traçados. O inventário com filtros de distância deixou de ser exibido nesta visão."
         ],
         "limitations": [
           "A oferta por unidade é cenário (classe C), não medição nem fluxo garantido.",
@@ -70,10 +70,10 @@
           "Distâncias em linha reta não são comprimento de ramal; ausência de uma restrição no mapa não significa ausência de restrição."
         ],
         "adjustable": [
-          "Cenário de oferta: Baixo, Central ou Alto (kt CO₂/ano). Troca o valor usado no mapa, nos totais e na tabela.",
-          "Acima de (kt CO₂/ano): oculta unidades com estimativa igual ou menor que o mínimo.",
-          "Distância até: OSBRA ou GASBOL, OSBRA, GASBOL ou REPLAN. A menos de (km, linha reta): mantém só unidades dentro do limite.",
-          "Destacar no mapa: número de maiores estimativas marcadas. Todos são filtros de visualização; nenhum recalcula oferta."
+          "Painel de parâmetros: cada campo mostra unidade, origem e classe (instantâneo, rápido ou preset). Campo editado passa a origem USUÁRIO; os rápidos e presets exigem Calcular.",
+          "Cenário de oferta (baixo, central, alto) e variante de custo de duto são opções de cenário, não colunas.",
+          "A página roda a configuração padrão ao carregar; execuções podem ser salvas, duplicadas, comparadas e exportadas (CSV e JSON) neste navegador.",
+          "Ordenação, métrica de cor e linhas do nível 2 são instantâneas e não recalculam o motor."
         ],
         "protected": [
           "Captura de 85%, 95% e 100% (cenários baixo, central e alto), estequiometria de 0,955 t de CO₂ por t de etanol e repartição do total estadual pela capacidade autorizada: fixos e derivados dos dados da ANP. Mudá-los exigiria novo cálculo documentado, não um controle da página.",
@@ -83,7 +83,7 @@
         "status": [
           "Dado observado: produção de etanol agregada (ANP). Calculado: CO₂ bruto teórico e cenários de oferta, por estequiometria e captura assumida.",
           "Hipótese: repartição por unidade (classe C). Sensibilidade: cenários baixo e alto, extremos históricos e não intervalo estatístico.",
-          "Não validado: nenhuma execução de custo, otimização de rota ou viabilidade; nenhuma validação de engenharia."
+          "Não validado: custos e alternativas são triagem exploratória com parâmetros de literatura e hipóteses; nenhuma rota aprovada, viabilidade ou validação de engenharia. Itens sem valor rastreável aparecem como “não incluído”."
         ],
         "next": [
           "Registrar os parâmetros que faltam (SP-2.5): capacidade de recebimento, especificação do CO₂, perdas, fluxos por unidade, custos e condição legal dos corredores.",

@@ -10,7 +10,7 @@
 
   function start(workerUrl) {
     if (worker) return worker;
-    worker = new Worker(workerUrl);
+    worker = new Worker(workerUrl, { type: "module" });
     worker.onmessage = (event) => {
       const { id } = event.data;
       const slot = pending.get(id);
@@ -27,8 +27,15 @@
     return worker;
   }
 
+  // The worker URL keeps the ?v= of this script, so a new version is never served stale.
+  function versioned(name) {
+    const url = new URL(name, here);
+    url.search = new URL(here, location.href).search;
+    return url;
+  }
+
   function call(message, workerUrl) {
-    const w = start(workerUrl || new URL("modelar-engine-worker.js", here));
+    const w = start(workerUrl || versioned("modelar-engine-worker.js"));
     const id = ++counter;
     return new Promise((resolve, reject) => {
       pending.set(id, { resolve, reject });

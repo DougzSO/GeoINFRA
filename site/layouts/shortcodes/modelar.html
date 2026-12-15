@@ -19,8 +19,8 @@
 
   <template data-pilot-intro="sp">
   <div class="modelar-warning">
-    <strong>Estudo preliminar de São Paulo até a REPLAN — oferta em cenários, sem traçados.</strong>
-    Os valores de CO₂ por unidade são estimativas hipotéticas (classe C), não medições: não são oferta disponível nem fluxo garantido. A REPLAN é um destino geográfico de referência, sem capacidade de recebimento de CO₂ documentada. As ligações tracejadas do mapa são retas esquemáticas, não ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.
+    <strong>Estudo preliminar de São Paulo até a REPLAN — oferta em cenários e alternativas de triagem, sem rota aprovada.</strong>
+    Os valores de CO₂ por unidade são estimativas hipotéticas (classe C), não medições: não são oferta disponível nem fluxo garantido. A REPLAN é um destino geográfico de referência, sem capacidade de recebimento de CO₂ documentada. As linhas do mapa são retas esquemáticas entre nós do grafo, não traçados nem ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.
   </div>
   </template>
 
@@ -108,6 +108,44 @@
     Fontes: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024. MMA/CNUC; IBGE; IEMA, INCRA, IPHAN, ICMBio/CECAV, ANM, SGB/CPRM, ANA e IJSN (via GeoBases-ES ou serviços oficiais); CAR; SRTM (Terrain Tiles; SRTM data courtesy of the U.S. Geological Survey). Método, parâmetros e proveniência no
     <a href="{{ site.Params.repository }}/tree/main/data/networks/pilot_es_hypothetical">repositório</a>.
   </p>
+  </template>
+
+  <template data-view="dynamic">
+  <p class="dyn-notice" data-dyn="notice" role="note">Alternativas de triagem exploratória calculadas no seu navegador a partir dos parâmetros ao lado. Não são rotas aprovadas, viabilidade nem engenharia. Os traçados são linhas retas esquemáticas.</p>
+  <div class="dyn-layout">
+    <aside class="dyn-panel" data-dyn="panel" aria-label="Parâmetros"><p>Carregando parâmetros…</p></aside>
+    <div class="dyn-main">
+      <div class="dyn-bar">
+        <button type="button" data-dyn="calc" class="dyn-calc">Calcular</button>
+        <button type="button" data-dyn="reset">Restaurar padrão</button>
+        <span data-dyn="state" role="status" aria-live="polite">Carregando…</span>
+      </div>
+      <div data-dyn="results" class="dyn-results">
+        <div data-dyn="not-included"></div>
+        <div class="modelar-map dyn-map" data-dyn="map" role="region" aria-label="Mapa das alternativas calculadas"></div>
+        <div class="dyn-legend" data-dyn="legend" aria-live="polite"></div>
+        <h3>Custo anual por alternativa</h3>
+        <div data-dyn="chart"></div>
+        <h3>Alternativas (nível 1; expanda para o nível 2)</h3>
+        <div class="modelar-table-wrap">
+          <table class="modelar-table" data-dyn="table">
+            <thead><tr><th></th><th>Mapa</th><th>Alternativa</th><th>Estado</th><th>Custo anual</th><th>Custo por t</th><th>Entregue (kt/ano)</th><th>Duto (km)</th><th>Selos de origem</th><th>Domínio</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="dyn-export" data-dyn="export" hidden>
+        <button type="button" data-dyn="csv">Exportar CSV</button>
+        <button type="button" data-dyn="json">Exportar JSON</button>
+      </div>
+      <h3>Execuções salvas</h3>
+      <div class="dyn-savebar">
+        <input type="text" data-dyn="save-name" placeholder="Nome da execução" aria-label="Nome da execução">
+        <button type="button" data-dyn="save">Salvar execução</button>
+      </div>
+      <div data-dyn="saved"></div>
+    </div>
+  </div>
   </template>
 
   <template data-view="inventory">

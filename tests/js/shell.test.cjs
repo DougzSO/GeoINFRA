@@ -64,7 +64,7 @@ const boot = async () => {
   };
   [
     ["[data-pilot-intro=\"sp\"]", "intro-sp"], ["[data-pilot-intro=\"es\"]", "intro-es"],
-    ["[data-view=\"inventory\"]", "view-inventory"], ["[data-view=\"corridors\"]", "view-corridors"],
+    ["[data-view=\"dynamic\"]", "view-dynamic"], ["[data-view=\"inventory\"]", "view-inventory"], ["[data-view=\"corridors\"]", "view-corridors"],
     ["[data-pilot-notes=\"sp\"]", "notes-sp"], ["[data-pilot-notes=\"es\"]", "notes-es"],
   ].forEach(([selector, label]) => makeTemplate(`template${selector}`, label));
 
@@ -83,6 +83,7 @@ const boot = async () => {
       history: { replaceState() {} },
       GeoInfraPilots: { createLoader: () => ({ select: () => ({}) }) },
       GeoInfraViews: {
+        dynamic: () => ({ state: () => ({}), destroy: () => views.push("destroy-dynamic") }),
         inventory: () => ({ state: () => ({}), destroy: () => views.push("destroy-inventory") }),
         corridors: () => ({ state: () => ({}), destroy: () => views.push("destroy-corridors") }),
       },
@@ -109,7 +110,7 @@ const summaries = (stage) =>
 test("the seven sections sit in the pilot header, not in the stage", async () => {
   const { stage, info } = await boot();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-sp", "view-inventory", "notes-sp"]);
+  assert.deepStrictEqual(markers, ["intro-sp", "view-dynamic", "notes-sp"]);
   assert.strictEqual(summaries(info).length, 7);
   assert.strictEqual(summaries(info)[0], "Identificação");
 });
@@ -120,7 +121,7 @@ test("switching to ES shows the ES text only and destroys the SP view", async ()
   await chooser.listeners.change();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
   assert.deepStrictEqual(markers, ["intro-es", "div", "view-corridors", "notes-es"]);
-  assert.deepStrictEqual(views, ["destroy-inventory"]);
+  assert.deepStrictEqual(views, ["destroy-dynamic"]);
   const cards = stage.find((n) => n.tag === "div" && n.children.length === 8);
   assert.strictEqual(cards.length, 1);
   assert.match(cards[0].textContent, /66 de 66/);

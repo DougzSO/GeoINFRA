@@ -62,7 +62,9 @@
     info.replaceChildren(
       element("h2", `Piloto ${pilot.name}`),
       element("p", pilot.description),
-      element("p", "Portal estático: a troca de piloto carrega dados já gravados e não recalcula rotas nem redes."),
+      element("p", pilot.view === "dynamic"
+        ? "Esta visão executa o motor de triagem no seu navegador (Pyodide): alternativas exploratórias a partir de grafos pré-calculados; não são rotas aprovadas."
+        : "Portal estático: a troca de piloto carrega dados já gravados e não recalcula rotas nem redes."),
       ...explainer(pilot),
       ...list("Fontes do piloto", pilot.sources),
       ...list("Conteúdo protegido", [pilot.protected_content])

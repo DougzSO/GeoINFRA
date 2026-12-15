@@ -117,7 +117,14 @@ def build(out: Path) -> Path:
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             archive.writestr(info, data)
+    # Same bytes as the wheel's copy: the page builds its parameter panel from it.
+    costs = out / "cost-parameters.json"
+    costs.write_bytes(DATA["cost-parameters.json"].read_bytes())
     manifest = {
+        "cost_parameters": {
+            "file": costs.name,
+            "sha256": hashlib.sha256(costs.read_bytes()).hexdigest(),
+        },
         "wheel": wheel.name,
         "bytes": wheel.stat().st_size,
         "sha256": hashlib.sha256(wheel.read_bytes()).hexdigest(),
