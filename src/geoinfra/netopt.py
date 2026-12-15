@@ -46,9 +46,8 @@ from typing import Any
 
 import numpy as np
 import scipy.sparse as sp
-import yaml
 
-from geoinfra.execution import sha256_value
+from geoinfra.hashing import sha256_value
 
 try:  # scipy >= 1.9
     from scipy.optimize import Bounds, LinearConstraint, milp
@@ -267,6 +266,8 @@ def params_from_costs(
 
 def load_pilot(path: Path) -> dict[str, Any]:
     """The pilot contract as a dict (``data/pilots/<id>/pilot.yaml``)."""
+    import yaml  # only the native path reads YAML; the browser reads compiled JSON
+
     document = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(document, dict) or "pilot_id" not in document:
         raise NetoptError(f"{path}: not a pilot contract")

@@ -1,0 +1,8 @@
+{
+  "name": "geoinfra-engine-parity",
+  "private": true,
+  "description": "Runs the browser engine under Pyodide in Node for the parity test.",
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}

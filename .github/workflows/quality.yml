@@ -34,6 +34,27 @@ jobs:
       - name: Run Ruff
         run: python -m ruff check .
 
+  engine-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install project and development dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Install Pyodide for Node (pinned in package.json)
+        working-directory: tests/parity
+        run: npm ci
+      - name: Parity of the browser engine (Pyodide) against native Python
+        env:
+          GEOINFRA_REQUIRE_PARITY: "1"
+        run: python -m pytest tests/test_engine_parity.py -v -s
+
   hugo-build:
     runs-on: ubuntu-latest
     steps:

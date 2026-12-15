@@ -1,0 +1,13 @@
+{
+  "tolerance_relative": 1e-9,
+  "tolerance_absolute_floor": 1e-12,
+  "cases": [
+    {"id": "sp-W1-ibge-a", "pilot": "sp", "preset": "W1-ibge", "configs": ["a"], "options": {}},
+    {"id": "sp-W2-ibge-a", "pilot": "sp", "preset": "W2-ibge", "configs": ["a"], "options": {}},
+    {"id": "sp-W3-ibge-a", "pilot": "sp", "preset": "W3-ibge", "configs": ["a"], "options": {}},
+    {"id": "sp-P-ana-a", "pilot": "sp", "preset": "P-ana", "configs": ["a"], "options": {}},
+    {"id": "sp-W2-sens-r2-a", "pilot": "sp", "preset": "W2-ibge-sensitivity-r2", "configs": ["a"], "options": {}},
+    {"id": "sp-W1-ibge-a-high-brl", "pilot": "sp", "preset": "W1-ibge", "configs": ["a"], "options": {"variant": "high", "target_currency": "BRL"}},
+    {"id": "es-8E-ab", "pilot": "es", "preset": "corridors-8E", "configs": ["a", "b"], "options": {}, "blocked_in_portal": true}
+  ]
+}

@@ -22,6 +22,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from geoinfra.hashing import sha256_value  # noqa: F401  (re-exported)
 from geoinfra.parameters import (
     REGISTRY_PATH,
     ROOT,
@@ -52,12 +53,6 @@ def sha256_file(path: Path) -> str:
     """Hash of the exact bytes."""
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
-def sha256_value(value: Any) -> str:
-    """Hash of a JSON value, independent of key order and layout."""
-    text = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def _relative(path: Path) -> str:

@@ -1,0 +1,448 @@
+{
+ "candidate_hubs": [],
+ "criteria_presets": [
+  {
+   "description": "At least 200 kt/a and within 100 km of the right of way. Selects zero plants on SP-1c (largest plant 194.2 kt/a); a result to display, not an error (ADR-0025).",
+   "name": "petrobras-criteria",
+   "origin": "HIPÓTESE",
+   "rules": {
+    "max_distance_to_right_of_way_km": 100,
+    "min_supply_kt_per_year": 200
+   }
+  },
+  {
+   "description": "All SP-1c sources in the supply table, no filter.",
+   "name": "all-sp1c-sources",
+   "origin": "OBSERVADO",
+   "rules": {}
+  }
+ ],
+ "destinations": [
+  {
+   "capacity": "ausente",
+   "name": "Refinaria de Paulínia (REPLAN)",
+   "node_id": "REPLAN",
+   "note": "Point of the refinery (IPR CCUS layer 11). Not a storage site and not a confirmed receiving terminal; no receiving capacity is registered.",
+   "role": "geographic reference destination"
+  }
+ ],
+ "grid": {
+  "cell_m": 500,
+  "crs": "+proj=lcc +lat_1=-20.8 +lat_2=-24.2 +lat_0=-22.5 +lon_0=-48.6 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs +type=crs",
+  "manifest": "data/networks/pilot_sp/sp1a/grid_manifest.json",
+  "note": "SIRGAS 2000 based Lambert conformal conic; 1839 x 1224 cells; domain is the state outline.",
+  "road_raster": {
+   "array": "road",
+   "file": "data/processed/pilot_sp/grid500/transport.npz"
+  },
+  "surface": {
+   "adapter": "scripts/corridor_surface_sp1b.py",
+   "network_manifest": "data/networks/pilot_sp/sp1b/network_manifest.json"
+  }
+ },
+ "layers": [
+  {
+   "layer_id": "sp1a.dem",
+   "name": "SRTM terrain tiles",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_ti",
+   "name": "Indigenous lands (IBGE CGMAT)",
+   "note": "Substitute of the DataGEO indigenous layer.",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_quilombola",
+   "name": "Quilombola territories (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_rail",
+   "name": "Railway segments (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_water",
+   "name": "Water bodies (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_urban",
+   "name": "Urbanised areas (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_road",
+   "name": "Road segments (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ibge_river",
+   "name": "Drainage segments (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "sp1a.ana_bho_50k",
+   "name": "ANA BHO 50K",
+   "note": "Substitute of the CPLA drainage.",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "cnuc_2025_08",
+   "name": "CNUC conservation units",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "cpla_drainage",
+   "name": "CPLA drainage via DataGEO-SP",
+   "portal_status": "possível restrição",
+   "substitute": "sp1a.ana_bho_50k"
+  },
+  {
+   "layer_id": "sp1a.datageo_terras_indigenas",
+   "name": "Indigenous lands via DataGEO-SP",
+   "note": "Part of exposed_km_indigenous (max of ti_ibge and ti_datageo); a public variant needs the column recomputed with ibge_ti only.",
+   "portal_status": "possível restrição",
+   "substitute": "sp1a.ibge_ti"
+  },
+  {
+   "layer_id": "sp1a.datageo_inventario_florestal_2020",
+   "name": "Forest inventory 2020 via DataGEO-SP",
+   "portal_status": "possível restrição",
+   "substitute": "nenhuma registrada"
+  },
+  {
+   "layer_id": "sp1a.datageo_escorregamento",
+   "name": "Landslide risk via DataGEO-SP",
+   "portal_status": "possível restrição",
+   "substitute": "nenhuma registrada"
+  },
+  {
+   "layer_id": "sp1a.datageo_cavidades",
+   "name": "Natural cavities",
+   "note": "Positions and counts are never versioned or published.",
+   "portal_status": "possível restrição",
+   "sensitive": true,
+   "substitute": "nenhuma registrada"
+  },
+  {
+   "layer_id": "sp1a.datageo_sitios",
+   "name": "Geological and palaeontological sites",
+   "note": "Positions and counts are never versioned or published.",
+   "portal_status": "possível restrição",
+   "sensitive": true,
+   "substitute": "nenhuma registrada"
+  }
+ ],
+ "modes": {
+  "pipeline": {
+   "enabled": true,
+   "nodes": [
+    "REPLAN"
+   ],
+   "note": "Pipeline alternatives only (SP-2 stage 2)."
+  },
+  "rail": {
+   "enabled": false,
+   "nodes": [],
+   "note": "The pilot supplies no rail terminals."
+  },
+  "road": {
+   "enabled": false,
+   "nodes": [],
+   "note": "The pilot supplies no road terminals."
+  },
+  "waterway": {
+   "enabled": false,
+   "nodes": [],
+   "note": "The pilot supplies no waterway terminals."
+  }
+ },
+ "name": "São Paulo",
+ "notes": "Exploratory screening only. Not a route approval, feasibility claim or engineering validation. Supply basis SP-1c is the default (ADR-0025).",
+ "pilot_id": "sp",
+ "reference_infrastructure": {
+  "pipelines": [
+   {
+    "id": "OSBRA",
+    "name": "OSBRA (Paulínia to Brasília)",
+    "note": "Existing pipeline mapped; right of way not proven; CO2 reuse not presumed (ADR-0024).",
+    "source": "IPR CCUS layer 366",
+    "table": "data/networks/pilot_sp/corridor_segments.csv"
+   },
+   {
+    "id": "GASBOL",
+    "name": "GASBOL (trunk and branch)",
+    "note": "Existing pipeline mapped; right of way not proven; CO2 reuse not presumed (ADR-0024).",
+    "source": "IPR CCUS layer 366",
+    "table": "data/networks/pilot_sp/corridor_segments.csv"
+   }
+  ],
+  "rail": [
+   {
+    "id": "sp1a.ibge_rail",
+    "name": "Railway segments (BC250 2023)",
+    "source": "IBGE"
+   }
+  ],
+  "roads": [
+   {
+    "id": "sp1a.ibge_road",
+    "name": "Road segments (BC250 2023)",
+    "source": "IBGE"
+   }
+  ],
+  "terminals": []
+ },
+ "run_in_portal": true,
+ "sources": {
+  "class_column": "class",
+  "id_column": "facility_id",
+  "note": "SP-1c ethanol plants (IPR CCUS layers 4 and 7 allocated by ANP capacity). Peak factor is a state profile, not plant specific.",
+  "supply_columns": {
+   "central": "supply_central_kt",
+   "high": "supply_high_kt",
+   "low": "supply_low_kt"
+  },
+  "table": "data/supply/sp1c/sp2_supply.csv",
+  "unit": "kt CO2 per year"
+ },
+ "spatial_presets": [
+  {
+   "base": true,
+   "data_version_id": "ede5bf53902d4f3e",
+   "drainage_source": "ibge",
+   "graph_id": "8ec14f834a8d2e12",
+   "layers_used": [
+    "sp1a.dem",
+    "sp1a.ibge_river",
+    "sp1a.ibge_road",
+    "sp1a.ibge_rail",
+    "sp1a.ibge_water",
+    "sp1a.ibge_urban",
+    "sp1a.ibge_ti",
+    "sp1a.ibge_quilombola",
+    "cnuc_2025_08"
+   ],
+   "manifest": "data/supply/sp2/alternatives/alt-sp2-v3-W1-131src/run_manifest.json",
+   "name": "W1-ibge",
+   "outputs_path": "data/supply/sp2/alternatives/alt-sp2-v3-W1-131src",
+   "parameter_set": "W1",
+   "parameter_snapshot_id": "24c1b3f8aa0d80ef",
+   "routes": {
+    "catalogue": "catalogue.csv",
+    "file": "route_cells.npz",
+    "kind": "cells",
+    "separator": "__",
+    "supply_table": {
+     "columns": {
+      "central": "annual_central_kt",
+      "high": "annual_high_kt",
+      "low": "annual_low_kt"
+     },
+     "file": "data/supply/sp2/network/nodes.csv",
+     "id_column": "node_id"
+    }
+   },
+   "run_id": "alt-sp2-v3-W1-131src",
+   "scenario_id": "S1_W1_ibge",
+   "sources_count": 131
+  },
+  {
+   "data_version_id": "ede5bf53902d4f3e",
+   "drainage_source": "ibge",
+   "graph_id": "08b5ba53db7cacc4",
+   "layers_used": [
+    "sp1a.dem",
+    "sp1a.ibge_river",
+    "sp1a.ibge_road",
+    "sp1a.ibge_rail",
+    "sp1a.ibge_water",
+    "sp1a.ibge_urban",
+    "sp1a.ibge_ti",
+    "sp1a.ibge_quilombola",
+    "cnuc_2025_08"
+   ],
+   "manifest": "data/supply/sp2/alternatives/alt-sp2-v3-W2-131src/run_manifest.json",
+   "name": "W2-ibge",
+   "outputs_path": "data/supply/sp2/alternatives/alt-sp2-v3-W2-131src",
+   "parameter_set": "W2",
+   "parameter_snapshot_id": "69fc46c476d5b74f",
+   "routes": {
+    "catalogue": "catalogue.csv",
+    "file": "route_cells.npz",
+    "kind": "cells",
+    "separator": "__",
+    "supply_table": {
+     "columns": {
+      "central": "annual_central_kt",
+      "high": "annual_high_kt",
+      "low": "annual_low_kt"
+     },
+     "file": "data/supply/sp2/network/nodes.csv",
+     "id_column": "node_id"
+    }
+   },
+   "run_id": "alt-sp2-v3-W2-131src",
+   "scenario_id": "S2_W2_ibge",
+   "sources_count": 131
+  },
+  {
+   "data_version_id": "ede5bf53902d4f3e",
+   "drainage_source": "ibge",
+   "graph_id": "cf0b7271a9a670c7",
+   "layers_used": [
+    "sp1a.dem",
+    "sp1a.ibge_river",
+    "sp1a.ibge_road",
+    "sp1a.ibge_rail",
+    "sp1a.ibge_water",
+    "sp1a.ibge_urban",
+    "sp1a.ibge_ti",
+    "sp1a.ibge_quilombola",
+    "cnuc_2025_08"
+   ],
+   "manifest": "data/supply/sp2/alternatives/alt-sp2-v3-W3-131src/run_manifest.json",
+   "name": "W3-ibge",
+   "outputs_path": "data/supply/sp2/alternatives/alt-sp2-v3-W3-131src",
+   "parameter_set": "W3",
+   "parameter_snapshot_id": "944dcbc951d92310",
+   "routes": {
+    "catalogue": "catalogue.csv",
+    "file": "route_cells.npz",
+    "kind": "cells",
+    "separator": "__",
+    "supply_table": {
+     "columns": {
+      "central": "annual_central_kt",
+      "high": "annual_high_kt",
+      "low": "annual_low_kt"
+     },
+     "file": "data/supply/sp2/network/nodes.csv",
+     "id_column": "node_id"
+    }
+   },
+   "run_id": "alt-sp2-v3-W3-131src",
+   "scenario_id": "S3_W3_ibge",
+   "sources_count": 131
+  },
+  {
+   "data_version_id": "ede5bf53902d4f3e",
+   "drainage_source": "ana",
+   "graph_id": "a00c76920b93cc70",
+   "layers_used": [
+    "sp1a.dem",
+    "sp1a.ana_bho_50k",
+    "sp1a.ibge_road",
+    "sp1a.ibge_rail",
+    "sp1a.ibge_water",
+    "sp1a.ibge_urban",
+    "sp1a.ibge_ti",
+    "sp1a.ibge_quilombola",
+    "cnuc_2025_08"
+   ],
+   "manifest": "data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src/run_manifest.json",
+   "name": "P-ana",
+   "outputs_path": "data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src",
+   "parameter_set": "P",
+   "parameter_snapshot_id": "dd9b9bdd4814cee3",
+   "routes": {
+    "catalogue": "catalogue.csv",
+    "file": "route_cells.npz",
+    "kind": "cells",
+    "separator": "__",
+    "supply_table": {
+     "columns": {
+      "central": "annual_central_kt",
+      "high": "annual_high_kt",
+      "low": "annual_low_kt"
+     },
+     "file": "data/supply/sp2/network/nodes.csv",
+     "id_column": "node_id"
+    }
+   },
+   "run_id": "alt-sp2-v3-ANA-131src",
+   "scenario_id": "S4_P_ana",
+   "sources_count": 131
+  },
+  {
+   "data_version_id": "ede5bf53902d4f3e",
+   "drainage_source": "cpla",
+   "graph_id": "363ceed634be42a8",
+   "layers_used": [
+    "sp1a.dem",
+    "cpla_drainage",
+    "sp1a.ibge_road",
+    "sp1a.ibge_rail",
+    "sp1a.ibge_water",
+    "sp1a.ibge_urban",
+    "sp1a.ibge_ti",
+    "sp1a.ibge_quilombola",
+    "cnuc_2025_08"
+   ],
+   "manifest": "data/supply/sp2/alternatives/alt-sp2-v3-CPLA-131src/run_manifest.json",
+   "name": "P-cpla",
+   "note": "Drainage from CPLA/DataGEO (licence not located); the portal switches to P-ana on objection (ADR-0022).",
+   "outputs_path": "data/supply/sp2/alternatives/alt-sp2-v3-CPLA-131src",
+   "parameter_set": "P",
+   "parameter_snapshot_id": "0e91d33e82b4ae8f",
+   "portal_graph": false,
+   "portal_graph_reason": "CPLA/DataGEO drainage licence not located (ADR-0022); the portal graph uses P-ana instead.",
+   "run_id": "alt-sp2-v3-CPLA-131src",
+   "scenario_id": "S5_P_cpla",
+   "sources_count": 131
+  },
+  {
+   "data_version_id": "ede5bf53902d4f3e",
+   "drainage_source": "ibge",
+   "graph_id": "08b5ba53db7cacc4",
+   "layers_used": [
+    "sp1a.dem",
+    "sp1a.ibge_river",
+    "sp1a.ibge_road",
+    "sp1a.ibge_rail",
+    "sp1a.ibge_water",
+    "sp1a.ibge_urban",
+    "sp1a.ibge_ti",
+    "sp1a.ibge_quilombola",
+    "cnuc_2025_08"
+   ],
+   "manifest": "data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2/run_manifest.json",
+   "name": "W2-ibge-sensitivity-r2",
+   "note": "Sensitivity of the corridor radius (radius 2 instead of 4) on 24 stratified sources.",
+   "outputs_path": "data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2",
+   "parameter_set": "W2",
+   "parameter_snapshot_id": "69fc46c476d5b74f",
+   "routes": {
+    "catalogue": "catalogue.csv",
+    "file": "route_cells.npz",
+    "kind": "cells",
+    "separator": "__",
+    "supply_table": {
+     "columns": {
+      "central": "annual_central_kt",
+      "high": "annual_high_kt",
+      "low": "annual_low_kt"
+     },
+     "file": "data/supply/sp2/network/nodes.csv",
+     "id_column": "node_id"
+    }
+   },
+   "run_id": "alt-sp2-v3-sens-W2-r2",
+   "scenario_id": "S2_W2_ibge",
+   "sources_count": 24
+  }
+ ],
+ "status": "SP-2 stage 2/2.1 · exploratory alternatives · no approved route"
+}

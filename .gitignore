@@ -122,3 +122,6 @@ expand_geoinfra_site.ps1
 !/data/networks/pilot_sp/sp1b/acquisition_register.csv
 !/data/networks/pilot_sp/sp1b/coverage.csv
 !/data/networks/pilot_sp/sp1b/slope_distribution.csv
+
+# Parity test: Pyodide for Node
+tests/parity/node_modules/

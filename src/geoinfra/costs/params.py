@@ -10,8 +10,11 @@ from typing import Any
 from geoinfra.costs.types import Param
 
 ROOT = Path(__file__).resolve().parents[3]
-PARAMETERS_PATH = ROOT / "data" / "assumptions" / "cost-parameters.json"
-INDICES_PATH = ROOT / "data" / "assumptions" / "cost-indices.json"
+# The browser wheel ships these in geoinfra/_data; the repository keeps them in data/.
+_WHEEL_DATA = Path(__file__).resolve().parents[1] / "_data"
+_DATA = _WHEEL_DATA if _WHEEL_DATA.is_dir() else ROOT / "data" / "assumptions"
+PARAMETERS_PATH = _DATA / "cost-parameters.json"
+INDICES_PATH = _DATA / "cost-indices.json"
 
 
 def load_document(path: Path = PARAMETERS_PATH) -> dict[str, Any]:

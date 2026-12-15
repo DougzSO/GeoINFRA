@@ -22,7 +22,10 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-REGISTRY_PATH = ROOT / "data/assumptions/parameter-registry.json"
+_WHEEL_DATA = Path(__file__).resolve().parent / "_data"  # browser wheel only
+REGISTRY_PATH = (
+    _WHEEL_DATA if _WHEEL_DATA.is_dir() else ROOT / "data/assumptions"
+) / "parameter-registry.json"
 ASSETS_PATH = ROOT / "data/networks/pilot_es/assets.csv"
 
 CATEGORIES = ("editavel", "avancado", "fixo_protegido", "dado_externo", "derivado")
