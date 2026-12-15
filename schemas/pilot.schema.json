@@ -21,7 +21,21 @@
         "manifest": {"type": "string", "minLength": 1, "description": "Path of the grid manifest, or the literal \"ausente\"."},
         "crs": {"type": "string", "minLength": 1},
         "cell_m": {"type": "number", "exclusiveMinimum": 0},
-        "note": {"type": "string"}
+        "note": {"type": "string"},
+        "surface": {
+          "type": "object",
+          "required": ["adapter"],
+          "additionalProperties": true,
+          "description": "Optional adapter that gives step cost and exposures for routes stored as grid cells (script path, relative to the repository).",
+          "properties": {"adapter": {"type": "string", "minLength": 1}}
+        },
+        "road_raster": {
+          "type": "object",
+          "required": ["file", "array"],
+          "additionalProperties": false,
+          "description": "Raster of cells that hold a mapped road (value 1). Without it the truck mode stays disabled.",
+          "properties": {"file": {"type": "string", "minLength": 1}, "array": {"type": "string", "minLength": 1}}
+        }
       }
     },
     "sources": {
@@ -117,6 +131,19 @@
           "scenario_id": {"type": "string"},
           "code_files": {"type": "array", "items": {"type": "string"}},
           "sources_count": {"type": "integer", "minimum": 0},
+          "base": {"type": "boolean", "description": "The preset the portal opens with."},
+          "portal_graph": {"type": "boolean", "description": "False: no corridor graph is built for the portal."},
+          "portal_graph_reason": {"type": "string"},
+          "routes": {
+            "type": "object",
+            "required": ["kind", "file"],
+            "additionalProperties": true,
+            "description": "Where the computed routes of the preset are. kind: cells (npz of grid cell indices + catalogue) or geometry (GeoJSON lines).",
+            "properties": {
+              "kind": {"enum": ["cells", "geometry"]},
+              "file": {"type": "string", "minLength": 1}
+            }
+          },
           "note": {"type": "string"}
         }
       }

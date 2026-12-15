@@ -67,6 +67,15 @@ spatial_presets:
     outputs_path: data/networks/pilot_es_hypothetical/v8E
     manifest: data/networks/pilot_es_hypothetical/v8E/manifest.json
     layers_used: [cnuc_2025_08, ibge_ti]
+    routes:
+      kind: geometry
+      file: data/networks/pilot_es_hypothetical/v8E/corridors.geojson
+      coordinate_crs: "EPSG:4674"
+      id_property: corridor_id
+      source_property: origin_id
+      destination_property: destination_id
+      alternative_property: scenario
+      reference_cost_property: length_km
     note: Heavy outputs of the 8E batch; layers as listed in layers_inventory.csv.
 
 criteria_presets: []

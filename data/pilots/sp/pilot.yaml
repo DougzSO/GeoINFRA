@@ -14,6 +14,12 @@ grid:
   crs: "+proj=lcc +lat_1=-20.8 +lat_2=-24.2 +lat_0=-22.5 +lon_0=-48.6 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs +type=crs"
   cell_m: 500
   note: SIRGAS 2000 based Lambert conformal conic; 1839 x 1224 cells; domain is the state outline.
+  surface:
+    adapter: scripts/corridor_surface_sp1b.py
+    network_manifest: data/networks/pilot_sp/sp1b/network_manifest.json
+  road_raster:
+    file: data/processed/pilot_sp/grid500/transport.npz
+    array: road
 
 sources:
   table: data/supply/sp1c/sp2_supply.csv
@@ -65,6 +71,7 @@ spatial_presets:
   # SP-2 stage 2 v3 runs: 131 supply nodes, penalised and exclusion generation.
   # code_files are the files hashed in each run_manifest.json (code_sha256).
   - name: W1-ibge
+    base: true
     outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-W1-131src
     manifest: data/supply/sp2/alternatives/alt-sp2-v3-W1-131src/run_manifest.json
     run_id: alt-sp2-v3-W1-131src
@@ -75,6 +82,15 @@ spatial_presets:
     parameter_snapshot_id: 24c1b3f8aa0d80ef
     data_version_id: ede5bf53902d4f3e
     sources_count: 131
+    routes: &sp_routes
+      kind: cells
+      file: route_cells.npz
+      catalogue: catalogue.csv
+      separator: "__"
+      supply_table:
+        file: data/supply/sp2/network/nodes.csv
+        id_column: node_id
+        columns: {low: annual_low_kt, central: annual_central_kt, high: annual_high_kt}
     layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
   - name: W2-ibge
     outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-W2-131src
@@ -87,6 +103,7 @@ spatial_presets:
     parameter_snapshot_id: 69fc46c476d5b74f
     data_version_id: ede5bf53902d4f3e
     sources_count: 131
+    routes: *sp_routes
     layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
   - name: W3-ibge
     outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-W3-131src
@@ -99,6 +116,7 @@ spatial_presets:
     parameter_snapshot_id: 944dcbc951d92310
     data_version_id: ede5bf53902d4f3e
     sources_count: 131
+    routes: *sp_routes
     layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
   - name: P-ana
     outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src
@@ -111,6 +129,7 @@ spatial_presets:
     parameter_snapshot_id: dd9b9bdd4814cee3
     data_version_id: ede5bf53902d4f3e
     sources_count: 131
+    routes: *sp_routes
     layers_used: [sp1a.dem, sp1a.ana_bho_50k, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
   - name: P-cpla
     outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-CPLA-131src
@@ -123,6 +142,8 @@ spatial_presets:
     parameter_snapshot_id: 0e91d33e82b4ae8f
     data_version_id: ede5bf53902d4f3e
     sources_count: 131
+    portal_graph: false
+    portal_graph_reason: CPLA/DataGEO drainage licence not located (ADR-0022); the portal graph uses P-ana instead.
     layers_used: [sp1a.dem, cpla_drainage, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
     note: Drainage from CPLA/DataGEO (licence not located); the portal switches to P-ana on objection (ADR-0022).
   - name: W2-ibge-sensitivity-r2
@@ -136,6 +157,7 @@ spatial_presets:
     parameter_snapshot_id: 69fc46c476d5b74f
     data_version_id: ede5bf53902d4f3e
     sources_count: 24
+    routes: *sp_routes
     layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
     note: Sensitivity of the corridor radius (radius 2 instead of 4) on 24 stratified sources.
 
