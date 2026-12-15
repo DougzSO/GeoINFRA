@@ -9,7 +9,8 @@ FIELDS = [
     "param_id", "name", "description", "unit", "current_value", "value_status",
     "evidence_class", "source", "reference_date", "geography",
     "uncertainty_or_range", "modelling_effect", "dependent_stage", "priority",
-    "responsible_entity", "blocking_or_refining",
+    "responsible_entity", "blocking_or_refining", "impact_level",
+    "potential_sources",
 ]  # fmt: skip
 STATUSES = {"known", "estimated", "hypothetical", "absent", "pending"}
 REQUIRED_TOPICS = [
@@ -39,6 +40,8 @@ def test_ids_are_unique_and_every_field_is_filled_where_required() -> None:
             assert row[field].strip(), (row["param_id"], field)
         assert row["value_status"] in STATUSES
         assert row["priority"] in {"P1", "P2", "P3"}
+        assert row["impact_level"] in {"high", "medium", "low"}
+        assert row["potential_sources"].endswith("[candidates, not verified]")
         assert row["blocking_or_refining"] in {"blocking", "refining"}
         stages = set(row["dependent_stage"].split(";"))
         assert stages <= {"1", "2", "3", "4", "5"} and stages != {""}
@@ -81,3 +84,21 @@ def test_published_figures_match_the_balance_tables() -> None:
         f"{float(balance['central']['unlocated_parcel_kt']):.3f}"
         in by_name["Coordinates of 11 producers"]["modelling_effect"]
     )
+
+
+def test_blocking_p1_parameters_have_high_impact() -> None:
+    for row in rows():
+        if row["priority"] == "P1" and row["blocking_or_refining"] == "blocking":
+            assert row["impact_level"] == "high", row["param_id"]
+
+
+def test_the_matrix_document_is_in_sync_with_the_register() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "build_sp2_matrix", ROOT / "scripts" / "build_sp2_matrix.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    document = (ROOT / "docs/research/pilot-sp-sp2-5-matrix.md").read_text("utf-8")
+    assert document == module.render(module.load())
