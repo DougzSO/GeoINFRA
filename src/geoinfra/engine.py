@@ -50,13 +50,25 @@ def run(
 ) -> dict[str, Any]:
     """The alternatives of one pilot preset (``graph``) under ``options``."""
     contract = read_pilot(pilot, require_portal=require_portal)
-    return netopt.alternatives(
-        graph,
-        road_matrix,
-        build_params(options),
-        contract,
-        configs=list(configs) if configs else None,
+    limits = contract.get("portal_engine") or {}
+    chosen = list(configs) if configs else None
+    allowed = limits.get("allowed_configs")
+    if allowed and require_portal:
+        chosen = chosen if chosen is not None else list(allowed)
+        refused = sorted(set(chosen) - set(allowed))
+        if refused:
+            raise netopt.NetoptError(
+                f"{contract['pilot_id']}: configuration(s) {refused} are not allowed "
+                f"in the portal (allowed: {sorted(allowed)}); see portal_engine"
+            )
+    result = netopt.alternatives(
+        graph, road_matrix, build_params(options), contract, configs=chosen
     )
+    if limits.get("notice"):
+        notice = " ".join(str(limits["notice"]).split())
+        result["portal_notice"] = notice
+        result["warnings"] = [notice, *result["warnings"]]
+    return result
 
 
 def without_volatile(value: Any) -> Any:

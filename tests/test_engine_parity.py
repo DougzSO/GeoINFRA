@@ -80,11 +80,6 @@ def pyodide_results(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
     work = tmp_path_factory.mktemp("parity")
     engine_dir = work / "engine"
     build_engine.build(engine_dir)
-    # The ES contract is not compiled by the build (ADR-0010); the test compiles it.
-    import yaml
-
-    es = yaml.safe_load((ROOT / "data/pilots/es/pilot.yaml").read_text("utf-8"))
-    (engine_dir / "pilots" / "es.json").write_text(json.dumps(es), encoding="utf-8")
     out = work / "out"
     done = subprocess.run(
         [
@@ -123,7 +118,7 @@ def _native(case: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
         matrix_file.read_text(encoding="utf-8") if matrix_file.exists() else None,
         json.dumps(case["options"]),
         json.dumps(case["configs"]),
-        require_portal=not case.get("blocked_in_portal", False),
+        require_portal=not case.get("harness_only", False),  # b is outside ADR-0030
     )
     return json.loads(text)
 

@@ -1,19 +1,22 @@
 {
   "wheel": "geoinfra_engine-0.1.0-py3-none-any.whl",
-  "bytes": 49339,
-  "sha256": "3362777bf15d1d9e1a03e70c4dcf626e8716c8c74f0fc5f5533018933c3b62d7",
+  "bytes": 49561,
+  "sha256": "8ee83fef5001393b0914b8a03f70a584b398080cf8512fb3682772d398c54368",
   "version": "0.1.0",
   "pilots": {
     "compiled": {
+      "es": {
+        "file": "pilots/es.json",
+        "bytes": 4904,
+        "sha256": "a27eb3adc25243a6d88e3948949d05e8a435d7ed65d36f5510e7ac017970b20a"
+      },
       "sp": {
         "file": "pilots/sp.json",
         "bytes": 12803,
         "sha256": "9aa8dae45b136c88e29e6398b7d354b63fded85dcf8bca2eaee48e63a34effef"
       }
     },
-    "blocked": {
-      "es": "ADR-0010: the LP core is validated on synthetic data only; the ES inputs are approved but LP execution stays BLOCKED (data/lp/es_candidate/manifest.json)."
-    }
+    "blocked": {}
   },
   "contains": [
     "geoinfra/__init__.py",

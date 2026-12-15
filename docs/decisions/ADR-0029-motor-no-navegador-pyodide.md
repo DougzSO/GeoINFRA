@@ -16,9 +16,11 @@ Usa o [ADR-0027](ADR-0027-motor-de-custos-por-modal.md) (custos) e o
    necessário** e não é carregado. O `networkx` funciona, mas o motor não o usa (caminhos
    mínimos por `heapq`); ele fica fora do worker porque arrasta matplotlib, pillow e outros.
 4. **Contrato do piloto:** o `pilot.yaml` é compilado em JSON no build, **só** para
-   `run_in_portal: true` (hoje, SP). O ES (`false`, ADR-0010) não gera JSON e o worker o recusa.
+   `run_in_portal: true`. Na data desta ADR só o SP; o ES passou a ser compilado pelo
+   [ADR-0030](ADR-0030-es-no-portal-como-demonstracao.md) (somente configuração `a`, com aviso).
 5. **ES no teste de paridade:** autorizado pelo responsável. O harness usa
-   `require_portal=False`; a página e o worker nunca o definem. Nenhum contrato foi alterado.
+   `require_portal=False` (também para a configuração `b` do ES, fora do ADR-0030); a página e o
+   worker nunca o definem.
 6. **Opções recusadas:** `engine` aceita só as opções listadas em `COST_OPTIONS` e
    `MODEL_OPTIONS`; qualquer outra gera erro (nada é ignorado em silêncio).
 

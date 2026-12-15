@@ -42,8 +42,13 @@ def test_referenced_inputs_exist(path: Path) -> None:
     assert (ROOT / doc["sources"]["table"]).is_file()
 
 
-def test_es_does_not_run_in_portal() -> None:
-    assert _load(ROOT / "data/pilots/es/pilot.yaml")["run_in_portal"] is False
+def test_es_runs_in_portal_only_as_a_labelled_screening_demo() -> None:
+    """ADR-0030: configuration a only, with a notice; LP stays blocked (ADR-0010)."""
+    es = _load(ROOT / "data/pilots/es/pilot.yaml")
+    assert es["run_in_portal"] is True
+    assert es["portal_engine"]["allowed_configs"] == ["a"]
+    assert "HYPOTHETICAL" in es["portal_engine"]["notice"]
+    assert "BLOCKED" in es["run_in_portal_reason"]
 
 
 def test_sp_registers_the_v3_runs() -> None:

@@ -3,10 +3,17 @@
 pilot_id: es
 name: Espírito Santo
 status: HYPOTHETICAL · corridors 8E · LP blocked
-run_in_portal: false
+run_in_portal: true
 run_in_portal_reason: >-
-  ADR-0010: the LP core is validated on synthetic data only; the ES inputs are
-  approved but LP execution stays BLOCKED (data/lp/es_candidate/manifest.json).
+  ADR-0030: only the browser screening engine (independent routes, configuration
+  "a") runs for ES, as a labelled demonstration. LP execution stays BLOCKED
+  (ADR-0010; data/lp/es_candidate/manifest.json).
+portal_engine:
+  allowed_configs: [a]
+  notice: >-
+    HYPOTHETICAL DEMONSTRATION. ES has one supply node with a hypothesised offer
+    (O3) and hypothetical resistance-index corridors: the result is neither a route,
+    a cost estimate for a real asset, nor a feasibility claim (ADR-0010, ADR-0030).
 notes: >-
   Corridors are hypothetical resistance-index paths, not costs, routes or
   feasibility. Offers are hypotheses; none is an observed emission.

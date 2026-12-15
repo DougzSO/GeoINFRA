@@ -1,0 +1,158 @@
+{
+ "candidate_hubs": [],
+ "criteria_presets": [],
+ "destinations": [
+  {
+   "capacity": "ausente",
+   "name": "Campo terrestre candidato de menor resistência",
+   "node_id": "D1",
+   "note": "Onshore fields candidate; no capacity registered.",
+   "role": "hypothetical corridor destination"
+  },
+  {
+   "capacity": "ausente",
+   "name": "UTGC Cacimbas (porta de entrada hipotética)",
+   "node_id": "D2",
+   "note": "Hypothetical entry point; no capacity registered.",
+   "role": "hypothetical corridor destination"
+  },
+  {
+   "capacity": "ausente",
+   "name": "Regional candidate saline aquifer (Mucuri Member)",
+   "node_id": "D-MUCURI",
+   "note": "Theoretical storage 0.25 Gt; injection rate not available. The receiving limits in destinations.csv are artificial sensitivities, not capacity.",
+   "role": "LP candidate destination"
+  }
+ ],
+ "grid": {
+  "cell_m": 250,
+  "crs": "EPSG:31984",
+  "manifest": "ausente",
+  "note": "From data/networks/pilot_es_hypothetical/parameters.json (sensitivity at 500 m). No grid manifest file exists for ES."
+ },
+ "layers": [
+  {
+   "layer_id": "cnuc_2025_08",
+   "name": "CNUC conservation units",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "ibge_ti",
+   "name": "Indigenous lands (IBGE)",
+   "portal_status": "liberada",
+   "substitute": "não necessária"
+  },
+  {
+   "layer_id": "geobases_es",
+   "name": "GeoBases-ES layers (IEMA, IPHAN, ICMBio/CECAV, ANM, INCRA, SGB copies)",
+   "note": "Distributor declaration of public domain; not confirmed by the originating agency.",
+   "portal_status": "liberada",
+   "substitute": "nenhuma registrada"
+  },
+  {
+   "layer_id": "ijsn_land_use",
+   "name": "IJSN land use via GeoBases-ES",
+   "portal_status": "possível restrição",
+   "substitute": "nenhuma registrada"
+  },
+  {
+   "layer_id": "iema_direct",
+   "name": "IEMA direct",
+   "portal_status": "possível restrição",
+   "substitute": "nenhuma registrada"
+  },
+  {
+   "layer_id": "sgb_direct",
+   "name": "SGB direct",
+   "portal_status": "possível restrição",
+   "substitute": "nenhuma registrada"
+  }
+ ],
+ "modes": {
+  "pipeline": {
+   "enabled": true,
+   "nodes": [
+    "D1",
+    "D2",
+    "D-MUCURI"
+   ],
+   "note": "Hypothetical corridors only."
+  },
+  "rail": {
+   "enabled": false,
+   "nodes": [],
+   "note": "The pilot supplies no rail terminals."
+  },
+  "road": {
+   "enabled": false,
+   "nodes": [],
+   "note": "The pilot supplies no road terminals."
+  },
+  "waterway": {
+   "enabled": false,
+   "nodes": [],
+   "note": "The pilot supplies no waterway terminals."
+  }
+ },
+ "name": "Espírito Santo",
+ "notes": "Corridors are hypothetical resistance-index paths, not costs, routes or feasibility. Offers are hypotheses; none is an observed emission.",
+ "pilot_id": "es",
+ "portal_engine": {
+  "allowed_configs": [
+   "a"
+  ],
+  "notice": "HYPOTHETICAL DEMONSTRATION. ES has one supply node with a hypothesised offer (O3) and hypothetical resistance-index corridors: the result is neither a route, a cost estimate for a real asset, nor a feasibility claim (ADR-0010, ADR-0030)."
+ },
+ "reference_infrastructure": {
+  "pipelines": [
+   {
+    "id": "ES-8E-corridors",
+    "name": "Hypothetical corridors, version 8E",
+    "note": "Hypothetical; not an existing pipeline.",
+    "source": "data/networks/pilot_es_hypothetical/v8E",
+    "table": "data/networks/pilot_es_hypothetical/v8E/corridors.csv"
+   }
+  ],
+  "rail": [],
+  "roads": [],
+  "terminals": []
+ },
+ "run_in_portal": true,
+ "run_in_portal_reason": "ADR-0030: only the browser screening engine (independent routes, configuration \"a\") runs for ES, as a labelled demonstration. LP execution stays BLOCKED (ADR-0010; data/lp/es_candidate/manifest.json).",
+ "sources": {
+  "class_column": "offer_class",
+  "id_column": "source_id",
+  "note": "Period is not stated in the source layers; annualisation is none.",
+  "supply_columns": {
+   "central": "captured_kt_per_unstated_period_central",
+   "high": "captured_kt_per_unstated_period_high",
+   "low": "captured_kt_per_unstated_period_low"
+  },
+  "table": "data/lp/es_candidate/sources.csv",
+  "unit": "kt CO2 per unstated period"
+ },
+ "spatial_presets": [
+  {
+   "layers_used": [
+    "cnuc_2025_08",
+    "ibge_ti"
+   ],
+   "manifest": "data/networks/pilot_es_hypothetical/v8E/manifest.json",
+   "name": "corridors-8E",
+   "note": "Heavy outputs of the 8E batch; layers as listed in layers_inventory.csv.",
+   "outputs_path": "data/networks/pilot_es_hypothetical/v8E",
+   "routes": {
+    "alternative_property": "scenario",
+    "coordinate_crs": "EPSG:4674",
+    "destination_property": "destination_id",
+    "file": "data/networks/pilot_es_hypothetical/v8E/corridors.geojson",
+    "id_property": "corridor_id",
+    "kind": "geometry",
+    "reference_cost_property": "length_km",
+    "source_property": "origin_id"
+   }
+  }
+ ],
+ "status": "HYPOTHETICAL · corridors 8E · LP blocked"
+}

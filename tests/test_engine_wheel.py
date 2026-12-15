@@ -88,3 +88,23 @@ def test_engine_runs_a_small_sp_preset_and_refuses_unknown_options(
     assert [a["status"] for a in json.loads(text)["alternatives"]] == ["optimal"]
     with pytest.raises(netopt.NetoptError):
         engine.run_json(pilot, graph, matrix, '{"capex": 1}', '["a"]')
+
+
+def test_es_in_portal_is_limited_to_configuration_a_and_labelled(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from geoinfra import engine, netopt
+
+    build_engine.build(tmp_path)
+    pilot = (tmp_path / "pilots" / "es.json").read_text(encoding="utf-8")
+    base = ROOT / "site" / "static" / "data" / "modelar" / "es"
+    graph = (base / "graph_corridors-8E.json").read_text(encoding="utf-8")
+    matrix = (base / "road_matrix_corridors-8E.json").read_text(encoding="utf-8")
+    result = json.loads(engine.run_json(pilot, graph, matrix, None, None))
+    assert [a["id"] for a in result["alternatives"]] == ["a"]  # default = allowed
+    assert result["portal_notice"].startswith("HYPOTHETICAL")
+    assert result["warnings"][0] == result["portal_notice"]
+    with pytest.raises(netopt.NetoptError, match="not allowed"):
+        engine.run_json(pilot, graph, matrix, None, '["a", "b"]')
