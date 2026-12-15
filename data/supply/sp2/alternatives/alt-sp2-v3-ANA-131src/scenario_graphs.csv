@@ -1,0 +1,2 @@
+scenario_id,parameter_snapshot_id,eligibility_mask_id,data_version_id,cost_function,mode,graph_id,parameter_set,sp2_snapshot_id,snapshot_origin,drainage_source,variation_kind,nodes_with_reference,reference_edges_in_own_sp1b_union,tree_seconds
+S4_P_ana,dd9b9bdd4814cee3,4e4b0ef06fd09408,ede5bf53902d4f3e,"geoinfra.exploratory.step_weights v1: d*(1+mean(P_i,P_j)) + sum(k_x*e_x), km-equivalent; P = sum(w_f * factor_f); no co-location term",pipeline,a00c76920b93cc70,P,ps-32d224143f94,recorded_sp2_3,ana,drainage_source,131,1.0,5.4

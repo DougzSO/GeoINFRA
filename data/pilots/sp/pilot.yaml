@@ -1,0 +1,178 @@
+# Pilot contract: Sao Paulo (schema: schemas/pilot.schema.json).
+# Every value below was read from a manifest, table or ADR of this repository.
+# "ausente" means the repository has no traceable value; nothing is estimated here.
+pilot_id: sp
+name: São Paulo
+status: SP-2 stage 2/2.1 · exploratory alternatives · no approved route
+run_in_portal: true
+notes: >-
+  Exploratory screening only. Not a route approval, feasibility claim or
+  engineering validation. Supply basis SP-1c is the default (ADR-0025).
+
+grid:
+  manifest: data/networks/pilot_sp/sp1a/grid_manifest.json
+  crs: "+proj=lcc +lat_1=-20.8 +lat_2=-24.2 +lat_0=-22.5 +lon_0=-48.6 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs +type=crs"
+  cell_m: 500
+  note: SIRGAS 2000 based Lambert conformal conic; 1839 x 1224 cells; domain is the state outline.
+
+sources:
+  table: data/supply/sp1c/sp2_supply.csv
+  id_column: facility_id
+  supply_columns:
+    low: supply_low_kt
+    central: supply_central_kt
+    high: supply_high_kt
+  class_column: class
+  unit: kt CO2 per year
+  note: >-
+    SP-1c ethanol plants (IPR CCUS layers 4 and 7 allocated by ANP capacity).
+    Peak factor is a state profile, not plant specific.
+
+destinations:
+  - node_id: REPLAN
+    name: Refinaria de Paulínia (REPLAN)
+    capacity: ausente
+    role: geographic reference destination
+    note: >-
+      Point of the refinery (IPR CCUS layer 11). Not a storage site and not a
+      confirmed receiving terminal; no receiving capacity is registered.
+
+candidate_hubs: []
+
+reference_infrastructure:
+  pipelines:
+    - id: OSBRA
+      name: OSBRA (Paulínia to Brasília)
+      source: IPR CCUS layer 366
+      table: data/networks/pilot_sp/corridor_segments.csv
+      note: Existing pipeline mapped; right of way not proven; CO2 reuse not presumed (ADR-0024).
+    - id: GASBOL
+      name: GASBOL (trunk and branch)
+      source: IPR CCUS layer 366
+      table: data/networks/pilot_sp/corridor_segments.csv
+      note: Existing pipeline mapped; right of way not proven; CO2 reuse not presumed (ADR-0024).
+  roads:
+    - id: sp1a.ibge_road
+      name: Road segments (BC250 2023)
+      source: IBGE
+  rail:
+    - id: sp1a.ibge_rail
+      name: Railway segments (BC250 2023)
+      source: IBGE
+  terminals: []
+
+spatial_presets:
+  # SP-2 stage 2 v3 runs: 131 supply nodes, penalised and exclusion generation.
+  # code_files are the files hashed in each run_manifest.json (code_sha256).
+  - name: W1-ibge
+    outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-W1-131src
+    manifest: data/supply/sp2/alternatives/alt-sp2-v3-W1-131src/run_manifest.json
+    run_id: alt-sp2-v3-W1-131src
+    scenario_id: S1_W1_ibge
+    parameter_set: W1
+    drainage_source: ibge
+    graph_id: 8ec14f834a8d2e12
+    parameter_snapshot_id: 24c1b3f8aa0d80ef
+    data_version_id: ede5bf53902d4f3e
+    sources_count: 131
+    layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
+  - name: W2-ibge
+    outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-W2-131src
+    manifest: data/supply/sp2/alternatives/alt-sp2-v3-W2-131src/run_manifest.json
+    run_id: alt-sp2-v3-W2-131src
+    scenario_id: S2_W2_ibge
+    parameter_set: W2
+    drainage_source: ibge
+    graph_id: 08b5ba53db7cacc4
+    parameter_snapshot_id: 69fc46c476d5b74f
+    data_version_id: ede5bf53902d4f3e
+    sources_count: 131
+    layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
+  - name: W3-ibge
+    outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-W3-131src
+    manifest: data/supply/sp2/alternatives/alt-sp2-v3-W3-131src/run_manifest.json
+    run_id: alt-sp2-v3-W3-131src
+    scenario_id: S3_W3_ibge
+    parameter_set: W3
+    drainage_source: ibge
+    graph_id: cf0b7271a9a670c7
+    parameter_snapshot_id: 944dcbc951d92310
+    data_version_id: ede5bf53902d4f3e
+    sources_count: 131
+    layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
+  - name: P-ana
+    outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src
+    manifest: data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src/run_manifest.json
+    run_id: alt-sp2-v3-ANA-131src
+    scenario_id: S4_P_ana
+    parameter_set: P
+    drainage_source: ana
+    graph_id: a00c76920b93cc70
+    parameter_snapshot_id: dd9b9bdd4814cee3
+    data_version_id: ede5bf53902d4f3e
+    sources_count: 131
+    layers_used: [sp1a.dem, sp1a.ana_bho_50k, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
+  - name: P-cpla
+    outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-CPLA-131src
+    manifest: data/supply/sp2/alternatives/alt-sp2-v3-CPLA-131src/run_manifest.json
+    run_id: alt-sp2-v3-CPLA-131src
+    scenario_id: S5_P_cpla
+    parameter_set: P
+    drainage_source: cpla
+    graph_id: 363ceed634be42a8
+    parameter_snapshot_id: 0e91d33e82b4ae8f
+    data_version_id: ede5bf53902d4f3e
+    sources_count: 131
+    layers_used: [sp1a.dem, cpla_drainage, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
+    note: Drainage from CPLA/DataGEO (licence not located); the portal switches to P-ana on objection (ADR-0022).
+  - name: W2-ibge-sensitivity-r2
+    outputs_path: data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2
+    manifest: data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2/run_manifest.json
+    run_id: alt-sp2-v3-sens-W2-r2
+    scenario_id: S2_W2_ibge
+    parameter_set: W2
+    drainage_source: ibge
+    graph_id: 08b5ba53db7cacc4
+    parameter_snapshot_id: 69fc46c476d5b74f
+    data_version_id: ede5bf53902d4f3e
+    sources_count: 24
+    layers_used: [sp1a.dem, sp1a.ibge_river, sp1a.ibge_road, sp1a.ibge_rail, sp1a.ibge_water, sp1a.ibge_urban, sp1a.ibge_ti, sp1a.ibge_quilombola, cnuc_2025_08]
+    note: Sensitivity of the corridor radius (radius 2 instead of 4) on 24 stratified sources.
+
+criteria_presets:
+  - name: petrobras-criteria
+    description: >-
+      At least 200 kt/a and within 100 km of the right of way. Selects zero
+      plants on SP-1c (largest plant 194.2 kt/a); a result to display, not an error (ADR-0025).
+    rules:
+      min_supply_kt_per_year: 200
+      max_distance_to_right_of_way_km: 100
+    origin: HIPÓTESE
+  - name: all-sp1c-sources
+    description: All SP-1c sources in the supply table, no filter.
+    rules: {}
+    origin: OBSERVADO
+
+layers:
+  - {layer_id: sp1a.dem, name: SRTM terrain tiles, portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ibge_ti, name: Indigenous lands (IBGE CGMAT), portal_status: liberada, substitute: não necessária, note: Substitute of the DataGEO indigenous layer.}
+  - {layer_id: sp1a.ibge_quilombola, name: Quilombola territories (IBGE), portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ibge_rail, name: Railway segments (IBGE), portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ibge_water, name: Water bodies (IBGE), portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ibge_urban, name: Urbanised areas (IBGE), portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ibge_road, name: Road segments (IBGE), portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ibge_river, name: Drainage segments (IBGE), portal_status: liberada, substitute: não necessária}
+  - {layer_id: sp1a.ana_bho_50k, name: ANA BHO 50K, portal_status: liberada, substitute: não necessária, note: Substitute of the CPLA drainage.}
+  - {layer_id: cnuc_2025_08, name: CNUC conservation units, portal_status: liberada, substitute: não necessária}
+  - {layer_id: cpla_drainage, name: CPLA drainage via DataGEO-SP, portal_status: possível restrição, substitute: sp1a.ana_bho_50k}
+  - {layer_id: sp1a.datageo_terras_indigenas, name: Indigenous lands via DataGEO-SP, portal_status: possível restrição, substitute: sp1a.ibge_ti, note: Part of exposed_km_indigenous (max of ti_ibge and ti_datageo); a public variant needs the column recomputed with ibge_ti only.}
+  - {layer_id: sp1a.datageo_inventario_florestal_2020, name: Forest inventory 2020 via DataGEO-SP, portal_status: possível restrição, substitute: nenhuma registrada}
+  - {layer_id: sp1a.datageo_escorregamento, name: Landslide risk via DataGEO-SP, portal_status: possível restrição, substitute: nenhuma registrada}
+  - {layer_id: sp1a.datageo_cavidades, name: Natural cavities, portal_status: possível restrição, substitute: nenhuma registrada, sensitive: true, note: Positions and counts are never versioned or published.}
+  - {layer_id: sp1a.datageo_sitios, name: Geological and palaeontological sites, portal_status: possível restrição, substitute: nenhuma registrada, sensitive: true, note: Positions and counts are never versioned or published.}
+
+modes:
+  pipeline: {enabled: true, nodes: [REPLAN], note: Pipeline alternatives only (SP-2 stage 2).}
+  road: {enabled: false, nodes: [], note: The pilot supplies no road terminals.}
+  rail: {enabled: false, nodes: [], note: The pilot supplies no rail terminals.}
+  waterway: {enabled: false, nodes: [], note: The pilot supplies no waterway terminals.}

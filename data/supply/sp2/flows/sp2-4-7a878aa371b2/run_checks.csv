@@ -1,0 +1,5 @@
+check_id,description,observed,expected,status,note
+tree-shared_ibge_P,edges form one tree rooted at REPLAN and every supply cell is a node,"6491 edges, 210 nodes","supply cells subset of nodes, one root",pass,
+tree-shared_ana_P,edges form one tree rooted at REPLAN and every supply cell is a node,"6416 edges, 211 nodes","supply cells subset of nodes, one root",pass,
+tree-shared_cpla_P,edges form one tree rooted at REPLAN and every supply cell is a node,"6607 edges, 219 nodes","supply cells subset of nodes, one root",pass,
+tree-union_ibge_P,edges form one tree rooted at REPLAN and every supply cell is a node,"19094 edges, 294 nodes","supply cells subset of nodes, one root",pass,

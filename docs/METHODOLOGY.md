@@ -169,6 +169,22 @@ titular, o portal passa à variante substituta. O Data Release Gate abaixo, da p
 operacional futura, não é alterado. Camadas sensíveis (cavernas, patrimônio) continuam
 sem publicação de posições.
 
+**Aplicação da política ao Git (15/12/2026).** Passam a ser versionados os derivados do
+SP-2 necessários ao portal: redes (`data/supply/sp2/network/`), fluxos
+(`data/supply/sp2/flows/`) e, nas pastas `alt-sp2-v3-*` (W1, W2, W3, ANA, CPLA, sens-W2-r2),
+rotas, tabelas e manifestos. Ficam fora do Git: (a) as colunas `cells_with_cave_record` e
+`cells_with_geo_palaeo_record` (contagens de cavernas e sítios), por sensibilidade; o
+`catalogue.csv` original nunca é versionado e o portal usa `catalogue_public.csv`, gerado
+por `scripts/export_public_catalogue.py` sem essas colunas; (b) os arquivos de posições
+(`data/supply/sp2/locations/`) e as pastas `alt-sp2-v1-*` e `alt-sp2-v2-*` (exploratórias,
+substituídas pelo v3). Isto é política de portal de pesquisa, não licença (ADR-0022).
+
+**Terra indígena em `exposed_km_indigenous` (verificado em 15/12/2026).** A coluna vem de
+`indigenous_any_source`, o máximo célula a célula entre `ti_ibge` (IBGE, liberada) e
+`ti_datageo` (DataGEO-SP, licença não localizada), em `scripts/run_sp1b_experiments.py`
+linha 127. A coluna tem, portanto, parte restrita; a variante pública exige recalcular com
+`ti_ibge` apenas.
+
 No new derivative of a source with unclear terms is to be published. ES layers
 already published rest on the GeoBases declaration where it exists; cave and
 heritage data stay restricted for sensitivity regardless of licence. The portal
@@ -246,9 +262,12 @@ investment decision.
   alternative ([ADR-0013](decisions/ADR-0013-s-perm-diagnostic-scenario.md)).
 - The static portal filters precomputed results; it does not recalculate. The dynamic
   layer is specified in the next section and is not implemented yet.
-- **Parameter origin:** every parameter is `LITERATURA`, `HIPÓTESE` or `USUÁRIO`
-  ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)). Absent
-  parameters are shown as "não incluído", never as zero.
+- **Parameter origin:** every parameter is `LITERATURA`, `HIPÓTESE`, `USUÁRIO` or `OBSERVADO`
+  ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)). Seal rule:
+  a result lists the origins of the parameters that entered it; `[LITERATURA]` appears if at
+  least one LITERATURA parameter entered, `[HIPÓTESE]` if at least one HIPÓTESE entered, and
+  the seals leave only when every parameter used is USUÁRIO or OBSERVADO. Absent parameters
+  are shown as "não incluído", never as zero.
 
 ## Dynamic modelling
 

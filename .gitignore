@@ -93,15 +93,9 @@ expand_geoinfra_site.ps1
 
 # SP-2: tables derived from the SP-1b networks stay local (the DataGEO/CPLA
 # redistribution licence is not confirmed); see data/supply/sp2/README.md.
-/data/supply/sp2/network/*
-!/data/supply/sp2/network/nodes.csv
-!/data/supply/sp2/network/node_members.csv
-!/data/supply/sp2/network/unplaced_facilities.csv
-!/data/supply/sp2/network/parameter_snapshots.json
-!/data/supply/sp2/network/network_manifest.json
-/data/supply/sp2/flows/*/*
-!/data/supply/sp2/flows/*/flows_manifest.json
-/data/supply/sp2/flows/runs_index.csv
+# Layer policy of 2026-12-15 (ADR-0022, METHODOLOGY E.1): the SP-2 networks and
+# flows needed by the portal are versioned (no longer ignored). Cave and
+# geological/palaeontological site data (counts and positions) stay out.
 
 # SP-2 stage 2: alternative-route outputs derive from SP-1b and CPLA/DataGEO
 # layers (redistribution licence not confirmed), so they stay local. Only the
@@ -109,6 +103,12 @@ expand_geoinfra_site.ps1
 /data/supply/sp2/alternatives/*/*
 !/data/supply/sp2/alternatives/*/run_manifest.json
 !/data/supply/sp2/alternatives/*/validation_manifest.json
+# Layer policy of 2026-12-15: the v3 runs (portal presets) are versioned, but the
+# raw catalogue.csv carries cave and site counts and is never versioned; the
+# derived catalogue_public.csv (scripts/export_public_catalogue.py) is.
+!/data/supply/sp2/alternatives/alt-sp2-v3-*/*
+/data/supply/sp2/alternatives/*/catalogue.csv
+!/data/supply/sp2/alternatives/alt-sp2-v3-*/catalogue_public.csv
 
 # SP-2.5 P3: candidate facility positions and proximity tables stay local
 # (positions are not verified; redistribution terms of secondary sources unknown).

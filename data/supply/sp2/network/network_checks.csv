@@ -1,0 +1,72 @@
+check_id,description,observed,expected,status
+nodes-cells,distinct cells = nodes with members (recomputed),"150 cells, 150 nodes",equal,pass
+nodes-supply,nodes with supply = facilities with estimate - merges inside a cell,131 = 132 - 1,equal,pass
+nodes-split,supply nodes + no-supply nodes = all nodes,131 + 19 = 150,equal,pass
+units-vs-sp22,SP-1b units = SP-2.2 flow candidates + units without estimate,152 = 132 + 20,equal,pass
+units-all-have-estimate-or-flag,every SP-1b unit is a flow candidate or a no-estimate plant of SP-2.2,"Counter({'flow_candidate': 132, 'no_estimate': 20})",only flow_candidate / no_estimate,pass
+shared-cells,cells holding more than one facility (ids preserved),N1125797: SP-IPR4-161+SP-IPR4-441; N1271593: SP-IPR4-340+SP-IPR4-95,informative,info
+ids-preserved,every SP-1b unit appears once in node_members,152 of 152 distinct,all distinct,pass
+registry-ids-unique,network_id is unique in the registry,29,29,pass
+moved-to-domain,units that the nearest-domain rule moved to another cell,0,informative,info
+snap-distance,largest distance between the original point and the cell centre (m),336.6,<= 353.6 when no unit was moved,pass
+mass-nodes-low,sum of node supply (low) = sum of members = SP-2.2 flow candidates,7081.613 / 7081.613 / 7081.613,equal within 0.01 kt,pass
+mass-nodes-central,sum of node supply (central) = sum of members = SP-2.2 flow candidates,8422.397 / 8422.397 / 8422.397,equal within 0.01 kt,pass
+mass-nodes-high,sum of node supply (high) = sum of members = SP-2.2 flow candidates,9599.736 / 9599.736 / 9599.736,equal within 0.01 kt,pass
+unlocated-parcel,"unlocated parcel (central) = SP-2.2 balance, kept outside the nodes",435.404,435.404,pass
+unlocated-count,unlocated facilities carrying supply = SP-2.2 n_unlocated,11,11,pass
+grid-crs,grid CRS is projected in metres and the cell is 500 m,cell=500.0; units=m: True,500 m; +units=m,pass
+step-lengths,"orthogonal 0.5 km, diagonal 0.7071 km from Model.lengths","[0.5, 0.7071]","[0.5, 0.7071]",pass
+geodesic-length,grid-step length vs geodesic (GRS80) length between cell centres,max relative deviation 0.00054 over 38608 edges,<= 0.001 (grid manifest scale error 0.000766 on the border),pass
+snapshot-W1_same_in_experiment_manifest,W1_same_in_experiment_manifest,True,True,pass
+snapshot-P_same_as_drainage3_policy,P_same_as_drainage3_policy,True,True,pass
+registry-tree-union_ibge_P,shared_networks::union_ibge_P: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ibge_P,shared_networks::shared_ibge_P: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_ibge_W1,shared_networks::union_ibge_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ibge_W1,shared_networks::shared_ibge_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_ana_P,shared_networks::union_ana_P: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ana_P,shared_networks::shared_ana_P: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_ana_W1,shared_networks::union_ana_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ana_W1,shared_networks::shared_ana_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ibge_P_exclusion_test,shared_networks::excluded_ibge: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ana_P_exclusion_test,shared_networks::excluded_ana: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_ibge_P@networks_three,networks_three::union_ibge: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ibge_P@networks_three,networks_three::shared_ibge: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-balanced0.1_ibge_P,networks_three::balanced_0.1_ibge: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_ana_P@networks_three,networks_three::union_ana: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_ana_P@networks_three,networks_three::shared_ana: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-balanced0.1_ana_P,networks_three::balanced_0.1_ana: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_cpla_P,networks_three::union_cpla: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_cpla_P,networks_three::shared_cpla: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-balanced0.1_cpla_P,networks_three::balanced_0.1_cpla: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-union_cpla_W1,networks_three::union_cpla_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-shared_cpla_W1,networks_three::shared_cpla_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altA_ibge_W1,networks_W1::A_ibge_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altB_ibge_W1,networks_W1::B_ibge_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altD_ibge_W1,networks_W1::D_ibge_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altC_ibge_W1,networks_W1::C_ibge_W1: connected tree with every unit cell and REPLAN,tree=False; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",info
+registry-tree-altA_ana_W1,networks_W1::A_ana_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altB_ana_W1,networks_W1::B_ana_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altD_ana_W1,networks_W1::D_ana_W1: connected tree with every unit cell and REPLAN,tree=True; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",pass
+registry-tree-altC_ana_W1,networks_W1::C_ana_W1: connected tree with every unit cell and REPLAN,tree=False; unit cells=150/150; replan=True,"tree, all unit cells, REPLAN (a historical non-tree is reported)",info
+registry-km-linked,physical km agrees with the SP-1b table where a row is linked,21,21,pass
+net-edges-in-segments-union_ibge_P,every edge belongs to exactly one segment; lengths add up,19094 edges; 11206.331 km vs 11206.340 km,all assigned; equal,pass
+net-structure-union_ibge_P,junctions and segments equal the SP-1b table,"144 junctions, 293 segments","144 junctions, 293 segments",pass
+net-mass-union_ibge_P-low,flow on the segments reaching REPLAN = total supply of nodes,7081.613 vs 7081.613,equal within 0.05 kt (rounding per segment),pass
+net-mass-union_ibge_P-central,flow on the segments reaching REPLAN = total supply of nodes,8422.397 vs 8422.397,equal within 0.05 kt (rounding per segment),pass
+net-mass-union_ibge_P-high,flow on the segments reaching REPLAN = total supply of nodes,9599.736 vs 9599.736,equal within 0.05 kt (rounding per segment),pass
+net-edges-in-segments-shared_ibge_P,every edge belongs to exactly one segment; lengths add up,6491 edges; 3916.108 km vs 3916.112 km,all assigned; equal,pass
+net-structure-shared_ibge_P,junctions and segments equal the SP-1b table,"60 junctions, 209 segments","60 junctions, 209 segments",pass
+net-mass-shared_ibge_P-low,flow on the segments reaching REPLAN = total supply of nodes,7081.613 vs 7081.613,equal within 0.05 kt (rounding per segment),pass
+net-mass-shared_ibge_P-central,flow on the segments reaching REPLAN = total supply of nodes,8422.397 vs 8422.397,equal within 0.05 kt (rounding per segment),pass
+net-mass-shared_ibge_P-high,flow on the segments reaching REPLAN = total supply of nodes,9599.736 vs 9599.736,equal within 0.05 kt (rounding per segment),pass
+net-edges-in-segments-shared_ana_P,every edge belongs to exactly one segment; lengths add up,6416 edges; 3885.024 km vs 3885.032 km,all assigned; equal,pass
+net-structure-shared_ana_P,junctions and segments equal the SP-1b table,"63 junctions, 210 segments","63 junctions, 210 segments",pass
+net-mass-shared_ana_P-low,flow on the segments reaching REPLAN = total supply of nodes,7081.613 vs 7081.613,equal within 0.05 kt (rounding per segment),pass
+net-mass-shared_ana_P-central,flow on the segments reaching REPLAN = total supply of nodes,8422.397 vs 8422.397,equal within 0.05 kt (rounding per segment),pass
+net-mass-shared_ana_P-high,flow on the segments reaching REPLAN = total supply of nodes,9599.736 vs 9599.736,equal within 0.05 kt (rounding per segment),pass
+net-edges-in-segments-shared_cpla_P,every edge belongs to exactly one segment; lengths add up,6607 edges; 3967.478 km vs 3967.484 km,all assigned; equal,pass
+net-structure-shared_cpla_P,junctions and segments equal the SP-1b table,"68 junctions, 218 segments","68 junctions, 218 segments",pass
+net-mass-shared_cpla_P-low,flow on the segments reaching REPLAN = total supply of nodes,7081.613 vs 7081.613,equal within 0.05 kt (rounding per segment),pass
+net-mass-shared_cpla_P-central,flow on the segments reaching REPLAN = total supply of nodes,8422.397 vs 8422.397,equal within 0.05 kt (rounding per segment),pass
+net-mass-shared_cpla_P-high,flow on the segments reaching REPLAN = total supply of nodes,9599.736 vs 9599.736,equal within 0.05 kt (rounding per segment),pass
+no-new-edges,every exported edge exists in the recorded array,built from recorded arrays only,no edge created,pass

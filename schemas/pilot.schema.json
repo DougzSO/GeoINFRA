@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geoinfra.local/schemas/pilot.schema.json",
+  "title": "GeoINFRA pilot contract",
+  "description": "What a pilot supplies to the engine: grid, sources, destinations, reference infrastructure, presets, layers and enabled modes. The engine reads this file and holds no pilot-specific constants. Missing values are the literal \"ausente\", never a guess.",
+  "type": "object",
+  "required": ["pilot_id", "name", "status", "run_in_portal", "grid", "sources", "destinations", "candidate_hubs", "reference_infrastructure", "spatial_presets", "criteria_presets", "layers", "modes"],
+  "additionalProperties": false,
+  "properties": {
+    "pilot_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "status": {"type": "string", "minLength": 1},
+    "run_in_portal": {"type": "boolean", "description": "False when the pilot may not run in the portal (for example ADR-0010)."},
+    "run_in_portal_reason": {"type": "string"},
+    "notes": {"type": "string"},
+    "grid": {
+      "type": "object",
+      "required": ["manifest", "crs", "cell_m"],
+      "additionalProperties": false,
+      "properties": {
+        "manifest": {"type": "string", "minLength": 1, "description": "Path of the grid manifest, or the literal \"ausente\"."},
+        "crs": {"type": "string", "minLength": 1},
+        "cell_m": {"type": "number", "exclusiveMinimum": 0},
+        "note": {"type": "string"}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "required": ["table", "supply_columns", "class_column"],
+      "additionalProperties": false,
+      "properties": {
+        "table": {"type": "string", "minLength": 1},
+        "id_column": {"type": "string"},
+        "supply_columns": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1},
+          "description": "Supply scenario name to the table column that holds it."
+        },
+        "class_column": {"type": "string", "minLength": 1},
+        "unit": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "destinations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["node_id", "name", "capacity"],
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "capacity": {
+            "oneOf": [
+              {"const": "ausente"},
+              {
+                "type": "object",
+                "required": ["value", "unit", "source"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {"type": "number", "minimum": 0},
+                  "unit": {"type": "string"},
+                  "source": {"type": "string"},
+                  "note": {"type": "string"}
+                }
+              }
+            ]
+          },
+          "role": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "candidate_hubs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "node_id": {"type": "string"},
+          "name": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "reference_infrastructure": {
+      "type": "object",
+      "required": ["pipelines", "roads", "rail", "terminals"],
+      "additionalProperties": false,
+      "properties": {
+        "pipelines": {"$ref": "#/$defs/infraList"},
+        "roads": {"$ref": "#/$defs/infraList"},
+        "rail": {"$ref": "#/$defs/infraList"},
+        "terminals": {"$ref": "#/$defs/infraList"}
+      }
+    },
+    "spatial_presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "outputs_path", "layers_used"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "outputs_path": {"type": "string", "minLength": 1, "description": "Folder with the heavy batch outputs."},
+          "layers_used": {"type": "array", "items": {"type": "string"}},
+          "run_id": {"type": "string"},
+          "manifest": {"type": "string"},
+          "parameter_set": {"type": "string"},
+          "drainage_source": {"type": "string"},
+          "graph_id": {"type": "string"},
+          "parameter_snapshot_id": {"type": "string"},
+          "data_version_id": {"type": "string"},
+          "scenario_id": {"type": "string"},
+          "code_files": {"type": "array", "items": {"type": "string"}},
+          "sources_count": {"type": "integer", "minimum": 0},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "criteria_presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "description": {"type": "string"},
+          "rules": {"type": "object"},
+          "origin": {"enum": ["LITERATURA", "HIPÓTESE", "USUÁRIO", "OBSERVADO"]}
+        }
+      }
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["layer_id", "portal_status", "substitute"],
+        "additionalProperties": false,
+        "properties": {
+          "layer_id": {"type": "string", "minLength": 1},
+          "name": {"type": "string"},
+          "portal_status": {"enum": ["liberada", "possível restrição"]},
+          "substitute": {"type": "string", "description": "Released substitute layer id, \"não necessária\" or \"nenhuma registrada\"."},
+          "sensitive": {"type": "boolean", "description": "True: positions or counts are never versioned or published."},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "modes": {
+      "type": "object",
+      "required": ["pipeline", "road", "rail", "waterway"],
+      "additionalProperties": false,
+      "properties": {
+        "pipeline": {"$ref": "#/$defs/mode"},
+        "road": {"$ref": "#/$defs/mode"},
+        "rail": {"$ref": "#/$defs/mode"},
+        "waterway": {"$ref": "#/$defs/mode"}
+      }
+    }
+  },
+  "$defs": {
+    "infraList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string"},
+          "source": {"type": "string"},
+          "table": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "mode": {
+      "type": "object",
+      "required": ["enabled", "nodes"],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "nodes": {"type": "array", "items": {"type": "string"}, "description": "Nodes of this mode supplied by the pilot (terminals, stations, ports)."},
+        "note": {"type": "string"}
+      },
+      "if": {"properties": {"enabled": {"const": true}}},
+      "then": {"properties": {"nodes": {"minItems": 1}}}
+    }
+  }
+}

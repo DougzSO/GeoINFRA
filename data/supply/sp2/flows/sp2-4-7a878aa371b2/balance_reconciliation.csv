@@ -1,0 +1,46 @@
+scenario,unit,check_id,description,lhs,rhs,difference,tolerance,status,note
+annual_low,kt/yr,nodes-vs-members,sum of node supply vs sum of facility values,7081.613,7081.613,-0.0,0.007082,pass,published tables carry rounded values
+annual_low,kt/yr,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,7081.613,7081.613,0.0,0.0786,pass,published tables carry rounded values
+annual_low,kt/yr,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,366.091,366.091,0.0,0.0066,pass,published tables carry rounded values
+annual_low,kt/yr,potential,flow candidates + unlocated parcel vs state potential,7447.704,7447.7,0.004,0.0886,pass,published tables carry rounded values
+annual_low,kt/yr,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+annual_central,kt/yr,nodes-vs-members,sum of node supply vs sum of facility values,8422.397,8422.397,-0.0,0.008422,pass,published tables carry rounded values
+annual_central,kt/yr,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,8422.397,8422.397,-0.0,0.0786,pass,published tables carry rounded values
+annual_central,kt/yr,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,435.404,435.404,0.0,0.0066,pass,published tables carry rounded values
+annual_central,kt/yr,potential,flow candidates + unlocated parcel vs state potential,8857.801,8857.8,0.001,0.0886,pass,published tables carry rounded values
+annual_central,kt/yr,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+annual_high,kt/yr,nodes-vs-members,sum of node supply vs sum of facility values,9599.736,9599.736,0.0,0.0096,pass,published tables carry rounded values
+annual_high,kt/yr,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,9599.736,9599.736,-0.0,0.0786,pass,published tables carry rounded values
+annual_high,kt/yr,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,496.27,496.27,0.0,0.0066,pass,published tables carry rounded values
+annual_high,kt/yr,potential,flow candidates + unlocated parcel vs state potential,10096.006,10096.0,0.006,0.0886,pass,published tables carry rounded values
+annual_high,kt/yr,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+july_month_low,kt/month,nodes-vs-members,sum of node supply vs sum of facility values,1124.554,1124.554,0.0,0.001125,pass,published tables carry rounded values
+july_month_low,kt/month,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,1124.554,1124.56,-0.006,0.0786,pass,published tables carry rounded values
+july_month_low,kt/month,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,58.133,58.135,-0.002,0.0066,pass,published tables carry rounded values
+july_month_low,kt/month,potential,flow candidates + unlocated parcel vs state potential,1182.687,1182.695,-0.008,0.0886,pass,published tables carry rounded values
+july_month_low,kt/month,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+july_month_central,kt/month,nodes-vs-members,sum of node supply vs sum of facility values,1337.48,1337.48,-0.0,0.001337,pass,published tables carry rounded values
+july_month_central,kt/month,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,1337.48,1337.477,0.003,0.0786,pass,published tables carry rounded values
+july_month_central,kt/month,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,69.142,69.142,0.0,0.0066,pass,published tables carry rounded values
+july_month_central,kt/month,potential,flow candidates + unlocated parcel vs state potential,1406.622,1406.619,0.003,0.0886,pass,published tables carry rounded values
+july_month_central,kt/month,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+july_month_high,kt/month,nodes-vs-members,sum of node supply vs sum of facility values,1524.438,1524.438,0.0,0.001524,pass,published tables carry rounded values
+july_month_high,kt/month,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,1524.438,1524.438,-0.0,0.0786,pass,published tables carry rounded values
+july_month_high,kt/month,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,78.808,78.808,0.0,0.0066,pass,published tables carry rounded values
+july_month_high,kt/month,potential,flow candidates + unlocated parcel vs state potential,1603.246,1603.245,0.001,0.0886,pass,published tables carry rounded values
+july_month_high,kt/month,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+july_day_low,t/d,nodes-vs-members,sum of node supply vs sum of facility values,36275.934,36275.935484,-0.001484,0.101776,pass,published tables carry rounded values
+july_day_low,t/d,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,36275.934,36276.134,-0.2,2.2401,pass,published tables carry rounded values
+july_day_low,t/d,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,1875.258065,1875.331,-0.072935,0.1881,pass,published tables carry rounded values
+july_day_low,t/d,potential,flow candidates + unlocated parcel vs state potential,38151.192065,38151.444,-0.251935,2.562681,pass,published tables carry rounded values
+july_day_low,t/d,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+july_day_central,t/d,nodes-vs-members,sum of node supply vs sum of facility values,43144.517,43144.516129,0.000871,0.108645,pass,published tables carry rounded values
+july_day_central,t/d,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,43144.517,43144.408,0.109,2.2401,pass,published tables carry rounded values
+july_day_central,t/d,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,2230.387097,2230.392,-0.004903,0.1881,pass,published tables carry rounded values
+july_day_central,t/d,potential,flow candidates + unlocated parcel vs state potential,45374.904097,45374.795,0.109097,2.562681,pass,published tables carry rounded values
+july_day_central,t/d,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441
+july_day_high,t/d,nodes-vs-members,sum of node supply vs sum of facility values,49175.41,49175.419355,-0.009355,0.114675,pass,published tables carry rounded values
+july_day_high,t/d,nodes-vs-flow-candidates,sum of node supply vs SP-2.2 flow candidates,49175.41,49175.422,-0.012,2.2401,pass,published tables carry rounded values
+july_day_high,t/d,parcel-vs-balance,unlocated parcel (unplaced table) vs SP-2.2,2542.193548,2542.183,0.010548,0.1881,pass,published tables carry rounded values
+july_day_high,t/d,potential,flow candidates + unlocated parcel vs state potential,51717.603548,51717.574,0.029548,2.562681,pass,published tables carry rounded values
+july_day_high,t/d,shared-cells,node supply equals the sum of its members (all nodes),,,,1e-06,pass,includes SP-IPR4-340/95 and SP-IPR4-161/441

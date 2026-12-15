@@ -1,0 +1,5 @@
+network_id,reference_id,network_km,reference_km,shared_km,share_of_reference_km_in_network,share_of_network_km_in_reference,edge_jaccard,note
+union_ibge_P,shared_ibge_P,11206.3,3916.1,442.6,0.113,0.0395,0.0296,variants are not interchangeable; see registry role
+shared_ibge_P,shared_ibge_P,3916.1,3916.1,3916.1,1.0,1.0,1.0,variants are not interchangeable; see registry role
+shared_ana_P,shared_ibge_P,3885.0,3916.1,1475.9,0.3769,0.3799,0.2312,variants are not interchangeable; see registry role
+shared_cpla_P,shared_ibge_P,3967.5,3916.1,1340.1,0.3422,0.3378,0.2073,variants are not interchangeable; see registry role

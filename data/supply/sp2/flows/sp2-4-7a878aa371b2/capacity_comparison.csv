@@ -1,0 +1,19 @@
+supply_scenario,capacity_level,capacity_per_segment,unit,caution,fraction_delivered_shared_ibge_P,fraction_delivered_shared_ana_P,fraction_delivered_shared_cpla_P,fraction_delivered_union_ibge_P
+annual_central,Q50,203.944,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.024214,0.024214,0.024214,0.072643
+annual_central,Q75,1021.338,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.121265,0.121265,0.121265,0.259249
+annual_central,Q90,4120.071,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.48918,0.48918,0.48918,0.627164
+annual_central,Q95,7320.452,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.869165,0.869165,0.869165,1.0
+annual_central,MAX,8422.397,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,1.0,1.0,1.0,1.0
+annual_central,F90,7580.1573,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.9,0.9,0.9,1.0
+annual_central,F75,6316.79775,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.75,0.75,0.75,0.887984
+annual_central,F50,4211.1985,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.5,0.5,0.5,0.637984
+annual_central,F25,2105.59925,kt/yr,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.25,0.25,0.25,0.387984
+july_day_central,Q50,558.750685,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.012951,0.012951,0.012951,0.038852
+july_day_central,Q75,2798.186301,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.064856,0.064856,0.064856,0.167284
+july_day_central,Q90,11287.865753,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.261629,0.261629,0.261629,0.399613
+july_day_central,Q95,20056.032877,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.464857,0.464857,0.464857,0.602841
+july_day_central,MAX,23075.060274,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.534832,0.534832,0.534832,0.672816
+july_day_central,F90,20767.554247,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.481349,0.481349,0.481349,0.619333
+july_day_central,F75,17306.295205,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.401124,0.401124,0.401124,0.539108
+july_day_central,F50,11537.530137,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.267416,0.267416,0.267416,0.4054
+july_day_central,F25,5768.765068,t/d,hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown,0.133708,0.133708,0.133708,0.271692
