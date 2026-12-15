@@ -330,7 +330,7 @@ Rodada histórica, com fator de paralelismo não validado.
   amortecimento e IPHAN.
 - [Relatório](docs/research/pilot-sp-sp1b-acquisition.md).
 
-## SP-1b — fechamento de dados e diagnósticos (14/12/2026), sem commit
+## SP-1b — fechamento de dados e diagnósticos (14/12/2026), publicado em 14/12/2026
 
 [Relatório](docs/research/pilot-sp-sp1b-closure.md).
 
@@ -375,6 +375,13 @@ Relatório: [pilot-sp-sp1c](docs/research/pilot-sp-sp1c.md); dados em
 - Cogeração fora do caso-base. O valor de 21,3 Mt/ano saiu do portal.
 - REPLAN: destino geográfico de referência, sem capacidade de recebimento.
 - Consultas à CPLA e ao CECAV: minutas prontas, **não enviadas**.
+
+## Publicação (14/12/2026)
+
+SP-1b, SP-1c e a correção da página de São Paulo publicados (`0e7a95b`);
+`Quality checks` e `Build and deploy` concluídos com sucesso e página pública
+conferida. Ficaram locais as tabelas do SP-1b que dependem de camadas DataGEO ou
+CANIE.
 
 ## Próxima etapa
 
