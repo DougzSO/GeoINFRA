@@ -68,6 +68,14 @@ def test_local_outputs_are_ignored_but_manifests_and_versioned_files_are_not():
     assert ignored("data/supply/sp2/alternatives/alt-x/catalogue.csv")
     assert ignored("data/supply/sp2/alternatives/alt-x/maps/a.svg")
     assert not ignored("data/supply/sp2/alternatives/alt-x/run_manifest.json")
+    # Layer policy of 2026-12-15: v3 runs are versioned, except the raw catalogue.
+    assert not ignored(
+        "data/supply/sp2/alternatives/alt-sp2-v3-W1-131src/executive_table.csv"
+    )
+    assert not ignored(
+        "data/supply/sp2/alternatives/alt-sp2-v3-W1-131src/catalogue_public.csv"
+    )
+    assert ignored("data/supply/sp2/alternatives/alt-sp2-v3-W1-131src/catalogue.csv")
     assert ignored("data/networks/pilot_sp/sp1b/reference.csv")
     for kept in ("README.md", "coverage.csv", "acquisition_register.csv"):
         assert not ignored(f"data/networks/pilot_sp/sp1b/{kept}")
@@ -82,8 +90,13 @@ def test_no_local_alternative_output_is_tracked():
         capture_output=True,
         text=True,
     )
-    tracked = [f for f in r.stdout.split() if not f.endswith("_manifest.json")]
+    tracked = [
+        f
+        for f in r.stdout.split()
+        if not f.endswith("_manifest.json") and "/alt-sp2-v3-" not in f
+    ]
     assert tracked == []
+    assert not [f for f in r.stdout.split() if f.endswith("/catalogue.csv")]
 
 
 # ---- stored runs ----------------------------------------------------------- #
