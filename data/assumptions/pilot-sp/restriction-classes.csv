@@ -1,0 +1,35 @@
+criterion_id,name,matrix_treatment,policy_class,candidate_block,geometry_reliability,reason,condition_to_change,differs_from_matrix
+SP01,"Park, biological reserve and ecological station",block in screening (not applied yet),alert,yes,usable,"Indirect use only, except as the law provides; no provision read addresses CO2 pipelines",Legal opinion on linear works in the category,yes
+SP02,Private natural heritage reserve (RPPN),block or penalty (undecided),alert,yes,usable,Perpetual private reserve; text does not address pipelines,Legal opinion,yes
+SP03,Natural monument and wildlife refuge,block or penalty (undecided),alert,yes,usable,"Indirect use only, except as the law provides; no provision read addresses CO2 pipelines",Legal opinion on linear works in the category,yes
+SP04,Environmental protection area (APA),penalty (no weight),alert,no,usable,Sustainable use; excluded from L15190 art. 43 III consultation; zoning not read,Read management plans; then penalty if a variable is justified,no
+SP05,Other sustainable-use units,flag or penalty (undecided),alert,no,usable,Category-dependent rules not read,Read rules by category,no
+SP06,Buffer zones of conservation units,none until a layer exists,alert,no,missing,No layer,Buffer zones from management plans,no
+SP07,Indigenous lands,block or penalty (undecided),alert,yes,two sources disagree in places,CF art. 231 and licensing consultation; effect on a linear work not settled; phases differ,"Legal opinion; apply by phase, not to the whole category",yes
+SP08,Quilombola territories,block or penalty (undecided),alert,yes,phases mixed in the array,"D4887 and ADCT art. 68; identification, recognition and titling differ","Legal opinion; apply by phase, not to the whole category",yes
+SP09,Surroundings of indigenous and quilombola lands,distance measured on routes (not in the grid),alert,no,usable,"Affected-area distances apply to consultation, not exclusion",Phase-filtered layers,no
+SP10,Natural caves,"block, penalty or warning (undecided)",alert,no,low: points before 2015,Protection depends on relevance and influence area; points only; ADPF 935 pending,Cave projection and relevance data; legal reading,yes
+SP11,Geological and palaeontological sites,warning,alert,no,low,"Record of points, not archaeology",Specialist review,no
+SP12,Archaeological sites,none,alert,no,missing,No data; absence of data is not absence of sites,"IPHAN data, kept private",no
+SP13,Dense urban area,penalty (no weight),penalty,no,"1:250,000","Construction, right-of-way and safety impact of crossing built-up land",Levels need calibration evidence,no
+SP14,Sparse urban area,penalty (no weight),penalty,no,"1:250,000",Same as SP13,Levels need calibration evidence,no
+SP15,Vacant subdivision lots,penalty (no weight),penalty,no,"1:250,000",Same as SP13,Levels need calibration evidence,no
+SP16,Water bodies,penalty (no weight),penalty,no,"polygons, no depth",Special crossing construction,Width and depth data,no
+SP17,Watercourse crossing,crossing cost (no weight),penalty,no,line presence only,Crossing works,Width data to separate crossing sizes,no
+SP18,Drainage hierarchy proxy,order classes (no weight),alert,no,usable,Order known only in ANA (catchment 50 km2 or more); not used in cost,Attribute-rich hydrography,no
+SP19,Native forest classes,penalty (no weight),alert,no,usable,"Suppression rules depend on successional stage, which the layer does not give",Stage mapping or field survey,no
+SP20,Savanna classes,penalty (no weight),alert,no,usable,"Suppression rules depend on successional stage, which the layer does not give",Stage mapping or field survey,no
+SP21,Fluvial influence vegetation,"penalty tested also at zero, or warning (undecided)",alert,no,proxy,"Vegetation proxy, not a floodplain or APP",Hydrological data,no
+SP22,Fluviomarine formation and ecological refuge,penalty (undecided),alert,no,proxy,Mostly coastal proxy,Field or map evidence,no
+SP23,Regional mean slope,class penalties (no weight),penalty,no,500 m mean,Construction cost grows with slope,Calibrated class limits,no
+SP24,Mapped landslide risk areas,warning or penalty (undecided),alert,no,local,Local mapped areas only,Regional susceptibility layer,no
+SP25,Regional geotechnics and flooding,none,alert,no,missing,No layer,SGB or state maps,no
+SP26,Road and railway crossing,crossing cost (no weight),penalty,no,"1:250,000",Crossing works at roads and railways,Road class data,no
+SP27,Co-location with roads and railways,reducing factor (no value),context,no,usable,Co-location discount not used: no evidence,none,no
+SP28,Geographic reference to OSBRA and GASBOL,"compare alternatives A, B, C with D (no reference)",context,no,usable,OSBRA and GASBOL are geographic references only; no cost effect,none,no
+SP29,Agricultural land use,none,alert,no,missing,No layer,"Land use with year, resolution and licence",no
+SP30,Mining processes,none,alert,no,missing,No layer,ANM data,no
+SP31,Agrarian settlements,none,alert,no,missing,No layer,INCRA data,no
+SP32,Permanent preservation areas (APP),measured on routes,alert,no,missing,APP not in the grid; width of watercourses unknown,APP or hydrography with width,no
+SP33,Land tenure and easements,none,alert,no,missing,No public source,none found,no
+SP34,Study domain,mask,context,no,usable,"Study domain mask: a modelling limit, not a legal block",none,no

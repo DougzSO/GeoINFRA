@@ -4,6 +4,8 @@ import csv
 import json
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SP1A = ROOT / "data/networks/pilot_sp/sp1a"
 NATURES = {
@@ -73,3 +75,62 @@ def test_es_matrix_matches_the_8e_configuration() -> None:
     blocked = {r["criterion_id"] for r in rows if r["parameter"] == "blocked in S_ref"}
     assert blocked == {k for k, v in classes.items() if v["group"] in ("A", "B")}
     assert not [r for r in rows if r["nature"] == "mandatory_exclusion"]
+
+
+def test_review_states_and_readiness_cover_every_row() -> None:
+    allowed = {
+        "verified_primary_source",
+        "partially_verified",
+        "technical_review_required",
+        "legal_review_required",
+        "data_gap",
+        "modeling_hypothesis",
+    }
+    for pilot in ("pilot-sp", "pilot-es"):
+        rows = read(ROOT / "data/assumptions" / pilot / "criteria-matrix.csv")
+        assert {r["review_status"] for r in rows} <= allowed
+        for column in (
+            "evidence",
+            "competent_authority",
+            "conditions_and_exceptions",
+            "decision_owner",
+        ):
+            assert all(r[column] for r in rows), (pilot, column)
+    sp = read(ROOT / "data/assumptions/pilot-sp/criteria-matrix.csv")
+    ready = read(ROOT / "data/assumptions/pilot-sp/sp1b-readiness.csv")
+    assert [r["criterion_id"] for r in ready] == [r["criterion_id"] for r in sp]
+    assert all(r["sensitivity"] for r in ready)
+
+
+def test_diagnostics_cover_only_exploratory_and_warning_criteria() -> None:
+    ready = read(ROOT / "data/assumptions/pilot-sp/sp1b-readiness.csv")
+    allowed = {
+        r["criterion_id"]
+        for r in ready
+        if r["readiness"] in ("exploratory_ready", "warning_only")
+    }
+    rows = read(ROOT / "data/networks/pilot_sp/sp1b/coverage.csv")
+    # SP23 is continuous and has its own distribution table.
+    assert {r["criterion_id"] for r in rows} | {"SP23"} == allowed
+
+
+@pytest.mark.parametrize("pilot", ["pilot-sp", "pilot-es"])
+def test_restriction_classes_cover_the_matrix_without_adopting_blocks(pilot) -> None:
+    folder = Path(__file__).parents[1] / "data/assumptions" / pilot
+
+    def read(name: str) -> list[dict]:
+        with (folder / name).open(encoding="utf-8", newline="") as handle:
+            return list(csv.DictReader(handle))
+
+    classes = read("restriction-classes.csv")
+    assert [r["criterion_id"] for r in classes] == [
+        r["criterion_id"] for r in read("criteria-matrix.csv")
+    ]
+    assert {r["policy_class"] for r in classes} <= {
+        "block",
+        "penalty",
+        "alert",
+        "context",
+    }
+    # No block has all three: legal basis, identified situation, reliable geometry.
+    assert not [r for r in classes if r["policy_class"] == "block"]

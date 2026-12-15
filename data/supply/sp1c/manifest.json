@@ -1,0 +1,31 @@
+{
+  "script": "scripts/build_sp1c_supply.py",
+  "allocation": "state total by authorised hydrated capacity",
+  "capture_fraction": {
+    "low": 0.85,
+    "central": 0.95,
+    "high": 1.0
+  },
+  "t_co2_per_m3": {
+    "anhydrous": 0.7508,
+    "hydrated": 0.7223
+  },
+  "state_hydrated_capacity_m3d": 109450.0,
+  "july_peak_factor": 1.87,
+  "match_month": "05/2022",
+  "base_month": "12/2025",
+  "match_tiers": {
+    "municipality_and_capacity": 133,
+    "capacity_only": 4,
+    "municipality_only": 3,
+    "unmatched": 21,
+    "anp_only": 11
+  },
+  "inputs": {
+    "raw/sp/supply/anp/pb-da-etanol.zip": "6686a6e9e9975234f5637f54859403ff3b06534fbfa44314693bed3417484e81",
+    "raw/sp/supply/anp/producao-etanol-anidro-hidratado-m3-2012-2026.csv": "b2d0edbebeecb58d5e78d69d52675d83661386157204c8486e842d9a9987c169",
+    "raw/sp/supply/ibge/sp_municipios.geojson": "a9296e20334db2f4c6d86e74d97dec46842ab0c849f5b93076633c5e8348668d",
+    "raw/sp/supply/ibge/sp_municipios_nomes.json": "c06b7327c3bf7475d0c63c90c5f8c9122464fd0ed84bc98709a2a7f82649d14b",
+    "data/networks/pilot_sp/plants.csv": "3550fe755910aa86682bfdc758123aba88d9882bccc3a8a25176494057968c4c"
+  }
+}

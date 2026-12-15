@@ -1,0 +1,173 @@
+facility_id,name_inventory,name_anp,cnpj,municipality,lat,lon,subsector,capacity_hydrated_m3d,capacity_basis,inventory_anhydrous_m3d,inventory_hydrated_m3d,cogeneration_power_kw,cogeneration_power_source,anp_match,located,flags,class
+SP-IPR4-312,RAIZEN - Barra,RAIZEN ENERGIA S.A,08070508000330,Barra Bonita,-22.4777,-48.5347,Etanol,2200.0,ANP 12/2025,1710,2200,136000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-389,São Martinho,SAO MARTINHO S/A,51466860000156,Pradópolis,-21.3147,-48.123,Etanol,2190.0,ANP 12/2025,1700,2190,112500,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-418,Usina Madhu(Equipav),RENUKA DO BRASIL S.A. - EM RECUPERACAO JUDICIAL,43932102000581,Guaiçara,-21.6342,-49.8402,Etanol,1600.0,ANP 12/2025,920,1600,138400,UTE EPE (2 un.) e Nova Cana,capacity_only,yes,,C
+SP-IPR4-314,RAIZEN - Bonfim,RAIZEN ENERGIA S.A,08070508006532,Guariba,-21.4178,-48.2881,Etanol,2020.0,ANP 12/2025,1110,1620,111000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-240,Ipê,PEDRA AGROINDUSTRIAL S/A,71304687002817,Nova Independência,-21.1658,-51.4697,Etanol,2000.0,ANP 12/2025,1300,2000,55000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-128,Buriti,PEDRA AGROINDUSTRIAL S/A,71304687001845,Buritizal,-20.2184,-47.6535,Etanol,2400.0,ANP 12/2025,1200,1700,75000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-319,RAIZEN - Gasa,RAIZEN ENERGIA S.A,08070508006885,Andradina,-20.7699,-51.2587,Etanol,1440.0,ANP 12/2025,1330,1440,78000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-81,Alta Mogiana,USINA ALTA MOGIANA S/A-ACUCAR E ALCOOL,53009825000133,São Joaquim da Barra,-20.48,-47.8744,Etanol,1700.0,ANP 12/2025,1100,1700,50000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-239,Interlagos,USINA SANTA ADELIA S A,50376938000936,Pereira Barreto,-20.5299,-51.247,Etanol,1450.0,ANP 12/2025,1250,1450,40000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-316,RAIZEN - Costa Pinto,RAIZEN ENERGIA S.A,08070508012184,Piracicaba,-22.6397,-47.6844,Etanol,1416.0,ANP 12/2025,865,1416,75000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-190,Da Pedra,PEDRA AGROINDUSTRIAL S/A,71304687000105,Serrana,-21.1787,-47.6253,Etanol,1400.0,ANP 12/2025,740,1200,105000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-168,Colorado,ACUCAR E ALCOOL OSWALDO RIBEIRO DE MENDONCA LTDA,51990778000126,Guaíra,-20.2832,-48.185,Etanol,1750.0,ANP 12/2025,720,1750,56715,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-161,Cocal - Unidade Narandiba,COCAL COMERCIO INDUSTRIA CANAA ACUCAR E ALCOOL LTDA,44373108000600,Narandiba,-22.5323,-51.5065,Etanol,1200.0,ANP 12/2025,800,800,131300,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-166,Colombo,COLOMBO AGROINDUSTRIA S.A,44330975000153,Ariranha,-21.2156,-48.8391,Etanol,1400.0,ANP 12/2025,0,1400,145500,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-121,BIOSEV - Unidade Vale do Rosário,RAÍZEN CENTRO-SUL PAULISTA S.A.,49213747000117,Morro Agudo,-20.6158,-48.0004,Etanol,1200.0,ANP 12/2025,600,1200,97000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-348,Santa Cruz,SAO MARTINHO S/A,51466860005034,Américo Brasiliense,-21.7545,-48.0793,Etanol,1100.0,ANP 12/2025,750,1100,86400,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-385,São José ZL,ACUCAREIRA QUATA S/A,60855574000335,Macatuba,-22.4875,-48.7805,Etanol,1100.0,ANP 12/2025,750,1100,84805,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-164,COFCO BRASIL S.A.,COFCO INTERNATIONAL BRASIL S.A.,06315338015140,Catanduva,-21.1003,-48.9799,Etanol,1200.0,ANP 12/2025,750,1200,75000,UTE EPE e Nova Cana,municipality_and_capacity,yes,nome repetido em outro registro,C
+SP-IPR4-162,COFCO BRASIL S.A.,COFCO INTERNATIONAL BRASIL S.A.,06315338002405,Meridiano,-20.457,-50.205,Etanol,1220.0,ANP 12/2025,630,1100,90000,UTE EPE (2 un.) e Nova Cana,municipality_only,yes,nome repetido em outro registro,C
+SP-IPR4-409,UMOE Bioenergy,UMOE BIOENERGY S.A.,03445208000455,Sandovalina,-22.5579,-51.8274,Etanol,1300.0,ANP 12/2025,700,1300,60000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-208,ETH - Conquista do Pontal,ATVOS BIOENERGIA CONQUISTA DO PONTAL S. A.,07298800000180,Mirante do Paranapanema,-22.3991,-52.1002,Etanol,1400.0,ANP 12/2025,0,1400,110000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-384,São José da Estiva,USINA SAO JOSE DA ESTIVA SA ACUCAR E ALCOOL,53172300000114,Novo Horizonte,-21.4856,-49.1871,Etanol,1140.0,ANP 12/2025,1000,1140,42500,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-163,COFCO BRASIL S.A.,COFCO INTERNATIONAL BRASIL S.A.,06315338002324,Sebastianópolis do Sul,-20.5821,-49.9519,Etanol,1400.0,ANP 12/2025,600,1000,90000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,nome repetido em outro registro,C
+SP-IPR4-276,Moema,MOEMA BIOENERGIA S.A,49972326000170,Orindiúva,-20.2352,-49.3598,Etanol,1100.0,ANP 12/2025,500,1100,89000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-110,Biopav(Revati),REVATI S.A. ACUCAR E ALCOOL - EM RECUPERACAO JUDICIAL,08614277000116,Brejo Alegre,-21.2174,-50.2069,Etanol,,,920,950,65000,UTE EPE,municipality_and_capacity,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-100,Barra Grande,ACUCAREIRA QUATA S/A,60855574000416,Lençóis Paulista,-22.6253,-48.7568,Etanol,1100.0,ANP 12/2025,700,1100,65940,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-281,Moreno,CENTRAL ENERGÉTICA MORENO AÇÚCAR E ÁLCOOL LTDA.,45765914000181,Luís Antônio,-21.4819,-47.7702,Etanol,1200.0,ANP 12/2025,1200,1200,10000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-379,São João de Araras,U.S.J. - ACUCAR E ALCOOL S/A,44209336003583,Araras,-22.4264,-47.3575,Etanol,1000.0,ANP 12/2025,800,1000,58750,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-311,Quatá,ACUCAREIRA QUATA S/A,60855574001307,Quatá,-22.2621,-50.648,Etanol,1020.0,ANP 12/2025,700,1020,65000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-179,Coplasa,COPLASA - AÇUCAR E ALCOOL LTDA.,05928246000141,Planalto,-20.9925,-49.8945,Etanol,1200.0,ANP 12/2025,1100,1200,10000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-282,Nardini,NARDINI AGROINDUSTRIAL LTDA,48708267046156,Vista Alegre do Alto,-21.1855,-48.6542,Etanol,1050.0,ANP 12/2025,650,1050,54000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-120,BIOSEV - Unidade Santa Elisa,RAÍZEN CENTRO-SUL PAULISTA S.A.,49213747011828,Sertãozinho,-21.1097,-48.0775,Etanol,1150.0,ANP 12/2025,500,1150,58000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-230,Iacanga,IPIRANGA AGROINDUSTRIAL S.A.,07280328000158,Iacanga,-21.7981,-49.0118,Etanol,950.0,ANP 12/2025,700,950,53000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-227,Guarani - Unidade Mandu Guaíra,TEREOS ACUCAR E ENERGIA BRASIL S.A.,47080619003302,Guaíra,-20.483,-48.411,Etanol,1100.0,ANP 12/2025,120,1100,90000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-333,Raizen Energia - Santa Candida,RAIZEN ENERGIA S.A,08070508015795,Bocaina,-22.1056,-48.4817,Etanol,750.0,ANP 12/2025,600,600,85000,UTE EPE (2 un.) e Nova Cana,municipality_only,yes,,C
+SP-IPR4-135,Caeté - Unidade Paulicéia,USINA CAETE S A,12282034001762,Paulicéia,-21.2785,-51.7751,Etanol,1200.0,ANP 12/2025,550,1200,33750,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-424,Vale do Paraná S/A Álcool e Açúcar,VALE DO PARANA S/A - ALCOOL E ACUCAR,05938884000143,Suzanápolis,-20.3895,-51.0325,Etanol,1070.0,ANP 12/2025,500,1070,48500,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-388,São Manoel,USINA ACUCAREIRA S. MANOEL S/A.,60329174000124,São Manuel,-22.6703,-48.5429,Etanol,1200.0,ANP 12/2025,750,1200,14800,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-244,Iracema,SAO MARTINHO S/A,51466860002957,Iracemápolis,-22.5864,-47.5311,Etanol,1100.0,ANP 12/2025,850,1100,14000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-330,RAIZEN - TARUMÃ,RAIZEN CAARAPO ACUCAR E ALCOOL LTDA,09538989000751,Tarumã,-22.7865,-50.5506,Etanol,1040.0,ANP 12/2025,760,1040,24000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-213,Ferrari / São Marino,FERRARI AGROINDUSTRIA S/A,54846951000105,Pirassununga,-21.8455,-47.3631,Etanol,800.0,ANP 12/2025,350,800,80500,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-433,Viralcool,VIRALCOOL - ACUCAR E ALCOOL LTDA.,53811006000105,Pitangueiras,-20.9385,-48.2501,Etanol,625.0,ANP 12/2025,600,625,73000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-90,Andrade,TEREOS ACUCAR E ENERGIA BRASIL S.A.,47080619006158,Pitangueiras,-21.0023,-48.2853,Etanol,1250.0,ANP 12/2025,240,1250,47000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-104,Bazan,USINA BAZAN SA,55109565000101,Pontal,-21.0003,-48.021,Etanol,900.0,ANP 12/2025,1000,900,10200,Nova Cana,municipality_and_capacity,yes,anhydrous capacity above hydrated (not used),C
+SP-IPR4-436,Virgolino de Oliveira - Catanduva,VIRGOLINO DE OLIVEIRA S/A - ACUCAR E ALCOOL EM RECUPERACAO JUDICIAL,49911589000179,Palmares Paulista,-21.1294,-48.8343,Etanol,,,560,1310,9000,Nova Cana,capacity_only,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-103,Batatais - Unidade Lins,LINS AGROINDUSTRIAL S.A.,35637796000172,Lins,-21.6005,-49.54,Etanol,1100.0,ANP 12/2025,650,1100,16000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-105,Bela Vista,USINA BELA VISTA S/A,04969941000199,Pontal,-20.9418,-48.0843,Etanol,820.0,ANP 12/2025,1000,820,9800,Nova Cana,municipality_and_capacity,yes,anhydrous capacity above hydrated (not used),C
+SP-IPR4-353,Santa Isabel,USINA SANTA ISABEL S/A,47524632000118,Novo Horizonte,-21.5105,-49.2099,Etanol,700.0,ANP 12/2025,700,700,44000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-341,Rio Vermelho,VITERRA BIOENERGIA S.A.,68316801000102,Junqueirópolis,-21.339,-51.366,Etanol,490.0,ANP 12/2025,500,490,80000,UTE EPE (3 un.) e Nova Cana,municipality_and_capacity,yes,anhydrous capacity above hydrated (not used),C
+SP-IPR4-286,Nova Moreno,CENTRAL ENERGÉTICA MORENO DE MONTE APRAZÍVEL AÇÚCAR E ALCÓOL LTDA.,04171382000177,Monte Aprazível,-20.7493,-49.7179,Etanol,900.0,ANP 12/2025,820,900,15504,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-323,RAIZEN - Junqueira,RAIZEN ENERGIA S.A,08070508012427,Igarapava,-19.9888,-47.7972,Etanol,970.0,ANP 12/2025,750,970,14700,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-344,Santa Adélia,USINA SANTA ADELIA S A,50376938000189,Jaboticabal,-21.2795,-48.1729,Etanol,700.0,ANP 12/2025,680,700,42000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-324,RAIZEN - Maracaí,RAIZEN CAARAPO ACUCAR E ALCOOL LTDA,09538989000670,Maracaí,-22.5751,-50.6536,Etanol,635.0,ANP 12/2025,690,635,46820,UTE EPE,municipality_and_capacity,yes,anhydrous capacity above hydrated (not used),C
+SP-IPR4-228,Guarani - Unidade Tanabi,TEREOS ACUCAR E ENERGIA BRASIL S.A.,47080619003051,Tanabi,-20.4871,-49.5406,Etanol,720.0,ANP 12/2025,280,720,72000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-431,Vertente,USINA VERTENTE LTDA.,05242560000176,Guaraci,-20.4055,-49.0006,Etanol,880.0,ANP 12/2025,325,880,53000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-189,Da Mata,DA MATA S.A. - ACUCAR E ALCOOL,08110543000173,Valparaíso,-21.0514,-50.8446,Etanol,1000.0,ANP 12/2025,800,1000,120,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-306,Pitangueiras,PITANGUEIRAS ACUCAR E ALCOOL LTDA,44870939000182,Pitangueiras,-21.0522,-48.2626,Etanol,600.0,ANP 12/2025,330,600,70000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-102,Batatais,USINA BATATAIS S/A ACUCAR E ALCOOL,54470679000101,Batatais,-20.7451,-47.5698,Etanol,1000.0,ANP 12/2025,600,1000,8400,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-153,Cevasa,CENTRAL ENERGETICA VALE DO SAPUCAI LTDA,00372496000124,Patrocínio Paulista,-20.7518,-47.4313,Etanol,900.0,ANP 12/2025,517,550,54000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-167,Colombo (Unidade Palestina),COLOMBO AGROINDUSTRIA S.A,44330975002288,Palestina,-20.2097,-49.6154,Etanol,1000.0,ANP 12/2025,500,1000,15000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-321,RAIZEN - Ipaussu,RAIZEN ENERGIA S.A,08070508006966,Ipaussu,-23.1032,-49.5929,Etanol,400.0,ANP 12/2025,400,400,76000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-305,Pioneiros,PIONEIROS BIOENERGIA S/A,51096477000153,Sud Mennucci,-20.7295,-50.9621,Etanol,600.0,ANP 12/2025,300,600,67000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-373,Santo Antonio - AB,USINA SANTO ANTONIO S/A,71324784000151,Sertãozinho,-21.1203,-47.9608,Etanol,710.0,ANP 12/2025,680,710,23000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-331,RAIZEN - Univalem,RAIZEN ENERGIA S.A,08070508006702,Valparaíso,-21.3295,-50.9551,Etanol,720.0,ANP 12/2025,320,720,53000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-225,Guaíra,USINA ACUCAREIRA GUAIRA LIMITADA,44346583000182,Guaíra,-20.4184,-48.2114,Etanol,500.0,ANP 12/2025,480,500,55000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-66,Abengoa - São Luiz,SÃO LUIZ AGROINDÚSTRIA S/A.,38278706000192,Pirassununga,-21.8853,-47.3059,Etanol,600.0,ANP 12/2025,200,600,70400,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-65,Abengoa - São João Bv,ABENGOA BIOENERGIA AGROINDUSTRIA LTDA - EM RECUPERACAO JUDICIAL,06252818003799,São João da Boa Vista,-21.9275,-46.9248,Etanol,780.0,ANP 12/2025,0,780,70000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-345,Santa Albertina,COLOMBO AGROINDUSTRIA S.A,44330975002520,Santa Albertina,-20.0395,-50.676,Etanol,1000.0,ANP 12/2025,0,1000,50000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-242,Ipiranga II - Santo Alexandre,IPIRANGA AGROINDUSTRIAL S.A.,07280328001715,Mococa,-21.3441,-47.1555,Etanol,700.0,ANP 12/2025,350,700,45000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-157,Clealco - Unidade Queiroz,CLEALCO ACUCAR E ALCOOL S/A  EM RECUPERACAO JUDICIAL,45483450002164,Queiroz,-21.805,-50.215,Etanol,500.0,ANP 12/2025,500,500,45000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-226,Guarani - Unidade Cruz Alta,TEREOS ACUCAR E ENERGIA BRASIL S.A.,47080619001199,Olímpia,-20.6884,-49.1113,Etanol,480.0,ANP 12/2025,0,480,89800,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-383,São José Cia Energ.,TEREOS ACUCAR E ENERGIA BRASIL S.A.,47080619006239,Colina,-20.662,-48.535,Etanol,550.0,ANP 12/2025,0,550,83000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-434,Viralcool / Castilho,VIRALCOOL - ACUCAR E ALCOOL LTDA.,53811006000296,Castilho,-21.0875,-51.5839,Etanol,1000.0,ANP 12/2025,300,600,50000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-165,COFCO BRASIL S.A.,COFCO INTERNATIONAL BRASIL S.A.,06315338015060,Potirendaba,-21.1051,-49.3271,Etanol,500.0,ANP 12/2025,500,500,40200,UTE EPE,municipality_and_capacity,yes,nome repetido em outro registro,C
+SP-IPR4-349,Santa Fé,USINA SANTA FE S/A.,45281813000135,Nova Europa,-21.8184,-48.6137,Etanol,1000.0,ANP 12/2025,180,1000,22000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-332,Raizen Energia - Paraíso,RAIZEN ENERGIA S.A,08070508015876,Brotas,-22.3493,-48.1055,Etanol,625.0,ANP 12/2025,0,625,70000,UTE EPE (2 un.) e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-75,Alcoeste,ALCOESTE BIOENERGIA FERNANDOPOLIS S.A,43545284000104,Fernandópolis,-20.2364,-50.3453,Etanol,800.0,ANP 12/2025,420,800,16400,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-439,Vista Alegre,AGROINDUSTRIAL VISTA ALEGRE S.A.,44836856000177,Itapetininga,-23.4889,-48.1033,Etanol,350.0,ANP 12/2025,350,350,60000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-327,RAIZEN - Rafard,RAIZEN ENERGIA S.A,08070508012265,Capivari,-23.0013,-47.5297,Etanol,400.0,ANP 12/2025,370,400,50000,UTE EPE,capacity_only,yes,,C
+SP-IPR4-435,Virgolino de Oliveira,AÇUCAREIRA VIRGOLINO DE OLIVEIRA S.A. EM RECUPERAÇÃO JUDICIAL,07024792000183,Avaré,-22.926,-48.9241,Etanol,,,530,530,24000,Nova Cana,capacity_only,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-420,Usina Santa Isabel S/A - Fartura,USINA SANTA ISABEL S/A,47524632000894,Mendonça,-21.1531,-49.6115,Etanol,600.0,ANP 12/2025,0,600,62000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-279,Monterey,TIETE AGROINDUSTRIAL S.A.,51843514009600,Ubarana,-21.2117,-49.7419,Etanol,650.0,ANP 12/2025,600,650,4000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-414,Unidade Tietê,TIETE AGROINDUSTRIAL S.A.,51843514000140,Paraíso,-21.0449,-48.7203,Etanol,750.0,ANP 12/2025,330,535,36000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-114,BIOSEV - Unidade Leme,RAÍZEN CENTRO-SUL S.A.,15527906003666,Leme,-22.1615,-47.2591,Etanol,,,300,510,39600,UTE EPE e Nova Cana,municipality_and_capacity,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-116,BIOSEV - Unidade MB,RAÍZEN CENTRO-SUL PAULISTA S.A.,49213747011585,Morro Agudo,-20.7827,-48.2013,Etanol,700.0,ANP 12/2025,350,700,16400,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-340,Rio Pardo,USINA RIO PARDO S.A. EM RECUPERACAO JUDICIAL,08657268000102,Cerqueira César,-22.9141,-49.0002,Etanol,550.0,ANP 12/2025,0,550,60000,Nova Cana,municipality_and_capacity,yes,position shared with another record,C
+SP-IPR4-326,RAIZEN - Paraguaçú,RAIZEN CAARAPO ACUCAR E ALCOOL LTDA,09538989000409,Paraguaçu Paulista,-22.4658,-50.492,Etanol,480.0,ANP 12/2025,580,480,14000,Nova Cana,municipality_and_capacity,yes,anhydrous capacity above hydrated (not used),C
+SP-IPR4-421,Usina Zanin,RAIZEN ENERGIA S.A,08070508016414,Araraquara,-21.8593,-48.1845,Etanol,620.0,ANP 12/2025,400,620,16000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-387,São Luiz - Ourinhos,USINA SAO LUIZ S A,53408860000125,Ourinhos,-22.9372,-49.7689,Etanol,1100.0,ANP 12/2025,0,1100,8000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-107,Bioenergia,BIOENERGIA DO BRASIL S/A - EM RECUPERACAO JUDICIAL,08046650000180,Lucélia,-21.5661,-50.9598,Etanol,,,400,600,15700,UTE EPE,municipality_and_capacity,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-215,Figueira - Alcoazul,FIGUEIRA INDUSTRIA E COMERCIO S/A - EM RECUPERACAO JUDICIAL,08391345000397,Araçatuba,-21.0761,-50.5441,Etanol,700.0,ANP 12/2025,450,700,,,municipality_and_capacity,yes,,C
+SP-IPR4-291,Ouroeste,OUROESTE BIOENERGIA LTDA,05553456000100,Ouroeste,-19.952,-50.4352,Etanol,500.0,ANP 12/2025,500,500,12000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-160,Cocal,COCAL COMERCIO INDUSTRIA CANAA ACUCAR E ALCOOL LTDA,44373108000103,Paraguaçu Paulista,-22.474,-50.7888,Etanol,600.0,ANP 12/2025,200,600,28200,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-375,São Domingos,USINA SAO DOMINGOS-ACUCAR E ETANOL S/A,47063128000168,Catanduva,-21.0983,-49.0206,Etanol,500.0,ANP 12/2025,450,500,12000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-207,Ester,USINA ACUCAREIRA ESTER S A,60892098000160,Cosmópolis,-22.6573,-47.2109,Etanol,450.0,ANP 12/2025,0,450,46400,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-361,Santa Rita,USINA SANTA RITA S/A ACUCAR E ALCOOL EM RECUPERACAO JUDICIAL,45353547000109,Santa Rita do Passa Quatro,-21.7198,-47.6395,Etanol,600.0,ANP 12/2025,300,600,6400,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-247,Itajobi,USINA ITAJOBI LTDA - ACUCAR E ALCOOL,43533819000399,Marapoama,-21.1942,-49.1387,Etanol,540.0,ANP 12/2025,300,540,8949,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-95,Avaré,TGM INDUSTRIA E COMERCIO DE ALCOOL E AGUARDENTE LTDA,47233416000113,Cerqueira César,-22.9141,-49.0002,Etanol,300.0,ANP 12/2025,0,600,30000,UTE EPE e Nova Cana,municipality_only,yes,position shared with another record,C
+SP-IPR4-80,Alta Floresta (Alto Alegre),USINA ALTO ALEGRE S/A - ACUCAR E ALCOOL,48295562001108,Presidente Prudente,-21.8651,-51.2587,Etanol,350.0,ANP 12/2025,300,350,25200,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-438,Virgolino Nossa Sra Aparecida,VIRGOLINO DE OLIVEIRA S/A - ACUCAR E ALCOOL EM RECUPERACAO JUDICIAL,49911589000411,Itapira,-22.4121,-46.8053,Etanol,,,400,440,5800,Nova Cana,municipality_and_capacity,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-83,Alta Paulista II,,,Dracena,-21.5891,-51.6758,Etanol,,"inventory capacity only; not confirmed in ANP, not estimated",400,500,,,unmatched,yes,,D
+SP-IPR4-97,Baldin Bioenergia,BALDIN BIOENERGIA S.A. - EM RECUPERACAO JUDICIAL,54844360000107,Pirassununga,-22.0115,-47.445,Etanol,460.0,ANP 12/2025,180,180,45000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-267,Londra,LONDRA ACUCAR E ALCOOL LTDA EM RECUPERACAO JUDICIAL,49605157000210,Itaí,-23.5289,-48.9378,Etanol,410.0,ANP 12/2025,380,410,3880,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-233,Ibéria,IBÉRIA INDUSTRIAL E COMERCIAL LTDA. - EM RECUPERAÇÃO JUDICIAL,04839268000253,Borá,-22.1656,-50.4839,Etanol,480.0,ANP 12/2025,160,480,16520,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-317,RAIZEN - Destivale,RAIZEN ENERGIA S.A,08070508006613,Araçatuba,-21.0578,-50.4656,Etanol,500.0,ANP 12/2025,250,500,5000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-318,RAIZEN - Diamante,RAIZEN ENERGIA S.A,08070508009558,Jaú,-22.3697,-48.6929,Etanol,550.0,ANP 12/2025,160,550,7000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-359,Santa Maria - Cerquilho,J PILON SA ACUCAR E ALCOOL,47254396000167,Cerquilho,-23.1615,-47.7832,Etanol,580.0,ANP 12/2025,160,580,3800,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-412,Unialco,VITERRA BIOENERGIA S.A.,68316801002571,Guararapes,-21.4572,-50.7886,Etanol,350.0,ANP 12/2025,350,350,6800,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-142,Carolo (N.Sra. Aparecida - BC Pontal),USINA CAROLO S/A. AÇÚCAR E ÁLCOOL,55109474000168,Pontal,-21.0096,-47.9953,Etanol,380.0,ANP 12/2025,240,380,11000,UTE EPE e Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-125,Branco Peres,BRANCO PERES AGRO S/A,43619832001760,Adamantina,-21.4898,-51.0297,Etanol,380.0,ANP 12/2025,180,380,15000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-313,RAIZEN - Benálcool,RAIZEN ENERGIA S.A,08070508008314,Bento de Abreu,-21.2316,-50.775,Etanol,350.0,ANP 12/2025,285,350,4200,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-328,RAIZEN - Santa Helena,RAIZEN ENERGIA S.A,08070508009477,Rio das Pedras,-22.8008,-47.6625,Etanol,370.0,ANP 12/2025,250,370,4800,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-355,Santa Lúcia,USINA SANTA LUCIA S A,44207249000148,Araras,-22.3353,-47.4054,Etanol,500.0,ANP 12/2025,310,310,4400,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-112,BIOSEV - UNIDADE COLOMBIA,RAÍZEN CENTRO-SUL PAULISTA S.A.,49213747012980,Colômbia,-20.2363,-48.6236,Etanol,550.0,ANP 12/2025,0,550,8000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-229,Guariroba,GUARIROBA BIOENERGIA LTDA,07398533000112,Pontes Gestal,-20.1144,-49.7594,Etanol,500.0,ANP 12/2025,0,500,12000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-216,Figueira - Generalco,DESTILARIA GENERALCO S/A - EM RECUPERACAO JUDICIAL,44845915000173,General Salgado,-20.5751,-50.3844,Etanol,570.0,ANP 12/2025,0,570,3800,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-320,RAIZEN - Ibaté,RAIZEN ENERGIA S.A,08070508012508,Ibaté,-22.0135,-48.0021,Etanol,350.0,ANP 12/2025,80,350,15000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-290,Onda Verde (Usina Vale),ONDA VERDE AGROCOMERCIAL S/A,04248044000277,Onda Verde,-20.602,-49.1995,Etanol,350.0,ANP 12/2025,120,350,10000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-82,Alta Paulista (Usalpa),,,Junqueirópolis,-21.5893,-51.456,Etanol,,"inventory capacity only; not confirmed in ANP, not estimated",200,345,3000,Nova Cana,unmatched,yes,,D
+SP-IPR4-245,Irmãos Malosso,MALOSSO BIOENERGIA S.A,49976251000103,Itápolis,-21.6277,-48.8305,Etanol,400.0,ANP 12/2025,120,400,4000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-195,Della Coletta,DELLA COLETTA BIOENERGIA S/A,44691236000197,Bariri,-22.0576,-48.7116,Etanol,410.0,ANP 12/2025,150,410,,,municipality_and_capacity,yes,,C
+SP-IPR4-437,Virgolino de Oliveira - Unid. Monções,AÇUCAREIRA VIRGOLINO DE OLIVEIRA S.A. EM RECUPERAÇÃO JUDICIAL,07024792000264,Monções,-20.8765,-50.1277,Etanol,,,0,330,20000,Nova Cana,municipality_and_capacity,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-74,Água Bonita,DESTILARIA AGUA BONITA LTDA,50227255000160,Tarumã,-22.746,-50.6015,Etanol,350.0,ANP 12/2025,0,350,17000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-221,Furlan,,,Santa Bárbara d'Oeste,-22.7616,-47.4784,Etanol,,"inventory capacity only; not confirmed in ANP, not estimated",250,250,3600,Nova Cana,unmatched,yes,,D
+SP-IPR4-202,Diana,DIANA BIOENERGIA AVANHANDAVA SA,45902707000121,Avanhandava,-21.4013,-49.8935,Etanol,350.0,ANP 12/2025,100,350,6000,UTE EPE,municipality_and_capacity,yes,,C
+SP-IPR4-169,Comanche Canitar,,,Canitar,-22.9794,-49.7932,Etanol,,"inventory capacity only; not confirmed in ANP, not estimated",0,500,,,unmatched,yes,,D
+SP-IPR4-241,Ipiranga,IPIRANGA AGROINDUSTRIAL S.A.,07280328001804,Descalvado,-21.8318,-47.7505,Etanol,450.0,ANP 12/2025,0,450,4000,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-136,Cafealcool,CAFEALCOOL AGROINDUSTRIAL LTDA. - EM RECUPERACAO JUDICIAL,55090971000161,Cafelândia,-21.7736,-49.6114,Etanol,474.0,ANP 12/2025,0,474,,,municipality_and_capacity,yes,,C
+SP-IPR4-224,Grizzo,,,Jaú,-22.2398,-48.4747,Etanol,,"inventory capacity only; not confirmed in ANP, not estimated",120,330,1968,Nova Cana,unmatched,yes,,D
+SP-IPR4-325,RAIZEN - Mundial,RAIZEN ENERGIA S.A,08070508009710,Mirandópolis,-21.198,-51.2157,Etanol,360.0,ANP 12/2025,0,360,4650,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-376,São Francisco (Barrinha),USINA SAO FRANCISCO S/A,71324792000440,Barrinha,-21.1738,-48.1205,Etanol,400.0,ANP 12/2025,0,400,,,municipality_and_capacity,yes,,C
+SP-IPR4-352,Santa Inês,IRMAOS TONIELLO LTDA,71321566000163,Sertãozinho,-21.0861,-48.0343,Etanol,,,0,390,,,municipality_and_capacity,yes,no ANP authorisation in 12/2025,D
+SP-IPR4-380,São Joaquim,DESTILARIA TIROLLI LTDA,53800207000107,Palmital,-22.9083,-50.2787,Etanol,550.0,ANP 12/2025,0,350,,,municipality_and_capacity,yes,,C
+SP-IPR4-94,Atena Tecnologias - Fazendo Bartira,ATENA - TECNOLOGIAS EM ENERGIA NATURAL LTDA.,07458537000149,Martinópolis,-22.1507,-51.0286,Etanol,600.0,ANP 12/2025,0,300,2800,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-310,Pyles,NOVA PLATINA BIOENERGIA LTDA,49381734000157,Platina,-22.6637,-50.2167,Etanol,170.0,ANP 12/2025,60,170,1520,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-170,Comanche-Tatuí,COMANCHE BIOCOMBUSTIVEIS DE SANTA ANITA LTDA.,59243733000108,Tatuí,-23.4172,-47.7847,Etanol,120.0,ANP 12/2025,117,120,,,municipality_and_capacity,yes,,C
+SP-IPR4-268,Lopes da Silva,DELOS - DESTILARIA LOPES DA SILVA LTDA,71322523000100,Sertãozinho,-21.2008,-48.0413,Etanol,200.0,ANP 12/2025,0,200,700,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-360,Santa Maria - Manduri,SANTA MARIA INDUSTRIA DE ALCOOL LTDA,06046699000107,Manduri,-23.0442,-49.2573,Etanol,190.0,ANP 12/2025,0,190,,,municipality_and_capacity,yes,,C
+SP-IPR4-206,Engenho Meneghetti,INDUSTRIA E COMERCIO DE BEBIDAS SEIS LAGOAS LTDA,49049638000106,Brotas,-22.3005,-48.0913,Etanol,180.0,ANP 12/2025,0,180,,,municipality_and_capacity,yes,,C
+SP-IPR4-298,Pederneiras,ZAMBIANCO - ACUCAR E ALCOOL LTDA.,72455876000133,Tietê,-22.9736,-47.7946,Etanol,120.0,ANP 12/2025,0,120,2400,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-342,Rosa S/A,ROSA S A INDUSTRIA COMERCIO PRODUTOS AGRICOLAS,45483054000193,Boituva,-23.2392,-47.6141,Etanol,120.0,ANP 12/2025,0,120,1280,Nova Cana,municipality_and_capacity,yes,,C
+SP-IPR4-155,Citrosuco,,,Matão,-21.5884,-48.4412,Outro,,,0,40,7000,Nova Cana,unmatched,yes,,D
+SP-IPR4-283,Nova Era,DESTILARIA NOVA ERA LTDA.,07736245000120,Ibaté,-21.9655,-48.0878,Etanol,85.0,ANP 12/2025,28,85,,,municipality_and_capacity,yes,,C
+SP-IPR4-200,DESTILARIA IPANEMA LTDA,DESTILARIA IPANEMA LTDA,27951210000111,Barbosa,-21.2962,-50.0,Etanol,100.0,ANP 12/2025,0,100,,,municipality_and_capacity,yes,,C
+SP-IPR4-442,ENGEP AMBIENTAL LTDA,,,Jambeiro,-23.277,-45.748,Biometano,,,0,0,,,unmatched,yes,total difere de fermentação + cogeração,D
+SP-IPR4-444,METAGÁS BIOGÁS E ENERGIA S.A.,,,São Paulo,-23.621,-46.423,Biometano,,,0,0,,,unmatched,yes,total difere de fermentação + cogeração,D
+SP-IPR4-150,Cereale,CEREALE BRASIL AGROINDUSTRIAL LTDA,07825834000185,Dois Córregos,-22.3388,-48.4066,Etanol,60.0,ANP 12/2025,0,60,,,municipality_and_capacity,yes,,C
+SP-IPR4-214,Figueira,,,Buritama,-21.1034,-50.2294,Etanol,,,0,0,4400,Nova Cana,unmatched,yes,,D
+SP-IPR4-259,José Granelli,USINA GRANELLI LTDA,56624174000180,Charqueada,-22.5185,-47.7139,Etanol,100.0,ANP 12/2025,0,48,,,municipality_and_capacity,yes,,C
+SP-IPR4-329,RAIZEN - São Francisco,,,Capivari,-23.0244,-47.457,Etanol,,,0,0,4200,Nova Cana,unmatched,yes,,D
+SP-IPR4-441,COCAL ENERGIA S.A.,,,Narandiba,-22.53,-51.507,Biometano,,,0,0,,,unmatched,yes,total difere de fermentação + cogeração,D
+SP-IPR4-246,Itaiquara-Un. Tapiratiba,,,Tapiratiba,-21.4757,-46.8052,Etanol,,,0,0,3200,Nova Cana,unmatched,yes,,D
+SP-IPR4-234,Ibirá,,,Santa Rosa de Viterbo,-21.4387,-47.3466,Etanol,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-297,Pau D'Alho,,,Ibirarema,-22.7681,-50.1118,Etanol,,,0,0,,Verificar,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-377,São Francisco AB,,,Sertãozinho,-21.1363,-48.0613,Etanol,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-382,São José - Rio das Pedras,,,Rio das Pedras,-22.8186,-47.5682,Etanol,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-58,BIO PETRO PRODUÇÃO E COMERCIALIZAÇÃO DE BIOCOMBUSTÍVEIS LTDA,,,Araraquara,-21.777265,-48.228881,Biodiesel,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-59,FUGA COUROS S.A.,,,Jales,-20.304601,-50.54523,Biodiesel,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-60,JBS S/A,,,Catanduva,-21.109606,-48.967704,Biodiesel,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-61,PRISMA COMERCIAL EXPORTADORA DE OLEOQUÍMICOS LTDA.,,,Orlândia,-20.721871,-47.881683,Biodiesel,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-IPR4-62,PRODUTOS ALIMENTÍCIOS ORLÂNDIA S/A - COMÉRCIO E INDÚSTRIA,,,Lins,-21.6694,-49.7886,Biodiesel,,,0,0,,,unmatched,yes,emissão zero ou não informada,D
+SP-ANP-07969961000239,,PARAPUA AGROINDUSTRIAL S/A,07969961000239,PARAPUA,,,Etanol,400.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-08070508007261,,RAIZEN ENERGIA S.A,08070508007261,DOIS CORREGOS,,,Etanol,430.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-08070508012001,,RAIZEN ENERGIA S.A,08070508012001,CAPIVARI,,,Etanol,320.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-34656444000100,,USINA ENERSUGAR S/A  ACUCAR E ALCOOL,34656444000100,IBIRAREMA,,,Etanol,600.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-45483450000110,,CLEALCO ACUCAR E ALCOOL S/A  EM RECUPERACAO JUDICIAL,45483450000110,CLEMENTINA,,,Etanol,530.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-45968162000156,,SALTO BOTELHO AGROENERGIA S.A.,45968162000156,LUCELIA,,,Etanol,600.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-47080619000974,,TEREOS ACUCAR E ENERGIA BRASIL S.A.,47080619000974,SEVERINIA,,,Etanol,500.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-53811006050200,,VIRALCOOL - ACUCAR E ALCOOL LTDA.,53811006050200,SERTAOZINHO,,,Etanol,390.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-53906384000172,,INDUSTRIA E COMERCIO IRACEMA LTDA,53906384000172,ITAI,,,Etanol,500.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-56723257000207,,USINA ACUCAREIRA FURLAN SOCIEDADE ANONIMA,56723257000207,AVARE,,,Etanol,600.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C
+SP-ANP-60960471000173,,CRESCIUMAL AGROINDUSTRIA LTDA.,60960471000173,LEME,,,Etanol,510.0,ANP 12/2025,,,,,anp_only,no,possible counterpart among unmatched inventory units,C

@@ -43,3 +43,9 @@ arqueológicos e cavernas.
 - Os critérios por corredor não revelam interferência com patrimônio. Hoje
   nenhum traçado intercepta registro; se algum passar a interceptar, a consulta
   ao IPHAN deve ser tratada internamente.
+
+## Nota de revisão (14/12/2026)
+
+A proteção de posições vale também para geometrias derivadas das quais um ponto
+possa ser recuperado, como áreas de raio fixo. A situação do histórico está em
+avaliação pelo responsável.

@@ -1,0 +1,6 @@
+year,anhydrous_m3,hydrated_m3,production_m3,ethanol_mass_kt,fermentation_co2_gross_kt,mean_hydrated_capacity_m3d,effective_days_on_hydrated,class,source
+2021,5350208,6775292,12125500,9328,8911,110092,110.1,B (state total only),ANP production and capacity; fermentation stoichiometry
+2022,5556317,6397278,11953595,9204,8792,110199,108.5,B (state total only),ANP production and capacity; fermentation stoichiometry
+2023,6107030,7629710,13736740,10568,10096,108572,126.5,B (state total only),ANP production and capacity; fermentation stoichiometry
+2024,5465527,8245722,13711249,10530,10059,108443,126.4,B (state total only),ANP production and capacity; fermentation stoichiometry
+2025,5049170,6882358,11931529,9172,8762,109115,109.3,B (state total only),ANP production and capacity; fermentation stoichiometry

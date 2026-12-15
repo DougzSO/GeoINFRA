@@ -44,3 +44,10 @@ fase preliminar.
 
 - Manter o bloqueio: preserva o controle externo, mas sem prazo para terminar.
 - Preencher as revisões internamente: rejeitada, simularia revisão que não houve.
+
+## Nota de revisão (14/12/2026)
+
+A [revisão de fontes](../research/legal-review-2026-12-14.md) completou o
+fundamento de cavernas, Mata Atlântica e arqueologia. Pesos, exclusões e
+resultados da 8E não mudaram; a leitura atual está na
+[matriz do ES](../../data/assumptions/pilot-es/criteria-matrix.csv).

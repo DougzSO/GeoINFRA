@@ -1,0 +1,50 @@
+criterion_id,name,matrix_treatment,policy_class,candidate_block,geometry_reliability,reason,condition_to_change,differs_from_matrix
+uc_exclusao,"Park, biological reserve and ecological station",block (screening),alert,yes,usable,"Indirect use only, except as the law provides; no provision read addresses CO2 pipelines",Legal opinion on linear works in the category,yes
+rppn,Private natural heritage reserve (RPPN),block (screening),alert,yes,usable,Perpetual private reserve; text does not address pipelines,Legal opinion,yes
+terra_indigena,Indigenous land,block (screening),alert,yes,usable,CF art. 231 and licensing consultation; effect on a linear work not settled; phases differ,"Legal opinion; apply by phase, not to the whole category",yes
+quilombola,Quilombola territory,block (screening),alert,yes,usable,"D4887 and ADCT art. 68; identification, recognition and titling differ","Legal opinion; apply by phase, not to the whole category",yes
+uc_mona_rvs,Natural monument and wildlife refuge,block (screening),alert,yes,usable,"Indirect use only, except as the law provides; no provision read addresses CO2 pipelines",Legal opinion on linear works in the category,yes
+mangue,Mangrove,block (screening),alert,yes,usable,Permanent preservation area with exceptions for public utility; applicability to CO2 open,Legal opinion,yes
+sitio_arqueologico,Registered archaeological site,block (screening),alert,yes,points,Protected under L3924; point records do not give the site extent,"Site extent, kept private",yes
+caverna,Registered natural cave,block (screening),alert,yes,points,Protection depends on relevance and influence area; points only; ADPF 935 pending,Cave projection and relevance data; legal reading,yes
+zona_amortecimento,Buffer zone of state conservation units,additive penalty,alert,no,usable,"Consultation trigger, not a cost in itself",Management plan rules,yes
+assentamento,Agrarian settlement,additive penalty,alert,no,usable,Social and land-tenure condition,Evidence of cost or legal rule,yes
+entorno_ti_quilombola,5 km surroundings of indigenous and titled quilombola lands,penalty in the pipeline scenario,alert,no,usable,"Consultation distance, not exclusion",Phase-filtered layers,yes
+uc_apa,Environmental protection area (APA),additive penalty,alert,no,usable,Sustainable use; zoning not read,Read management plans,yes
+uc_uso_sustentavel,Other sustainable-use units,additive penalty,alert,no,usable,Category-dependent rules not read,Read rules by category,yes
+urbana_densa,Dense urban area,additive penalty,penalty,no,usable,"Construction, right-of-way and safety impact",Calibration evidence,no
+urbana_outras,Other urban and built-up areas,additive penalty,penalty,no,usable,Same as dense urban,Calibration evidence,no
+massa_dagua,Water body,additive penalty,penalty,no,usable,Special crossing construction,Width and depth data,no
+travessia_menor,"Crossing, drainage hierarchy 1-2 or unknown",additive penalty,penalty,no,usable,Crossing works,Calibration evidence,no
+travessia_media,"Crossing, drainage hierarchy 3-4",additive penalty,penalty,no,usable,Crossing works,Calibration evidence,no
+travessia_maior,"Crossing, drainage hierarchy 5 or more",additive penalty,penalty,no,usable,Crossing works,Calibration evidence,no
+vegetacao_nativa,Native Atlantic Forest,additive penalty,alert,no,usable,"Suppression rules depend on successional stage, which the layer does not give",Stage mapping or field survey,yes
+vegetacao_inicial,Early-stage forest,additive penalty,alert,no,usable,"Suppression rules depend on successional stage, which the layer does not give",Stage mapping or field survey,yes
+restinga_campo,Restinga and rocky grassland,additive penalty,alert,no,usable,Legal status depends on stage and location,Stage mapping or field survey,yes
+brejo,Marsh class,additive penalty,alert,no,proxy,"Land-cover class, not a confirmed wetland or APP",Field or map evidence,yes
+afloramento,Rock outcrop,additive penalty,penalty,no,usable,Rock excavation,Calibration evidence,no
+mineracao_concessao,"Mining concession, licensing or artisanal mining",additive penalty,alert,no,usable,"Conflict of rights, not a construction variable",Legal reading,yes
+planicie,Flood and fluvio-marine plains,additive penalty,alert,no,proxy,Geomorphological proxy for flooding,Flood hazard data,yes
+escarpa,Escarpments and inselbergs,additive penalty,penalty,no,usable,Construction on steep or rocky relief,Calibration evidence,no
+setor_risco,Geological or hydrological risk sector,additive penalty,alert,no,local,Local mapped sectors only,Regional susceptibility,yes
+declividade_8_15,Mean slope 8-15 %,additive penalty,penalty,no,usable,Slope construction cost,Calibration evidence,no
+declividade_15_30,Mean slope 15-30 %,additive penalty,penalty,no,usable,Slope construction cost,Calibration evidence,no
+declividade_30_47,Mean slope 30 % to 25 degrees,additive penalty,penalty,no,usable,Slope construction cost,Calibration evidence,no
+declividade_25_45g,Mean slope 25-45 degrees,additive penalty,penalty,no,usable,Slope construction cost,Calibration evidence,no
+declividade_45g,Mean slope above 45 degrees,additive penalty,penalty,no,usable,Slope construction cost,Calibration evidence,no
+uso_desconhecido,Unmapped land use,additive penalty,alert,no,missing,Missing data is not a measured impact,Land use data,yes
+colocation_pipeline,Co-location with existing pipelines,cost multiplier in S_coloc,context,no,usable,No evidence for a pipeline co-location discount; kept only in the frozen 8E scenario,none,yes
+colocation_road_rail,Co-location with roads and railways,cost multiplier in S_coloc,context,no,usable,No evidence for a discount; kept only in the frozen 8E scenario,none,yes
+sup_app_car,APP declared in the rural registry,not in the surface,alert,no,declaratory,Self-declared registry data,Official APP layer,no
+sup_caverna_influencia,Cave influence area (250 m in the audit),not in the surface,alert,no,audit buffer,Protection depends on relevance and influence area; points only; ADPF 935 pending,Cave projection and relevance data; legal reading,no
+sup_sitio_proximidade,Archaeological site within 250 m,not in the surface,alert,no,audit buffer,"Procedural distance, not exclusion",Site extent,no
+sup_patrimonio_outros,Other protected cultural property,not in the surface,alert,no,partial,Not assessed,Inventory,no
+sup_mineracao_requerimento,Mining applications,not in the surface,alert,no,usable,"Application, not a right",Legal reading,no
+sup_mineracao_pesquisa,Mineral research and availability areas,not in the surface,alert,no,usable,"Research area, not a concession",Legal reading,no
+sup_dist_lei15190,Law 15190 pipeline distance,not in the surface,alert,no,not applied,Licensing distance rule,Legal reading,no
+sup_dist_portaria60,Ordinance 60/2015 distance,not in the surface,alert,no,not applied,Administrative reference distance,Legal reading,no
+sup_populacao_seguranca,Population density and CO2 consequence distance,not in the surface,alert,no,missing,Needs dispersion study,CO2 consequence analysis,no
+sup_inundacao,Flooding,not in the surface,alert,no,missing,No hazard layer,Flood data,no
+sup_geotecnia_fundiario,"Geotechnics, land tenure and easements",not in the surface,alert,no,missing,No layer,Geotechnical and tenure data,no
+sup_autorizacao_anp,ANP authorisation for CO2 pipeline transport,not in the surface,context,no,not spatial,"Regulatory requirement, not a spatial restriction",none,no
+sup_reaproveitamento,Reuse of gas pipelines,not in the surface,context,no,not spatial,Reuse of pipelines not demonstrated,none,no

@@ -87,7 +87,8 @@ mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 - Mesmas 36 geometrias da 8C; todas “Requer avaliação específica”, com motivos
   separados. 8B e 8C preservados (hashes em `v8D/manifest.json`).
 - Sítios e cavernas fora da camada pública a partir desta publicação. **O
-  histórico do Git ainda contém as posições** (commit `329917c`).
+  histórico do Git ainda contém as posições** (objetos antigos, anteriores à
+  reescrita).
 
 ## Lote 8E-1 — VMBE (14/12/2026), aprovado
 
@@ -244,19 +245,164 @@ necessidade.
 - Licenças pesquisadas ([METHODOLOGY E.1](docs/METHODOLOGY.md#e1-data-licences)):
   DataGEO-SP e GeoBases-ES **sem licença localizada**; IBGE e ANA sem licença
   nomeada.
-- Pendências: polígonos de sítios e cavernas do ES no histórico público do Git
-  (`329917c`); revisão jurídica das matrizes; ADPF 935 em fonte secundária.
+- Pendências: exposição histórica de dados sensíveis; revisão jurídica das
+  matrizes; ADPF 935 sem consulta ao andamento oficial.
+
+### Revisão pós-publicação (14/12/2026), aguarda decisão, só local
+
+- Publicado: `cc75e1f`; 39 arquivos do portal iguais aos do commit; hashes de
+  8B a 8E conferidos.
+- Matrizes SP e ES revistas em [fontes primárias](docs/research/legal-review-2026-12-14.md);
+  nenhum peso ou resultado alterado.
+- [Critérios de aceite do SP-1b](docs/research/pilot-sp-sp1b-acceptance.md);
+  SP-1b não autorizado.
+- Exposição histórica de dados sensíveis inventariada; plano de remediação fora
+  do repositório, sem execução.
+- Divergência no portal: o texto de limitações do SP ainda lista como faltantes
+  camadas já baixadas no SP-1a (não exibidas no mapa).
+
+### Preparação autorizada (14/12/2026), só local
+
+Registro do momento; o estado da remediação e do SP-1b está nas seções seguintes.
+
+- Remediação do histórico **preparada e validada em clone isolado; não enviada**.
+  Pedidos ao GitHub Support e ao jsDelivr redigidos, **não enviados**.
+- Matrizes: pendência concreta por linha; situação da ADPF 935 e das ações sobre
+  a Lei 15.190 atualizada.
+- SP-1b em preparação exploratória:
+  [diagnóstico por critério](docs/research/pilot-sp-sp1b-diagnostics.md) e
+  [proposta de ponderação](docs/research/pilot-sp-sp1b-weighting-proposal.md),
+  sem superfície combinada nem corredores.
+- Licenças: tabela em METHODOLOGY E.1; atribuição do SRTM acrescentada ao portal
+  localmente.
+
+### Histórico: remediação encerrada (14/12/2026)
+
+- Histórico sanitizado publicado em `main` (`c28400b`); o portal usa a versão
+  sanitizada. Repositório local realinhado.
+- Um commit anterior à reescrita **continua recuperável pelo identificador
+  antigo** no GitHub. O responsável pelo projeto aceita conscientemente essa exposição
+  residual neste framework de desenvolvimento.
+- Sem novos pedidos de purge ou remediação nesta etapa. Os rascunhos ao GitHub
+  Support e ao jsDelivr não serão enviados.
+- A aceitação não confirma domínio público, licença de redistribuição ou
+  autorização de uso dos dados.
+- Futura plataforma operacional: ver
+  [Data Release Gate](docs/METHODOLOGY.md#future-operational-platform--data-release-gate).
+
+### SP-1b: primeiros experimentos exploratórios (14/12/2026), só local
+
+Rodada histórica, com fator de paralelismo não validado.
+
+- Autorizados ([ADR-0015](docs/decisions/ADR-0015-sp1b-exploratorio.md)); não
+  aprovam pesos, corredor nem rota.
+- Alternativas A, B, C e D para 152 unidades até a REPLAN, 5 cenários, 15
+  variações de um fator e 200 sorteios
+  ([relatório](docs/research/pilot-sp-sp1b-experiments.md)).
+- Sem fator de paralelismo, A a D quase coincidem; a diferença entre A e B
+  depende de um valor arbitrário. Restrições sem decisão ficam como exposição.
+- Drenagem IBGE e ANA mantidas como variantes independentes.
+- Parciais: critérios de aceite 2, 4 e 10 não atendidos.
+
+### SP-1b: rede compartilhada e restrições (14/12/2026), só local
+
+- Fator de paralelismo com OSBRA/GASBOL **retirado**; a primeira rodada fica
+  como histórica, com fator não validado.
+- Rede compartilhada (heurística de Steiner) com 152 fontes conectadas:
+  ~3,9 mil km contra ~11,2 mil km da união de caminhos, mas com caminho mediano
+  de cada fonte quase dobrado (531 contra 274 km).
+  [Relatório](docs/research/pilot-sp-sp1b-network.md).
+- Restrições classificadas em bloqueio, penalidade e alerta
+  ([ADR-0016](docs/decisions/ADR-0016-rede-compartilhada-restricoes.md)); nenhum
+  bloqueio adotado; pesos e estados aplicados não mudaram.
+- Drenagem: IBGE principal para travessias, ANA como variante; sem fusão.
+- Sete mapas locais inspecionados visualmente; não aprovados para publicação.
+- [Lacunas de dados](docs/research/pilot-sp-data-gaps.md) priorizadas; nada
+  baixado.
+- O portal não mudou: o roteamento não está publicado nem implementado nele.
+
+### SP-1b: aquisição de dados (14/12/2026), só local
+
+- Dados brutos em raiz externa (`GEOINFRA_DATA_ROOT`), fora do Git: drenagem
+  estadual (CPLA 2013), hidrografia ANA 2013, BC250, uso da terra IBGE 2020 e
+  cavernas CANIE (área restrita).
+- Ainda não usados nos experimentos. Faltam largura de rios para APP, zonas de
+  amortecimento e IPHAN.
+- [Relatório](docs/research/pilot-sp-sp1b-acquisition.md).
+
+## SP-1b — fechamento de dados e diagnósticos (14/12/2026), sem commit
+
+[Relatório](docs/research/pilot-sp-sp1b-closure.md).
+
+- Drenagem: IBGE, ANA e CPLA comparadas com a mesma configuração. Sem evidência
+  para eleger uma; as três ficam como sensibilidade (IBGE é a referência de
+  trabalho).
+- Uso do solo IBGE 2020 (cerca de 1 km) e cavernas (só contagens) como
+  diagnóstico, fora da função de custo.
+- APP e zonas de amortecimento seguem como lacunas.
+- Licenças: DataGEO-SP e CANIE sem licença de redistribuição; nada derivado é
+  publicado.
+- Cavernas e arqueologia: nenhuma posição no repositório.
+- Estados dos dados separados: nada com conteúdo validado nem liberado para
+  redistribuição. CANIE: página permite reuso com citação, Plano de Dados Abertos
+  2021-2023 marca como sigiloso; confirmar com o CECAV. DataGEO: pedir
+  confirmação escrita à CPLA.
+- Lacunas: MapBiomas, FBDS, IPHAN, zonas de amortecimento, largura de rios para
+  APP, vazões capturáveis, parâmetros de engenharia de dutos.
+- Mapas inspecionados (locais, sem aprovação cartográfica): drenagens, rede por
+  drenagem, extensão x percurso, uso do solo, cavernas por quadrícula de 25 km,
+  áreas protegidas. Limites: CPLA e IBGE difíceis de distinguir; divergências
+  pequenas e unidades pequenas quase não aparecem.
+
+## SP-1b — fechado no escopo exploratório (14/12/2026)
+
+Rede candidata exploratória, sem rota aprovada. Continuam dependentes de
+evidência: licenças DataGEO e CANIE, zonas de amortecimento, APP e parâmetros de
+duto. As tabelas derivadas das camadas DataGEO e CANIE ficam locais.
+
+## SP-1c — qualificação preliminar da oferta, fechado (14/12/2026)
+
+Relatório: [pilot-sp-sp1c](docs/research/pilot-sp-sp1c.md); dados em
+`data/supply/sp1c/`.
+
+- Produção de etanol observada em SP, 2021-2025: 11,9 a 13,7 milhões de m³/ano.
+- CO₂ bruto teórico da fermentação (classe B): 8,8 a 10,1 Mt/ano.
+- Oferta potencial: 7,4 / 8,9 / 10,1 Mt/ano (baixo, central, alto), sem
+  disponibilidade nem perdas de condicionamento.
+- Por unidade (classe C): total estadual repartido pela capacidade de hidratado
+  em 143 instalações; 29 sem estimativa (classe D).
+- Pico de julho (1,87 vez a média) como cenário separado.
+- Cogeração fora do caso-base. O valor de 21,3 Mt/ano saiu do portal.
+- REPLAN: destino geográfico de referência, sem capacidade de recebimento.
+- Consultas à CPLA e ao CECAV: minutas prontas, **não enviadas**.
 
 ## Próxima etapa
 
-**SP-1b** (ponderação, superfície de resistência e rotas das alternativas
-OSBRA, GASBOL, híbrida e independente): **não autorizada**. Depende da revisão
-do handbook, da matriz SP e da grade. A base das emissões segue pendente.
+**SP-2** (não iniciado): oferta, balanço de massa, capacidade e fluxos, a partir
+de `sp2_supply.csv` e `sp2_balance.csv`. Dependem de evidência: capacidade de
+recebimento da REPLAN, especificação do CO₂, capacidade dos trechos e
+coordenadas de 11 produtores.
+
+Registro anterior, da transição para o SP-1c:
+
+**Transição para o SP-1c** (tabela no
+[fechamento](docs/research/pilot-sp-sp1b-closure.md)): finalidade do SP-1c a
+definir pelo responsável; vazões e base das emissões; critério entre extensão
+construída e caminho percorrido; leitura legal das linhas em alerta; largura de
+APP; zonas de amortecimento; conferência da drenagem; arqueologia; licenças.
 Depois, SP-2 (oferta e fluxos) e SP-3 (custos, só com parâmetros qualificados).
 
 Commit e push do Lote 10B autorizados em 13/12/2026. O 10B fica
 `[BLOCKED]` até surgir evidência nova; camadas marinhas continuam pré-requisito
 para rotear até o mar.
+
+## Verificações (14/12/2026)
+
+- `pytest`: 376 aprovados; `ruff check src scripts tests`: sem erros; build do
+  Hugo concluído (saída fora do repositório).
+- `ruff format --check`: 13 arquivos antigos, fora das pendências, seguem fora
+  do padrão.
+- Links relativos dos documentos pendentes conferidos.
 
 ## Verificações (13/12/2026)
 

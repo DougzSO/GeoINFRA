@@ -1,0 +1,16 @@
+criterion_id,arrays,cells_touched,cells_half_or_more,cells_full,area_km2,percent_of_domain,median_cover_in_touched
+SP04,uc_apa,126312,119223,112151,29817.4,12.018,1.0
+SP13,urban_dense,54561,28357,14511,7556.6,3.046,0.52
+SP14,urban_sparse,31209,3267,211,1775.7,0.716,0.16
+SP15,urban_vacant_lots,4521,571,48,278.8,0.112,0.2
+SP16,water_body,37684,20470,11406,5459.6,2.2,0.6
+SP21,veg_pioneer_fluvial_influence,156816,5308,299,6036.9,2.433,0.12
+SP22,veg_pioneer_fluviomarine;veg_ecological_refuge,4211,1411,74,403.0,0.162,0.32
+SP24,slide_risk_low;slide_risk_medium;slide_risk_high;slide_risk_very_high,307,2,0,7.4,0.003,0.08
+SP17,ibge_drainage,304566,,,,30.689,
+SP26,road,154475,,,,15.565,
+SP26,rail,10981,,,,1.106,
+SP28,ref_osbra,818,,,,0.082,
+SP28,ref_gasbol,1353,,,,0.136,
+SP11,geo_palaeo_site_count,15,,,,,
+SP34,domain,992426,,,248106.5,100.0,

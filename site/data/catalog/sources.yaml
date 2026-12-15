@@ -2786,7 +2786,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: "Em 14/12/2026 a página do CECAV/CANIE respondeu HTTP 403; não contornado."
-    notes: "Cavernas de SP vieram do DataGEO-SP (compilação anterior a 2015). Localizações não são publicadas."
+    notes: "Cavernas de SP vieram do DataGEO-SP (compilação anterior a 2015). Localizações não são publicadas. SP-1b (2026-12-14): CANIE (cavernas) obtido por WFS da INDE para área restrita; termos em divergência. Classe: uso interno, com restrição de publicação. A página do CANIE permite reuso com citação, mas o Plano de Dados Abertos 2021-2023 marca a base como sigilosa; confirmar com o CECAV."
   - id: funai-geoprocessamento
     record_kind: source_portal
     title: FUNAI — geoprocessamento e mapas de terras indígenas
@@ -2861,7 +2861,7 @@ sources:
     priority: P1
     geometry: null
     crs: null
-    license: "Sem licença nomeada. Dado federal: Decreto 8.777/2016, art. 4º (livre utilização); metadado da BHO 2017 50K: 'O acesso ao dado é livre'"
+    license: "REGIME DE DADOS ABERTOS (sem licença nomeada): Sem licença nomeada. Dado federal: Decreto 8.777/2016, art. 4º (livre utilização); metadado da BHO 2017 50K: 'O acesso ao dado é livre'"
     formats: []
     last_checked: "2026-12-14"
     metadata_status: not_inspected
@@ -2948,7 +2948,7 @@ sources:
     priority: P1
     geometry: null
     crs: EPSG:4674
-    license: "Sem licença nomeada. Dado federal: Decreto 8.777/2016, art. 4º (livre utilização); capacidades do serviço: Fees e AccessConstraints NONE; termos por produto não localizados para estas camadas"
+    license: "REGIME DE DADOS ABERTOS (sem licença nomeada): Sem licença nomeada. Dado federal: Decreto 8.777/2016, art. 4º (livre utilização); capacidades do serviço: Fees e AccessConstraints NONE; termos por produto não localizados para estas camadas"
     formats: []
     last_checked: "2026-12-14"
     metadata_status: not_inspected
@@ -2958,7 +2958,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: "Em 13/12/2026, recortes do ES. Em 14/12/2026 (SP-1a), 7 camadas para SP: terras indígenas, quilombolas, ferrovias, massas d'água, áreas urbanizadas, rodovias e drenagem, com contagens iguais às do serviço."
-    notes: "As capacidades do serviço declaram Fees e AccessConstraints NONE, o que não é licença. Camadas, datas e hashes de SP em data/networks/pilot_sp/sp1a/layer_register.csv."
+    notes: "As capacidades do serviço declaram Fees e AccessConstraints NONE, o que não é licença. Camadas, datas e hashes de SP em data/networks/pilot_sp/sp1a/layer_register.csv. SP-1b (2026-12-14): BC250 (barragens, canais, terrenos inundáveis) e cobertura e uso da terra SP 2020 (grade) baixados para a raiz externa. Classe: declaração de dado aberto, com atribuição ao IBGE. A grade de cobertura tem cerca de 1 km e não representa precisão de 500 m."
     license_status: license_not_confirmed
   - id: anp-documentos-es
     record_kind: source_portal
@@ -3033,7 +3033,7 @@ sources:
     priority: P1
     geometry: null
     crs: EPSG:4326
-    license: "SRTM em domínio público (NASA/USGS); atribuição exigida: 'SRTM data courtesy of the U.S. Geological Survey' (Tilezen Joerd, attribution.md)"
+    license: "TERMOS DE USO: SRTM em domínio público (NASA/USGS); atribuição exigida: 'SRTM data courtesy of the U.S. Geological Survey' (Tilezen Joerd, attribution.md)"
     formats: []
     last_checked: "2026-12-14"
     metadata_status: not_inspected
@@ -3062,7 +3062,7 @@ sources:
     priority: P1
     geometry: null
     crs: EPSG:31984
-    license: "SEM LICENÇA: termos de uso não localizados em 14/12/2026 (capacidades: Fees e AccessConstraints NONE)"
+    license: "DECLARAÇÃO DO DISTRIBUIDOR: metadados das camadas do GeoBases-ES usadas indicam domínio público (drenagem: não especificada); não confirmada pelos órgãos de origem (consulta em 14/12/2026)"
     formats: []
     last_checked: '2026-12-13'
     metadata_status: not_inspected
@@ -3089,7 +3089,7 @@ sources:
     status_label: "Consultado no SP-1a"
     priority: P1
     geometry: null
-    license: "SEM LICENÇA: termos de uso não localizados em 14/12/2026 (capacidades: Fees e AccessConstraints NONE, o que não é licença)"
+    license: "LICENÇA NÃO LOCALIZADA: termos de uso não localizados em 14/12/2026 (capacidades: Fees e AccessConstraints NONE, o que não é licença)"
     license_status: license_not_confirmed
     formats: []
     last_checked: '2026-12-14'
@@ -3100,7 +3100,7 @@ sources:
     content_validation_status: not_assessed
     operational_validation_status: not_assessed
     test_evidence: "Em 14/12/2026 (SP-1a), 5 camadas: Inventário Florestal 2020, cavidades, sítios geológicos e paleontológicos (camada denominada SitiosArqueologicos), terras indígenas e áreas de risco de escorregamento."
-    notes: "Localizações de cavidades e sítios não são publicadas. Registro em data/networks/pilot_sp/sp1a/layer_register.csv."
+    notes: "Localizações de cavidades e sítios não são publicadas. Registro em data/networks/pilot_sp/sp1a/layer_register.csv. SP-1b (2026-12-14): rede de drenagem CPLA 2013 e hidrografia ANA 2013 baixadas para a raiz externa; licença não localizada. Classe: consulta pública sem licença de redistribuição; uso interno, sem publicar derivados. CPLA (drenagem) e ANA (hidrografia) são conjuntos separados."
   - id: anm-sigmine
     record_kind: source_portal
     title: "ANM — SIGMINE, processos minerários"
@@ -3179,3 +3179,56 @@ sources:
     operational_validation_status: not_assessed
     test_evidence: "Em 14/12/2026, a página não respondeu."
     notes: "Lacuna do piloto SP; ausência de dado não significa ausência de restrição."
+
+  - id: anp-etanol
+    record_kind: source_portal
+    title: "ANP — produtores, capacidade e produção de etanol"
+    agency: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    short_name: "ANP"
+    producer: null
+    publisher: "Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP)"
+    source_role: "Capacidade autorizada por produtor e produção estadual de etanol"
+    modality: "industrial"
+    service_type: "Portal / arquivos"
+    endpoint: "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/producao-de-biocombustiveis"
+    portal_url: "https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/producao-de-biocombustiveis"
+    status: discovered
+    status_label: "Usado no SP-1c"
+    priority: P1
+    geometry: null
+    license: "Dado federal aberto (Decreto 8.777/2016); rodapé do site CC BY-ND 3.0; sem licença específica do conjunto localizada"
+    license_status: license_not_confirmed
+    formats: []
+    last_checked: '2026-12-14'
+    metadata_status: not_inspected
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 14/12/2026, painel de produtores e série de produção 2012-2026 baixados para a raiz externa."
+    notes: "Usado em data/supply/sp1c; sem coordenadas dos produtores."
+  - id: ibge-api-malhas
+    record_kind: source_portal
+    title: "IBGE — API de malhas e localidades"
+    agency: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+    short_name: "IBGE"
+    producer: null
+    publisher: "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+    source_role: "Malha e nomes dos municípios de São Paulo"
+    modality: "industrial"
+    service_type: "API REST"
+    endpoint: "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3"
+    portal_url: "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3"
+    status: discovered
+    status_label: "Usado no SP-1c"
+    priority: P1
+    geometry: null
+    license: "Dado federal aberto (Decreto 8.777/2016); sem licença nomeada para a API"
+    license_status: license_not_confirmed
+    formats: []
+    last_checked: '2026-12-14'
+    metadata_status: not_inspected
+    integration_status: not_integrated
+    content_validation_status: not_assessed
+    operational_validation_status: not_assessed
+    test_evidence: "Em 14/12/2026, malha e nomes dos municípios de SP obtidos."
+    notes: "Usado só para localizar produtores no cruzamento com o inventário."

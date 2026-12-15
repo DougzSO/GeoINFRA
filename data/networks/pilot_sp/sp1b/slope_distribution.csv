@@ -1,0 +1,13 @@
+statistic,value_percent_slope
+percentile_10,2.52
+percentile_25,3.91
+percentile_50,5.72
+percentile_75,9.11
+percentile_90,17.82
+percentile_95,24.7
+percentile_99,38.71
+share_cells_0_to_3,14.303
+share_cells_3_to_8,55.766
+share_cells_8_to_20,21.855
+share_cells_20_to_45,7.637
+share_cells_45_to_up,0.439

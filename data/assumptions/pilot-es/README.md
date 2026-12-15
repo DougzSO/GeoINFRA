@@ -23,6 +23,20 @@ It changes no value, grid or route: `parameter` repeats the frozen
 and the [VMBE matrix 0.2](../vmbe-criteria-matrix.csv) remains the record of
 the decision.
 
+## Review of 2026-12-14
+
+Each row has a `review_status` from the
+[source review](../../../docs/research/legal-review-2026-12-14.md). Accepted
+weights and frozen results did not change. One limit found: the restored art. 3
+of Decree 99556/1990 also protects the **influence area** of a maximum-relevance
+cave. The 8E cave block comes from a cell-scale buffer of recorded points and
+does not represent that area (provisionally, under CONAMA 347/2004 art. 4 §3,
+the horizontal projection of the cave plus 250 m).
+
+`pending_decision` states the concrete legal, data, method or technical
+question of each row; rows citing L15190 also carry the pending actions
+(ADIs 7913, 7916, 7919 and ADC 102, no merits judgment).
+
 ## Errata of frozen texts
 
 The configuration files of 8B to 8E are frozen by hash and keep their original
@@ -38,3 +52,10 @@ reading:
 The public file `site/static/data/modelar/pilot-es/meta.json` (8C) was corrected
 on 2026-12-14, including the cave entry (Decree 99556/1990 was revoked) and the
 5 km entry (homologated and titled lands only). Only `basis` texts changed.
+
+## Restriction policy
+
+[`restriction-classes.csv`](restriction-classes.csv) applies the policy of
+[ADR-0016](../../../docs/decisions/ADR-0016-rede-compartilhada-restricoes.md) on
+paper. The frozen 8E corridors keep their screening blocks; divergences are
+marked in `differs_from_matrix` and were not applied.

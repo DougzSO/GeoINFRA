@@ -1,0 +1,4 @@
+scenario,state_gross_kt,capture_fraction,state_potential_supply_kt,located_plants_kt,unlocated_plants_kt,unallocated_kt,replan_receiving_capacity_kt
+low,8762,0.85,7447.7,7081.6,366.1,0.0,
+central,9324.0,0.95,8857.8,8422.4,435.4,0.0,
+high,10096,1.0,10096.0,9599.7,496.3,0.0,

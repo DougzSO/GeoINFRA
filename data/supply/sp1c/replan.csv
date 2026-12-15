@@ -1,0 +1,10 @@
+attribute,value,evidence_state,source,source_url,reference_date,limitations
+role_in_study,geographic reference destination of the SP sources,study definition,GeoINFRA scope of SP-1c,,2026-12-14,not a storage site and not a confirmed receiving terminal
+location,"lat -22.72946, lon -47.14792 (Paulínia)",inventory record,"IPR CCUS Brasil, layer 11",,,refinery point; no receiving area or tie-in location is represented
+co2_receiving_capacity,,not found,public sources consulted,,2026-12-14,no value may be assumed
+co2_conditioning_or_compression,,not found,public sources consulted,,2026-12-14,existing refinery utilities are not evidence of CO2 service
+co2_intermediate_storage,,not found,public sources consulted,,2026-12-14,
+ccs_hub_study,"Petrobras studies a CCS hub in the Paraná Basin (onshore saline aquifers) that could serve Replan and other refineries and ethanol mills",reported study,"Eixos, 27/10/2025",https://eixos.com.br/empresas/petrobras-estuda-hub-de-armazenamento-de-carbono-na-bacia-do-parana/,2025-10-27,press report; no capacity or schedule; does not make Replan a receiving facility
+announced_ccs_pilot,"the pilot reported as announced is in Macaé (RJ), 100 kt per year",reported,"Eixos, 27/10/2025",https://eixos.com.br/empresas/petrobras-estuda-hub-de-armazenamento-de-carbono-na-bacia-do-parana/,2025-10-27,outside São Paulo
+ethanol_logistics_interface,"Petrobras signed the acquisition of the remaining 70% of Logum (subject to CADE); Paulínia appears on the Logum ethanol network",company filing,"Petrobras Form 6-K, November 2026",https://www.sec.gov/Archives/edgar/data/0001119639/000129281426005388/pbr20261123_6k4.htm,2026-11-23,ethanol logistics; no statement about CO2 pipelines or about CO2 to or from Replan
+business_plan_2026_2030,,not read,Petrobras Business Plan 2026-2030,,2026-12-14,file over the reading limit; may hold CCUS statements

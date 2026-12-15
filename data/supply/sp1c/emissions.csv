@@ -1,0 +1,284 @@
+facility_id,stream,value_kt_co2,base_year,method,source,class
+SP-IPR4-312,fermentation (inventory),496.91,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-312,cogeneration combustion (inventory),196.23,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-389,fermentation (inventory),494.37,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-389,cogeneration combustion (inventory),162.32,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-418,fermentation (inventory),320.26,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-418,cogeneration combustion (inventory),199.69,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-314,fermentation (inventory),346.95,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-314,cogeneration combustion (inventory),160.16,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-240,fermentation (inventory),419.39,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-240,cogeneration combustion (inventory),79.36,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-128,fermentation (inventory),368.55,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-128,cogeneration combustion (inventory),108.22,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-319,fermentation (inventory),352.03,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-319,cogeneration combustion (inventory),112.54,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-81,fermentation (inventory),355.84,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-81,cogeneration combustion (inventory),72.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-239,fermentation (inventory),343.13,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-239,cogeneration combustion (inventory),57.72,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-316,fermentation (inventory),289.89,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-316,cogeneration combustion (inventory),108.22,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-190,fermentation (inventory),246.55,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-190,cogeneration combustion (inventory),151.5,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-168,fermentation (inventory),313.9,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-168,cogeneration combustion (inventory),81.83,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-161,fermentation (inventory),203.34,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-161,cogeneration combustion (inventory),189.45,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-166,fermentation (inventory),177.92,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-166,cogeneration combustion (inventory),209.94,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-121,fermentation (inventory),228.76,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-121,cogeneration combustion (inventory),139.96,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-348,fermentation (inventory),235.11,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-348,cogeneration combustion (inventory),124.66,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-385,fermentation (inventory),235.11,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-385,cogeneration combustion (inventory),122.36,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-164,fermentation (inventory),247.82,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-164,cogeneration combustion (inventory),108.22,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-162,fermentation (inventory),219.86,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-162,cogeneration combustion (inventory),129.86,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-409,fermentation (inventory),254.17,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-409,cogeneration combustion (inventory),86.57,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-208,fermentation (inventory),177.92,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-208,cogeneration combustion (inventory),158.72,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-384,fermentation (inventory),271.97,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-384,cogeneration combustion (inventory),61.32,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-163,fermentation (inventory),203.34,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-163,cogeneration combustion (inventory),129.86,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-276,fermentation (inventory),203.34,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-276,cogeneration combustion (inventory),128.42,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-110,fermentation (inventory),237.65,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-110,cogeneration combustion (inventory),93.79,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-100,fermentation (inventory),228.76,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-100,cogeneration combustion (inventory),95.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-281,fermentation (inventory),305.01,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-281,cogeneration combustion (inventory),14.43,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-379,fermentation (inventory),228.76,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-379,cogeneration combustion (inventory),84.77,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-311,fermentation (inventory),218.59,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-311,cogeneration combustion (inventory),93.79,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-179,fermentation (inventory),292.3,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-179,cogeneration combustion (inventory),14.43,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-282,fermentation (inventory),216.05,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-282,cogeneration combustion (inventory),77.92,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-120,fermentation (inventory),209.69,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-120,cogeneration combustion (inventory),83.69,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-230,fermentation (inventory),209.69,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-230,cogeneration combustion (inventory),76.47,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-227,fermentation (inventory),155.05,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-227,cogeneration combustion (inventory),129.86,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-333,fermentation (inventory),152.5,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-333,cogeneration combustion (inventory),122.64,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-135,fermentation (inventory),222.4,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-135,cogeneration combustion (inventory),48.7,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-424,fermentation (inventory),199.53,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-424,cogeneration combustion (inventory),69.98,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-388,fermentation (inventory),247.82,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-388,cogeneration combustion (inventory),21.35,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-244,fermentation (inventory),247.82,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-244,cogeneration combustion (inventory),20.2,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-330,fermentation (inventory),228.76,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-330,cogeneration combustion (inventory),34.63,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-213,fermentation (inventory),146.15,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-213,cogeneration combustion (inventory),116.15,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-433,fermentation (inventory),155.68,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-433,cogeneration combustion (inventory),105.33,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-90,fermentation (inventory),189.36,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-90,cogeneration combustion (inventory),67.82,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-104,fermentation (inventory),241.47,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-104,cogeneration combustion (inventory),14.72,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-436,fermentation (inventory),237.65,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-436,cogeneration combustion (inventory),12.99,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-103,fermentation (inventory),222.4,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-103,cogeneration combustion (inventory),23.09,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-105,fermentation (inventory),231.3,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-105,cogeneration combustion (inventory),14.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-353,fermentation (inventory),177.92,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-353,cogeneration combustion (inventory),63.49,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-341,fermentation (inventory),125.82,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-341,cogeneration combustion (inventory),115.43,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-286,fermentation (inventory),218.59,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-286,cogeneration combustion (inventory),22.37,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-323,fermentation (inventory),218.59,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-323,cogeneration combustion (inventory),21.21,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-344,fermentation (inventory),175.38,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-344,cogeneration combustion (inventory),60.6,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-324,fermentation (inventory),168.39,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-324,cogeneration combustion (inventory),67.56,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-228,fermentation (inventory),127.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-228,cogeneration combustion (inventory),103.89,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-431,fermentation (inventory),153.14,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-431,cogeneration combustion (inventory),76.47,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-189,fermentation (inventory),228.76,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-189,cogeneration combustion (inventory),0.17,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-306,fermentation (inventory),118.19,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-306,cogeneration combustion (inventory),101.0,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-102,fermentation (inventory),203.34,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-102,cogeneration combustion (inventory),12.12,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-153,fermentation (inventory),135.6,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-153,cogeneration combustion (inventory),77.92,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-167,fermentation (inventory),190.63,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-167,cogeneration combustion (inventory),21.64,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-321,fermentation (inventory),101.67,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-321,cogeneration combustion (inventory),109.66,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-305,fermentation (inventory),114.38,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-305,cogeneration combustion (inventory),96.67,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-373,fermentation (inventory),176.65,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-373,cogeneration combustion (inventory),33.19,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-331,fermentation (inventory),132.17,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-331,cogeneration combustion (inventory),76.47,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-225,fermentation (inventory),124.55,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-225,cogeneration combustion (inventory),79.36,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-66,fermentation (inventory),101.67,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-66,cogeneration combustion (inventory),101.58,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-65,fermentation (inventory),99.13,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-65,cogeneration combustion (inventory),101.0,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-345,fermentation (inventory),127.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-345,cogeneration combustion (inventory),72.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-242,fermentation (inventory),133.44,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-242,cogeneration combustion (inventory),64.93,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-157,fermentation (inventory),127.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-157,cogeneration combustion (inventory),64.93,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-226,fermentation (inventory),61.0,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-226,cogeneration combustion (inventory),129.57,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-383,fermentation (inventory),69.9,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-383,cogeneration combustion (inventory),119.76,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-434,fermentation (inventory),114.38,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-434,cogeneration combustion (inventory),72.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-165,fermentation (inventory),127.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-165,cogeneration combustion (inventory),58.0,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-349,fermentation (inventory),149.96,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-349,cogeneration combustion (inventory),31.74,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-332,fermentation (inventory),79.43,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-332,cogeneration combustion (inventory),101.0,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-75,fermentation (inventory),155.05,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-75,cogeneration combustion (inventory),23.66,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-439,fermentation (inventory),88.96,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-439,cogeneration combustion (inventory),86.57,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-327,fermentation (inventory),97.86,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-327,cogeneration combustion (inventory),72.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-435,fermentation (inventory),134.71,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-435,cogeneration combustion (inventory),34.63,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-420,fermentation (inventory),76.25,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-420,cogeneration combustion (inventory),89.46,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-279,fermentation (inventory),158.86,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-279,cogeneration combustion (inventory),5.77,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-414,fermentation (inventory),109.93,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-414,cogeneration combustion (inventory),51.94,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-114,fermentation (inventory),102.94,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-114,cogeneration combustion (inventory),57.14,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-116,fermentation (inventory),133.44,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-116,cogeneration combustion (inventory),23.66,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-340,fermentation (inventory),69.9,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-340,cogeneration combustion (inventory),86.57,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-326,fermentation (inventory),134.71,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-326,cogeneration combustion (inventory),20.2,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-421,fermentation (inventory),129.63,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-421,cogeneration combustion (inventory),23.09,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-387,fermentation (inventory),139.8,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-387,cogeneration combustion (inventory),11.54,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-107,fermentation (inventory),127.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-107,cogeneration combustion (inventory),22.65,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-215,fermentation (inventory),146.15,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-291,fermentation (inventory),127.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-291,cogeneration combustion (inventory),17.31,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-160,fermentation (inventory),101.67,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-160,cogeneration combustion (inventory),40.69,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-375,fermentation (inventory),120.73,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-375,cogeneration combustion (inventory),17.31,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-207,fermentation (inventory),57.19,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-207,cogeneration combustion (inventory),66.95,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-361,fermentation (inventory),114.38,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-361,cogeneration combustion (inventory),9.23,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-247,fermentation (inventory),106.75,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-247,cogeneration combustion (inventory),12.91,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-95,fermentation (inventory),76.25,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-95,cogeneration combustion (inventory),43.29,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-80,fermentation (inventory),82.61,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-80,cogeneration combustion (inventory),36.36,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-438,fermentation (inventory),106.75,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-438,cogeneration combustion (inventory),8.37,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-83,fermentation (inventory),114.38,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-97,fermentation (inventory),45.75,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-97,cogeneration combustion (inventory),64.93,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-267,fermentation (inventory),100.4,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-267,cogeneration combustion (inventory),5.6,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-233,fermentation (inventory),81.34,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-233,cogeneration combustion (inventory),23.84,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-317,fermentation (inventory),95.32,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-317,cogeneration combustion (inventory),7.21,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-318,fermentation (inventory),90.23,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-318,cogeneration combustion (inventory),10.1,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-359,fermentation (inventory),94.04,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-359,cogeneration combustion (inventory),5.48,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-412,fermentation (inventory),88.96,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-412,cogeneration combustion (inventory),9.81,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-142,fermentation (inventory),78.79,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-142,cogeneration combustion (inventory),15.87,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-125,fermentation (inventory),71.17,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-125,cogeneration combustion (inventory),21.64,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-313,fermentation (inventory),80.7,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-313,cogeneration combustion (inventory),6.06,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-328,fermentation (inventory),78.79,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-328,cogeneration combustion (inventory),6.93,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-355,fermentation (inventory),78.79,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-355,cogeneration combustion (inventory),6.35,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-112,fermentation (inventory),69.9,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-112,cogeneration combustion (inventory),11.54,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-229,fermentation (inventory),63.54,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-229,cogeneration combustion (inventory),17.31,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-216,fermentation (inventory),72.44,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-216,cogeneration combustion (inventory),5.48,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-320,fermentation (inventory),54.65,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-320,cogeneration combustion (inventory),21.64,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-290,fermentation (inventory),59.73,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-290,cogeneration combustion (inventory),14.43,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-82,fermentation (inventory),69.26,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-82,cogeneration combustion (inventory),4.33,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-245,fermentation (inventory),66.09,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-245,cogeneration combustion (inventory),5.77,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-195,fermentation (inventory),71.17,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-437,fermentation (inventory),41.94,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-437,cogeneration combustion (inventory),28.86,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-74,fermentation (inventory),44.48,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-74,cogeneration combustion (inventory),24.53,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-221,fermentation (inventory),63.54,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-221,cogeneration combustion (inventory),5.19,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-202,fermentation (inventory),57.19,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-202,cogeneration combustion (inventory),8.66,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-169,fermentation (inventory),63.54,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-241,fermentation (inventory),57.19,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-241,cogeneration combustion (inventory),5.77,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-136,fermentation (inventory),60.24,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-224,fermentation (inventory),57.19,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-224,cogeneration combustion (inventory),2.84,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-325,fermentation (inventory),45.75,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-325,cogeneration combustion (inventory),6.71,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-376,fermentation (inventory),50.83,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-352,fermentation (inventory),49.56,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-380,fermentation (inventory),44.48,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-94,fermentation (inventory),38.13,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-94,cogeneration combustion (inventory),4.04,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-310,fermentation (inventory),29.23,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-310,cogeneration combustion (inventory),2.19,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-170,fermentation (inventory),30.12,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-268,fermentation (inventory),25.42,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-268,cogeneration combustion (inventory),1.01,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-360,fermentation (inventory),24.15,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-206,fermentation (inventory),22.88,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-298,fermentation (inventory),15.25,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-298,cogeneration combustion (inventory),3.46,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-342,fermentation (inventory),15.25,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-342,cogeneration combustion (inventory),1.85,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-155,fermentation (inventory),5.08,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-155,cogeneration combustion (inventory),10.1,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-283,fermentation (inventory),14.36,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-200,fermentation (inventory),12.71,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-442,other (inventory total only),10.11,unknown,not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-444,other (inventory total only),10.11,unknown,not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-150,fermentation (inventory),7.63,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-214,cogeneration combustion (inventory),6.35,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-259,fermentation (inventory),6.1,capacity of about 2022; no emission year,"127.09 t per m3/d of A+H capacity (reconstructed); double counts, withdrawn from use","IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-329,cogeneration combustion (inventory),6.06,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-441,other (inventory total only),5.34,unknown,not documented,"IPR CCUS Brasil, layers 4 and 7",D
+SP-IPR4-246,cogeneration combustion (inventory),4.62,unknown,1.443 t per kW installed (reconstructed); method not documented,"IPR CCUS Brasil, layers 4 and 7",D

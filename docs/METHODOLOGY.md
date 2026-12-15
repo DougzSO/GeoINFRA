@@ -35,7 +35,7 @@ preserved as the second ([ADR-0014](decisions/ADR-0014-multi-pilot-architecture.
 | 3 | Validation and quality assessment | implemented per batch | `scripts/register_sp1a.py`, `src/geoinfra/geojson_qc.py` |
 | 4 | Spatial harmonisation and transformation | implemented per pilot | `scripts/build_*.py`, `src/geoinfra/grid.py` |
 | 5 | Spatial criteria and constraints | ES implemented; SP proposed | criteria matrices |
-| 6 | Network and corridor modelling | ES screening; SP planned | `src/geoinfra/least_cost.py` |
+| 6 | Network and corridor modelling | ES screening; SP exploratory only | `least_cost.py`, `exploratory.py`, `network_design.py` |
 | 7 | Transport cost modelling (TTEA) | partial, no Brazilian parameters | `src/geoinfra/ttea.py` |
 | 8 | Optimisation and scenario analysis | LP on synthetic data only; MILP planned | `src/geoinfra/lp.py` |
 | 9 | Immutable execution and provenance | implemented for ES routing | `src/geoinfra/execution.py` |
@@ -125,21 +125,44 @@ published. The ES matrix in this format is
 value or route. Still different: ES has accepted weights and computed
 corridors on a 250 m grid; SP is proposed, unweighted, on a 500 m grid.
 
+**Review status (2026-12-14):** primary sources and open legal questions are in
+the [source review](research/legal-review-2026-12-14.md); each row carries one
+review state. Acceptance criteria for the next step:
+[SP-1b](research/pilot-sp-sp1b-acceptance.md).
+
+**SP-1b closure (2026-12-14):** three drainage layers (IBGE, ANA, CPLA) are
+kept as sensitivity alternatives without merging; IBGE 2020 land cover (about
+1 km) and caves (counts only) are diagnostics, outside the cost function
+([closure](research/pilot-sp-sp1b-closure.md)).
+
+**SP-1b preparation (2026-12-14):** the ten exploratory rows and the four
+warnings were examined one at a time ([diagnostics](research/pilot-sp-sp1b-diagnostics.md)).
+A [weighting and sensitivity design](research/pilot-sp-sp1b-weighting-proposal.md)
+awaits approval. No weight, combined surface or route exists.
+
 ## E.1 Data licences
 
-Searched on 2026-12-14. **No layer below has a named open licence unless
-stated.** Public access is not a licence; confirm terms before redistributing
-data.
+Consulted on 2026-12-14. Five separate things: public access, open-data policy,
+an express licence, attribution and use restrictions. **Access alone does not
+authorise redistribution of derivatives.**
 
-| Source | Licence situation |
-|---|---|
-| CNUC (MMA) | CC-BY |
-| IBGE layers | **no named licence**; federal data, [Decree 8.777/2016](https://planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) art. 4 (free use); IBGE pages refused automated access |
-| ANA BHO 2017 50K | **no named licence**; same decree; metadata states that access is free |
-| SRTM terrain tiles | public domain; [attribution required](https://github.com/tilezen/joerd/blob/master/docs/attribution.md): "SRTM data courtesy of the U.S. Geological Survey" |
-| DataGEO-SP (vegetation, caves, sites, indigenous lands, risk areas) | **WITHOUT LICENCE**: no terms of use found |
-| GeoBases-ES (ES layers, including IPHAN, ANM, CECAV and IJSN copies) | **WITHOUT LICENCE**: no terms of use found |
-| SGB, IEMA, IJSN direct services | not searched in this round |
+| Source | Public access | Open-data policy | Express licence | Attribution | Restrictions / open point |
+|---|---|---|---|---|---|
+| CNUC (MMA) | yes | federal | CC-BY | required | none noted |
+| IBGE | yes | [Decree 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) art. 4 | none named | cite the source | terms per product not read |
+| ANA | yes | same decree; metadata states free access | none named (GeoBases copy of the ES drainage: `not_specified`) | cite the source | terms not read |
+| SRTM (terrain tiles) | yes | US public domain data | public domain | [required](https://github.com/tilezen/joerd/blob/master/docs/attribution.md): "SRTM data courtesy of the U.S. Geological Survey" | none noted |
+| GeoBases-ES | yes | not located | layer metadata declares **public domain** for the ES copies of IEMA, IPHAN, ICMBio/CECAV, ANM, INCRA and SGB layers used | cite the source | the distributor declares it for third-party data; not confirmed by the originating agency |
+| IJSN land use (via GeoBases-ES) | yes | not located | not confirmed | cite the source | licence not located |
+| IEMA (GeoIema, direct) | yes | not located | not located | cite the source | layers come from several agencies |
+| SGB (GeoSGB, direct) | yes | not located | not located | cite the source | institutional sharing classification is not a licence |
+| DataGEO-SP | yes | not located | **not located** | cite the source | do not redistribute derivatives without confirmation |
+| IPR CCUS platform | yes | no | none; terms of use | required | non-commercial research ([record](data/ipr-ccus-platform.md)) |
+
+No new derivative of a source with unclear terms is to be published. ES layers
+already published rest on the GeoBases declaration where it exists; cave and
+heritage data stay restricted for sensitivity regardless of licence. The portal
+attribution for SRTM was added locally and is not yet published.
 
 The SP matrix is **PROPOSED** ([reading notes](../data/assumptions/pilot-sp/README.md)):
 exploratory screening only, no approved weights, not an environmental license,
@@ -148,12 +171,46 @@ text from the modelling assumption. No SP row is classified as a mandatory
 exclusion: blocking a full-protection unit is a conservative screening choice,
 not a demonstrated prohibition of pipelines.
 
+**Data states (2026-12-14):** acquired, integrity checked, content validated,
+usable internally and released for redistribution are recorded separately
+([acquisition](research/pilot-sp-sp1b-acquisition.md)). A permissive page does
+not release a layer while another official document contradicts it.
+
+## Future Operational Platform — Data Release Gate
+
+GeoINFRA today is a **research and development environment**, not the future
+operational platform. That platform needs its own data release process.
+
+1. Its published data layer is independent of this development repository.
+2. Raw data, backups, historical files and intermediate layers of this
+   repository are never imported automatically.
+3. `constraints.geojson`, precise cave or archaeological geometry, coordinates,
+   identifiers and any derivative that allows a sensitive site to be located or
+   identified are not transferred.
+4. Licence, terms of use, attribution, territorial sensitivity, spatial
+   precision and permission to redistribute are reassessed for every source.
+5. Sensitive data are generalised or excluded before publication, with automated
+   validation and inspection of the exported products.
+6. A catalogue records source, provenance, version, release owner and approval
+   for every published dataset.
+7. No layer is publishable merely because it is in this repository or on the
+   current portal.
+
+### Known residual exposure (decision of 2026-12-14)
+
+The sanitised history is on `main` (`c28400b` at the time of writing) and the
+portal uses the sanitised data. Content from before the rewrite can still be
+retrieved from GitHub through old object identifiers. The project owner knowingly
+accepts this for the development framework; no further purge or history
+remediation is planned at this stage. **This acceptance is not a statement of
+public domain, a redistribution licence or a permission to use the data.**
+
 ## F. Network and transport modelling
 
 | Method | Answers | Status |
 |---|---|---|
-| Spatial routing (least cost, 8 neighbours) | Where could a line go between two points? | ES screening; SP planned |
-| Network construction (trunks and branches) | Which topology connects many sources? | planned ([data contract](modeling/network-topology.md)) |
+| Spatial routing (least cost, 8 neighbours) | Where could a line go between two points? | ES screening; SP exploratory experiments, partial |
+| Network construction (trunks and branches) | Which topology connects many sources? | SP exploratory heuristic, not exact ([data contract](modeling/network-topology.md)) |
 | Flow optimisation (LP) | How much flows on each arc of a given network? | [synthetic only](modeling/lp-transport.md), [ADR-0010](decisions/ADR-0010-lp-core-and-synthetic-validation.md) |
 | Investment optimisation (MILP) | What should be built? | planned |
 | TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; currencies not mixed |
@@ -188,14 +245,14 @@ refinery through hypothetical collection lines and trunk pipelines.
 
 | Element | State |
 |---|---|
-| Sources | 161 biofuel units (IPR layers); gross emissions, no reference year; not captured or available CO2 ([SP-0 report](research/pilot-sp-sp0.md)) |
+| Sources | 161 biofuel units (IPR layers), plus 11 ANP producers without coordinates; supply estimated in SP-1c ([report](research/pilot-sp-sp1c.md)) |
 | Destination | REPLAN point; no receiving facility demonstrated |
 | OSBRA, GASBOL | geographic references only; no reuse or right-of-way |
-| Alternatives | A OSBRA, B GASBOL, C hybrid, D independent — designed, not computed |
-| Branches and trunks | planned (SP-1B) |
+| Alternatives | union of independent paths against a shared network; OSBRA and GASBOL are geographic references only ([ADR-0016](decisions/ADR-0016-rede-compartilhada-restricoes.md)) |
+| Branches and trunks | exploratory shared network; nothing sized or validated |
 | Territorial layers | 14 layers downloaded and validated (SP-1A) |
 | Criteria matrix | proposed |
-| Base grid | 500 m, individual arrays, no weights |
+| Base grid | 500 m, individual arrays; no approved weights |
 
 SP-1A records:
 
@@ -239,6 +296,30 @@ Reading rules specific to SP:
 - **Gaps:** land use (MapBiomas refused access), mining, settlements,
   archaeology, buffer zones, APP, land tenure and easements.
 
+Exploratory cost (SP-1b, not approved), in km-equivalents: step length times one
+plus normalised factors weighted by sensitivity levels, plus a charge per
+crossing event. There is no co-location term. The shared network is a heuristic
+Steiner construction; its parameter for path length against built length is in
+the [network report](research/pilot-sp-sp1b-network.md). Restrictions are
+classed as block, penalty or alert
+([ADR-0016](decisions/ADR-0016-rede-compartilhada-restricoes.md)); no criterion
+is an adopted block. Drainage variants:
+[diagnostics](research/pilot-sp-sp1b-diagnostics.md).
+
+#### SP-1c — CO₂ supply
+
+State theoretical CO₂ = observed ethanol volumes × mass per volume × 0.9553
+(fermentation stoichiometry), anhydrous and hydrated separately. Potential supply
+applies a capture fraction (0.85, 0.95, 1.00) to the lowest, mean and highest
+year of 2021-2025; availability and conditioning are unknown and not applied.
+Per plant, `Q_i = state total × h_i / Σh`, with `h_i` the authorised hydrated
+capacity; anhydrous capacity is not added (ANP Resolution 987/2025, art. 7). The
+July factor is a separate peak scenario. Cogeneration is excluded. Classes: A
+observed per installation, B derived from activity data, C scenario, D
+insufficient (empty, never zero). REPLAN is a reference destination without a
+documented CO₂ receiving capacity. See
+[pilot-sp-sp1c.md](research/pilot-sp-sp1c.md).
+
 ### H.2 Espírito Santo
 
 | Batch | Content | Report |
@@ -268,8 +349,9 @@ corridors, outside the cost surface. `S_perm` is diagnostic only.
   readiness; gross emission as capturable supply; empty cell as free land;
   public data as validated data.
 - **Disclosure:** no precise cave or heritage locations in public outputs;
-  protected material stays in `data/private/`. Git history before 8D still
-  contains ES cave and site positions.
+  protected material stays in `data/private/`. The published history was
+  rewritten; old pre-8D objects with ES cave and site positions can still be
+  served by GitHub (see the data release gate).
 
 ### Traceability
 

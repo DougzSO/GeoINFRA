@@ -1,5 +1,10 @@
 # Piloto SP — SP-0: inventário e primeira base espacial
 
+> **Correção (SP-1c, 14/12/2026):** os 21.318 kt/ano de fermentação abaixo somam
+> capacidade de etanol anidro e hidratado e não são uma estimativa válida. O
+> portal deixou de exibi-los. Ver [pilot-sp-sp1c](pilot-sp-sp1c.md). O texto
+> abaixo é o registro histórico.
+
 **Data:** 14/12/2026. **Situação:** estudo preliminar para revisão visual
 (conjunto `sp-0.3`, que corrige os nomes
 das unidades de conservação do `sp-0.2`). Nenhum traçado, rede, custo ou capacidade foi produzido.

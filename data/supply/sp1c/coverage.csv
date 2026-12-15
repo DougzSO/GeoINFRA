@@ -1,0 +1,4 @@
+group,facilities,with_scenario,without_value,supply_low_kt,supply_central_kt,supply_high_kt
+"inventory, ANP-matched",140,132,8,7082,8422,9600
+"inventory, not matched",21,0,21,0,0,0
+"ANP only, not located",11,11,0,366,435,496
