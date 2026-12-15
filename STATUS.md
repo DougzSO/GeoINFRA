@@ -396,6 +396,8 @@ em [docs/research/pilot-sp-sp2.md](docs/research/pilot-sp-sp2.md).
 | SP-2.3 grafo de rede: nós por célula, arestas, trechos, família de redes | feita; 71 checagens (67 aprovadas, 4 informativas, 0 falhas) | `data/supply/sp2/network/`; [ADR-0017](docs/decisions/ADR-0017-sp2-nos-por-celula-e-familia-de-redes.md) |
 | SP-2.4 fluxos exigidos, conferência SciPy, sensibilidade de capacidade hipotética | feita; execução `sp2-4-7a878aa371b2`: 4 árvores × 9 cenários de oferta, 109 conferências solver interno × SciPy, 72 casos de limite hipotético, 0 falhas; a árvore não escolhe rota | `data/supply/sp2/flows/<run_id>/`; [ADR-0018](docs/decisions/ADR-0018-sp2-lp-em-grafo-comprimido-e-scipy-como-conferencia.md); `scipy>=1.13,<2` só no extra `dev` |
 | SP-2.5 registro de parâmetros faltantes | feita (15/12/2026); 31 parâmetros, 13 de prioridade P1 | `data/supply/sp2/missing_parameters.csv`; nenhum valor inventado; CAPEX/OPEX vazios; roteiro em 5 etapas no ADR-0019 |
+| SP-2.5 matriz e arquitetura da etapa 2 | feita (15/12/2026) como projeto | matriz prioridade × impacto com fontes candidatas não verificadas (`docs/research/pilot-sp-sp2-5-matrix.md`); arquitetura em `docs/architecture/alternative-routes-stage.md` e ADR-0020; nada implementado; multimodal não iniciado |
+| Cartões informativos do ES | `[DONE]` no portal local | 8 cartões vindos de `pilots.json`; nenhum dado do ES alterado |
 | SP-2.5 gargalos e parâmetros do SP-3 | não iniciada | |
 
 Dependem de evidência que não existe: capacidade de recebimento da REPLAN,

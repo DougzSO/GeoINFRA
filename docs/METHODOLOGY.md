@@ -353,7 +353,7 @@ still lacks (31 rows, none invented) and fixes the order of the later stages: fi
 network and required flow (done), alternative routes, flow and capacity optimisation,
 multimodal expansion with transfer nodes of their own, and techno-economic evaluation.
 The aim is not a single route; see [pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 10
-and [ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md).
+and [ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md). The priority-by-impact matrix is [pilot-sp-sp2-5-matrix.md](research/pilot-sp-sp2-5-matrix.md); the design of the alternative-routes stage is [alternative-routes-stage.md](architecture/alternative-routes-stage.md) ([ADR-0020](decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md)); the multimodal stage is not started.
 
 ### H.2 Espírito Santo
 

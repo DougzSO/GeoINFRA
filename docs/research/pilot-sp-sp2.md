@@ -632,11 +632,19 @@ connection), with different modal combinations. Five stages are kept apart:
 | Stage | Content | State |
 |---|---|---|
 | 1 | Fixed network and required flow | done (SP-2.1 to SP-2.4) |
-| 2 | Generation and comparison of alternative routes | not started; needs rows 018, 019 and 008 |
+| 2 | Generation and comparison of alternative routes | not started; blocked by rows 008, 018 and 019; architecture designed in [alternative-routes-stage.md](../architecture/alternative-routes-stage.md) |
 | 3 | Flow and capacity optimisation | not started; needs rows 001, 002, 011 to 013 and 027 |
-| 4 | Multimodal expansion | not started; needs rows 021 to 026 |
+| 4 | Multimodal expansion | not started; blocked by rows 002, 021 and 022; modes in rows 023 to 026 |
 | 5 | Techno-economic evaluation and investment scenarios | not started; needs rows 015, 016, 028 and 029 |
 
 No multimodal network exists in the code or in the data; the architecture of sections 6
 and 7 is a design. The common GeoINFRA engine stays shared and each pilot keeps its own
 configuration. See [ADR-0019](../decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md).
+
+The register also carries an impact level and candidate sources (not verified) for each
+parameter; the priority-by-impact matrix is generated into
+[pilot-sp-sp2-5-matrix.md](pilot-sp-sp2-5-matrix.md) by `scripts/build_sp2_matrix.py`.
+The design of stage 2 that follows from it is in
+[alternative-routes-stage.md](../architecture/alternative-routes-stage.md) and
+[ADR-0020](../decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md); it is a
+design only, and the multimodal stage is not started.
