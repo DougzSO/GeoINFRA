@@ -949,6 +949,7 @@
 .modelar-indicators{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .modelar-indicators div{border:1px solid var(--line);background:var(--white);padding:8px 12px;font-size:11px;color:var(--muted);max-width:200px}
 .modelar-indicators strong{display:block;font-size:18px;color:var(--ink)}
+@media(max-width:600px){.modelar-indicators div{flex:1 1 calc(50% - 10px);max-width:none}}
 .modelar-filters input{font-family:var(--sans);font-size:13px;padding:7px;border:1px solid var(--line);background:var(--white);color:var(--ink);min-width:0}
 .leaflet-tooltip.modelar-mill,.leaflet-tooltip.modelar-facility,.leaflet-tooltip.modelar-trunk,.leaflet-tooltip.modelar-ring{background:rgba(255,255,255,.85);border:0;box-shadow:none;padding:1px 4px;font-size:10px;color:var(--navy)}
 .leaflet-tooltip.modelar-mill::before,.leaflet-tooltip.modelar-facility::before,.leaflet-tooltip.modelar-trunk::before,.leaflet-tooltip.modelar-ring::before{display:none}

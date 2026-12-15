@@ -25,7 +25,7 @@ class Node {
     this.children = [];
   }
   get textContent() {
-    return this._text + this.children.map((c) => c.textContent).join("");
+    return this._text + this.children.map((c) => (typeof c === "string" ? c : c.textContent)).join("");
   }
   append(...nodes) {
     this.children.push(...nodes.flat());
@@ -42,6 +42,7 @@ class Node {
   }
   find(predicate, out = []) {
     this.children.forEach((c) => {
+      if (typeof c === "string") return;
       if (predicate(c)) out.push(c);
       c.find(predicate, out);
     });
@@ -118,8 +119,11 @@ test("switching to ES shows the ES text only and destroys the SP view", async ()
   chooser.value = "es";
   await chooser.listeners.change();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-es", "view-corridors", "notes-es"]);
+  assert.deepStrictEqual(markers, ["intro-es", "div", "view-corridors", "notes-es"]);
   assert.deepStrictEqual(views, ["destroy-inventory"]);
+  const cards = stage.find((n) => n.tag === "div" && n.children.length === 8);
+  assert.strictEqual(cards.length, 1);
+  assert.match(cards[0].textContent, /66 de 66/);
   const text = info.textContent;
   assert.match(text, /ArcelorMittal Tubar/);
   assert.doesNotMatch(text, /OSBRA|GASBOL|1,87/);

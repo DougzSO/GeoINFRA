@@ -168,7 +168,49 @@
           "Resolver lacunas de dados (FUNAI, MapBiomas, geotecnia, fundiário) e verificar licenças das camadas do GeoBases-ES.",
           "Só então associar fluxos, custos e parâmetros do CO₂, com fonte e unidade."
         ]
-      }
+      },
+      "indicators": [
+        [
+          "Emissores de origem (ArcelorMittal Tubarão, Suzano Aracruz, João Santos Cachoeiro)",
+          "3",
+          ""
+        ],
+        [
+          "Destinos hipotéticos (campo terrestre candidato e UTGC Cacimbas)",
+          "2",
+          ""
+        ],
+        [
+          "Cenários de pesos de resistência (hipóteses, não calibradas)",
+          "11",
+          ""
+        ],
+        [
+          "Corredores hipotéticos (3 origens × 2 destinos × 11 cenários)",
+          "66",
+          ""
+        ],
+        [
+          "Corredores do cenário de referência: extensão estimada sobre a grade, não é traçado",
+          "47,3 a 274,4",
+          "km"
+        ],
+        [
+          "Resolução da grade de roteamento (sensibilidade a 500 m)",
+          "250",
+          "m"
+        ],
+        [
+          "Classes de condicionantes (1 de grupo A, 7 de B, 25 de C, 1 de D)",
+          "34",
+          ""
+        ],
+        [
+          "Corredores classificados “requer avaliação específica”; nenhum conclui inviabilidade nem viabilidade",
+          "66 de 66",
+          ""
+        ]
+      ]
     }
   ],
   "explainer_sections": [

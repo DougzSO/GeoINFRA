@@ -43,6 +43,18 @@
       block.append(element("summary", title), entries);
       return [block];
     });
+  // Summary cards for pilots whose view does not draw its own (the inventory view does).
+  const indicators = (pilot) => {
+    if (!pilot.indicators?.length || pilot.view === "inventory") return [];
+    const row = element("div");
+    row.className = "modelar-indicators";
+    row.append(...pilot.indicators.map(([label, value, unit]) => {
+      const card = element("div");
+      card.append(element("strong", unit ? `${value} ${unit}` : value), label);
+      return card;
+    }));
+    return [row];
+  };
   const ready = (pilot) => Boolean(pilot.view && pilot.data);
 
   const describe = (pilot) => {
@@ -79,7 +91,7 @@
       stage.append(element("p", `Piloto em preparação: ainda não há dados publicados de ${pilot.name}.`));
       return;
     }
-    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
+    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...indicators(pilot), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
     view = factory(stage, context, saved[pilot.id]);
   };
 
