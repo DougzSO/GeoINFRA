@@ -29,26 +29,20 @@
     block.append(element("summary", title), items);
     return [block];
   };
-  // Same seven sections for every pilot; each pilot supplies its own text in pilots.json.
-  const explainer = (pilot) => {
-    if (!pilot.explainer || !sections.length) return [];
-    const area = element("section");
-    area.className = "modelar-explainer";
-    area.setAttribute("aria-label", `Como ler o piloto ${pilot.name}`);
-    area.append(element("h2", "Como ler este piloto"));
-    sections.forEach(({ id, title }, index) => {
-      const items = pilot.explainer[id] ?? [];
-      if (!items.length) return;
+  // Same seven sections for every pilot, inside the pilot header; each pilot
+  // supplies its own text in pilots.json.
+  const explainer = (pilot) =>
+    sections.flatMap(({ id, title }, index) => {
+      const items = pilot.explainer?.[id] ?? [];
+      if (!items.length) return [];
       const block = element("details");
       block.dataset.section = id;
       block.open = index === 0 || id === "status";
-      const list = element("ul");
-      list.append(...items.map((text) => element("li", text)));
-      block.append(element("summary", title), list);
-      area.append(block);
+      const entries = element("ul");
+      entries.append(...items.map((text) => element("li", text)));
+      block.append(element("summary", title), entries);
+      return [block];
     });
-    return [area];
-  };
   const ready = (pilot) => Boolean(pilot.view && pilot.data);
 
   const describe = (pilot) => {
@@ -56,10 +50,8 @@
     info.replaceChildren(
       element("h2", `Piloto ${pilot.name}`),
       element("p", pilot.description),
-      element("p", `Dados: versão ${pilot.data_version} · CRS ${pilot.crs} · ${pilot.validation}`),
-      element("p", `Execuções e histórico: ${pilot.runs.note}`),
       element("p", "Portal estático: a troca de piloto carrega dados já gravados e não recalcula rotas nem redes."),
-      ...list("Limitações do piloto", pilot.limitations),
+      ...explainer(pilot),
       ...list("Fontes do piloto", pilot.sources),
       ...list("Conteúdo protegido", [pilot.protected_content])
     );
@@ -87,7 +79,7 @@
       stage.append(element("p", `Piloto em preparação: ainda não há dados publicados de ${pilot.name}.`));
       return;
     }
-    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...explainer(pilot), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
+    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
     view = factory(stage, context, saved[pilot.id]);
   };
 

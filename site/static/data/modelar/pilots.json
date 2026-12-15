@@ -56,7 +56,7 @@
       "explainer": {
         "identification": [
           "Piloto São Paulo: CO₂ de fermentação de usinas de etanol do interior paulista, com a REPLAN (Paulínia) como destino geográfico de referência.",
-          "Versão de dados SP-1c, CRS EPSG:4674 (SIRGAS 2000). Fontes: ANP, PUCRS/IPR (Plataforma GIS CCUS Brasil), IBGE e MMA/CNUC."
+          "Versão de dados SP-1c, CRS EPSG:4674 (SIRGAS 2000). Fontes: ANP, PUCRS/IPR (Plataforma GIS CCUS Brasil), IBGE e MMA/CNUC; referências completas em “Fontes do piloto”."
         ],
         "implemented": [
           "Inventário de 161 unidades, com estimativa de oferta de CO₂ em três cenários anuais (baixo, central e alto) para as unidades mapeadas.",
@@ -136,7 +136,7 @@
       "explainer": {
         "identification": [
           "Piloto Espírito Santo: corredores terrestres hipotéticos entre três emissores (ArcelorMittal Tubarão, Suzano Aracruz e João Santos Cachoeiro) e dois destinos (campo terrestre candidato de menor resistência e UTGC Cacimbas como porta de entrada hipotética).",
-          "Versão de dados 8E, grade em EPSG:31984 e exibição em EPSG:4674. Fontes: PUCRS/IPR, MMA/CNUC, IBGE, órgãos estaduais e federais via GeoBases-ES e CAR."
+          "Versão de dados 8E, grade em EPSG:31984 e exibição em EPSG:4674. Fontes: PUCRS/IPR, MMA/CNUC, IBGE, órgãos estaduais e federais via GeoBases-ES e CAR; lista completa no fim da página."
         ],
         "implemented": [
           "66 corredores hipotéticos: 3 origens × 2 destinos × 11 cenários de pesos, calculados por menor caminho sobre grade de 250 m (sensibilidade a 500 m).",

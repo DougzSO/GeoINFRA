@@ -903,12 +903,10 @@
 
 /* Modelar: preliminary spatial studies */
 .modelar-path{font-family:var(--mono);font-size:12px;color:var(--blue)}
-.modelar-explainer{border:1px solid var(--line);background:var(--white);padding:12px 16px;margin:0 0 18px}
-.modelar-explainer h2{margin:0 0 8px;font-size:18px}
-.modelar-explainer details{border-top:1px solid var(--line);padding:6px 0}
-.modelar-explainer summary{cursor:pointer;font-weight:700;font-size:14px}
-.modelar-explainer ul{margin:6px 0 4px;padding-left:20px;font-size:13px;line-height:1.55}
-.modelar-explainer li{margin:3px 0}
+.modelar-pilot-info details{border-top:1px solid var(--line);padding:6px 0}
+.modelar-pilot-info summary{cursor:pointer;font-weight:700;font-size:14px}
+.modelar-pilot-info ul{margin:6px 0 4px;padding-left:20px;font-size:13px;line-height:1.55}
+.modelar-pilot-info li{margin:3px 0}
 .modelar-hint{font-size:.85rem;color:#4a5a6a;margin:6px 0 12px}
 .modelar-warning{border-left:4px solid var(--blue);background:var(--white);padding:14px 16px;margin:12px 0 18px}
 .modelar-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}

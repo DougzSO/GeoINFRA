@@ -45,7 +45,7 @@ aba Modelar estava presa ao ES. O ADR-0012 (portal estático, cálculo local, mo
 Cada piloto traz no registro (`pilots.json`, campo `explainer`) o mesmo conjunto de sete
 seções: identificação, o que está implementado, limitações, parâmetros ajustáveis,
 parâmetros protegidos ou derivados, status metodológico e próximos passos. O componente
-`modelar-shell.js` as exibe acima do mapa para qualquer piloto; o texto é de cada piloto e
-`validate_registry` recusa seção vazia. Os "parâmetros ajustáveis" listam só os controles
+`modelar-shell.js` as exibe no cabeçalho do piloto, acima do mapa; o texto é de cada piloto e
+`validate_registry` recusa seção vazia. A área fica dentro do cabeçalho do piloto, sem bloco separado. Os "parâmetros ajustáveis" listam só os controles
 que existem na página (filtros e camadas); pesos, grade, fatores de captura e fator
 sazonal são protegidos e aparecem em seção própria. Nenhum cálculo foi alterado.

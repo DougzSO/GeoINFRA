@@ -99,29 +99,29 @@ const boot = async () => {
   vm.createContext(sandbox);
   vm.runInContext(fs.readFileSync(path.join(SITE, "static/js/modelar-shell.js"), "utf8"), sandbox);
   await new Promise((resolve) => setTimeout(resolve, 20));
-  return { stage, chooser, views };
+  return { stage, chooser, views, info };
 };
 
 const summaries = (stage) =>
-  stage.find((n) => n.tag === "details").map((d) => d.children[0].textContent);
+  stage.find((n) => n.tag === "details" && n.dataset.section).map((d) => d.children[0].textContent);
 
-test("the explainer sits between the warning and the view, with seven sections", async () => {
-  const { stage } = await boot();
+test("the seven sections sit in the pilot header, not in the stage", async () => {
+  const { stage, info } = await boot();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-sp", "section", "view-inventory", "notes-sp"]);
-  assert.strictEqual(summaries(stage).length, 7);
-  assert.deepStrictEqual(summaries(stage)[0], "Identificação");
+  assert.deepStrictEqual(markers, ["intro-sp", "view-inventory", "notes-sp"]);
+  assert.strictEqual(summaries(info).length, 7);
+  assert.strictEqual(summaries(info)[0], "Identificação");
 });
 
 test("switching to ES shows the ES text only and destroys the SP view", async () => {
-  const { stage, chooser, views } = await boot();
+  const { stage, chooser, views, info } = await boot();
   chooser.value = "es";
   await chooser.listeners.change();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-es", "section", "view-corridors", "notes-es"]);
+  assert.deepStrictEqual(markers, ["intro-es", "view-corridors", "notes-es"]);
   assert.deepStrictEqual(views, ["destroy-inventory"]);
-  const text = stage.textContent;
+  const text = info.textContent;
   assert.match(text, /ArcelorMittal Tubar/);
   assert.doesNotMatch(text, /OSBRA|GASBOL|1,87/);
-  assert.strictEqual(summaries(stage).length, 7);
+  assert.strictEqual(summaries(info).length, 7);
 });
