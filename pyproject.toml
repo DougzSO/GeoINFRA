@@ -30,6 +30,11 @@ geo = [
     "numpy>=2,<3",
 ]
 
+optimize = [
+    "numpy>=2,<3",
+    "scipy>=1.13,<2",  # scipy.optimize.milp (HiGHS) for geoinfra.netopt
+]
+
 [project.scripts]
 geoinfra = "geoinfra.cli:main"
 

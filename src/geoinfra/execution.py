@@ -342,3 +342,192 @@ def latest_completed(
         ):
             return folder
     return None
+
+
+# --------------------------------------------------------------------------- #
+# Alternative systems (netopt): same folder, snapshot and seal as ``execute``
+# --------------------------------------------------------------------------- #
+NETOPT_ENGINE_ID = "geoinfra.netopt"
+NETOPT_METHOD_ID = "milp-alternatives-0.1"
+NETOPT_LIMITATIONS = (
+    "Exploratory screening alternatives: not an approved route, a feasibility "
+    "claim or an engineering validation.",
+    "Cost totals are partial while items are 'não incluído'.",
+)
+
+
+def netopt_code_files() -> list[Path]:
+    """Files whose hashes identify the optimisation code of a run."""
+    package = ROOT / "src" / "geoinfra"
+    names = ("netopt.py", "costs/classes.py", "costs/pipeline.py", "costs/road_rail.py")
+    names += ("costs/params.py", "costs/harmonize.py", "costs/registry.py")
+    return [package / name for name in names]
+
+
+def execute_alternatives(
+    *,
+    pilot_id: str,
+    scenario_id: str,
+    graph_path: Path,
+    road_matrix_path: Path | None,
+    pilot_path: Path,
+    params: Any,
+    rail_matrix_path: Path | None = None,
+    geometry_path: Path | None = None,
+    configs: Sequence[str] | None = None,
+    store: Path = STORE,
+    diagnostic: bool = False,
+    recorded: Mapping[str, str] | None = None,
+    environment: Mapping[str, str] | None = None,
+) -> tuple[Path, dict[str, Any]]:
+    """Solve the alternative systems once into a new sealed folder (P1).
+
+    ``params`` is a ``geoinfra.netopt.NetoptParams``. The run holds the frozen
+    inputs, ``results/alternatives.json`` (levels 1 and 2, seal, warnings) and
+    one GeoJSON of the used edges per alternative. A failure is recorded.
+    """
+    from geoinfra import netopt  # local: execution stays free of solver imports
+    from geoinfra.pilots import get_pilot
+
+    get_pilot(pilot_id)  # an unknown pilot never falls back to another one
+    policy = scenario_policy(scenario_id)
+    if policy["diagnostic_only"] and not diagnostic:
+        raise ValueError(f"{scenario_id}: {policy['notice']} Use --diagnostic.")
+
+    folder = _new_folder(store)
+    inputs = folder / "inputs"
+    (folder / "results").mkdir()
+    inputs.mkdir()
+    named = {
+        "graph.json": graph_path,
+        "road-matrix.json": road_matrix_path,
+        "rail-matrix.json": rail_matrix_path,
+        "edge-geometry.geojson": geometry_path,
+        "pilot.yaml": pilot_path,
+    }
+    frozen: dict[str, Path] = {}
+    parameters = params.to_dict()
+    _write_json(inputs / "netopt-parameters.json", parameters)
+    params_hash = params.params_hash()
+
+    now = datetime.now(UTC).isoformat()
+    record: dict[str, Any] = {
+        "run_id": folder.name,
+        "pilot_id": pilot_id,
+        "scenario_id": scenario_id,
+        "status": "running",
+        "created_at": now,
+        "scenario_policy": policy,
+        "inputs_snapshot": {
+            "configuration_source": "inputs/netopt-parameters.json",
+            "configuration_sha256": params_hash,
+        },
+        "execution": {
+            "engine_id": NETOPT_ENGINE_ID,
+            "method_id": NETOPT_METHOD_ID,
+            "engine_version": None,
+            "started_at": now,
+            "finished_at": None,
+        },
+        "outputs": {"routes": [], "metrics": [], "artifacts": [], "warnings": []},
+        "errors": [],
+    }
+    _write_json(folder / "run.json", record)
+    warnings = record["outputs"]["warnings"]
+    warnings.extend(NETOPT_LIMITATIONS)
+    try:
+        for name, source in named.items():
+            if source is not None:
+                frozen[name] = Path(source)
+        missing_inputs = [str(p) for p in frozen.values() if not p.is_file()]
+        if missing_inputs:
+            raise FileNotFoundError(f"required inputs are absent: {missing_inputs}")
+        for name, source in frozen.items():
+            (inputs / name).write_bytes(source.read_bytes())
+        paths = list(frozen.values())
+        found = source_records(paths, recorded or {})
+        code = code_version(netopt_code_files())
+        snapshot = {
+            "kind": "netopt",
+            "pilot_id": pilot_id,
+            "scenario_id": scenario_id,
+            "cells_m": [],  # not a grid run; kept so that verify() recomputes it
+            "configuration_sha256": params_hash,
+            "registry_sha256": sha256_file(pilot_path),  # the pilot contract
+            "registry_version": None,
+            "parameters": parameters,
+            "configurations": list(configs) if configs else None,
+            "sources": found,
+            "code": code,
+            "environment": dict(environment or {}),
+        }
+        snapshot["fingerprint"] = fingerprint(snapshot)
+        _write_json(inputs / "snapshot.json", snapshot)
+        record["inputs_snapshot"]["snapshot"] = "inputs/snapshot.json"
+        record["inputs_snapshot"]["fingerprint"] = snapshot["fingerprint"]
+        record["execution"]["engine_version"] = code["commit"]
+        missing = [s["path"] for s in found if s["state"] == "missing"]
+        if missing:
+            raise FileNotFoundError(f"required inputs are absent: {missing}")
+        warnings.extend(
+            f"input differs from its recorded hash: {s['path']}"
+            for s in found
+            if s["state"] == "differs_from_record"
+        )
+
+        def load(path: Path | None) -> Any:
+            return None if path is None else json.loads(Path(path).read_text("utf-8"))
+
+        geometry = load(geometry_path)
+        outcome = netopt.alternatives(
+            load(graph_path),
+            load(road_matrix_path),
+            params,
+            netopt.load_pilot(pilot_path),
+            rail_matrix=load(rail_matrix_path),
+            edge_geometry=None
+            if geometry is None
+            else netopt.edge_geometry_from_geojson(geometry),
+            run_id=folder.name,
+            configs=configs,
+        )
+        for alternative in outcome["alternatives"]:
+            name = f"alternative-{alternative['id']}-edges.geojson"
+            _write_json(folder / "results" / name, alternative.pop("geojson"))
+            alternative["geojson_file"] = name
+        _write_json(folder / "results" / "alternatives.json", outcome)
+        record["outputs"]["metrics"] = [
+            {
+                "alternative": a["id"],
+                "name": a["name"],
+                "status": a["status"],
+                "total_cost": a["level1"].get("objective", {}).get("total"),
+                "currency": a["level1"].get("objective", {}).get("currency"),
+                "delivered_kt_per_year": a["level1"].get("delivered_kt_per_year"),
+                "balance_closed": a["balance"].get("closed"),
+                "selo": a["seal"]["selo"],
+            }
+            for a in outcome["alternatives"]
+        ]
+        warnings.extend(outcome["warnings"])
+        record["status"] = "completed"
+    except KeyboardInterrupt:
+        record["status"] = "cancelled"
+        raise
+    except Exception as error:  # the diagnosis is the result of a failed run
+        record["status"] = "failed"
+        record["errors"] = [f"{type(error).__name__}: {error}"]
+        (folder / "error.log").write_text(traceback.format_exc(), "utf-8")
+    finally:
+        record["execution"]["finished_at"] = datetime.now(UTC).isoformat()
+        record["outputs"]["artifacts"] = [
+            {
+                "path": p.relative_to(folder).as_posix(),
+                "sha256": sha256_file(p),
+                "bytes": p.stat().st_size,
+            }
+            for p in _files(folder / "results")
+        ]
+        _write_json(folder / "run.json", record)
+        _seal(folder)
+    return folder, record
