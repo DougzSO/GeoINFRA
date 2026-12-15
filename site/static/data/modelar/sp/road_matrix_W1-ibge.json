@@ -1,0 +1,1068 @@
+{
+ "schema": "corridor-graph/1",
+ "pilot": "sp",
+ "preset": "W1-ibge",
+ "enabled": true,
+ "unit": "km",
+ "basis": "Dijkstra on 8-neighbour contact of cells that hold a mapped road segment (data/processed/pilot_sp/grid500/transport.npz:road); a rasterisation of mapped lines, not a verified road network",
+ "off_road_access": "straight line between cell centres from the source to the nearest road cell of the destination's road component; counted in 'access_off_road_km_*' and in 'total_km'",
+ "contract_note": "modes.road.enabled is False in pilot.yaml; this matrix does not enable the mode",
+ "hubs": [],
+ "road_cells": 154475,
+ "destinations": {
+  "REPLAN": {
+   "access_off_road_km": 0.0,
+   "road_component_cells": 154046
+  }
+ },
+ "entries": [
+  {
+   "source": "N1170816",
+   "destination": "REPLAN",
+   "road_km": 12.95,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 13.45
+  },
+  {
+   "source": "N1075158",
+   "destination": "REPLAN",
+   "road_km": 55.663,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 55.663
+  },
+  {
+   "source": "N1139487",
+   "destination": "REPLAN",
+   "road_km": 55.956,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 56.456
+  },
+  {
+   "source": "N1038369",
+   "destination": "REPLAN",
+   "road_km": 66.491,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 66.991
+  },
+  {
+   "source": "N1308675",
+   "destination": "REPLAN",
+   "road_km": 78.841,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 79.841
+  },
+  {
+   "source": "N1227732",
+   "destination": "REPLAN",
+   "road_km": 85.462,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 85.462
+  },
+  {
+   "source": "N1161524",
+   "destination": "REPLAN",
+   "road_km": 75.32,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 75.32
+  },
+  {
+   "source": "N1111865",
+   "destination": "REPLAN",
+   "road_km": 84.977,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 85.477
+  },
+  {
+   "source": "N1406124",
+   "destination": "REPLAN",
+   "road_km": 112.504,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 112.504
+  },
+  {
+   "source": "N1297587",
+   "destination": "REPLAN",
+   "road_km": 113.311,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 113.811
+  },
+  {
+   "source": "N905953",
+   "destination": "REPLAN",
+   "road_km": 102.062,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 102.062
+  },
+  {
+   "source": "N874798",
+   "destination": "REPLAN",
+   "road_km": 117.554,
+   "access_off_road_km_source": 6.708,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 124.262
+  },
+  {
+   "source": "N856329",
+   "destination": "REPLAN",
+   "road_km": 122.583,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 123.083
+  },
+  {
+   "source": "N1372988",
+   "destination": "REPLAN",
+   "road_km": 112.054,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 112.554
+  },
+  {
+   "source": "N839766",
+   "destination": "REPLAN",
+   "road_km": 136.19,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 137.19
+  },
+  {
+   "source": "N1477810",
+   "destination": "REPLAN",
+   "road_km": 146.888,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 146.888
+  },
+  {
+   "source": "N832330",
+   "destination": "REPLAN",
+   "road_km": 145.933,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 146.433
+  },
+  {
+   "source": "N786378",
+   "destination": "REPLAN",
+   "road_km": 145.604,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 145.604
+  },
+  {
+   "source": "N1041902",
+   "destination": "REPLAN",
+   "road_km": 138.675,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 138.675
+  },
+  {
+   "source": "N1507169",
+   "destination": "REPLAN",
+   "road_km": 172.53,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 172.53
+  },
+  {
+   "source": "N905838",
+   "destination": "REPLAN",
+   "road_km": 147.317,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 147.817
+  },
+  {
+   "source": "N1023515",
+   "destination": "REPLAN",
+   "road_km": 136.296,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 136.296
+  },
+  {
+   "source": "N885591",
+   "destination": "REPLAN",
+   "road_km": 161.717,
+   "access_off_road_km_source": 1.118,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 162.835
+  },
+  {
+   "source": "N635681",
+   "destination": "REPLAN",
+   "road_km": 191.974,
+   "access_off_road_km_source": 4.243,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 196.217
+  },
+  {
+   "source": "N800999",
+   "destination": "REPLAN",
+   "road_km": 178.516,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 179.016
+  },
+  {
+   "source": "N1172381",
+   "destination": "REPLAN",
+   "road_km": 184.11,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 184.61
+  },
+  {
+   "source": "N690723",
+   "destination": "REPLAN",
+   "road_km": 181.953,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 181.953
+  },
+  {
+   "source": "N843274",
+   "destination": "REPLAN",
+   "road_km": 167.409,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 167.909
+  },
+  {
+   "source": "N1038162",
+   "destination": "REPLAN",
+   "road_km": 178.353,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 179.353
+  },
+  {
+   "source": "N1095145",
+   "destination": "REPLAN",
+   "road_km": 177.539,
+   "access_off_road_km_source": 0.707,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 178.246
+  },
+  {
+   "source": "N1153947",
+   "destination": "REPLAN",
+   "road_km": 211.202,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 211.702
+  },
+  {
+   "source": "N567541",
+   "destination": "REPLAN",
+   "road_km": 210.681,
+   "access_off_road_km_source": 2.236,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 212.917
+  },
+  {
+   "source": "N942519",
+   "destination": "REPLAN",
+   "road_km": 188.081,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 188.581
+  },
+  {
+   "source": "N1098772",
+   "destination": "REPLAN",
+   "road_km": 225.752,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 226.252
+  },
+  {
+   "source": "N1050976",
+   "destination": "REPLAN",
+   "road_km": 199.439,
+   "access_off_road_km_source": 1.118,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 200.557
+  },
+  {
+   "source": "N620768",
+   "destination": "REPLAN",
+   "road_km": 217.723,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 218.223
+  },
+  {
+   "source": "N663031",
+   "destination": "REPLAN",
+   "road_km": 222.779,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 223.279
+  },
+  {
+   "source": "N606046",
+   "destination": "REPLAN",
+   "road_km": 223.466,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 224.466
+  },
+  {
+   "source": "N574810",
+   "destination": "REPLAN",
+   "road_km": 235.294,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 235.294
+  },
+  {
+   "source": "N541725",
+   "destination": "REPLAN",
+   "road_km": 227.581,
+   "access_off_road_km_source": 0.707,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 228.288
+  },
+  {
+   "source": "N563760",
+   "destination": "REPLAN",
+   "road_km": 236.708,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 236.708
+  },
+  {
+   "source": "N826635",
+   "destination": "REPLAN",
+   "road_km": 222.986,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 222.986
+  },
+  {
+   "source": "N924081",
+   "destination": "REPLAN",
+   "road_km": 217.602,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 218.602
+  },
+  {
+   "source": "N1271593",
+   "destination": "REPLAN",
+   "road_km": 244.966,
+   "access_off_road_km_source": 2.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 246.966
+  },
+  {
+   "source": "N538023",
+   "destination": "REPLAN",
+   "road_km": 240.273,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 240.773
+  },
+  {
+   "source": "N497582",
+   "destination": "REPLAN",
+   "road_km": 241.48,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 241.98
+  },
+  {
+   "source": "N493899",
+   "destination": "REPLAN",
+   "road_km": 247.102,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 247.602
+  },
+  {
+   "source": "N514078",
+   "destination": "REPLAN",
+   "road_km": 266.572,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 267.072
+  },
+  {
+   "source": "N1521711",
+   "destination": "REPLAN",
+   "road_km": 270.265,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 270.765
+  },
+  {
+   "source": "N469979",
+   "destination": "REPLAN",
+   "road_km": 258.344,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 258.844
+  },
+  {
+   "source": "N392877",
+   "destination": "REPLAN",
+   "road_km": 274.537,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 275.037
+  },
+  {
+   "source": "N493844",
+   "destination": "REPLAN",
+   "road_km": 268.451,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 268.951
+  },
+  {
+   "source": "N391009",
+   "destination": "REPLAN",
+   "road_km": 267.43,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 268.43
+  },
+  {
+   "source": "N468105",
+   "destination": "REPLAN",
+   "road_km": 267.279,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 267.279
+  },
+  {
+   "source": "N747513",
+   "destination": "REPLAN",
+   "road_km": 252.078,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 252.078
+  },
+  {
+   "source": "N1324872",
+   "destination": "REPLAN",
+   "road_km": 282.957,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 283.457
+  },
+  {
+   "source": "N567327",
+   "destination": "REPLAN",
+   "road_km": 265.241,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 266.241
+  },
+  {
+   "source": "N403751",
+   "destination": "REPLAN",
+   "road_km": 291.543,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 291.543
+  },
+  {
+   "source": "N817357",
+   "destination": "REPLAN",
+   "road_km": 268.628,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 269.128
+  },
+  {
+   "source": "N510304",
+   "destination": "REPLAN",
+   "road_km": 283.327,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 283.327
+  },
+  {
+   "source": "N580162",
+   "destination": "REPLAN",
+   "road_km": 272.176,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 272.176
+  },
+  {
+   "source": "N337589",
+   "destination": "REPLAN",
+   "road_km": 284.551,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 284.551
+  },
+  {
+   "source": "N282445",
+   "destination": "REPLAN",
+   "road_km": 297.466,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 297.966
+  },
+  {
+   "source": "N1350549",
+   "destination": "REPLAN",
+   "road_km": 330.72,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 331.22
+  },
+  {
+   "source": "N690430",
+   "destination": "REPLAN",
+   "road_km": 294.791,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 294.791
+  },
+  {
+   "source": "N355867",
+   "destination": "REPLAN",
+   "road_km": 313.685,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 314.685
+  },
+  {
+   "source": "N701459",
+   "destination": "REPLAN",
+   "road_km": 295.377,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 295.877
+  },
+  {
+   "source": "N534158",
+   "destination": "REPLAN",
+   "road_km": 291.839,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 292.339
+  },
+  {
+   "source": "N282333",
+   "destination": "REPLAN",
+   "road_km": 330.043,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 330.543
+  },
+  {
+   "source": "N256629",
+   "destination": "REPLAN",
+   "road_km": 319.921,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 320.421
+  },
+  {
+   "source": "N572744",
+   "destination": "REPLAN",
+   "road_km": 301.339,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 301.339
+  },
+  {
+   "source": "N532310",
+   "destination": "REPLAN",
+   "road_km": 292.753,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 292.753
+  },
+  {
+   "source": "N1282470",
+   "destination": "REPLAN",
+   "road_km": 342.448,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 342.448
+  },
+  {
+   "source": "N175829",
+   "destination": "REPLAN",
+   "road_km": 348.85,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 349.35
+  },
+  {
+   "source": "N201464",
+   "destination": "REPLAN",
+   "road_km": 333.85,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 333.85
+  },
+  {
+   "source": "N535924",
+   "destination": "REPLAN",
+   "road_km": 326.188,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 326.188
+  },
+  {
+   "source": "N738171",
+   "destination": "REPLAN",
+   "road_km": 336.726,
+   "access_off_road_km_source": 0.707,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 337.434
+  },
+  {
+   "source": "N366781",
+   "destination": "REPLAN",
+   "road_km": 349.304,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 350.304
+  },
+  {
+   "source": "N181144",
+   "destination": "REPLAN",
+   "road_km": 368.434,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 368.934
+  },
+  {
+   "source": "N82011",
+   "destination": "REPLAN",
+   "road_km": 352.779,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 353.279
+  },
+  {
+   "source": "N808038",
+   "destination": "REPLAN",
+   "road_km": 334.883,
+   "access_off_road_km_source": 2.828,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 337.712
+  },
+  {
+   "source": "N250947",
+   "destination": "REPLAN",
+   "road_km": 367.895,
+   "access_off_road_km_source": 6.021,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 373.916
+  },
+  {
+   "source": "N331821",
+   "destination": "REPLAN",
+   "road_km": 364.558,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 364.558
+  },
+  {
+   "source": "N1173876",
+   "destination": "REPLAN",
+   "road_km": 394.747,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 395.247
+  },
+  {
+   "source": "N556094",
+   "destination": "REPLAN",
+   "road_km": 356.789,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 357.289
+  },
+  {
+   "source": "N1273170",
+   "destination": "REPLAN",
+   "road_km": 410.454,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 410.954
+  },
+  {
+   "source": "N752821",
+   "destination": "REPLAN",
+   "road_km": 360.425,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 360.425
+  },
+  {
+   "source": "N579974",
+   "destination": "REPLAN",
+   "road_km": 380.259,
+   "access_off_road_km_source": 0.707,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 380.967
+  },
+  {
+   "source": "N657181",
+   "destination": "REPLAN",
+   "road_km": 395.259,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 395.759
+  },
+  {
+   "source": "N1092903",
+   "destination": "REPLAN",
+   "road_km": 428.475,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 428.475
+  },
+  {
+   "source": "N392401",
+   "destination": "REPLAN",
+   "road_km": 377.872,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 377.872
+  },
+  {
+   "source": "N822626",
+   "destination": "REPLAN",
+   "road_km": 412.038,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 412.038
+  },
+  {
+   "source": "N283936",
+   "destination": "REPLAN",
+   "road_km": 388.186,
+   "access_off_road_km_source": 1.118,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 389.304
+  },
+  {
+   "source": "N1225300",
+   "destination": "REPLAN",
+   "road_km": 436.753,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 436.753
+  },
+  {
+   "source": "N180990",
+   "destination": "REPLAN",
+   "road_km": 416.493,
+   "access_off_road_km_source": 3.536,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 420.029
+  },
+  {
+   "source": "N614862",
+   "destination": "REPLAN",
+   "road_km": 408.674,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 408.674
+  },
+  {
+   "source": "N491670",
+   "destination": "REPLAN",
+   "road_km": 405.857,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 405.857
+  },
+  {
+   "source": "N1208739",
+   "destination": "REPLAN",
+   "road_km": 438.011,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 438.011
+  },
+  {
+   "source": "N971530",
+   "destination": "REPLAN",
+   "road_km": 431.798,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 432.298
+  },
+  {
+   "source": "N1138845",
+   "destination": "REPLAN",
+   "road_km": 444.111,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 444.111
+  },
+  {
+   "source": "N1011955",
+   "destination": "REPLAN",
+   "road_km": 447.733,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 448.233
+  },
+  {
+   "source": "N1098359",
+   "destination": "REPLAN",
+   "road_km": 460.975,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 461.475
+  },
+  {
+   "source": "N171741",
+   "destination": "REPLAN",
+   "road_km": 424.849,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 425.349
+  },
+  {
+   "source": "N324309",
+   "destination": "REPLAN",
+   "road_km": 415.964,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 416.964
+  },
+  {
+   "source": "N133092",
+   "destination": "REPLAN",
+   "road_km": 443.526,
+   "access_off_road_km_source": 1.581,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 445.108
+  },
+  {
+   "source": "N520976",
+   "destination": "REPLAN",
+   "road_km": 463.221,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 463.221
+  },
+  {
+   "source": "N967740",
+   "destination": "REPLAN",
+   "road_km": 492.496,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 492.996
+  },
+  {
+   "source": "N274603",
+   "destination": "REPLAN",
+   "road_km": 452.621,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 452.621
+  },
+  {
+   "source": "N528316",
+   "destination": "REPLAN",
+   "road_km": 464.828,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 464.828
+  },
+  {
+   "source": "N324218",
+   "destination": "REPLAN",
+   "road_km": 459.121,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 459.121
+  },
+  {
+   "source": "N684581",
+   "destination": "REPLAN",
+   "road_km": 484.792,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 484.792
+  },
+  {
+   "source": "N592633",
+   "destination": "REPLAN",
+   "road_km": 483.757,
+   "access_off_road_km_source": 2.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 486.257
+  },
+  {
+   "source": "N1125797",
+   "destination": "REPLAN",
+   "road_km": 544.467,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 544.467
+  },
+  {
+   "source": "N184462",
+   "destination": "REPLAN",
+   "road_km": 471.962,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 471.962
+  },
+  {
+   "source": "N699243",
+   "destination": "REPLAN",
+   "road_km": 520.609,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 520.609
+  },
+  {
+   "source": "N853673",
+   "destination": "REPLAN",
+   "road_km": 528.573,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 529.073
+  },
+  {
+   "source": "N633054",
+   "destination": "REPLAN",
+   "road_km": 504.106,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 504.606
+  },
+  {
+   "source": "N519058",
+   "destination": "REPLAN",
+   "road_km": 497.313,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 498.313
+  },
+  {
+   "source": "N70424",
+   "destination": "REPLAN",
+   "road_km": 511.26,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 511.76
+  },
+  {
+   "source": "N388463",
+   "destination": "REPLAN",
+   "road_km": 525.92,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 526.42
+  },
+  {
+   "source": "N1138604",
+   "destination": "REPLAN",
+   "road_km": 590.715,
+   "access_off_road_km_source": 1.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 591.715
+  },
+  {
+   "source": "N581507",
+   "destination": "REPLAN",
+   "road_km": 537.541,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 537.541
+  },
+  {
+   "source": "N107154",
+   "destination": "REPLAN",
+   "road_km": 520.175,
+   "access_off_road_km_source": 3.536,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 523.71
+  },
+  {
+   "source": "N640325",
+   "destination": "REPLAN",
+   "road_km": 560.305,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 560.805
+  },
+  {
+   "source": "N250523",
+   "destination": "REPLAN",
+   "road_km": 550.955,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 550.955
+  },
+  {
+   "source": "N406792",
+   "destination": "REPLAN",
+   "road_km": 571.562,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 572.062
+  },
+  {
+   "source": "N570421",
+   "destination": "REPLAN",
+   "road_km": 567.476,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 567.976
+  },
+  {
+   "source": "N1077860",
+   "destination": "REPLAN",
+   "road_km": 620.671,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 621.171
+  },
+  {
+   "source": "N309326",
+   "destination": "REPLAN",
+   "road_km": 551.955,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 552.455
+  },
+  {
+   "source": "N539134",
+   "destination": "REPLAN",
+   "road_km": 581.754,
+   "access_off_road_km_source": 1.118,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 582.872
+  },
+  {
+   "source": "N618172",
+   "destination": "REPLAN",
+   "road_km": 600.02,
+   "access_off_road_km_source": 0.0,
+   "access_off_road_km_destination": 0.0,
+   "total_km": 600.02
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "corridor-graph/1",
+ "generated": "2026-12-15",
+ "pilot": "es",
+ "preset": "corridors-8E",
+ "route_kind": "geometry",
+ "status": "exploratory screening graph; not a route, feasibility or engineering result",
+ "inputs_sha256": {
+  "data/networks/pilot_es_hypothetical/v8E/corridors.geojson": "9f9c92898109bea6cfee2b3a4a30aea3ef6c63eee51cc78cdf3a94ab75ea398f"
+ },
+ "pilot_yaml_sha256": "dfc383f21224c4b7371304481d9338bda0daa4c3a0117346ddc17737742531db",
+ "code_sha256": {
+  "scripts/build_corridor_graph.py": "93bd241491891e6bb1ccaf1200f941adecf649b52c211d4274385064f2c6d661",
+  "src/geoinfra/corridor_graph.py": "1fe7910c44a181415ac4d53f641a29a402a116df7edb74be0d7555396c0aff82"
+ },
+ "outputs_sha256": {
+  "graph_corridors-8E.json": "6d1c9202f90fa05e9ab269ccd5d025c811c2e87c511db453edfe027bcad19d0d",
+  "graph_corridors-8E.geojson": "2e7ed1341d2e9c459a9be5190a7df31206fd07a60f09a8b684907dc2116b79a8",
+  "road_matrix_corridors-8E.json": "5e5c5805db973291312b5d163ef80f212c924ce3d61db1291cc827db7cf586b1"
+ },
+ "output_bytes": {
+  "graph_corridors-8E.json": 73470,
+  "graph_corridors-8E.geojson": 88813,
+  "road_matrix_corridors-8E.json": 242
+ },
+ "counts": {
+  "nodes": 220,
+  "edges": 357,
+  "routes": 66,
+  "nodes_by_kind": {
+   "destination": 2,
+   "junction": 215,
+   "source": 3
+  }
+ },
+ "coverage": {
+  "sources_in_graph": 3,
+  "sources_reaching_a_destination": 3,
+  "unreached": [],
+  "destinations": [
+   "D1",
+   "D2"
+  ],
+  "expected_sources": null,
+  "supply_table_ids": 5
+ },
+ "reference_check": {
+  "weight": "km",
+  "pairs": 6,
+  "max_relative_deviation": 0.00084,
+  "tolerance": 0.01
+ },
+ "simplification_tolerance_m": 100.0,
+ "exposure_policy": "none: no portal raster layers for this pilot; edges carry no exposures",
+ "road_matrix": {
+  "enabled": false,
+  "reason": "no road raster declared for this pilot (or routes without grid cells); truck mode disabled, nothing estimated"
+ },
+ "isolated_nodes": []
+}

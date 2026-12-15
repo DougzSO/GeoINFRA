@@ -1,0 +1,83 @@
+{
+ "schema": "corridor-graph/1",
+ "generated": "2026-12-15",
+ "pilot": "sp",
+ "preset": "W2-ibge",
+ "route_kind": "cells",
+ "status": "exploratory screening graph; not a route, feasibility or engineering result",
+ "inputs_sha256": {
+  "data/supply/sp2/alternatives/alt-sp2-v3-W2-131src/route_cells.npz": "5403b1a79f37aecd6b3c956c5a911ebe351ebc37ff79ca961ee3f1b0075ef7aa",
+  "data/supply/sp2/alternatives/alt-sp2-v3-W2-131src/catalogue.csv": "634c3b0da4a35e01990e4a94645ced8132e5bcdc6668d52900893d1d0ad10df9"
+ },
+ "pilot_yaml_sha256": "d960c7810bd830ae731dc212e294498d40004d5be7bf2d0ca11cb9ec65738db6",
+ "code_sha256": {
+  "scripts/build_corridor_graph.py": "93bd241491891e6bb1ccaf1200f941adecf649b52c211d4274385064f2c6d661",
+  "src/geoinfra/corridor_graph.py": "1fe7910c44a181415ac4d53f641a29a402a116df7edb74be0d7555396c0aff82"
+ },
+ "outputs_sha256": {
+  "graph_W2-ibge.json": "e1668ba5c955a36218d373cf0182c5dc9c5adae6369739463157759b95be621d",
+  "graph_W2-ibge.geojson": "5531505c039822e3e27af78a485aa0741738ac413a5cea6988fb7a0df7ea10a1",
+  "road_matrix_W2-ibge.json": "296afa6743d00a0329560b60b0a081c258f86caaf45105c8054715dd8f3ff1fc"
+ },
+ "output_bytes": {
+  "graph_W2-ibge.json": 2121776,
+  "graph_W2-ibge.geojson": 1140878,
+  "road_matrix_W2-ibge.json": 26209
+ },
+ "counts": {
+  "nodes": 2869,
+  "edges": 4650,
+  "routes": 516,
+  "nodes_by_kind": {
+   "destination": 1,
+   "junction": 2533,
+   "reference_entry": 204,
+   "source": 131
+  }
+ },
+ "coverage": {
+  "sources_in_graph": 131,
+  "sources_reaching_a_destination": 131,
+  "unreached": [],
+  "destinations": [
+   "REPLAN"
+  ],
+  "expected_sources": 131,
+  "supply_table_ids": 151
+ },
+ "reference_check": {
+  "weight": "km_eq",
+  "pairs": 131,
+  "max_relative_deviation": 9.8e-05,
+  "tolerance": 0.01
+ },
+ "simplification_tolerance_m": 100.0,
+ "exposure_policy": {
+  "adapter": "scripts/corridor_surface_sp1b.py",
+  "parameter_snapshot_id": "ps-local-9f8ff4f10050",
+  "exposure_layers": [
+   "apa",
+   "indigenous_ibge",
+   "other_sustainable_use_uc",
+   "quilombola",
+   "strict_protection_monument_refuge",
+   "strict_protection_park_reserve_station",
+   "strict_protection_rppn",
+   "urban",
+   "water"
+  ],
+  "not_used": [
+   "cave and geological-site records (sensitive; never published)",
+   "indigenous lands via DataGEO-SP (possible restriction; IBGE substitute used)",
+   "native forest from the DataGEO-SP forest inventory 2020 (possible restriction, no substitute)",
+   "landslide risk via DataGEO-SP (possible restriction, no substitute)",
+   "CPLA drainage via DataGEO-SP (preset skipped)"
+  ],
+  "exposure_basis": "step length x mean cover of both cells (cover share 0..1)"
+ },
+ "road_matrix": {
+  "enabled": true,
+  "reason": null
+ },
+ "isolated_nodes": []
+}

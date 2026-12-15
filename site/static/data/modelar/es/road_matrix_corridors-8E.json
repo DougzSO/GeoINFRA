@@ -1,0 +1,8 @@
+{
+ "schema": "corridor-graph/1",
+ "pilot": "es",
+ "preset": "corridors-8E",
+ "enabled": false,
+ "reason": "no road raster declared for this pilot (or routes without grid cells); truck mode disabled, nothing estimated",
+ "entries": []
+}
