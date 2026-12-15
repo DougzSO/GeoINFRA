@@ -23,7 +23,10 @@ SNAPSHOT = ROOT / "data/raw/ipr_ccus/2026-12-13"
 CNUC = ROOT / "data/raw/lote8b/layers/cnuc_2025_08.zip"
 TABLES = ROOT / "data/networks/pilot_sp"
 PORTAL = ROOT / "site/static/data/modelar/pilot-sp-0"
-VERSION = "sp-0.3"
+VERSION = "sp-1c"
+# The published inventory adds anhydrous to hydrated ethanol capacity, so its CO2
+# values are kept in the source table only and are not shown on the portal.
+SUPPLY = ROOT / "data/supply/sp1c"
 RETRIEVED = "2026-12-13"
 GEOD = Geod(ellps="GRS80")
 
@@ -274,6 +277,67 @@ def facilities(state) -> list[tuple[dict, object]]:
     return out
 
 
+def read_table(name: str) -> list[dict]:
+    with (SUPPLY / name).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def portal_plants(rows: list[dict]) -> list[dict]:
+    """Inventory records with the SP-1c scenario estimate instead of its CO2."""
+    estimates = {r["facility_id"]: r for r in read_table("sp2_supply.csv")}
+    out = []
+    for row in rows:
+        estimate = estimates[row["plant_id"]]
+        public = {k: v for k, v in row.items() if not k.startswith("co2_")}
+        for level in ("central", "low", "high"):
+            value = estimate[f"supply_{level}_kt"]
+            public[f"supply_{level}_kt"] = round(float(value), 1) if value else None
+        public["evidence_class"] = estimate["class"]
+        public["supply_method"] = (
+            "estimativa de cenário: total estadual (produção ANP 2021-2025) "
+            "repartido pela capacidade de hidratado autorizada em 12/2025"
+            if estimate["class"] == "C"
+            else "sem estimativa: capacidade efetiva não demonstrada"
+        )
+        public["source"] = "IPR-CCUS (localização); ANP (capacidade e produção)"
+        out.append(public)
+    return sorted(out, key=lambda r: (-(r["supply_central_kt"] or 0), r["plant_id"]))
+
+
+def state_indicators() -> list[list]:
+    checks = read_table("state_check.csv")
+    balance = {r["scenario"]: r for r in read_table("sp2_balance.csv")}
+
+    def spread(key: str, scale: float) -> str:
+        values = [float(r[key]) / scale for r in checks]
+        text = f"{min(values):.1f} a {max(values):.1f}"
+        return text.replace(".", ",")
+
+    def mt(value: str) -> str:
+        return f"{float(value) / 1000:.1f}".replace(".", ",")
+
+    supply = [mt(balance[k]["state_potential_supply_kt"]) for k in balance]
+    return [
+        [
+            "Produção de etanol em SP, 2021-2025 (ANP, observada; não é CO₂)",
+            spread("production_m3", 1e6),
+            "milhões m³/ano",
+        ],
+        [
+            "CO₂ bruto teórico da fermentação, estado, 2021-2025 (calculado)",
+            spread("fermentation_co2_gross_kt", 1e3),
+            "Mt/ano",
+        ],
+        [
+            "Oferta potencial no estado: cenário central (baixo "
+            f"{supply[0]}, alto {supply[2]}); hipotético",
+            supply[1],
+            "Mt/ano",
+        ],
+        ["Capacidade de recebimento de CO₂ na REPLAN", "não documentada", ""],
+    ]
+
+
 def main() -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
     PORTAL.mkdir(parents=True, exist_ok=True)
@@ -356,9 +420,10 @@ def main() -> None:
     }
     write_json(TABLES / "summary.json", summary, indent=2)
 
+    public = portal_plants(rows)
     write_json(
         PORTAL / "plants.geojson",
-        collection([(r, Point(r["lon"], r["lat"])) for r in rows]),
+        collection([(r, Point(r["lon"], r["lat"])) for r in public]),
     )
     write_json(
         PORTAL / "corridors.geojson",
@@ -385,20 +450,18 @@ def main() -> None:
         "crs": "EPSG:4674 (SIRGAS 2000); distâncias geodésicas no elipsoide GRS80",
         "destination": target,
         "indicators": [
-            ["Unidades de biocombustíveis em SP", summary["units"], ""],
-            ["Unidades com emissão informada", summary["units_with_emissions"], ""],
+            ["Unidades de biocombustíveis em SP (inventário)", summary["units"], ""],
             [
-                "CO₂ de fermentação: emissão bruta preliminar, sem ano-base",
-                summary["co2_fermentation_kt"],
-                "kt/ano",
+                "Unidades no mapa com oferta estimada (classe C)",
+                sum(r["evidence_class"] == "C" for r in public),
+                "",
             ],
             [
-                "CO₂ de cogeração: emissão bruta preliminar, sem ano-base",
-                summary["co2_cogeneration_kt"],
-                "kt/ano",
+                "Unidades no mapa sem estimativa (classe D)",
+                sum(r["evidence_class"] == "D" for r in public),
+                "",
             ],
-            ["CO₂ potencialmente capturável", "não estimado", ""],
-            ["CO₂ disponível para transporte", "não estimado", ""],
+            *state_indicators(),
             [
                 "OSBRA medido em SP, de Paulínia à divisa com MG",
                 trunk_km["OSBRA"],
@@ -418,7 +481,7 @@ def main() -> None:
                 "id": "plants",
                 "file": "plants.geojson",
                 "kind": "points",
-                "label": "Usinas e outras unidades (área ∝ emissão bruta)",
+                "label": "Usinas e outras unidades (área ∝ oferta estimada, classe C)",
                 "color": "#e0a800",
                 "on": True,
             },
@@ -473,9 +536,10 @@ def main() -> None:
             "columns": [
                 ["name", "Unidade"],
                 ["subsector", "Tipo"],
-                ["co2_fermentation_kt", "Fermentação (kt/ano, bruto)"],
-                ["co2_cogeneration_kt", "Cogeração (kt/ano, bruto)"],
-                ["co2_total_kt", "Total (kt/ano, bruto)"],
+                ["supply_central_kt", "Oferta estimada central (kt/ano, classe C)"],
+                ["supply_low_kt", "Baixa (kt/ano)"],
+                ["supply_high_kt", "Alta (kt/ano)"],
+                ["evidence_class", "Classe"],
                 ["dist_osbra_km", "Até OSBRA (km)"],
                 ["dist_gasbol_km", "Até GASBOL (km)"],
                 ["dist_replan_km", "Até REPLAN (km)"],
@@ -484,9 +548,9 @@ def main() -> None:
         },
         "selection": {
             "emission_fields": [
-                ["co2_fermentation_kt", "Fermentação (bruta)"],
-                ["co2_total_kt", "Total (bruto)"],
-                ["co2_cogeneration_kt", "Cogeração (bruta)"],
+                ["supply_central_kt", "Central"],
+                ["supply_low_kt", "Baixo"],
+                ["supply_high_kt", "Alto"],
             ],
             "distance_fields": [
                 [["dist_osbra_km", "dist_gasbol_km"], "OSBRA ou GASBOL"],

@@ -1,6 +1,6 @@
 {
   "pilot_id": "sp",
-  "data_version": "sp-0.3",
+  "data_version": "sp-1c",
   "script": "scripts/build_sp0.py",
   "inputs": {
     "data/raw/ipr_ccus/2026-12-13/layer_0004/page_0000.json": "3a82897184a8154853f4a47976ec6ad9250f977932fc65acdc3b597d7f9e99e1",
@@ -16,12 +16,12 @@
     "data/networks/pilot_sp/corridor_segments.csv": "3d0cb478330fc12b0a6bcee037833bb78d2c70afbd9fc0c754f1376a4588fe00",
     "data/networks/pilot_sp/plants.csv": "3550fe755910aa86682bfdc758123aba88d9882bccc3a8a25176494057968c4c",
     "data/networks/pilot_sp/replan.json": "3f6e5794ad324e5364f2525a9bf956d0b4a176de7f6b83e364528a120830e548",
-    "data/networks/pilot_sp/summary.json": "040aa12e141021f9eab44565fb7d98975b8e3c3ca56006eb0a9a403aa2aa95f3",
+    "data/networks/pilot_sp/summary.json": "d85af22d68201d1e910e5c95be3ca3cfbacbf5b29fd0b1b5b496b9a2e72de945",
     "site/static/data/modelar/pilot-sp-0/conservation.geojson": "d11c312659f4ae7299de646b213a2ae0287f43930479100596d58477a8c32ae2",
     "site/static/data/modelar/pilot-sp-0/corridors.geojson": "970294254e4c0df5784a726dde3026a50f96724317fdd9265a4012ae52ae97e8",
     "site/static/data/modelar/pilot-sp-0/facilities.geojson": "d68947855b930ab4b8a0be2253598c8a6ce20035485e85901e522cc6a017184c",
-    "site/static/data/modelar/pilot-sp-0/meta.json": "a9b5109acb17f885dabac15d9e8899a5d9d17921b8fa3400f0e5c2c46ad721b1",
-    "site/static/data/modelar/pilot-sp-0/plants.geojson": "c23c07ee46dd5fdfe4f26d418b4be0cbc068f7afa473114f0b9e7dda5639000c",
+    "site/static/data/modelar/pilot-sp-0/meta.json": "a9462aa453416deb47e10b9cb9de870c0191452230b0dbd4c71fef5b3aace0ae",
+    "site/static/data/modelar/pilot-sp-0/plants.geojson": "b0fcd219db5fb7981e4a49e3ae220a636fae5c7156ff3b1458550a2ce289d812",
     "site/static/data/modelar/pilot-sp-0/state.geojson": "04774854fd75460a3d645d83469e915b7a4bdfaf9ade313654beef7b517412c0",
     "site/static/data/modelar/pilot-sp-0/ties.json": "5e1a3d516704bd1f061c1c89178fcc05f9249850b58201b2edef16f8d6f3c5bd"
   }

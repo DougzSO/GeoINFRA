@@ -1,6 +1,6 @@
 {
   "pilot_id": "sp",
-  "version": "sp-0.3",
+  "version": "sp-1c",
   "retrieved": "2026-12-13",
   "crs": "EPSG:4674 (SIRGAS 2000); distâncias geodésicas no elipsoide GRS80",
   "destination": {
@@ -13,33 +13,38 @@
   },
   "indicators": [
     [
-      "Unidades de biocombustíveis em SP",
+      "Unidades de biocombustíveis em SP (inventário)",
       161,
       ""
     ],
     [
-      "Unidades com emissão informada",
-      152,
+      "Unidades no mapa com oferta estimada (classe C)",
+      132,
       ""
     ],
     [
-      "CO₂ de fermentação: emissão bruta preliminar, sem ano-base",
-      21318.2,
-      "kt/ano"
-    ],
-    [
-      "CO₂ de cogeração: emissão bruta preliminar, sem ano-base",
-      7819.3,
-      "kt/ano"
-    ],
-    [
-      "CO₂ potencialmente capturável",
-      "não estimado",
+      "Unidades no mapa sem estimativa (classe D)",
+      29,
       ""
     ],
     [
-      "CO₂ disponível para transporte",
-      "não estimado",
+      "Produção de etanol em SP, 2021-2025 (ANP, observada; não é CO₂)",
+      "11,9 a 13,7",
+      "milhões m³/ano"
+    ],
+    [
+      "CO₂ bruto teórico da fermentação, estado, 2021-2025 (calculado)",
+      "8,8 a 10,1",
+      "Mt/ano"
+    ],
+    [
+      "Oferta potencial no estado: cenário central (baixo 7,4, alto 10,1); hipotético",
+      "8,9",
+      "Mt/ano"
+    ],
+    [
+      "Capacidade de recebimento de CO₂ na REPLAN",
+      "não documentada",
       ""
     ],
     [
@@ -76,7 +81,7 @@
       "id": "plants",
       "file": "plants.geojson",
       "kind": "points",
-      "label": "Usinas e outras unidades (área ∝ emissão bruta)",
+      "label": "Usinas e outras unidades (área ∝ oferta estimada, classe C)",
       "color": "#e0a800",
       "on": true
     },
@@ -144,16 +149,20 @@
         "Tipo"
       ],
       [
-        "co2_fermentation_kt",
-        "Fermentação (kt/ano, bruto)"
+        "supply_central_kt",
+        "Oferta estimada central (kt/ano, classe C)"
       ],
       [
-        "co2_cogeneration_kt",
-        "Cogeração (kt/ano, bruto)"
+        "supply_low_kt",
+        "Baixa (kt/ano)"
       ],
       [
-        "co2_total_kt",
-        "Total (kt/ano, bruto)"
+        "supply_high_kt",
+        "Alta (kt/ano)"
+      ],
+      [
+        "evidence_class",
+        "Classe"
       ],
       [
         "dist_osbra_km",
@@ -176,16 +185,16 @@
   "selection": {
     "emission_fields": [
       [
-        "co2_fermentation_kt",
-        "Fermentação (bruta)"
+        "supply_central_kt",
+        "Central"
       ],
       [
-        "co2_total_kt",
-        "Total (bruto)"
+        "supply_low_kt",
+        "Baixo"
       ],
       [
-        "co2_cogeneration_kt",
-        "Cogeração (bruta)"
+        "supply_high_kt",
+        "Alto"
       ]
     ],
     "distance_fields": [

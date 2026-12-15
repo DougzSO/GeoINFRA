@@ -19,9 +19,28 @@
 
   <template data-pilot-intro="sp">
   <div class="modelar-warning">
-    <strong>Estudo preliminar de São Paulo até a REPLAN — inventário, sem traçados.</strong>
-    Emissões são brutas, preliminares e sem ano-base confirmado: não são oferta capturável nem fluxo garantido. As ligações tracejadas do mapa são retas esquemáticas, não ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.
+    <strong>Estudo preliminar de São Paulo até a REPLAN — oferta em cenários, sem traçados.</strong>
+    Os valores de CO₂ por unidade são estimativas hipotéticas (classe C), não medições: não são oferta disponível nem fluxo garantido. A REPLAN é um destino geográfico de referência, sem capacidade de recebimento de CO₂ documentada. As ligações tracejadas do mapa são retas esquemáticas, não ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.
   </div>
+  </template>
+
+  <template data-pilot-notes="sp">
+  <h2>SP-1c — Qualificação preliminar da oferta</h2>
+  <ul>
+    <li><strong>Produção de etanol (observada, agregada):</strong> 11,9 a 13,7 milhões de m³ por ano no estado, de 2021 a 2025 (ANP). É produção de etanol, não emissão de CO₂.</li>
+    <li><strong>CO₂ bruto teórico da fermentação:</strong> 8,8 a 10,1 Mt por ano, calculado dessa produção pela estequiometria (0,955 t de CO₂ por t de etanol). Não é emissão medida.</li>
+    <li><strong>Oferta potencial estimada:</strong> cenários de 7,4 (baixo), 8,9 (central) e 10,1 Mt por ano (alto), com captura de 85%, 95% e 100%. Disponibilidade da captura e perdas de condicionamento não têm base e não foram aplicadas.</li>
+    <li><strong>Por unidade (classe C):</strong> o total estadual é repartido pela capacidade autorizada de etanol hidratado (ANP, 12/2025). Supõe a mesma utilização em todas as usinas, o que não foi observado. Capacidades de anidro e hidratado não são somadas.</li>
+    <li><strong>Pico de safra:</strong> em julho a produção estadual roda a 1,87 vez a média anual. É um cenário separado para teste de capacidade, não uma produção anual, e não descreve cada usina.</li>
+    <li><strong>Sem estimativa (classe D):</strong> 29 unidades do inventário. Outros 11 produtores que só aparecem na ANP entram no total, mas não no mapa, por falta de coordenadas.</li>
+    <li><strong>Cogeração:</strong> fora do caso-base. O inventário não documenta o método.</li>
+    <li><strong>REPLAN:</strong> destino geográfico de referência e candidata a ponto de consolidação. Não há capacidade de recebimento, armazenamento intermediário, prazo ou conexão documentados.</li>
+    <li><strong>Correção:</strong> o valor de 21,3 Mt por ano, antes exibido como CO₂ de fermentação, foi retirado. Ele somava capacidades de etanol anidro e hidratado, contando parte da mesma produção duas vezes.</li>
+  </ul>
+  <p class="modelar-sources">
+    Fontes: ANP (capacidade autorizada e produção de etanol); PUCRS, Instituto do Petróleo e dos Recursos Naturais, Plataforma GIS CCUS Brasil (localização das unidades, uso não comercial com citação); IBGE; MMA/CNUC. Método e dados no
+    <a href="{{ site.Params.repository }}/blob/main/docs/research/pilot-sp-sp1c.md">repositório</a>.
+  </p>
   </template>
 
   <template data-view="corridors">
@@ -86,7 +105,7 @@
   <h2>Próximas capacidades do módulo</h2>
   <p>Planejadas, ainda não disponíveis: modais específicos (dutoviário, rodoviário, ferroviário, hidroviário, marítimo e intermodal) sobre redes compatíveis, fluxos e características do CO₂, parâmetros econômicos e operacionais e execução de modelos.</p>
   <p class="modelar-sources">
-    Fontes: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024. MMA/CNUC; IBGE; IEMA, INCRA, IPHAN, ICMBio/CECAV, ANM, SGB/CPRM, ANA e IJSN (via GeoBases-ES ou serviços oficiais); CAR; SRTM (Terrain Tiles). Método, parâmetros e proveniência no
+    Fontes: PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024. MMA/CNUC; IBGE; IEMA, INCRA, IPHAN, ICMBio/CECAV, ANM, SGB/CPRM, ANA e IJSN (via GeoBases-ES ou serviços oficiais); CAR; SRTM (Terrain Tiles; SRTM data courtesy of the U.S. Geological Survey). Método, parâmetros e proveniência no
     <a href="{{ site.Params.repository }}/tree/main/data/networks/pilot_es_hypothetical">repositório</a>.
   </p>
   </template>
@@ -94,11 +113,11 @@
   <template data-view="inventory">
   <div class="modelar-indicators"></div>
   <div class="modelar-filters">
-    <label>Emissão considerada <select data-select="emission"></select></label>
+    <label>Cenário de oferta <select data-select="emission"></select></label>
     <label>Acima de (kt CO₂/ano) <input data-select="min_kt" type="number" min="0" step="10" placeholder="sem mínimo"></label>
     <label>Distância até <select data-select="target"></select></label>
     <label>A menos de (km, linha reta) <input data-select="max_km" type="number" min="0" step="10" placeholder="sem limite"></label>
-    <label>Destacar no mapa (maiores emissoras) <input data-select="top" type="number" min="0" step="5"></label>
+    <label>Destacar no mapa (maiores estimativas) <input data-select="top" type="number" min="0" step="5"></label>
   </div>
   <div class="modelar-layout">
     <div class="modelar-map" role="region" aria-label="Mapa do inventário do piloto"></div>

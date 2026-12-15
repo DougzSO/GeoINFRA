@@ -121,7 +121,7 @@
         }).addTo(rings);
         L.tooltip({ permanent: true, direction: "center", className: "modelar-ring" })
           .setLatLng([centre[0] - km / 111, centre[1]])
-          .setContent(`${km} km: ${format(total / 1000)} Mt/ano brutos`)
+          .setContent(`${km} km: ${format(total / 1000)} Mt/ano estimados`)
           .addTo(rings);
       });
       chosen.forEach((row) => {
@@ -138,7 +138,7 @@
         if (marked.includes(row)) {
           marker.bindTooltip(row[table.title], { permanent: true, direction: "right", className: "modelar-mill" });
         } else {
-          marker.bindTooltip(`${row[table.title]} · ${format(row[emission])} kt CO₂/ano brutos`);
+          marker.bindTooltip(`${row[table.title]} · ${format(row[emission])} kt CO₂/ano (estimativa de cenário)`);
         }
       });
       tbody.replaceChildren(
@@ -155,7 +155,7 @@
         })
       );
       const sum = chosen.reduce((total, row) => total + row[controls.emission.value], 0);
-      status.textContent = `${chosen.length} de ${rows.length} registros · soma da emissão bruta preliminar: ${format(sum)} kt CO₂/ano (sem ano-base; não é oferta capturável nem fluxo garantido).`;
+      status.textContent = `${chosen.length} de ${rows.length} registros · soma das estimativas de cenário: ${format(sum)} kt CO₂/ano (classe C; não é medição, oferta disponível nem fluxo).`;
       detail.replaceChildren();
       const row = chosen.find((item) => item[table.id] === selected);
       if (!row) return;

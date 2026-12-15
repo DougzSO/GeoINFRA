@@ -8,10 +8,10 @@
       "id": "sp",
       "name": "São Paulo",
       "description": "CO₂ de usinas do interior paulista até a REPLAN, com OSBRA e GASBOL como referências geográficas para carbodutos hipotéticos.",
-      "status": "SP-0 · INVENTÁRIO PRELIMINAR · SEM TRAÇADOS",
+      "status": "SP-1c · OFERTA EM CENÁRIOS · SEM TRAÇADOS",
       "priority": 1,
       "view": "inventory",
-      "data_version": "sp-0.3",
+      "data_version": "sp-1c",
       "bounds": [[-25.4, -53.2], [-19.7, -44.1]],
       "crs": "EPSG:4674",
       "data": { "base": "pilot-sp-0/" },
@@ -21,18 +21,19 @@
       "runs": {
         "published": [],
         "reference": null,
-        "note": "Nenhum cenário definido e nenhuma execução: o piloto está no inventário."
+        "note": "Cenários de oferta preliminares; nenhuma execução de fluxo ou custo."
       },
-      "validation": "Não validado. Dados públicos sem ano-base de emissão.",
+      "validation": "Não validado. Oferta estimada a partir de produção estadual e capacidade autorizada.",
       "protected_content": "Dados não publicáveis não integram este conjunto.",
       "sources": [
+        "ANP. Capacidade autorizada de produtores e produção de etanol, 2021-2025.",
         "PUCRS. Instituto do Petróleo e dos Recursos Naturais. Plataforma GIS CCUS Brasil. Porto Alegre: IPR, 2024 (camadas 4, 7, 11, 21, 37, 366 e 367; consulta de 13/12/2026).",
         "MMA. Cadastro Nacional de Unidades de Conservação (CNUC), 2025-08."
       ],
       "limitations": [
-        "Emissões brutas preliminares publicadas pelo IPR, sem ano-base confirmado nem método no esquema; não são oferta capturável, capacidade ou fluxo garantido.",
+        "Oferta por unidade é cenário (classe C): total estadual repartido por capacidade; não é medição, oferta disponível ou fluxo garantido.",
         "As ligações tracejadas são retas esquemáticas até o ponto mais próximo do duto: não são traçado, ramal projetado nem conexão.",
-        "A camada de usinas não traz município, fração de captura nem perfil sazonal.",
+        "Não há perfil sazonal nem fator de captura observado por usina.",
         "OSBRA e GASBOL são dutos existentes usados como referência geográfica. Não se presume faixa disponível, reutilização ou conversão para CO₂.",
         "Distâncias são geodésicas em linha reta até o traçado mapeado: não são comprimento de ramal.",
         "Faltam para SP: terras indígenas, quilombolas, APP/CAR, cavernas, sítios arqueológicos, hidrografia, relevo, uso do solo, áreas urbanas e mineração. Ausência no mapa não significa ausência de restrição."
