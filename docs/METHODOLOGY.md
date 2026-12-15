@@ -355,6 +355,43 @@ multimodal expansion with transfer nodes of their own, and techno-economic evalu
 The aim is not a single route; see [pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 10
 and [ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md). The priority-by-impact matrix is [pilot-sp-sp2-5-matrix.md](research/pilot-sp-sp2-5-matrix.md); the design of the alternative-routes stage is [alternative-routes-stage.md](architecture/alternative-routes-stage.md) ([ADR-0020](decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md)); the multimodal stage is not started.
 
+SP-2.5 / P3 locates, where evidence allows, the 11 ANP producers that have a supply
+estimate but no coordinates. A position is class A (official, unambiguous), B (official
+address plus independent confirmation), C (secondary or incomplete, diagnosis only) or
+D (not located); only A and B are candidates for the spatial graph. Centroids,
+head-office points and positions inferred from a name are never accepted, the original
+coordinate is never moved to fit a network, and a candidate point that coincides with an
+already located unit is not attributed. Proximity to the recorded networks is a spatial
+distance, never a connection. The same decision records the governance of future
+user-editable parameters. Record: [pilot-sp-sp2-5-location.md](research/pilot-sp-sp2-5-location.md),
+[ADR-0021](decisions/ADR-0021-sp2-5-classes-de-localizacao-e-governanca-de-parametros-editaveis.md).
+
+SP-2.5 / P4 records territorial, environmental and legal evidence in four categories: proven
+legal prohibition, conservative planning distance, alert or condition, and information absent
+or not confirmed. Each statement carries the reading grade of its source (official text read,
+page or service read, or only a summary). A cartographic intersection is never converted into
+an impediment, no blocking rule or weight is created without a documented basis, and the
+public availability of a geographic service is not taken as a licence to redistribute. The
+record is not a legal opinion. Record: [pilot-sp-sp2-5-p4-territorial.md](research/pilot-sp-sp2-5-p4-territorial.md).
+
+SP-2.5 / P5 reviews the supply of the installations without altering it. Four kinds of evidence
+are kept apart: observed production (so far only by state), authorised capacity, a class C
+estimate and a hypothesis. A cadastral status, a judicial recovery or a change of owner is
+registered as a fact about a legal entity and is never used alone to infer that a plant
+closed or continues; supply is never moved from one installation to another without evidence;
+the capture factors are not changed and cogeneration stays outside the base case. What only
+the producers could provide is listed and an enquiry is drafted, not sent. Record:
+[pilot-sp-sp2-5-p5-supply.md](research/pilot-sp-sp2-5-p5-supply.md).
+
+SP-2.5 / acquisition register consolidates the 31 parameters in a table independent of the central
+register, which is not changed. Each parameter carries an acquisition state (`verified`,
+`candidate_not_verified`, `not_found`, `requires_request`) and a resolution (resolved, partial, absent,
+external response). None is `verified`. The requirements for generating alternatives, comparing them,
+selecting a route and optimising flows are kept apart, so a gap that only blocks selection or an
+operational conclusion does not block exploratory generation. SP2-P-008 records the P3 result (no
+class A or B location) and the 435.404 kt/yr stays outside the spatial network. Ten enquiry drafts are
+`NOT_SENT`. Record: [pilot-sp-sp2-5-acquisition-plan.md](research/pilot-sp-sp2-5-acquisition-plan.md).
+
 ### H.2 Espírito Santo
 
 | Batch | Content | Report |

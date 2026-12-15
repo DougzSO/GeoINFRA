@@ -648,3 +648,79 @@ The design of stage 2 that follows from it is in
 [alternative-routes-stage.md](../architecture/alternative-routes-stage.md) and
 [ADR-0020](../decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md); it is a
 design only, and the multimodal stage is not started.
+
+## 11. SP-2.5 / P3 — location of the 11 producers without coordinates (2026-12-15)
+
+Parameter SP2-P-008. Full record: [pilot-sp-sp2-5-location.md](pilot-sp-sp2-5-location.md);
+rules: [ADR-0021](../decisions/ADR-0021-sp2-5-classes-de-localizacao-e-governanca-de-parametros-editaveis.md).
+Nothing in sections 1 to 10 was reopened: no supply value, node, edge or network hash
+changed, and the 11 producers (435.404 kt/yr central) stay in the state aggregate
+balance.
+
+All 11 CNPJ keys were resolved in the federal registry (identity and rural address
+only). No official position was found. Result: **0 class A, 0 class B, 1 class C
+(Clementina, diagnostic only; about 33.1 km from `shared_ibge_P`, about 5.0 km from
+`union_ibge_P`), 10 class D.** A secondary-source point for Dois Córregos equals, to
+four decimals, the coordinate of the inventory unit SP-IPR4-150 that is already located
+and in the network; it was not attributed to the Raízen establishment. Cadastral
+situation (for example Itaí, INAPTA since 2024-08-26) is kept in fields separate from
+supply and is not evidence of operation.
+
+Consequence for the table of section 10: row 008 stays blocking for any ranking or
+comparison that includes the 11 producers; stage 2 may still run in its exploratory
+form on the 132 located facilities. The register `missing_parameters.csv` was not
+edited in this round.
+
+## 12. SP-2.5 / P4 — territorial, environmental and legal evidence (2026-12-15)
+
+Parameters SP2-P-018 and SP2-P-019 (and SP2-P-020 in part). Full record, evidence matrix and
+open questions: [pilot-sp-sp2-5-p4-territorial.md](pilot-sp-sp2-5-p4-territorial.md). Nothing in
+sections 1 to 11 was reopened and `missing_parameters.csv` (and its generated matrix) was not edited.
+
+Official texts read (CONAMA 428/2010, 473/2015 and 508/2025; IN MMA 2/2017; Portaria
+Interministerial 60/2015; CETESB Resolução 017/2026/P) support these statements only:
+the 3 km band of CONAMA 428 was transitional and expired by its terms in December 2020; the
+2 km figure is the trigger of a **notice to the UC manager** for projects without EIA/RIMA
+(art. 5 as rewritten by Res. 508/2025), with non-binding contributions; for projects with
+EIA/RIMA the manager's authorisation is required (art. 1); Portaria 60/2015 governs federal
+licensing under IBAMA only (pipelines: 5 km Legal Amazon, 3 km elsewhere, table values); IN MMA
+2/2017 is a method to classify cave relevance, not a buffer or a prohibition. The networks
+cross 21 conservation units, 1.4 km of indigenous land and 0.1 km of quilombola territory
+(scenario W1) and 2 cave-record cells. **No proven legal prohibition was established**; no
+blocking rule or weight was created. Archaeology, formal APP, tenure, SIGEF and CAR were not
+assessed (sources not read or not acquired).
+
+Consequence for the table of section 10: rows 018 and 019 stay blocking for **route selection**
+and the techno-economic stage; they do not block the exploratory generation of alternatives,
+where the layers appear only as context with their evidence category.
+
+## 13. SP-2.5 / P5 — supply and availability of the facilities (2026-12-15)
+
+Parameters SP2-P-003, 004, 005, 006, 007, 009 and 010. Full record:
+[pilot-sp-sp2-5-p5-supply.md](pilot-sp-sp2-5-p5-supply.md). The SP-1c supply was reviewed and
+**not changed**; no capture factor, supply value, network or register row was edited, no supply
+was transferred between installations, and cogeneration stays outside the base case.
+
+Public sources give observed ethanol production only by state (ANP, no producer column) and
+authorised capacity per CNPJ (not production). No per-plant production, utilisation,
+availability, seasonal profile, conditioning loss or operating capture was found; planned
+capture exists only as a research centre announced on 10/06/2026, with no site and no capacity.
+Eighteen records carry "em recuperação judicial" in the ANP name; twelve hold 619.4 kt/y
+central (7.0%). The Raízen group, 23 installations, holds 1,371.4 kt/y (15.5%) and is in an
+extrajudicial recovery with unit sales reported by the press; whether any São Paulo unit
+changed owner was not found. Cadastral status was obtained for 8 of 24 flagged CNPJs (the
+service limited the rest) and is not used to infer operation. Supply per facility stays class
+C. An enquiry to producers and to ANP was drafted and is `NOT_SENT`.
+
+Consequence for the table of section 10: rows 003, 004, 005, 006, 007 and 009 keep their state;
+none blocks the exploratory generation of alternatives; they limit flow optimisation and any
+claim of an operational capture volume.
+
+## 14. SP-2.5 acquisition register of the 31 parameters (15/12/2026)
+
+The 31 parameters were consolidated in `data/supply/sp2/acquisition/` (register, 10 `NOT_SENT` enquiry
+drafts) without changing the central register. Resolution: 3 resolved (009, 010, 014), 7 partial
+(003, 006, 007, 008, 011, 019, 031), 4 depend on an external response (001, 004, 005, 027) and 17 are
+absent. No parameter is `verified`. SP2-P-008 records zero A/B locations, one C and ten D, with
+435.404 kt/yr outside the spatial network. Exploratory generation is not blocked by gaps that only
+prevent selection or optimisation. Record: [pilot-sp-sp2-5-acquisition-plan.md](pilot-sp-sp2-5-acquisition-plan.md).
