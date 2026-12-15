@@ -1,0 +1,37 @@
+check_id,description,observed,expected,status
+ids-unique,facility_id is unique in sp2_supply,172,172,pass
+ids-same-set,"sp2_supply, facilities, scenarios and readiness list the same plants","{'sp2_supply': 172, 'facilities': 172, 'scenarios': 172, 'readiness': 172}",one identical set,pass
+coverage-estimate,plants with a supply estimate; the rest stay without estimate,"143 with, 29 without",29 without estimate (SP-1c decision),pass
+coverage-coordinates,plants without coordinates (ANP-only producers),11,11 (SP-1c decision),pass
+unlocated-with-supply,plants that carry supply but have no coordinates,11,informs the unlocated parcel in the balance,info
+scenario-order,low <= central <= high for every plant with an estimate,0 violations,0,pass
+scenario-complete,a plant has either all three scenario values or none,0 partial,0,pass
+non-negative,no negative supply value,0,0,pass
+balance-located-low,sum of located plants (low) vs balance located_plants_kt,7081.6,7081.6,pass
+balance-total-low,located + unlocated + unallocated (low) vs state potential,7447.7,7447.7,pass
+balance-plants-low,sum of every plant with an estimate (low) vs located + unlocated,7447.7,7447.7,pass
+balance-capture-low,gross x capture fraction (low) vs state potential,7447.7,7447.7,pass
+balance-share-low,unlocated share of the state potential (low),4.9%,"carried as a parcel, not placed on the map",info
+balance-located-central,sum of located plants (central) vs balance located_plants_kt,8422.4,8422.4,pass
+balance-total-central,located + unlocated + unallocated (central) vs state potential,8857.8,8857.8,pass
+balance-plants-central,sum of every plant with an estimate (central) vs located + unlocated,8857.8,8857.8,pass
+balance-capture-central,gross x capture fraction (central) vs state potential,8857.8,8857.8,pass
+balance-share-central,unlocated share of the state potential (central),4.9%,"carried as a parcel, not placed on the map",info
+balance-located-high,sum of located plants (high) vs balance located_plants_kt,9599.7,9599.7,pass
+balance-total-high,located + unlocated + unallocated (high) vs state potential,10096.0,10096.0,pass
+balance-plants-high,sum of every plant with an estimate (high) vs located + unlocated,10096.0,10096.0,pass
+balance-capture-high,gross x capture fraction (high) vs state potential,10096.0,10096.0,pass
+balance-share-high,unlocated share of the state potential (high),4.9%,"carried as a parcel, not placed on the map",info
+state-gross-central,central gross vs mean of the state fermentation series (class B),9324 kt over 5 years,9324.0,pass
+state-gross-range,low and high gross lie at or beyond the observed series range,"series 8762-10096 kt; low 8762, high 10096","low <= min and high >= max, else the bounds are not observed extremes",pass
+season-shares,monthly shares of the seasonal profile sum to 1,1.0002,1.0,pass
+july-share-uniform,implied July share is the same for every plant (state profile),0.1586-0.1590 (profile 0.1588),"uniform and equal to the profile (state profile, not plant specific)",pass
+coords-bbox,located plants fall inside the State of Sao Paulo bounding box,0 outside,0,pass
+coords-duplicates,plants that share exactly the same coordinates,1,exact equality only; node identity is the 500 m grid cell (SP-2.3),info
+coords-consistent,no coordinates on plants flagged as not located,0,0,pass
+class-estimates,"every individual estimate is class C (scenario, not observation)",['C'],['C'],pass
+network-link-supply,located plants WITH a supply estimate that lie outside the SP-1b network,0,"0, otherwise supply would have no node to enter the network",pass
+network-link-unvalued,located plants WITHOUT an estimate that lie outside the SP-1b network,9,carry no supply; kept out of the flow problem,info
+text-encoding,facility names or municipalities with mis-decoded characters,0,"0; names are labels only, never join keys",pass
+replan-capacity,REPLAN CO2 receiving capacity,'',empty: no value may be assumed,pass
+balance-replan-capacity,balance scenarios that state a REPLAN receiving capacity,0,0,pass

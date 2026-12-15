@@ -218,3 +218,12 @@ SP-1b cannot close these; SP-1c needs a decision or an input for each.
 | Licence position of DataGEO-SP and CANIE | before publishing anything derived | open |
 
 Cost work (SP-3) starts only with qualified parameters; none is assumed.
+
+## Update from SP-2.3 (2026-12-15)
+
+The three local network files hold 29 recorded arrays, 23 of them distinct edge sets;
+they are catalogued, with roles, parameter snapshots and hashes, in
+`data/supply/sp2/network/network_registry.csv` and described in
+[pilot-sp-sp2.md](pilot-sp-sp2.md) section 5. No SP-1b file or result was changed. The
+alternatives A to C of the first round are not trees (C) or differ from the union in 3
+to 9 % of edges, and stay historical.

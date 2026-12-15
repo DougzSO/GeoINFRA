@@ -903,6 +903,7 @@
 
 /* Modelar: preliminary spatial studies */
 .modelar-path{font-family:var(--mono);font-size:12px;color:var(--blue)}
+.modelar-hint{font-size:.85rem;color:#4a5a6a;margin:6px 0 12px}
 .modelar-warning{border-left:4px solid var(--blue);background:var(--white);padding:14px 16px;margin:12px 0 18px}
 .modelar-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .modelar-filters label{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:11px;color:var(--muted)}

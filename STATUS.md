@@ -1,6 +1,6 @@
 # GeoINFRA — Estado do projeto
 
-**Atualização:** 14/12/2026. Registro central do estado. A sequência e a
+**Atualização:** 15/12/2026. Registro central do estado. A sequência e a
 metodologia estão no plano metodológico v2 (`GEOINFRA_PLANO_METODOLOGICO_ROADMAP_CCUS_v2_2026-12-11.md`,
 mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
@@ -371,7 +371,7 @@ Relatório: [pilot-sp-sp1c](docs/research/pilot-sp-sp1c.md); dados em
   disponibilidade nem perdas de condicionamento.
 - Por unidade (classe C): total estadual repartido pela capacidade de hidratado
   em 143 instalações; 29 sem estimativa (classe D).
-- Pico de julho (1,87 vez a média) como cenário separado.
+- Julho como cenário sazonal separado (cerca de 1,87 vez a média mensal anual; kt/mês = oferta mensal estimada, t/d = média diária equivalente; não é pico diário medido nem previsão por usina).
 - Cogeração fora do caso-base. O valor de 21,3 Mt/ano saiu do portal.
 - REPLAN: destino geográfico de referência, sem capacidade de recebimento.
 - Consultas à CPLA e ao CECAV: minutas prontas, **não enviadas**.
@@ -383,12 +383,23 @@ SP-1b, SP-1c e a correção da página de São Paulo publicados (`0e7a95b`);
 conferida. Ficaram locais as tabelas do SP-1b que dependem de camadas DataGEO ou
 CANIE.
 
-## Próxima etapa
+## SP-2 — oferta, balanço de massa e fluxos exploratórios (em andamento)
 
-**SP-2** (não iniciado): oferta, balanço de massa, capacidade e fluxos, a partir
-de `sp2_supply.csv` e `sp2_balance.csv`. Dependem de evidência: capacidade de
-recebimento da REPLAN, especificação do CO₂, capacidade dos trechos e
-coordenadas de 11 produtores.
+Plano aprovado em 15/12/2026; resultados em `data/supply/sp2/`. Registro completo
+em [docs/research/pilot-sp-sp2.md](docs/research/pilot-sp-sp2.md).
+
+| Etapa | Estado | Evidência |
+|---|---|---|
+| SP-2.1 auditoria das entradas | feita; 36 checagens, 0 falhas | `data/supply/sp2/input_checks.csv` |
+| SP-2.2 balanço de massa e cenários | feita; 24 reconciliações, 0 falhas; julho em kt/mês e t/d médio | `data/supply/sp2/balance_*.csv` |
+| SP-2.3 grafo de rede: nós por célula, arestas, trechos, família de redes | feita; 71 checagens (67 aprovadas, 4 informativas, 0 falhas) | `data/supply/sp2/network/`; [ADR-0017](docs/decisions/ADR-0017-sp2-nos-por-celula-e-familia-de-redes.md) |
+| SP-2.4 fluxos exigidos, conferência SciPy, sensibilidade de capacidade hipotética | feita; execução `sp2-4-7a878aa371b2`: 4 árvores × 9 cenários de oferta, 109 conferências solver interno × SciPy, 72 casos de limite hipotético, 0 falhas; a árvore não escolhe rota | `data/supply/sp2/flows/<run_id>/`; [ADR-0018](docs/decisions/ADR-0018-sp2-lp-em-grafo-comprimido-e-scipy-como-conferencia.md); `scipy>=1.13,<2` só no extra `dev` |
+| SP-2.5 gargalos e parâmetros do SP-3 | não iniciada | |
+
+Dependem de evidência que não existe: capacidade de recebimento da REPLAN,
+especificação do CO₂, capacidade dos trechos e coordenadas de 11 produtores.
+Resultados do SP-2 são ilustrativos, sem viabilidade operacional. O SP-3 não
+começa antes da SP-2.5.
 
 Registro anterior, da transição para o SP-1c:
 

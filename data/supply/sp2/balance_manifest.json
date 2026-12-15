@@ -1,0 +1,40 @@
+{
+  "stage": "SP-2.2",
+  "inputs_sha256": {
+    "sp2_supply.csv": "899be6c765f5061355e52b6516ebe1c0c39ad65220a5b6e8d8411e9bd45b61f4",
+    "sp2_balance.csv": "897f58e49bf15a48786ae9c94473020fb104d3cfcef0c703c361b6cfecda2865",
+    "seasonal_profile.csv": "c9569a4f543af585da37c7a0c3b95010e34b085bc29d4a2aebdb5a47c75a7ad0",
+    "replan.csv": "54a000fe35b149c286c36d6db1bf5527b83c76af56bd0cccd9b65ade1706d696"
+  },
+  "assumptions": {
+    "days_per_month": {
+      "1": 31,
+      "2": 28,
+      "3": 31,
+      "4": 30,
+      "5": 31,
+      "6": 30,
+      "7": 31,
+      "8": 31,
+      "9": 30,
+      "10": 31,
+      "11": 30,
+      "12": 31
+    },
+    "days_in_year": 365,
+    "july_share_of_annual": 0.1588,
+    "monthly_share_sum": 1.0002,
+    "plant_estimates_class": "C",
+    "low_high_meaning": "extremes of a 5-year series, not an interval",
+    "cogeneration": "outside the base case",
+    "replan_receiving_capacity": "unknown; no value assumed",
+    "ceiling": "availability and conditioning unknown, not applied"
+  },
+  "outputs": [
+    "balance_by_plant.csv",
+    "balance_annual.csv",
+    "balance_monthly.csv",
+    "balance_july_vs_annual.csv",
+    "balance_reconciliation.csv"
+  ]
+}

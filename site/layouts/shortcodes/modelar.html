@@ -31,7 +31,7 @@
     <li><strong>CO₂ bruto teórico da fermentação:</strong> 8,8 a 10,1 Mt por ano, calculado dessa produção pela estequiometria (0,955 t de CO₂ por t de etanol). Não é emissão medida.</li>
     <li><strong>Oferta potencial estimada:</strong> cenários de 7,4 (baixo), 8,9 (central) e 10,1 Mt por ano (alto), com captura de 85%, 95% e 100%. Disponibilidade da captura e perdas de condicionamento não têm base e não foram aplicadas.</li>
     <li><strong>Por unidade (classe C):</strong> o total estadual é repartido pela capacidade autorizada de etanol hidratado (ANP, 12/2025). Supõe a mesma utilização em todas as usinas, o que não foi observado. Capacidades de anidro e hidratado não são somadas.</li>
-    <li><strong>Pico de safra:</strong> em julho a produção estadual roda a 1,87 vez a média anual. É um cenário separado para teste de capacidade, não uma produção anual, e não descreve cada usina.</li>
+    <li><strong>Julho (cenário sazonal):</strong> cenário de maior oferta potencial, cerca de 1,87 vez o mês médio anual. Em kt/mês é a oferta mensal estimada; em t/d é a taxa média diária equivalente a essa oferta mensal. Não é pico diário medido. O fator vale igual para todas as usinas, porque faltam perfis mensais individuais; não é previsão operacional por usina e não é produção anual.</li>
     <li><strong>Sem estimativa (classe D):</strong> 29 unidades do inventário. Outros 11 produtores que só aparecem na ANP entram no total, mas não no mapa, por falta de coordenadas.</li>
     <li><strong>Cogeração:</strong> fora do caso-base. O inventário não documenta o método.</li>
     <li><strong>REPLAN:</strong> destino geográfico de referência e candidata a ponto de consolidação. Não há capacidade de recebimento, armazenamento intermediário, prazo ou conexão documentados.</li>
@@ -119,6 +119,7 @@
     <label>A menos de (km, linha reta) <input data-select="max_km" type="number" min="0" step="10" placeholder="sem limite"></label>
     <label>Destacar no mapa (maiores estimativas) <input data-select="top" type="number" min="0" step="5"></label>
   </div>
+  <p class="modelar-hint">Os cenários de oferta Baixo, Central e Alto são anuais (kt CO₂/ano). Julho não é opção deste seletor: é um cenário sazonal separado (cerca de 1,87 vez o mês médio, mesma taxa para todas as usinas), descrito na nota acima e na documentação, e não um pico diário medido.</p>
   <div class="modelar-layout">
     <div class="modelar-map" role="region" aria-label="Mapa do inventário do piloto"></div>
     <div class="modelar-side">

@@ -131,12 +131,17 @@ plants as the ANP-only producers.
 Central scenario: median 49 kt/y; 17 installations at or above 100 kt/y; the ten
 largest hold 17% and the thirty largest 40%.
 
-### Harvest peak (separate scenario)
+### July: seasonal scenario (separate)
 
-State production concentrates from April to November; July runs at 1.87 times the
-annual mean rate. `sp2_supply.csv` gives the central July rate in t/d. It is a
-test of capacity, not an annual quantity, not a design capacity and not the
-profile of any individual plant.
+State production concentrates from April to November. July is a seasonal scenario of
+higher potential supply, about 1.87 times the annual mean monthly supply (the
+five-year state profile). The July value in kt/month is an estimated monthly supply;
+the value in t/d is the equivalent mean daily rate of that month, not a measured
+daily peak. `sp2_supply.csv` gives the central rate in t/d (column
+`july_peak_central_t_per_d`, a historical name: the value is a monthly mean). The same
+state share is applied to every plant because individual monthly profiles are not
+available, so it is not a forecast for any plant. It is a test of capacity, not an
+annual quantity and not a design capacity.
 
 ### Cogeneration
 
@@ -233,9 +238,9 @@ visit.
 | source locations | 161 of 172 | 11 ANP-only need coordinates |
 | annual supply per plant | class C, three levels | illustrative; central is the base case |
 | state total and balance | class B | `sp2_balance.csv` |
-| July peak | state factor | separate test |
+| July (seasonal, monthly mean) | state factor | separate test |
 | cogeneration | no method | excluded |
-| network | SP-1b fixed candidate network | topology only, not a route |
+| network | SP-1b fixed candidate network | topology only, not a route; `in_sp1b_network` marks the 152 SP-1b units (CO₂ total > 0 in the inventory), and SP-1b holds a family of 29 recorded networks, not one (see [pilot-sp-sp2.md](pilot-sp-sp2.md) §5) |
 | destination | REPLAN, capacity unknown | reference sink, no limit |
 | edge capacities, operating specification | not defined | SP-2 design choices |
 
@@ -249,7 +254,7 @@ receiving them.
 ## Approved decisions (2026-12-14)
 
 Per-plant allocation by effective capacity; central scenario as the annual base,
-low and high as sensitivity; July as a separate peak scenario; cogeneration
+low and high as sensitivity; July as a separate seasonal scenario (monthly mean); cogeneration
 excluded; REPLAN as a reference destination without proven capacity.
 
 ## Done criteria

@@ -90,3 +90,15 @@ expand_geoinfra_site.ps1
 
 # Protected material: never publish
 /data/private/
+
+# SP-2: tables derived from the SP-1b networks stay local (the DataGEO/CPLA
+# redistribution licence is not confirmed); see data/supply/sp2/README.md.
+/data/supply/sp2/network/*
+!/data/supply/sp2/network/nodes.csv
+!/data/supply/sp2/network/node_members.csv
+!/data/supply/sp2/network/unplaced_facilities.csv
+!/data/supply/sp2/network/parameter_snapshots.json
+!/data/supply/sp2/network/network_manifest.json
+/data/supply/sp2/flows/*/*
+!/data/supply/sp2/flows/*/flows_manifest.json
+/data/supply/sp2/flows/runs_index.csv

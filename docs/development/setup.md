@@ -17,6 +17,10 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
+O extra `dev` inclui o SciPy (`scipy>=1.13,<2`), usado apenas na conferência
+independente do solver da SP-2.4 (`scripts/sp2_flows_scipy.py`, `tests/test_sp2_flows.py`).
+Ele não é dependência de execução: `geoinfra.lp` não o importa.
+
 Para habilitar bibliotecas geoespaciais opcionais:
 
 ```powershell

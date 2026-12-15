@@ -1,0 +1,69 @@
+{
+  "stage": "SP-2.3",
+  "reference_network": "shared_ibge_P",
+  "exported_networks": [
+    "shared_ibge_P",
+    "shared_ana_P",
+    "shared_cpla_P",
+    "union_ibge_P"
+  ],
+  "counts": {
+    "arrays": 29,
+    "unique_edge_sets": 23,
+    "cells": 150,
+    "supply_nodes": 131,
+    "no_supply_nodes": 19,
+    "units": 152,
+    "unplaced": 20
+  },
+  "checks": {
+    "pass": 67,
+    "fail": 0,
+    "info": 4
+  },
+  "inputs_sha256": {
+    "data/processed/pilot_sp/sp1b/shared_networks.npz": "632b880f7b523e6be978a38ff8783a6534986c82b283ca414f5d65f73d90ce69",
+    "data/processed/pilot_sp/sp1b/networks_three.npz": "e74f4116de9089eeb584ec177cb071f2708ea5e81309f57688485558c451ca99",
+    "data/processed/pilot_sp/sp1b/networks_W1.npz": "09a5455ee912d36748fca56d444ecea7be1f6288c0b64aeeb5463532424c511d",
+    "data/networks/pilot_sp/plants.csv": "3550fe755910aa86682bfdc758123aba88d9882bccc3a8a25176494057968c4c",
+    "data/networks/pilot_sp/replan.json": "3f6e5794ad324e5364f2525a9bf956d0b4a176de7f6b83e364528a120830e548",
+    "data/networks/pilot_sp/sp1a/grid_manifest.json": "aaa046396359c10c01d93758dd08420d49140d3ad0e51b06961854bea2c6e3e8",
+    "data/processed/pilot_sp/grid500/domain.npz": "f97dcf58238961e1565c05298891a3d4ff5b3212f969a1efd55e3168e5fddb01",
+    "data/supply/sp2/balance_by_plant.csv": "a134dccab2642c26a438c0588f5b9091a8126b62af77cce6b4e5298ea7936143",
+    "data/supply/sp2/balance_annual.csv": "b44889186eb793301b58f9518f48eb4b0d506f507b37ca1774f9d9c697efb8e7",
+    "data/networks/pilot_sp/sp1b/network_scenarios.csv": "6598148728c15d2734cdd1afed028a55cbbde4ab439fe75877921b28cc7bf253",
+    "data/networks/pilot_sp/sp1b/drainage3_network.csv": "727e08f9fd6cfd6d5a2dec079e12a0e64477925dccb164ce32c601d55cb3af02",
+    "data/networks/pilot_sp/sp1b/network_manifest.json": "01dc8f25a9d615e533132a3a7b0d5cec826261eb9e1a50ae6618f684c9513e76",
+    "data/networks/pilot_sp/sp1b/experiment_manifest.json": "532c538db1761c47a99ea35150f974654e3dec72f886936230d771288cac3ee7",
+    "data/networks/pilot_sp/sp1b/drainage3_manifest.json": "9dcc813d57f30b4082280f2565273608d3d0a1ddb0963c172105d74c75b0b2ad"
+  },
+  "code_sha256": {
+    "scripts/build_sp2_network.py": "b9787361ad42ccecb4d2330d90f53add6dadeb428a8cc74c17a80591bc6b6136",
+    "scripts/run_sp1b_experiments.py": "e71c2a210b7bf80a3cced2bc7a2ec76ed65648d11aacee383e47731780e8c14a",
+    "scripts/build_sp2_balance.py": "a8c235b08868618c4734054417eeb95b15e1a8cbbe9ac26534bd3d370d18f780",
+    "src/geoinfra/network_design.py": "8b800bff66b3390ceb9258d6d2e7ea32e3fda0b80b1cbecce37b1a7bee53f5e1"
+  },
+  "outputs_sha256": {
+    "edges.csv": "82324ef2e141c3d1fdc913fdcd488f1495a6f962bebd3e3192ef98ea8873e6e7",
+    "facility_paths.csv": "8a79ad790a85e9c31fc89c2eac59a4aa8cd23105a30e7859c84b60acdc0e4dba",
+    "network_catalog.csv": "2ded54731f9f9ab18c259b98d260d820172d71cba874893ea285dc32083b9a91",
+    "network_checks.csv": "32eedf0cf2a06d6e08f8b565a810901a2378a555d7e63c5956e9165cdb76fa29",
+    "network_flow_summary.csv": "61b88bddf3fb75428a67cdb10f088903a54b9ea7d29ef4014f91b94a0376ab3e",
+    "network_registry.csv": "8738d7b2fa589fe810b6b0a85f15f62991bffe07881f2ace540ac6342d0c7547",
+    "network_variant_comparison.csv": "cce2395ef00ec3854875ca7a3256d0923aa48f1665cdfdd62248c3108d230cfe",
+    "node_members.csv": "f26e3b16da3f724852c846e8b14405375bd0d28fc0d8d41cb1dd8bec9984ebe8",
+    "nodes.csv": "c8511403261ebb60a3ef3a19d35a60bcdf25addb1cf9141369d7af917f70950d",
+    "parameter_snapshots.json": "4e5ecd82b219afc92e1c3603b6a7097484d87809e85815bd6cc47ccd910e3fe1",
+    "segment_participation.csv": "1f47b1c829e840e0aa3aee4fccf9ed3997ae8faf7a130ea1d9057464345d6df5",
+    "segment_requirements.csv": "26b0440b3e61d5c0d30b0a06d822b2344ed03dc031d82b759eed60c331aa29d3",
+    "segments.csv": "6e32cde9287805b164b980cd68019baf406c212be5b5a24cc0979e420488ce65",
+    "unplaced_facilities.csv": "bdea8f9c42acddaeabd428aa35e1dd4d2e42fe6dc67787f7c4f7270944dc6a6d"
+  },
+  "notes": [
+    "nodes are computational units, not proof of physical connection",
+    "no edge created; all edges come from recorded SP-1b arrays",
+    "lengths are grid steps (0.5 km / 0.7071 km), not weighted km-equivalents",
+    "required flow is accumulated supply, not capacity or operational flow",
+    "tables derived from CPLA layers stay local until CPLA answers"
+  ]
+}

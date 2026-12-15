@@ -11,7 +11,7 @@ their SHA-256 in `manifest.json`). `capture_factors.csv`, `replan.csv` and
 | `emissions.csv` | published inventory values by stream, with base year and method |
 | `capture_factors.csv` | factors, ranges, sources; empty means unknown, not zero |
 | `scenarios.csv` | share of each plant and its gross and potential CO₂ (kt/y) |
-| `sp2_supply.csv` | SP-2 input: position, class, annual supply, July peak rate |
+| `sp2_supply.csv` | SP-2 input: position, class, annual supply, July mean daily rate (seasonal; not a daily peak) |
 | `sp2_balance.csv` | state total, located, unlocated; REPLAN capacity empty |
 | `readiness.csv` | what each installation can be used for in SP-2 |
 | `state_check.csv` | state production, theoretical CO₂ and capacity by year |

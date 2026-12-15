@@ -314,11 +314,39 @@ applies a capture fraction (0.85, 0.95, 1.00) to the lowest, mean and highest
 year of 2021-2025; availability and conditioning are unknown and not applied.
 Per plant, `Q_i = state total × h_i / Σh`, with `h_i` the authorised hydrated
 capacity; anhydrous capacity is not added (ANP Resolution 987/2025, art. 7). The
-July factor is a separate peak scenario. Cogeneration is excluded. Classes: A
+July factor is a separate seasonal scenario (monthly mean, not a daily peak). Cogeneration is excluded. Classes: A
 observed per installation, B derived from activity data, C scenario, D
 insufficient (empty, never zero). REPLAN is a reference destination without a
 documented CO₂ receiving capacity. See
 [pilot-sp-sp1c.md](research/pilot-sp-sp1c.md).
+
+#### SP-2 — balance, network graph and required flow
+
+Mass balance (annual, monthly, and July as kt/month and as mean t/d = kt × 1000 / 31,
+which is 1.87 times the annual mean daily rate) with the 11 facilities without
+coordinates kept as a separate parcel; low and high are the extremes of a five-year
+series, not an interval. Network graph: a node is the 500 m grid cell found with the
+SP-1b `Model.cell`; edges come only from the recorded SP-1b arrays (29 arrays, 23
+distinct edge sets, all non-historical ones trees), with physical length from the
+grid step and weighted km-equivalents kept out of the graph. `shared_ibge_P` is a
+working baseline, not a preferred network; the networks are not merged, and a
+corridor graph with cycles is possible only among networks of one scenario. Required
+flow per segment is the supply accumulated upstream; it is not a capacity. Route
+alternatives and the multimodal design:
+[pilot-sp-sp2.md](research/pilot-sp-sp2.md) sections 6 and 7;
+[ADR-0017](decisions/ADR-0017-sp2-nos-por-celula-e-familia-de-redes.md).
+
+SP-2.4 solves the transport problem on each exported tree with the project solver
+(`src/geoinfra/lp.py`, on the segment-compressed tree) and checks every case
+independently at edge level with `scipy.optimize.linprog`, a development-only
+dependency. Because each network is a tree, the LP chooses no route: it reproduces the
+required flow and a transport work (flow × km). A maximum-delivery test under
+hypothetical uniform per-segment limits, derived from the reference tree's own flow
+distribution, shows where delivery would be limited, which sources are exposed and
+that the optimum is usually not unique; it is a sensitivity test, not a capacity, a
+sizing or a ranking of networks. Results: [pilot-sp-sp2.md](research/pilot-sp-sp2.md)
+section 8;
+[ADR-0018](decisions/ADR-0018-sp2-lp-em-grafo-comprimido-e-scipy-como-conferencia.md).
 
 ### H.2 Espírito Santo
 

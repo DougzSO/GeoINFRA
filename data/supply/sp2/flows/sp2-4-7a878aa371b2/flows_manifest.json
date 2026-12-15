@@ -1,0 +1,120 @@
+{
+  "stage": "SP-2.4",
+  "run_id": "sp2-4-7a878aa371b2",
+  "created": "2026-12-15T08:47:24",
+  "git_head": "3cad2a8",
+  "settings": {
+    "networks": [
+      "shared_ibge_P",
+      "shared_ana_P",
+      "shared_cpla_P",
+      "union_ibge_P"
+    ],
+    "scipy": true,
+    "edge_lp": true
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "solver_internal": "geoinfra.lp (successive shortest paths, pure Python)",
+  "solver_independent": "scipy.optimize.linprog, method=highs",
+  "tolerances": {
+    "flow_abs": 1e-06,
+    "flow_rel": 1e-07,
+    "july_t_per_d_rounding_per_node": 0.0165
+  },
+  "capacity_levels": [
+    {
+      "level_id": "Q50",
+      "q": 0.5,
+      "value_kt_per_yr": 203.944
+    },
+    {
+      "level_id": "Q75",
+      "q": 0.75,
+      "value_kt_per_yr": 1021.338
+    },
+    {
+      "level_id": "Q90",
+      "q": 0.9,
+      "value_kt_per_yr": 4120.071
+    },
+    {
+      "level_id": "Q95",
+      "q": 0.95,
+      "value_kt_per_yr": 7320.452
+    },
+    {
+      "level_id": "MAX",
+      "q": 1.0,
+      "value_kt_per_yr": 8422.397
+    },
+    {
+      "level_id": "F90",
+      "q": 0.9,
+      "value_kt_per_yr": 7580.157300000001
+    },
+    {
+      "level_id": "F75",
+      "q": 0.75,
+      "value_kt_per_yr": 6316.797750000001
+    },
+    {
+      "level_id": "F50",
+      "q": 0.5,
+      "value_kt_per_yr": 4211.1985
+    },
+    {
+      "level_id": "F25",
+      "q": 0.25,
+      "value_kt_per_yr": 2105.59925
+    }
+  ],
+  "capacity_caution": "hypothetical uniform per-segment limit for a sensitivity test; not a real or design capacity; real capacity unknown",
+  "inputs_sha256": {
+    "data/supply/sp2/network/nodes.csv": "c8511403261ebb60a3ef3a19d35a60bcdf25addb1cf9141369d7af917f70950d",
+    "data/supply/sp2/network/node_members.csv": "f26e3b16da3f724852c846e8b14405375bd0d28fc0d8d41cb1dd8bec9984ebe8",
+    "data/supply/sp2/network/edges.csv": "82324ef2e141c3d1fdc913fdcd488f1495a6f962bebd3e3192ef98ea8873e6e7",
+    "data/supply/sp2/network/segments.csv": "6e32cde9287805b164b980cd68019baf406c212be5b5a24cc0979e420488ce65",
+    "data/supply/sp2/network/segment_requirements.csv": "26b0440b3e61d5c0d30b0a06d822b2344ed03dc031d82b759eed60c331aa29d3",
+    "data/supply/sp2/network/unplaced_facilities.csv": "bdea8f9c42acddaeabd428aa35e1dd4d2e42fe6dc67787f7c4f7270944dc6a6d",
+    "data/supply/sp2/network/network_registry.csv": "8738d7b2fa589fe810b6b0a85f15f62991bffe07881f2ace540ac6342d0c7547",
+    "data/supply/sp2/network/network_flow_summary.csv": "61b88bddf3fb75428a67cdb10f088903a54b9ea7d29ef4014f91b94a0376ab3e",
+    "data/supply/sp2/network/network_manifest.json": "fb9e887945946a64e2f0917a48b543ff2a228df6eac991cd2b5ed04f349ae616",
+    "data/supply/sp2/balance_july_vs_annual.csv": "bd85b4bbe88c0b4d6e8f4eaf49c853fc22afe8ae678a86f40182078b355efdc2",
+    "data/supply/sp2/balance_manifest.json": "8107bd1e28ab306cbe2113db22b055ad7c8c05a3326da23df7c5c9691e0db186"
+  },
+  "code_sha256": {
+    "scripts/run_sp2_flows.py": "74b3f226cf4fa692f1deefcb2a8a41d69777331e732d2f77e3b37fc989acf0e4",
+    "scripts/sp2_flows_scipy.py": "09c16a1b5bac03343d3400ce9d0720e5f9ae98d273b9d4505d1350c197c377a6",
+    "src/geoinfra/lp.py": "b4d79776226814d026cdada80af21f3149de0a62d76308c84b8f80b5c6fdc95b"
+  },
+  "outputs_sha256": {
+    "balance_reconciliation.csv": "cfb19ae114857014a2e0d3e76e3b2dc4aa0ad40096c37e8857046c2695e423b2",
+    "capacity_bottlenecks.csv": "e1c46caa9f9f51eba20a4ae5746640cd88d722d7040fc23083641c6a152b12ae",
+    "capacity_comparison.csv": "c15619575aaaa413f7f5c321a41ad9c39c2045ee12697d3a7e2734ce44230910",
+    "capacity_levels.csv": "f157747018176ae60dbab246d0689ac5b6339aaa8c2a7e027af366d93d7aee09",
+    "capacity_sources.csv": "5ece5c2447a012e4b0a9e32f86bef4020a126e8efeeaa76df0987bb02a33dabb",
+    "capacity_whatif.csv": "df707a481247e3cc9fcca52d1b6bb801118780bed023b6d7e3cb7eacfebf61ac",
+    "edge_flows.csv": "03eaa1200faa8af74d509f3788dca434ee13fb7365c46a6ac140472544b9a05d",
+    "flow_by_class.csv": "2f6ea0187a10a700225c56bef5b557895381a514c292177431c4f589fef841c2",
+    "flow_concentration.csv": "385bd76c1d487d7d8a7433f3849ad5bf816c4e931d2c9a115746fdaf51eaec46",
+    "flow_runs.csv": "af7ccc3cbee891571755d36a804bc75793e84f74a6e8b48582ce3997f1e30a43",
+    "network_comparison.csv": "3628573235c5855e1a809ce67086f490920d9f4dd8b093874b4169c88f7e928f",
+    "node_balances.csv": "3cfc80cf72b420fc1758b69d2fea26b555757409a27b12e1ee7732ff7dcc5f35",
+    "run_checks.csv": "ad5831d184df016f0862438c13835c0349caec1987e0f72a1b953b2fbae970ac",
+    "segment_flows.csv": "d05031db0c513ec42c5895a124635428031bd2fad71ad465b0472d4fd8a9f2a7",
+    "solver_validation.csv": "fdac5892f0ba64fcd455fc368a69e599d1f6a585287c46c8e8ca2a4d8ef1293b",
+    "source_summary.csv": "f4de709c0cf754ddca299e295c4d3bacb5aa9736636de6a16e87a3ec176b59f3"
+  },
+  "summary": {
+    "run_checks.csv:pass": 4,
+    "solver_validation.csv:pass": 109,
+    "capacity_whatif.csv:pass": 72,
+    "balance_reconciliation.csv:pass": 45
+  },
+  "runtime_seconds": 173.0,
+  "interpretation": "required flow = supply accumulated upstream on a fixed tree; not a capacity or operational flow; REPLAN receiving capacity unknown"
+}

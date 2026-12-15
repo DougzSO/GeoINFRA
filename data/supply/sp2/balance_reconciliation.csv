@@ -1,0 +1,25 @@
+check_id,description,lhs,rhs,difference,tolerance,status,note
+mass-gross-low,gross = captured potential + not captured (low),8762.0,8762.0,0.0,0.001,pass,
+mass-allocation-low,state potential = flow candidates + unlocated + off-network (low),7447.7,7447.704,-0.004,0.5,pass,published tables carry plant values rounded to 0.001-0.1 kt
+plants-vs-published-located-low,per-plant sum of located plants vs published balance (low),7081.613,7081.6,0.013,0.5,pass,
+monthly-closure-low,sum of the 12 monthly values vs annual potential (low),7449.188,7447.7,1.488,3.72385,pass,"residual comes from monthly shares summing to 1.0002, not to 1"
+july-share-low,July kt = 0.1588 x annual potential (low),1182.695,1182.6948,0.0002,0.001,pass,
+july-rate-low,July t/d = July kt x 1000 / 31 (low),38151.444,38151.4516,-0.0076,0.02,pass,table kt carries 3 decimals; x1000/31 amplifies rounding to 0.016 t/d
+mass-gross-central,gross = captured potential + not captured (central),9324.0,9324.0,0.0,0.001,pass,
+mass-allocation-central,state potential = flow candidates + unlocated + off-network (central),8857.8,8857.801,-0.001,0.5,pass,published tables carry plant values rounded to 0.001-0.1 kt
+plants-vs-published-located-central,per-plant sum of located plants vs published balance (central),8422.397,8422.4,-0.003,0.5,pass,
+monthly-closure-central,sum of the 12 monthly values vs annual potential (central),8859.572,8857.8,1.772,4.4289,pass,"residual comes from monthly shares summing to 1.0002, not to 1"
+july-share-central,July kt = 0.1588 x annual potential (central),1406.619,1406.6186,0.0004,0.001,pass,
+july-rate-central,July t/d = July kt x 1000 / 31 (central),45374.795,45374.8065,-0.0115,0.02,pass,table kt carries 3 decimals; x1000/31 amplifies rounding to 0.016 t/d
+mass-gross-high,gross = captured potential + not captured (high),10096.0,10096.0,0.0,0.001,pass,
+mass-allocation-high,state potential = flow candidates + unlocated + off-network (high),10096.0,10096.006,-0.006,0.5,pass,published tables carry plant values rounded to 0.001-0.1 kt
+plants-vs-published-located-high,per-plant sum of located plants vs published balance (high),9599.736,9599.7,0.036,0.5,pass,
+monthly-closure-high,sum of the 12 monthly values vs annual potential (high),10098.019,10096.0,2.019,5.048,pass,"residual comes from monthly shares summing to 1.0002, not to 1"
+july-share-high,July kt = 0.1588 x annual potential (high),1603.245,1603.2448,0.0002,0.001,pass,
+july-rate-high,July t/d = July kt x 1000 / 31 (high),51717.574,51717.5806,-0.0066,0.02,pass,table kt carries 3 decimals; x1000/31 amplifies rounding to 0.016 t/d
+july-ratio,July mean daily rate over annual mean daily rate = share x 365 / 31,1.87,1.8697,0.0003,0.001,pass,compatible with the 1.87 ratio in the seasonal profile
+july-vs-sp1c-column,largest per-plant difference to the SP-1c July column (t/d),0.159,0.0,0.159,0.5,pass,SP-1c column is named 'peak' but is a monthly mean; renamed here
+count-flow-candidates,flow candidates,132,132,0,0,pass,SP-2.1
+count-unlocated,unlocated plants carrying supply,11,11,0,0,pass,SP-2.1
+count-no-estimate,plants without estimate (carry no supply),29,29,0,0,pass,SP-2.1
+count-off-network-with-supply,located plants with supply outside the network,0,0,0,0,pass,SP-2.1

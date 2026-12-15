@@ -1,0 +1,4 @@
+scenario,state_gross_kt,capture_fraction,not_captured_kt,state_potential_kt,flow_candidates_kt,n_flow_candidates,unlocated_parcel_kt,n_unlocated,located_off_network_kt,plant_sum_kt,residual_vs_potential_kt,unlocated_share,replan_receiving_capacity_kt,meaning
+low,8762.0,0.85,1314.3,7447.7,7081.613,132,366.091,11,0.0,7447.704,-0.004,0.0492,,historical minimum of the 5-year state series x capture 0.85; sensitivity
+central,9324.0,0.95,466.2,8857.8,8422.397,132,435.404,11,0.0,8857.801,-0.001,0.0492,,mean of the 5-year state series x capture 0.95; reference
+high,10096.0,1.0,0.0,10096.0,9599.736,132,496.27,11,0.0,10096.006,-0.006,0.0492,,historical maximum of the 5-year state series x capture 1.00; sensitivity

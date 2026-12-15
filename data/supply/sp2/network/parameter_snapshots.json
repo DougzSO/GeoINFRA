@@ -1,0 +1,54 @@
+{
+  "snapshots": {
+    "P": {
+      "snapshot_id": "ps-32d224143f94",
+      "scenario_id": "P",
+      "parameters": {
+        "w_apa": 0.0,
+        "w_urban": 1.0,
+        "w_water": 1.0,
+        "w_slope": 1.0,
+        "k_river": 0.5,
+        "k_road": 0.5,
+        "k_rail": 0.5,
+        "m": 1.0,
+        "slope_form": "linear"
+      },
+      "source": "data/networks/pilot_sp/sp1b/network_manifest.json",
+      "source_sha256": "01dc8f25a9d615e533132a3a7b0d5cec826261eb9e1a50ae6618f684c9513e76"
+    },
+    "W1": {
+      "snapshot_id": "ps-5cddd9b5d7ae",
+      "scenario_id": "W1",
+      "parameters": {
+        "w_apa": 1.0,
+        "w_urban": 1.0,
+        "w_water": 1.0,
+        "w_slope": 1.0,
+        "k_river": 0.5,
+        "k_road": 0.5,
+        "k_rail": 0.5,
+        "m": 1.0,
+        "slope_form": "linear"
+      },
+      "source": "data/networks/pilot_sp/sp1b/network_manifest.json",
+      "source_sha256": "01dc8f25a9d615e533132a3a7b0d5cec826261eb9e1a50ae6618f684c9513e76"
+    }
+  },
+  "consistency": {
+    "W1_same_in_experiment_manifest": true,
+    "P_same_as_drainage3_policy": true
+  },
+  "exclusion_test_layers": [
+    "park_reserve_station",
+    "monument_refuge",
+    "rppn",
+    "indigenous_any_source",
+    "quilombola"
+  ],
+  "path_weight_lambda": {
+    "shared": 0.0,
+    "balanced_0.1": 0.1,
+    "union": null
+  }
+}

@@ -1,0 +1,10 @@
+scenario,scope,annual_kt,annual_mean_t_per_d,july_kt_per_month,july_mean_t_per_d,july_over_annual_mean,reading
+low,flow_candidates,7081.613,19401.679,1124.56,36276.134,1.87,"monthly mean from a state share, not an observed peak"
+low,unlocated_parcel,366.091,1002.989,58.135,1875.331,1.87,"monthly mean from a state share, not an observed peak"
+low,state_potential,7447.7,20404.658,1182.695,38151.444,1.87,"monthly mean from a state share, not an observed peak"
+central,flow_candidates,8422.397,23075.06,1337.477,43144.408,1.87,"monthly mean from a state share, not an observed peak"
+central,unlocated_parcel,435.404,1192.888,69.142,2230.392,1.87,"monthly mean from a state share, not an observed peak"
+central,state_potential,8857.8,24267.945,1406.619,45374.795,1.87,"monthly mean from a state share, not an observed peak"
+high,flow_candidates,9599.736,26300.647,1524.438,49175.422,1.87,"monthly mean from a state share, not an observed peak"
+high,unlocated_parcel,496.27,1359.644,78.808,2542.183,1.87,"monthly mean from a state share, not an observed peak"
+high,state_potential,10096.0,27660.274,1603.245,51717.574,1.87,"monthly mean from a state share, not an observed peak"

@@ -1,0 +1,21 @@
+facility_id,reason,status,located,lat,lon,evidence_class,annual_low_kt,annual_central_kt,annual_high_kt,july_low_kt_per_month,july_central_kt_per_month,july_high_kt_per_month
+SP-IPR4-234,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-21.4387,-47.3466,,,,,,,
+SP-IPR4-297,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-22.7681,-50.1118,,,,,,,
+SP-IPR4-377,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-21.1363,-48.0613,,,,,,,
+SP-IPR4-382,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-22.8186,-47.5682,,,,,,,
+SP-IPR4-58,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-21.777265,-48.228881,,,,,,,
+SP-IPR4-59,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-20.304601,-50.54523,,,,,,,
+SP-IPR4-60,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-21.109606,-48.967704,,,,,,,
+SP-IPR4-61,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-20.721871,-47.881683,,,,,,,
+SP-IPR4-62,"located, not an SP-1b unit (no CO2 in the inventory); no supply",no_estimate,yes,-21.6694,-49.7886,,,,,,,
+SP-ANP-07969961000239,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,27.219,32.372,36.897,4.322,5.141,5.859
+SP-ANP-08070508007261,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,29.26,34.8,39.665,4.646,5.526,6.299
+SP-ANP-08070508012001,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,21.775,25.898,29.518,3.458,4.113,4.687
+SP-ANP-34656444000100,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,40.828,48.558,55.346,6.483,7.711,8.789
+SP-ANP-45483450000110,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,36.065,42.893,48.889,5.727,6.811,7.764
+SP-ANP-45968162000156,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,40.828,48.558,55.346,6.483,7.711,8.789
+SP-ANP-47080619000974,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,34.023,40.465,46.122,5.403,6.426,7.324
+SP-ANP-53811006050200,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,26.538,31.563,35.975,4.214,5.012,5.713
+SP-ANP-53906384000172,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,34.023,40.465,46.122,5.403,6.426,7.324
+SP-ANP-56723257000207,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,40.828,48.558,55.346,6.483,7.711,8.789
+SP-ANP-60960471000173,unlocated_parcel: no coordinates; supply kept as a parcel,unlocated_parcel,no,,,C,34.704,41.274,47.044,5.511,6.554,7.471
