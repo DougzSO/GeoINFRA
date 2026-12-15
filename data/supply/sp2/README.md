@@ -13,6 +13,7 @@ capacity. July is a seasonal scenario (monthly mean), not a daily peak.
 | `balance_*.csv`, `balance_manifest.json` | annual, monthly and July balance, per plant (SP-2.2) | derived from tracked SP-1c tables only |
 | `network/nodes.csv`, `node_members.csv`, `unplaced_facilities.csv` | one node per 500 m cell with its facilities; the 20 facilities kept outside the graph | plant positions already published (`data/networks/pilot_sp/plants.csv`, portal) |
 | `network/parameter_snapshots.json`, `network/network_manifest.json` | parameter snapshots P and W1; hashes of inputs and outputs | no spatial content |
+| `missing_parameters.csv` | register of 31 parameters still missing or only hypothetical (SP-2.5) | no spatial content; no value was invented |
 | `flows/<run_id>/flows_manifest.json` | settings, versions, tolerances, hashes of inputs, code and outputs of an SP-2.4 run | no spatial content |
 
 ## Kept local only (listed in `.gitignore`)

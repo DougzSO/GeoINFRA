@@ -603,3 +603,40 @@ coordinates of the 11 facilities without them.
 - The segment table rounds lengths to 3 decimals while edges carry 4; the LP uses the
   sum of the edge lengths (differences below 0.0006 km + 7e-6 km per diagonal step), so
   the transport work differs from the SP-2.3 low_times_km by about 2 parts in 10⁶.
+
+## 10. SP-2.5 — register of missing parameters and the purpose of the next stages (2026-12-15)
+
+`data/supply/sp2/missing_parameters.csv` lists 31 parameters that the study needs and
+does not have, or has only as a scenario. Each row carries a unique id, description,
+unit, current value, status (known, estimated, hypothetical, absent, pending), evidence
+class and source, reference date, geography, uncertainty or range, the effect on the
+model, the stage that depends on it, a priority (P1 to P3), the entity that could supply
+it and whether it **blocks** the stage or only **refines** it. No value was invented: 24
+parameters are absent, 3 hypothetical, 2 estimated and 2 pending, and the cost
+parameters (CAPEX, OPEX) are empty on purpose until a source with base year, technology
+and geography exists.
+
+Priority P1 (13 rows, 12 of them blocking): REPLAN receiving capacity, CO₂ stream
+specification, capture fraction, supply per facility, coordinates of the 11 producers
+(4.9% of the central supply), pipeline capacity, diameter, operating pressure and phase,
+CAPEX, OPEX, land status, environmental and legal status of corridors, and what happens
+to the CO₂ after REPLAN. Capture fraction is P1 but refining, because the three
+scenarios already bracket it.
+
+The purpose of the later stages is **not necessarily a single route**. The study aims at
+alternative routes under different parameters and scenarios (the base case included),
+shared trunks and branches, a comparison between them, and multimodal transfer nodes
+that carry their own cost, time, infrastructure and limits (not only a geometric
+connection), with different modal combinations. Five stages are kept apart:
+
+| Stage | Content | State |
+|---|---|---|
+| 1 | Fixed network and required flow | done (SP-2.1 to SP-2.4) |
+| 2 | Generation and comparison of alternative routes | not started; needs rows 018, 019 and 008 |
+| 3 | Flow and capacity optimisation | not started; needs rows 001, 002, 011 to 013 and 027 |
+| 4 | Multimodal expansion | not started; needs rows 021 to 026 |
+| 5 | Techno-economic evaluation and investment scenarios | not started; needs rows 015, 016, 028 and 029 |
+
+No multimodal network exists in the code or in the data; the architecture of sections 6
+and 7 is a design. The common GeoINFRA engine stays shared and each pilot keeps its own
+configuration. See [ADR-0019](../decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md).

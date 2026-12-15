@@ -348,6 +348,13 @@ sizing or a ranking of networks. Results: [pilot-sp-sp2.md](research/pilot-sp-sp
 section 8;
 [ADR-0018](decisions/ADR-0018-sp2-lp-em-grafo-comprimido-e-scipy-como-conferencia.md).
 
+SP-2.5 records, in `data/supply/sp2/missing_parameters.csv`, the parameters the study
+still lacks (31 rows, none invented) and fixes the order of the later stages: fixed
+network and required flow (done), alternative routes, flow and capacity optimisation,
+multimodal expansion with transfer nodes of their own, and techno-economic evaluation.
+The aim is not a single route; see [pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 10
+and [ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md).
+
 ### H.2 Espírito Santo
 
 | Batch | Content | Report |
