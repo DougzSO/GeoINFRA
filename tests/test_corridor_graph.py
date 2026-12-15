@@ -18,6 +18,7 @@ SP_LOCAL = [
 
 
 def _builder():
+    pytest.importorskip("pyproj")  # the builder reprojects; the CI has no geo extra
     spec = importlib.util.spec_from_file_location(
         "build_corridor_graph", ROOT / "scripts/build_corridor_graph.py"
     )
