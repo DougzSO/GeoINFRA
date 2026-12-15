@@ -1,0 +1,132 @@
+{
+  "schema": "geoinfra.cost-indices/1",
+  "last_complete_year": 2024,
+  "unavailable_years": {
+    "2025": [
+      "CPI-U"
+    ]
+  },
+  "cpi_u_annual_avg": {
+    "unit": "index 1982-84=100",
+    "values": {
+      "2005": 195.292,
+      "2006": 201.592,
+      "2007": 207.342,
+      "2008": 215.303,
+      "2009": 214.537,
+      "2010": 218.055,
+      "2011": 224.939,
+      "2012": 229.594,
+      "2013": 232.957,
+      "2014": 236.736,
+      "2015": 237.017,
+      "2016": 240.007,
+      "2017": 245.12,
+      "2018": 251.107,
+      "2019": 255.657,
+      "2020": 258.811,
+      "2021": 270.97,
+      "2022": 292.655,
+      "2023": 304.702,
+      "2024": 313.689
+    },
+    "manifest": {
+      "source_used": "BLS Public Data API v1",
+      "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "files": [
+        {
+          "name": "bls_api_v1_2005_2014.json",
+          "sha256": "d2a39ba4cf4ac257cdc6d2cc1a2856366b57cdd73db7b975b1a6313745ccefa1"
+        },
+        {
+          "name": "bls_api_v1_2015_2024.json",
+          "sha256": "55f3ce2fd42abf12a49df4ba89e3501f0541421d66e61094976e90cc9719551a"
+        },
+        {
+          "name": "bls_api_v1_2025_2025.json",
+          "sha256": "c93d93f0be3a34fe4d59d00427b4ef09bb36c6b2f75930fa3a0717d11a814aab"
+        },
+        {
+          "name": "bls_api_v1_latest.json",
+          "sha256": "a694976006e1cd0b53b971bba3b98d9e60370374470e46b3158c49eff7de23d1"
+        }
+      ],
+      "fallback_reason": "HTTPError: 403 Client Error: Forbidden for url: https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems",
+      "annual_average_method": "BLS-published M13 when returned; otherwise mean of 12 monthly values",
+      "caveats": [
+        "2025-10 has no value (BLS footnote X: lapse in appropriations); the 2025 annual average is whatever BLS publishes as M13 and rests on 11 months."
+      ],
+      "series_id": "CUUR0000SA0",
+      "accessed_on": "2026-12-15"
+    }
+  },
+  "ptax_annual_mean": {
+    "unit": "BRL per USD",
+    "values": {
+      "2005": 2.434087,
+      "2006": 2.177107,
+      "2007": 1.948308,
+      "2008": 1.837467,
+      "2009": 1.993549,
+      "2010": 1.759307,
+      "2011": 1.674634,
+      "2012": 1.954992,
+      "2013": 2.160508,
+      "2014": 2.354716,
+      "2015": 3.338696,
+      "2016": 3.483327,
+      "2017": 3.192545,
+      "2018": 3.655784,
+      "2019": 3.946119,
+      "2020": 5.157773,
+      "2021": 5.395561,
+      "2022": 5.165482,
+      "2023": 4.995348,
+      "2024": 5.392016
+    },
+    "days_per_year": {
+      "2005": 251,
+      "2006": 249,
+      "2007": 250,
+      "2008": 254,
+      "2009": 250,
+      "2010": 251,
+      "2011": 251,
+      "2012": 251,
+      "2013": 253,
+      "2014": 253,
+      "2015": 250,
+      "2016": 251,
+      "2017": 249,
+      "2018": 250,
+      "2019": 253,
+      "2020": 251,
+      "2021": 251,
+      "2022": 251,
+      "2023": 249,
+      "2024": 253
+    },
+    "manifest": {
+      "source_used": "BCB SGS series 1",
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados",
+      "files": [
+        {
+          "name": "sgs1_2005_2014.json",
+          "sha256": "fde588fbfe43e6c7b533c0473777634edd668b318c87a4957ffe970a820cdecf"
+        },
+        {
+          "name": "sgs1_2015_2024.json",
+          "sha256": "2ac8a4df66df2d607d179fba31e8b9fcf4229c4aef9912c35e39860e6d104994"
+        },
+        {
+          "name": "sgs1_2025_2025.json",
+          "sha256": "b785dec8c762496b6351ab6e72a42d6ea7ba8b47b8fbe94ad98242f4c352fcd9"
+        }
+      ],
+      "fallback_reason": null,
+      "series_id": "SGS 1 (USD sell, BRL/USD)",
+      "aggregation": "arithmetic mean of daily values in the calendar year",
+      "accessed_on": "2026-12-15"
+    }
+  }
+}
