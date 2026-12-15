@@ -146,18 +146,28 @@ Consulted on 2026-12-14. Five separate things: public access, open-data policy,
 an express licence, attribution and use restrictions. **Access alone does not
 authorise redistribution of derivatives.**
 
-| Source | Public access | Open-data policy | Express licence | Attribution | Restrictions / open point |
-|---|---|---|---|---|---|
-| CNUC (MMA) | yes | federal | CC-BY | required | none noted |
-| IBGE | yes | [Decree 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) art. 4 | none named | cite the source | terms per product not read |
-| ANA | yes | same decree; metadata states free access | none named (GeoBases copy of the ES drainage: `not_specified`) | cite the source | terms not read |
-| SRTM (terrain tiles) | yes | US public domain data | public domain | [required](https://github.com/tilezen/joerd/blob/master/docs/attribution.md): "SRTM data courtesy of the U.S. Geological Survey" | none noted |
-| GeoBases-ES | yes | not located | layer metadata declares **public domain** for the ES copies of IEMA, IPHAN, ICMBio/CECAV, ANM, INCRA and SGB layers used | cite the source | the distributor declares it for third-party data; not confirmed by the originating agency |
-| IJSN land use (via GeoBases-ES) | yes | not located | not confirmed | cite the source | licence not located |
-| IEMA (GeoIema, direct) | yes | not located | not located | cite the source | layers come from several agencies |
-| SGB (GeoSGB, direct) | yes | not located | not located | cite the source | institutional sharing classification is not a licence |
-| DataGEO-SP | yes | not located | **not located** | cite the source | do not redistribute derivatives without confirmation |
-| IPR CCUS platform | yes | no | none; terms of use | required | non-commercial research ([record](data/ipr-ccus-platform.md)) |
+| Source | Public access | Open-data policy | Express licence | Attribution | Restrictions / open point | Situação para o portal | Substituta liberada |
+|---|---|---|---|---|---|---|---|
+| CNUC (MMA) | yes | federal | CC-BY | required | none noted | liberada | não necessária |
+| IBGE | yes | [Decree 8.777/2016](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm) art. 4 | none named | cite the source | terms per product not read | liberada (regime de dados abertos; termos por produto não lidos) | não necessária (é a substituta de DataGEO/CPLA) |
+| ANA | yes | same decree; metadata states free access | none named (GeoBases copy of the ES drainage: `not_specified`) | cite the source | terms not read | liberada (regime de dados abertos) | não necessária (BHO 50K substitui a drenagem CPLA) |
+| SRTM (terrain tiles) | yes | US public domain data | public domain | [required](https://github.com/tilezen/joerd/blob/master/docs/attribution.md): "SRTM data courtesy of the U.S. Geological Survey" | none noted | liberada | não necessária |
+| GeoBases-ES | yes | not located | layer metadata declares **public domain** for the ES copies of IEMA, IPHAN, ICMBio/CECAV, ANM, INCRA and SGB layers used | cite the source | the distributor declares it for third-party data; not confirmed by the originating agency | liberada (declaração do distribuidor, sem confirmação da origem) | nenhuma registrada |
+| IJSN land use (via GeoBases-ES) | yes | not located | not confirmed | cite the source | licence not located | possível restrição | nenhuma registrada |
+| IEMA (GeoIema, direct) | yes | not located | not located | cite the source | layers come from several agencies | possível restrição | nenhuma registrada |
+| SGB (GeoSGB, direct) | yes | not located | not located | cite the source | institutional sharing classification is not a licence | possível restrição | nenhuma registrada |
+| DataGEO-SP | yes | not located | **not located** | cite the source | do not redistribute derivatives without confirmation | possível restrição | drenagem e TI: ANA BHO 50K e IBGE; floresta e risco: nenhuma registrada |
+| IPR CCUS platform | yes | no | none; terms of use | required | non-commercial research ([record](data/ipr-ccus-platform.md)) | liberada pela decisão de 13/12/2026 (uso com citação; suspensão se houver objeção) | nenhuma |
+
+**Política de camadas (decisão do responsável, 15/12/2026,
+[ADR-0022](decisions/ADR-0022-modelar-dinamico-duas-camadas.md)).** Todas as camadas
+podem ser reproduzidas no portal de pesquisa. As colunas "situação para o portal"
+(*liberada* / *possível restrição*) e "substituta liberada" orientam o pipeline: para
+cada camada com possível restrição ele gera também a variante com a substituta (backup),
+selecionável por preset. **A decisão não é licença**; havendo manifestação contrária do
+titular, o portal passa à variante substituta. O Data Release Gate abaixo, da plataforma
+operacional futura, não é alterado. Camadas sensíveis (cavernas, patrimônio) continuam
+sem publicação de posições.
 
 No new derivative of a source with unclear terms is to be published. ES layers
 already published rest on the GeoBases declaration where it exists; cave and
@@ -213,7 +223,7 @@ public domain, a redistribution licence or a permission to use the data.**
 | Network construction (trunks and branches) | Which topology connects many sources? | SP exploratory heuristic, not exact ([data contract](modeling/network-topology.md)) |
 | Flow optimisation (LP) | How much flows on each arc of a given network? | [synthetic only](modeling/lp-transport.md), [ADR-0010](decisions/ADR-0010-lp-core-and-synthetic-validation.md) |
 | Investment optimisation (MILP) | What should be built? | planned |
-| TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; currencies not mixed |
+| TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; comparison across monetary bases allowed only after declared, editable deflator and exchange rate, original base always shown ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)); not yet implemented |
 | Simulation | How does the system behave over time? | planned |
 
 A shortest or cheapest path is **not** flow optimisation and **not** an
@@ -234,7 +244,38 @@ investment decision.
   `compare`. Only the ES pilot is runnable.
 - **Diagnostic scenarios:** `S_perm` is diagnostic only, never an operational
   alternative ([ADR-0013](decisions/ADR-0013-s-perm-diagnostic-scenario.md)).
-- The static portal filters precomputed results; it does not recalculate.
+- The static portal filters precomputed results; it does not recalculate. The dynamic
+  layer is specified in the next section and is not implemented yet.
+- **Parameter origin:** every parameter is `LITERATURA`, `HIPÓTESE` or `USUÁRIO`
+  ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)). Absent
+  parameters are shown as "não incluído", never as zero.
+
+## Dynamic modelling
+
+Decided on 2026-12-15 (all ACCEPTED by the project owner); no code exists yet.
+
+1. **Two layers** ([ADR-0022](decisions/ADR-0022-modelar-dinamico-duas-camadas.md)). Heavy
+   layer: local batch Python producing precomputed spatial presets. Light layer: Pyodide in
+   a Web Worker running the same `src/geoinfra` package, with no second implementation.
+   Parameter classes: instant, fast (Calcular button), heavy (batch only, shown as presets).
+   Whatever can be static is precomputed; the rest runs on demand.
+2. **Money and origin** ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)).
+   Cross-base comparison after declared, editable deflator and exchange rate; original value
+   always visible; Brazil location factor 1.0, origin HIPÓTESE. Editing a value and clicking
+   Calcular turns that parameter into USUÁRIO; each result lists the origins that entered it.
+3. **Shared rights-of-way** ([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)).
+   OSBRA and GASBOL corridors are explicit alternatives; "cost reduction for shared
+   right-of-way" defaults to 0%, HIPÓTESE, editable; warning "exige acordo com o operador;
+   não é direito de passagem".
+4. **Supply basis** ([ADR-0025](decisions/ADR-0025-base-de-oferta-como-parametro.md)). Default
+   SP-1c. The "critérios Petrobras" preset (at least 200 kt/a, within 100 km of the
+   right-of-way) selects **zero** plants on SP-1c, whose largest plant has 194.2 kt/a; this
+   is a result to display, not an error.
+5. **Layer policy:** see E.1 (columns "situação para o portal" and "substituta liberada").
+6. **Parameter research is closed.** No new search; the 31 parameters stay as registered and
+   absent ones appear as "não incluído".
+7. Limits: literature costs are not Brazilian validated costs; no route approval, no
+   feasibility claim, no resistance-surface recalculation in the browser.
 
 ## H. Pilot methodology
 
@@ -355,6 +396,13 @@ multimodal expansion with transfer nodes of their own, and techno-economic evalu
 The aim is not a single route; see [pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 10
 and [ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md). The priority-by-impact matrix is [pilot-sp-sp2-5-matrix.md](research/pilot-sp-sp2-5-matrix.md); the design of the alternative-routes stage is [alternative-routes-stage.md](architecture/alternative-routes-stage.md) ([ADR-0020](decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md)); the multimodal stage is not started.
 
+**Stage 2.1 validation (2026-12-15).** The generation controls of the alternative-route stage were
+tested one at a time on a deterministic sample of 24 of the 131 supply nodes, stratified by bearing,
+distance to REPLAN, supply and position in the reference tree. The corridor radius moves diversity
+and extra cost; penalty above 3 and the overlap limit change little; exclusion adds no corridor beyond
+penalisation and stays diagnostic. Values remain hypotheses chosen by observed effect, not by lowest
+cost, and nothing is calibrated. Evidence and limits: [pilot-sp-sp2.md](research/pilot-sp-sp2.md), section 16.
+
 SP-2.5 / P3 locates, where evidence allows, the 11 ANP producers that have a supply
 estimate but no coordinates. A position is class A (official, unambiguous), B (official
 address plus independent confirmation), C (secondary or incomplete, diagnosis only) or
@@ -391,6 +439,17 @@ selecting a route and optimising flows are kept apart, so a gap that only blocks
 operational conclusion does not block exploratory generation. SP2-P-008 records the P3 result (no
 class A or B location) and the 435.404 kt/yr stays outside the spatial network. Ten enquiry drafts are
 `NOT_SENT`. Record: [pilot-sp-sp2-5-acquisition-plan.md](research/pilot-sp-sp2-5-acquisition-plan.md).
+
+SP-2 / stage 2 (exploratory alternatives) generates several geometric corridors per supply node under
+named scenarios. Each scenario is one graph with one parameter snapshot, drainage source, eligibility
+mask and cost function; the recorded SP-1b trees are references, never the search graph and never merged.
+Alternatives come from iterative penalisation or exclusion of the corridor of the paths already found,
+accepted only if distinct (limited overlap) and not much costlier than the reference; near-duplicates
+are counted and flagged, not presented as separate solutions. Change of parameter, of drainage source and
+of method are recorded as different kinds of variation. The result is not a ranking, a preferred route or
+a feasibility statement: that needs SP2-P-008, 018 and 019. Record:
+[pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 15 and
+[alternative-routes-stage.md](architecture/alternative-routes-stage.md).
 
 ### H.2 Espírito Santo
 

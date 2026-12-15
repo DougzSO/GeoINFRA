@@ -26,6 +26,7 @@ mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 | 10B-2 — busca de segunda fonte | concluída | Nenhuma fonte quantitativa adicional qualificada |
 | 10B — LP do piloto ES | `[BLOCKED]` | Falta segunda fonte com oferta fundamentada e decisão de alocação relevante |
 | Padronização da página ES (15/12/2026) | `[DONE]` no portal local | Área explicativa de sete seções acima do mapa, comum a SP e ES; sem alteração de dados, pesos ou resultados; aprovação cartográfica do usuário não concedida |
+| M0 — decisões de base da trilha Modelar dinâmico (15/12/2026) | `[DONE]` | ADR-0022 a ADR-0025 ACCEPTED; METHODOLOGY E.1, F, G e seção "Dynamic modelling"; pesquisa de parâmetros encerrada (31 parâmetros). Sem código. M0.1 e M1 seguem `[NEXT]` |
 
 ## Lote 7A
 
@@ -402,6 +403,7 @@ em [docs/research/pilot-sp-sp2.md](docs/research/pilot-sp-sp2.md).
 | SP-2.5 P4 evidência territorial, ambiental e legal | feita (15/12/2026), só local | Textos oficiais lidos (CONAMA 428, 473, 508; IN MMA 2/2017; PI 60/2015; CETESB 017/2026). A faixa de 3 km da CONAMA 428 expirou em dez/2020; os 2 km da 508/2025 são **ciência ao gestor** (sem EIA/RIMA), não proibição; a PI 60 vale só para licenciamento federal (IBAMA); a IN 2/2017 é método de relevância de cavernas. Redes cruzam 21 UCs, 1,4 km de TI e 0,1 km quilombola (W1), 2 células com cavernas. **Nenhuma proibição legal comprovada; nenhum bloqueio ou peso criado.** SIGEF/CAR, arqueologia e APP não avaliados. Registro central intacto. [Relatório](docs/research/pilot-sp-sp2-5-p4-territorial.md); documentos em `D:\Douglas\GeoINFRA_data\sp2_5_docs\p4_territorial\` |
 | SP-2.5 P5 oferta e disponibilidade das instalações | feita (15/12/2026), só local | Oferta do SP-1c revisada, **não alterada**. Produção observada só por UF (ANP, sem produtor); capacidade autorizada por CNPJ não é produção. Nenhuma produção, utilização, disponibilidade, perdas ou captura operacional por usina encontrada; captura planejada só como centro de pesquisa (10/06/2026), sem local nem capacidade. 18 registros com "em recuperação judicial" no nome ANP (12 com oferta: 619,4 kt/ano, 7,0%); Raízen: 23 unidades, 1.371,4 kt/ano (15,5%), em recuperação extrajudicial, sem confirmação de mudança nas unidades de SP. Situação cadastral obtida para 8 de 24 CNPJs (limite do serviço) e não usada para inferir operação. Minuta de consulta `NOT_SENT`. [Relatório](docs/research/pilot-sp-sp2-5-p5-supply.md); documentos em `D:\Douglas\GeoINFRA_data\sp2_5_docs\p5_supply\` |
 | SP-2.5 consolidação dos 31 parâmetros | feita (15/12/2026), só local | Registro de aquisição independente do central (inalterado): 3 resolvidos, 7 parciais, 4 dependem de resposta externa, 17 ausentes; nenhum `verified`. Geração exploratória não é bloqueada por lacunas que só impedem seleção ou otimização. 10 consultas `NOT_SENT`. Ver `docs/research/pilot-sp-sp2-5-acquisition-plan.md`. |
+| SP-2 etapa 2: alternativas exploratórias de corredor (protótipo) | feita (15/12/2026), só local, sem commit | Motor genérico `src/geoinfra/alternatives.py` (grade implícita, sem NetworkX), script `scripts/run_sp2_alternatives.py`, 18 testes novos (513 no total, Ruff limpo). Um grafo por cenário (P/IBGE base, W1, W2, W3, P/ANA, P/CPLA); as quatro árvores SP-1b só lidas. Base nas 131 fontes: 131 referências + 399 alternativas distintas, sobreposição máxima média 0,26, razão de custo média 1,07, pico de 0,61 GB, 1181 s. As alternativas são geométricas e exploratórias: sem ranking nem rota preferida (SP2-P-008, 018, 019 ausentes). Ver `docs/research/pilot-sp-sp2.md` seção 15. |
 | Cartões informativos do ES | `[DONE]` no portal local | 8 cartões vindos de `pilots.json`; nenhum dado do ES alterado |
 | SP-2.5 gargalos e parâmetros do SP-3 | não iniciada | |
 
@@ -423,6 +425,24 @@ Depois, SP-2 (oferta e fluxos) e SP-3 (custos, só com parâmetros qualificados)
 Commit e push do Lote 10B autorizados em 13/12/2026. O 10B fica
 `[BLOCKED]` até surgir evidência nova; camadas marinhas continuam pré-requisito
 para rotear até o mar.
+
+### Etapa 2.1 do SP-2: validação do motor de rotas alternativas (15/12/2026, local, sem commit)
+
+- Amostra determinística de 24 das 131 origens (semente 20260101), estratificada por setor, distância à REPLAN,
+  oferta e posição na árvore de referência (8 por tercil; setores 11 N, 11 W, 2 S, 0 E: não há oferta a leste).
+- Varredura de `radius` (2/4/6), `penalty` (2/3/5) e `max_overlap` (0,5/0,7/0,9) e do método `exclusion`:
+  192 execuções, 1111 s, pico 0,59 GB; todas atingiram 4 alternativas, sem repetição, conectadas, custo recalculado igual.
+- O raio do corredor é o único controle que altera resultado (diversidade 0,82/0,88/0,92; custo extra 5,2/6,5/9,7 %);
+  penalidade acima de 3 não muda; `exclusion` não acrescentou corredor (72 de 72 repetem a penalização): fica só como
+  diagnóstico. Valores continuam hipóteses; a escolha do raio é decisão do responsável.
+- 131 origens, cenário-base: 3,05 alternativas distintas por origem, 1 origem sem adicional, diversidade média 0,865,
+  custo extra médio 6,7 %. Cenários W1–W3, ANA e CPLA têm alternativas só para 5 origens (protótipo); caminhos de
+  referência para 24. W2 muda mais o custo; W3 muda mais a geometria.
+- Expansão proposta (não executada): ~10 min por cenário, só penalização, um cenário por vez (RAM livre 0,4–0,9 GB):
+  W3 e W2, depois W1 e CPLA, depois ANA, após a escolha do raio.
+- Mapas: 48 SVG verificados de forma estrutural (0 sinalizados); a revisão visual segue pendente (sem navegador local).
+- 527 testes passam (14 novos); Ruff check limpo. Detalhes: `docs/research/pilot-sp-sp2.md`, seção 16.
+
 
 ## Verificações (14/12/2026)
 

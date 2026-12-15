@@ -724,3 +724,140 @@ drafts) without changing the central register. Resolution: 3 resolved (009, 010,
 absent. No parameter is `verified`. SP2-P-008 records zero A/B locations, one C and ten D, with
 435.404 kt/yr outside the spatial network. Exploratory generation is not blocked by gaps that only
 prevent selection or optimisation. Record: [pilot-sp-sp2-5-acquisition-plan.md](pilot-sp-sp2-5-acquisition-plan.md).
+
+## 15. Stage 2 prototype: exploratory alternative corridors (2026-12-15, local, not committed)
+
+Engine `src/geoinfra/alternatives.py`, run script `scripts/run_sp2_alternatives.py`, controls
+table `scripts/build_sp2_alternatives_controls.py`; design in
+[alternative-routes-stage.md](../architecture/alternative-routes-stage.md). Outputs are local
+in `data/supply/sp2/alternatives/<run_id>/` (the CPLA scenario derives from restricted layers).
+Every record is an **exploratory geometric alternative** with `mode=pipeline`: no ranking, no
+preferred route, no feasibility, no capacity or money.
+
+| Run | Scope | Result |
+|---|---|---|
+| `alt-sp2-v1-5src` | 6 scenarios x 5 supply nodes (evenly spaced ranks of base reference cost), k = 4, plus a 14-case sensitivity of the method settings and local comparison maps | 102 distinct routes (30 references, 72 alternatives), 12 cross-method duplicates flagged; 263 s, peak 0.64 GB |
+| `alt-sp2-v1-base-131src` | base scenario `S0_P_ibge`, all 131 supply nodes, both methods | 530 distinct routes (131 references, 399 alternatives); 1181 s, peak 0.61 GB |
+
+**Base scenario, 131 nodes (requested vs produced, reference included):** `penalised` 519 of 524
+(128 sources complete, 2 stopped by the cost cap, 1 by the attempt limit); `exclusion` 517 of 524
+(4 sources disconnected once the corridors were removed, 1 cost cap). Sources close to REPLAN
+(shortest reference 10.7 km) get fewer alternatives because the anchor zones cover most of the path.
+Reference length: median 279.6 km, maximum 544.4 km (grid basis, 8-neighbour steps).
+
+**Diversity.** Mean of the largest overlap of an alternative with another kept one: 0.26 (limit
+0.7, maximum observed 0.69), measured as the length share within 8 cells (4 km) outside the anchors.
+Mean cost ratio to the reference 1.066, maximum 1.553 (cap 1.6). `exclusion` adds almost nothing
+over `penalised` on this graph: 375 of its 386 alternatives repeat a `penalised` corridor, so only
+11 are new. The method is kept for its disconnection signal, not as a second source of options.
+
+**Against SP-1b.** The reference paths use only edges of `union_ibge_P` (share 1.0), so the engine
+reproduces the independent least-cost paths. Against the shared tree `shared_ibge_P`, the reference
+paths have 13 % of their length within 1 km of the tree and 40 % within 5 km; the alternatives 10 %
+and 39 %. The tree is a minimum-total-length construction; the independent paths mostly run beside
+it, not on it. Neither is a route.
+
+**Territorial exposure (known layers only, counts and kilometres, never positions).** Mean strict-
+protection exposure 1.58 km on reference paths and 1.47 km on alternatives; 51 of 131 sources have
+at least one alternative with less strict-protection exposure than the reference. Indigenous land and
+quilombola exposure are 0 km on average. These are cover shares of SP-1b layers, not legal blocks (P4:
+no prohibition proven). Caves and palaeontological records are only counted per path, as in SP-1b.
+
+**Scenarios (5 nodes).** Parameter variants (W1, W2, W3) and drainage variants (ANA, CPLA) each have
+their own graph, snapshot and catalogue; for the farthest probe node the reference length is 544.4 km
+(P/IBGE), 559.3 (W1), 558.4 (W2), 584.1 (W3), 544.0 (P/ANA) and 551.5 km (P/CPLA). A change of
+parameter and a change of topology source are recorded as different `variation_kind`.
+
+**Sensitivity of the method settings (2 probe nodes, base scenario).** Number produced stayed at 4 of 4
+in all 7 settings; the penalty factor (2 to 5) did not change the result; the corridor radius (2 to 6)
+and `max_overlap` (0.5 to 0.9) changed how close the kept alternatives are (largest kept overlap 0.37
+to 0.65 for the nearer probe). Candidate controls with unit, base value, range, source and sensitivity
+are in `parameter_controls.csv`; method values are technical hypotheses, not observed or normative.
+
+**Limits.** Two probe nodes are not a calibration. The cost surface is the SP-1b sensitivity surface,
+not calibrated. Windowed search is exact for the reference (checked against the full-grid cost in tests)
+but alternatives are searched only inside the window. SP2-P-008, 018 and 019 are still absent: no
+ranking, no preferred route. Visual and cartographic approval of the local maps is a separate review.
+
+## 16. Stage 2.1: validation of the generation controls (2026-12-15, local, not committed)
+
+Scripts `scripts/run_sp2_alternatives_validation.py` (sweep, maps) and
+`scripts/build_sp2_alternatives_report.py` (quality, coverage, cost tables); pure helpers in
+`src/geoinfra/alt_validation.py`; 14 new tests in `tests/test_alt_validation.py` (sampling,
+diversity, connectivity, cost recomputation, repetition, control variation, stability,
+reproducibility). Outputs, all local and git-ignored except the manifests, in
+`data/supply/sp2/alternatives/`: `alt-sp2-v2-validation` (sweep, 58 files, manifest with hashes),
+`alt-sp2-v2-report` (tables for the 131 sources), `alt-sp2-v2-maps-final` (48 maps;
+`alt-sp2-v2-maps` is a first redraw with a known defect, keep or discard). Earlier runs
+`alt-sp2-v1-*` are untouched (hashes in `D:\Douglas\GeoINFRA_local_backup\preservacao-etapa-2-1.sha256`).
+
+**Sample.** 24 of 131 sources, deterministic (seed 20260101; greedy balance, order-independent):
+8 per tercile of distance to REPLAN, of annual central supply and of share of the reference path
+on edges used by two or more references (position in the reference tree). Sectors (bearing from
+REPLAN): 11 N, 11 W, 2 S, 0 E; the supply nodes are 47 N, 82 W, 2 S, 0 E, so the east is empty
+by geography, not by sampling. Selection and marginals: `sample_selection.csv`, `sample_marginals.csv`.
+
+**Design.** Scenario `S0_P_ibge`, one control at a time around the defaults (k = 4 is not swept:
+generation is sequential, so k = 2 and 3 are prefixes of k = 4). 8 settings x 24 sources = 192 runs,
+1111 s in total including six scenario trees and 48 maps, peak 0.59 GB, 5.2 s per source and setting.
+Every run reached the 4 requested alternatives (24 of 24 in all 8 settings); 0 repeats; every path
+connected, eligible and with recomputed cost equal to the stored cost; no search touched the
+window border (the spatial window stays as it was).
+
+| Setting | distinct extras | diversity vs reference (mean; min) | extra length | extra cost (mean; max) | default alts reproduced (>= 0.9) |
+|---|---|---|---|---|---|
+| default (penalty 3, radius 4, overlap 0.7) | 3.0 | 0.877; 0.445 | 5.2 % | 6.5 %; 19.6 % | - |
+| radius 2 | 3.0 | 0.822; 0.304 | 3.5 % | 5.2 %; 20.6 % | 72 % |
+| radius 6 | 3.0 | 0.920; 0.359 | 8.5 % | 9.7 %; 24.3 % | 61 % |
+| penalty 2 | 3.0 | 0.869; 0.445 | 4.4 % | 5.8 %; 15.4 % | 93 % |
+| penalty 5 | 3.0 | 0.877; 0.445 | 5.3 % | 6.7 %; 21.9 % | 100 % |
+| max overlap 0.5 | 3.0 | 0.884; 0.521 | 5.8 % | 7.1 %; 30.6 % | 96 % |
+| max overlap 0.9 | 3.0 | 0.855; 0.186 | 4.8 % | 6.3 %; 16.0 % | 97 % |
+| exclusion (diagnostic) | 3.0 | 0.877; 0.445 | 5.3 % | 6.7 %; 21.9 % | 100 % |
+
+**Reading.** (i) The corridor radius is the control that moves results: it trades diversity against
+extra length and cost almost linearly and changes which corridors are produced (28-39 % of the default
+alternatives are not reproduced). Nothing observed or technical fixes its value; it stays a hypothesis
+and the choice is the project lead's, with this table as the evidence. (ii) Penalty is saturated from 3
+(5 reproduces 3 exactly); 2 is slightly weaker. (iii) The overlap limit mostly moves the tails (lowest
+diversity 0.19 at 0.9, highest extra cost 30.6 % at 0.5), not the means. (iv) Rank order of the sources
+by extra cost is stable across settings (Spearman 0.90-0.997); by diversity it is stable for penalty and
+overlap (0.70-0.998) and weaker for radius (0.60-0.67). (v) Values were not chosen by lowest cost.
+
+**Methods.** `reference` stays as reference; `penalised` stays the main generator. `exclusion`
+is kept as a diagnostic only: in the 24-source sweep all 72 of its alternatives follow a penalised
+corridor (near-share >= 0.9 both ways), and in the 131-source base run 375 of 774 listed alternatives
+are such repeats, 11 corridors in total are exclusion-only, and 4 sources disconnect. No code or result
+was removed.
+
+**Quality, 131 sources, base scenario (distinct, no repeats).** 3.05 extra alternatives per source
+(2.96 from penalty); 1 source without any (N1170816, 10.7 km, anchor zones cover the path);
+diversity 0.865 mean, 0.313 lowest; extra length 4.9 %, extra generalised cost 6.7 % mean and 55.3 %
+at most (cap 60 %). A mean exposure of zero to indigenous or quilombola land is not an absence of
+restriction: the layers available are incomplete (see the SP-1b limitations). Tables:
+`quality_by_origin_131_base.csv`, `quality_summary_131_base.csv`, `executive_table_131_base.csv`
+(seven columns: source, scenario, alternative, length, relative cost, diversity, exposed km summed over
+strict protection, indigenous and quilombola layers, which may overlap; native forest, APA, urban,
+crossings and provenance stay in the catalogues).
+
+**Scenario differences (reference path of the 24 sources).** Cost of the base path under each graph,
+above that graph's own optimum, mean (max): W1 8.2 % (20.0), W2 38.5 % (78.1), W3 8.0 % (18.1),
+P/ANA 2.2 % (4.6), P/CPLA 7.1 % (11.3). Share of the new path within 8 cells of the base path:
+W1 0.59, W2 0.65, W3 0.40, ANA 0.80, CPLA 0.78. W2 changes cost most; W3 changes geometry most;
+the ANA drainage changes least. Costs are not comparable between graphs.
+
+**Coverage.** Base scenario P/IBGE: alternatives for 131 sources (both methods), control sweep 24.
+W1, W2, W3, P/ANA, P/CPLA: alternatives only for the 5-source prototype (penalty), reference paths
+for the 24 sources of this stage; exclusion not run. `alt-sp2-v2-report/coverage_matrix.csv`.
+
+**Expansion estimate** (measured 4.5-5.2 s per source; ~10 min per scenario for 131 sources with the
+penalty method; peak 0.6 GB; the machine has 5.9 GB with 0.4-0.9 GB free, so scenarios run one at a
+time). Proposed order, by effect on geometry or cost: (1) W3, W2 (~20 min); (2) W1, P/CPLA (~20 min);
+(3) P/ANA (~10 min), penalty only, after the project lead fixes the corridor radius. Selected
+parameter sets and justified drainage variants come from this table, not from all combinations.
+
+**Limits.** The sweep is on one scenario and one sample; the 24-source sample does not cover the
+east; the settings are hypotheses, not calibrated; no feasibility, capacity or money; SP2-P-008,
+018, 019 are still absent. SVG files were checked structurally (XML, text inside the frame, no
+overlapping labels: 0 of 48 flagged); there is no local browser, so the visual review remains with
+the project lead.

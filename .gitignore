@@ -103,7 +103,22 @@ expand_geoinfra_site.ps1
 !/data/supply/sp2/flows/*/flows_manifest.json
 /data/supply/sp2/flows/runs_index.csv
 
+# SP-2 stage 2: alternative-route outputs derive from SP-1b and CPLA/DataGEO
+# layers (redistribution licence not confirmed), so they stay local. Only the
+# run manifests (hashes, settings) may be versioned.
+/data/supply/sp2/alternatives/*/*
+!/data/supply/sp2/alternatives/*/run_manifest.json
+!/data/supply/sp2/alternatives/*/validation_manifest.json
+
 # SP-2.5 P3: candidate facility positions and proximity tables stay local
 # (positions are not verified; redistribution terms of secondary sources unknown).
 /data/supply/sp2/locations/*
 !/data/supply/sp2/locations/README.md
+
+# SP-1b: local result tables of the experiments (CPLA/DataGEO-derived, regenerable);
+# only the four versioned files below are part of the repository.
+/data/networks/pilot_sp/sp1b/*
+!/data/networks/pilot_sp/sp1b/README.md
+!/data/networks/pilot_sp/sp1b/acquisition_register.csv
+!/data/networks/pilot_sp/sp1b/coverage.csv
+!/data/networks/pilot_sp/sp1b/slope_distribution.csv
