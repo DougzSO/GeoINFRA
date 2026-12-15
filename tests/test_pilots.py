@@ -110,3 +110,35 @@ def test_page_scripts_cache_and_selection() -> None:
         ["node", "--test", str(script)], capture_output=True, text=True, timeout=120
     )
     assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_every_pilot_explains_the_seven_sections_with_its_own_content() -> None:
+    from geoinfra.pilots import EXPLAINER_SECTIONS
+
+    by_id = {p["id"]: p for p in REGISTRY["pilots"]}
+    for pilot in by_id.values():
+        assert set(EXPLAINER_SECTIONS) <= set(pilot["explainer"])
+    broken = json.loads(json.dumps(REGISTRY))
+    broken["pilots"][0]["explainer"]["adjustable"] = []
+    assert any("adjustable" in p for p in validate_registry(broken))
+    # the Espirito Santo text must not borrow Sao Paulo numbers or sources
+    es_text = json.dumps(by_id["es"]["explainer"], ensure_ascii=False)
+    for sp_only in ("161", "1,87", "OSBRA", "GASBOL", "ANP", "REPLAN"):
+        assert sp_only not in es_text
+    sp_text = json.dumps(by_id["sp"]["explainer"], ensure_ascii=False)
+    for es_only in ("HYP-ES", "UTGC", "Tubarão", "GeoBases-ES", "8E"):
+        assert es_only not in sp_text
+
+
+def test_adjustable_controls_listed_for_es_match_the_page() -> None:
+    page = (ROOT / "site/layouts/shortcodes/modelar.html").read_text("utf-8")
+    es_text = json.dumps(
+        [p for p in REGISTRY["pilots"] if p["id"] == "es"][0]["explainer"][
+            "adjustable"
+        ],
+        ensure_ascii=False,
+    )
+    for name in ("origin_id", "destination_id", "scenario", "reason"):
+        assert f'data-filter="{name}"' in page
+    for label in ("Origem", "Destino", "Cenário", "Condicionante"):
+        assert label in es_text

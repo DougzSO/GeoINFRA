@@ -30,6 +30,18 @@ REQUIRED = (
 )
 
 
+# Sections every pilot explains above its map (see site/static/js/modelar-shell.js).
+EXPLAINER_SECTIONS = (
+    "identification",
+    "implemented",
+    "limitations",
+    "adjustable",
+    "protected",
+    "status",
+    "next",
+)
+
+
 class PilotError(ValueError):
     """The registry or a request for a pilot is inconsistent."""
 
@@ -44,9 +56,19 @@ def validate_registry(document: dict[str, Any]) -> list[str]:
     for field in ("default_pilot", "legacy_link_pilot"):
         if document.get(field) not in ids:
             problems.append(f"{field} is not a registered pilot")
+    section_ids = [x.get("id") for x in document.get("explainer_sections") or []]
+    if len(section_ids) != len(EXPLAINER_SECTIONS) or set(section_ids) != set(
+        EXPLAINER_SECTIONS
+    ):
+        problems.append("explainer_sections must list the seven standard sections")
     owners: dict[str, str] = {}
     for pilot in pilots:
         name = pilot.get("id")
+        explainer = pilot.get("explainer") or {}
+        for section in EXPLAINER_SECTIONS:
+            items = explainer.get(section)
+            if not items or not all(isinstance(t, str) and t.strip() for t in items):
+                problems.append(f"{name}: explainer section {section} is empty")
         problems += [f"{name}: {f} is missing" for f in REQUIRED if f not in pilot]
         for folder in (pilot.get("data") or {}).values():
             path = PurePosixPath(folder)

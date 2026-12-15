@@ -12,6 +12,7 @@
   const loading = root.querySelector(".modelar-loading");
   const saved = {}; // view state of each pilot, kept while the page is open
   let pilots = [];
+  let sections = [];
   let current = null;
   let view = null;
 
@@ -27,6 +28,26 @@
     items.append(...entries.map((text) => element("li", text)));
     block.append(element("summary", title), items);
     return [block];
+  };
+  // Same seven sections for every pilot; each pilot supplies its own text in pilots.json.
+  const explainer = (pilot) => {
+    if (!pilot.explainer || !sections.length) return [];
+    const area = element("section");
+    area.className = "modelar-explainer";
+    area.setAttribute("aria-label", `Como ler o piloto ${pilot.name}`);
+    area.append(element("h2", "Como ler este piloto"));
+    sections.forEach(({ id, title }, index) => {
+      const items = pilot.explainer[id] ?? [];
+      if (!items.length) return;
+      const block = element("details");
+      block.dataset.section = id;
+      block.open = index === 0 || id === "status";
+      const list = element("ul");
+      list.append(...items.map((text) => element("li", text)));
+      block.append(element("summary", title), list);
+      area.append(block);
+    });
+    return [area];
   };
   const ready = (pilot) => Boolean(pilot.view && pilot.data);
 
@@ -66,7 +87,7 @@
       stage.append(element("p", `Piloto em preparação: ainda não há dados publicados de ${pilot.name}.`));
       return;
     }
-    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
+    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...explainer(pilot), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
     view = factory(stage, context, saved[pilot.id]);
   };
 
@@ -74,6 +95,7 @@
     const response = await fetch(`${root.dataset.root}pilots.json`);
     if (!response.ok) throw new Error(`pilots.json: HTTP ${response.status}`);
     const registry = await response.json();
+    sections = registry.explainer_sections ?? [];
     pilots = [...registry.pilots].sort((a, b) => a.priority - b.priority);
     chooser.append(...pilots.map((pilot) => new Option(`${pilot.name}${ready(pilot) ? "" : " (em preparação)"}`, pilot.id)));
     chooser.disabled = false;

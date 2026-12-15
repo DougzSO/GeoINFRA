@@ -12,10 +12,25 @@
       "priority": 1,
       "view": "inventory",
       "data_version": "sp-1c",
-      "bounds": [[-25.4, -53.2], [-19.7, -44.1]],
+      "bounds": [
+        [
+          -25.4,
+          -53.2
+        ],
+        [
+          -19.7,
+          -44.1
+        ]
+      ],
       "crs": "EPSG:4674",
-      "data": { "base": "pilot-sp-0/" },
-      "modules": ["inventory", "map", "selection_filters"],
+      "data": {
+        "base": "pilot-sp-0/"
+      },
+      "modules": [
+        "inventory",
+        "map",
+        "selection_filters"
+      ],
       "parameters": null,
       "scenarios_source": null,
       "runs": {
@@ -37,7 +52,44 @@
         "OSBRA e GASBOL são dutos existentes usados como referência geográfica. Não se presume faixa disponível, reutilização ou conversão para CO₂.",
         "Distâncias são geodésicas em linha reta até o traçado mapeado: não são comprimento de ramal.",
         "Faltam para SP: terras indígenas, quilombolas, APP/CAR, cavernas, sítios arqueológicos, hidrografia, relevo, uso do solo, áreas urbanas e mineração. Ausência no mapa não significa ausência de restrição."
-      ]
+      ],
+      "explainer": {
+        "identification": [
+          "Piloto São Paulo: CO₂ de fermentação de usinas de etanol do interior paulista, com a REPLAN (Paulínia) como destino geográfico de referência.",
+          "Versão de dados SP-1c, CRS EPSG:4674 (SIRGAS 2000). Fontes: ANP, PUCRS/IPR (Plataforma GIS CCUS Brasil), IBGE e MMA/CNUC."
+        ],
+        "implemented": [
+          "Inventário de 161 unidades, com estimativa de oferta de CO₂ em três cenários anuais (baixo, central e alto) para as unidades mapeadas.",
+          "Mapa com distâncias em linha reta até OSBRA, GASBOL e REPLAN e filtros de seleção.",
+          "Documentado no repositório, fora do mapa: balanço de oferta, nós por célula e vazão requerida em árvores de rede de referência (SP-2). Não há traçado publicado."
+        ],
+        "limitations": [
+          "A oferta por unidade é cenário (classe C), não medição nem fluxo garantido.",
+          "Não há perfil sazonal, fator de captura nem utilização observados por usina.",
+          "A REPLAN não tem capacidade de recebimento de CO₂ documentada; OSBRA e GASBOL são só referência geográfica.",
+          "Distâncias em linha reta não são comprimento de ramal; ausência de uma restrição no mapa não significa ausência de restrição."
+        ],
+        "adjustable": [
+          "Cenário de oferta: Baixo, Central ou Alto (kt CO₂/ano). Troca o valor usado no mapa, nos totais e na tabela.",
+          "Acima de (kt CO₂/ano): oculta unidades com estimativa igual ou menor que o mínimo.",
+          "Distância até: OSBRA ou GASBOL, OSBRA, GASBOL ou REPLAN. A menos de (km, linha reta): mantém só unidades dentro do limite.",
+          "Destacar no mapa: número de maiores estimativas marcadas. Todos são filtros de visualização; nenhum recalcula oferta."
+        ],
+        "protected": [
+          "Captura de 85%, 95% e 100% (cenários baixo, central e alto), estequiometria de 0,955 t de CO₂ por t de etanol e repartição do total estadual pela capacidade autorizada: fixos e derivados dos dados da ANP. Mudá-los exigiria novo cálculo documentado, não um controle da página.",
+          "Fator de julho (cerca de 1,87 vez o mês médio): cenário sazonal separado, igual para todas as usinas, fora do seletor para não ser lido como oferta anual.",
+          "Redes de referência e fluxos do SP-2: derivados de camadas cuja redistribuição ainda não foi autorizada; ficam locais."
+        ],
+        "status": [
+          "Dado observado: produção de etanol agregada (ANP). Calculado: CO₂ bruto teórico e cenários de oferta, por estequiometria e captura assumida.",
+          "Hipótese: repartição por unidade (classe C). Sensibilidade: cenários baixo e alto, extremos históricos e não intervalo estatístico.",
+          "Não validado: nenhuma execução de custo, otimização de rota ou viabilidade; nenhuma validação de engenharia."
+        ],
+        "next": [
+          "Registrar os parâmetros que faltam (SP-2.5): capacidade de recebimento, especificação do CO₂, perdas, fluxos por unidade, custos e condição legal dos corredores.",
+          "Depois: comparar rotas alternativas e, só com parâmetros documentados, otimizar fluxo e avaliar outros modais."
+        ]
+      }
     },
     {
       "id": "es",
@@ -50,12 +102,26 @@
       "bounds": null,
       "crs": "EPSG:4674",
       "id_prefix": "HYP-ES-",
-      "data": { "base": "pilot-es-8e-app/", "previous": "pilot-es-8d/", "shared": "pilot-es/" },
-      "previous_scenarios": {
-        "S_ref": "S_base", "S_duto": "S_afast", "S_dist": "S_dist",
-        "S_amb": "S_amb", "S_coloc": "S_coloc", "S_perm": "S_perm"
+      "data": {
+        "base": "pilot-es-8e-app/",
+        "previous": "pilot-es-8d/",
+        "shared": "pilot-es/"
       },
-      "modules": ["map", "corridors", "screening", "scenario_filters", "routing_runs"],
+      "previous_scenarios": {
+        "S_ref": "S_base",
+        "S_duto": "S_afast",
+        "S_dist": "S_dist",
+        "S_amb": "S_amb",
+        "S_coloc": "S_coloc",
+        "S_perm": "S_perm"
+      },
+      "modules": [
+        "map",
+        "corridors",
+        "screening",
+        "scenario_filters",
+        "routing_runs"
+      ],
       "parameters": "data/networks/pilot_es_hypothetical/v8E/parameters.json",
       "scenarios_source": "meta.json do conjunto publicado",
       "runs": {
@@ -66,7 +132,73 @@
       "validation": "Triagem científica; sem validação de campo, engenharia, licenciamento ou custo.",
       "protected_content": "Posições de sítios arqueológicos e cavidades não são publicadas.",
       "sources": [],
-      "limitations": []
+      "limitations": [],
+      "explainer": {
+        "identification": [
+          "Piloto Espírito Santo: corredores terrestres hipotéticos entre três emissores (ArcelorMittal Tubarão, Suzano Aracruz e João Santos Cachoeiro) e dois destinos (campo terrestre candidato de menor resistência e UTGC Cacimbas como porta de entrada hipotética).",
+          "Versão de dados 8E, grade em EPSG:31984 e exibição em EPSG:4674. Fontes: PUCRS/IPR, MMA/CNUC, IBGE, órgãos estaduais e federais via GeoBases-ES e CAR."
+        ],
+        "implemented": [
+          "66 corredores hipotéticos: 3 origens × 2 destinos × 11 cenários de pesos, calculados por menor caminho sobre grade de 250 m (sensibilidade a 500 m).",
+          "Triagem de condicionantes por corredor (unidades de conservação, terras indígenas, quilombolas, APP do CAR, travessias, vegetação, declividade) e teste de estabilidade com 200 sorteios dos pesos.",
+          "Mapa, tabela comparativa, detalhe por corredor e camadas de contexto."
+        ],
+        "limitations": [
+          "Os pesos de resistência são hipóteses exploratórias, não calibradas; mudar os valores muda o caminho.",
+          "Os corredores não são traçado de engenharia, localização preferencial, custo nem viabilidade; o modal ainda não está definido.",
+          "“Requer avaliação específica” não significa impedimento legal nem inviabilidade ambiental. Não é parecer jurídico.",
+          "Não há validação de campo, geotecnia, fundiário nem licenciamento. Posições de sítios arqueológicos e cavidades não são publicadas."
+        ],
+        "adjustable": [
+          "Origem: O1, O2 ou O3. Destino: D1 ou D2. Cenário: um dos 11 conjuntos de pesos já calculados. Condicionante: filtra por motivo de triagem.",
+          "Camadas do mapa: ligar ou desligar contexto (unidades de conservação e territórios, rios, APP, uso do solo, declividade, frequência de uso nos testes, traçados da 8D).",
+          "Todos são filtros e camadas de visualização sobre resultados já publicados; nenhum recalcula corredores."
+        ],
+        "protected": [
+          "Pesos de resistência por classe e por cenário (no cenário de referência, de 0,5 a 20 por classe de uso e relevo) e grupos de bloqueio A e B: fixos em parameters.json da versão 8E, hipotéticos e não editáveis na página, para que a comparação entre cenários continue reprodutível.",
+          "Grade de 250 m, distância de coexistência de 500 m e domínio terrestre: definidos na construção da rede; mudá-los exige nova execução registrada.",
+          "Execuções imutáveis ficam no computador local; sítios arqueológicos e cavidades não são publicados."
+        ],
+        "status": [
+          "Calculado: caminhos de menor resistência por cenário. Hipótese: pesos e classes de bloqueio. Sensibilidade: 11 cenários e 200 sorteios de pesos (0,5× a 2×).",
+          "Diagnóstico: triagem de condicionantes por corredor. Não validado: sem engenharia, custo, licenciamento ou validação de campo."
+        ],
+        "next": [
+          "Definir o modal antes de aplicar parâmetros legais que dependem dele (por exemplo, o entorno de 5 km para dutos).",
+          "Resolver lacunas de dados (FUNAI, MapBiomas, geotecnia, fundiário) e verificar licenças das camadas do GeoBases-ES.",
+          "Só então associar fluxos, custos e parâmetros do CO₂, com fonte e unidade."
+        ]
+      }
+    }
+  ],
+  "explainer_sections": [
+    {
+      "id": "identification",
+      "title": "Identificação"
+    },
+    {
+      "id": "implemented",
+      "title": "O que está implementado"
+    },
+    {
+      "id": "limitations",
+      "title": "Limitações"
+    },
+    {
+      "id": "adjustable",
+      "title": "Parâmetros ajustáveis nesta página"
+    },
+    {
+      "id": "protected",
+      "title": "Parâmetros protegidos ou derivados"
+    },
+    {
+      "id": "status",
+      "title": "Status metodológico"
+    },
+    {
+      "id": "next",
+      "title": "Próximos passos"
     }
   ]
 }

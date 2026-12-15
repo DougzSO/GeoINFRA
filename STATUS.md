@@ -25,6 +25,7 @@ mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 | 10B-1 — cenários candidatos | preparado; A1–A5 aprovadas | 72 combinações hipotéticas, uma origem; sem custo e sem LP |
 | 10B-2 — busca de segunda fonte | concluída | Nenhuma fonte quantitativa adicional qualificada |
 | 10B — LP do piloto ES | `[BLOCKED]` | Falta segunda fonte com oferta fundamentada e decisão de alocação relevante |
+| Padronização da página ES (15/12/2026) | `[DONE]` no portal local | Área explicativa de sete seções acima do mapa, comum a SP e ES; sem alteração de dados, pesos ou resultados; aprovação cartográfica do usuário não concedida |
 
 ## Lote 7A
 
