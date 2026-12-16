@@ -77,11 +77,11 @@
     map.createPane("alternatives").style.zIndex = 420;
     const altRenderer = L.svg({ pane: "alternatives" });
     const edgeLayer = L.layerGroup().addTo(map);
-    let context = null; // context layers of the pilot contract (portal.context_layers)
+    let contextMap = null; // context layers of the pilot contract (portal.context_layers)
     const contextState = { supplyCase: "central", selectedIds: null, trunks: [], alternatives: [] };
     const updateContext = (patch = {}) => {
       Object.assign(contextState, patch);
-      if (context) context.update(contextState);
+      if (contextMap) contextMap.update(contextState);
     };
 
     const setState = (text, kind = "") => {
@@ -515,12 +515,12 @@
       if (!live()) return;
       const contextSpecs = (contract.portal && contract.portal.context_layers) || [];
       if (contextSpecs.length) {
-        context = window.ModelarContext.create({
+        contextMap = window.ModelarContext.create({
           map, specs: contextSpecs, load, live,
           controlEl: $("context-layers"), legendEl: $("legend-context"),
           onError: (error) => { if (!(error instanceof StaleSelection) && live()) setState(`Camada de contexto não carregada (${error.message}).`, "error"); },
         });
-        context.update(contextState);
+        contextMap.update(contextState);
       }
       values = saved && saved.dynamic ? { ...core.defaultValues(controls), ...saved.values } : core.defaultValues(controls);
       buildPanel();
@@ -539,7 +539,7 @@
       destroy: () => {
         alive = false;
         generation += 1;
-        if (context) context.destroy();
+        if (contextMap) contextMap.destroy();
         map.remove();
       },
     };
