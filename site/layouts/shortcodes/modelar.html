@@ -156,28 +156,4 @@
   </div>
   </template>
 
-  <template data-view="inventory">
-  <div class="modelar-indicators"></div>
-  <div class="modelar-filters">
-    <label>Cenário de oferta <select data-select="emission"></select></label>
-    <label>Acima de (kt CO₂/ano) <input data-select="min_kt" type="number" min="0" step="10" placeholder="sem mínimo"></label>
-    <label>Distância até <select data-select="target"></select></label>
-    <label>A menos de (km, linha reta) <input data-select="max_km" type="number" min="0" step="10" placeholder="sem limite"></label>
-    <label>Destacar no mapa (maiores estimativas) <input data-select="top" type="number" min="0" step="5"></label>
-  </div>
-  <p class="modelar-hint">Os cenários de oferta Baixo, Central e Alto são anuais (kt CO₂/ano). Julho não é opção deste seletor: é um cenário sazonal separado (cerca de 1,87 vez o mês médio, mesma taxa para todas as usinas), descrito na nota acima e na documentação, e não um pico diário medido.</p>
-  <div class="modelar-layout">
-    <div class="modelar-map" role="region" aria-label="Mapa do inventário do piloto"></div>
-    <details class="modelar-side modelar-side-details" open>
-      <summary>Camadas e legenda</summary>
-      <fieldset class="modelar-layers"><legend>Camadas</legend></fieldset>
-      <div class="modelar-legend" aria-live="polite"></div>
-    </details>
-  </div>
-  <p class="modelar-status" role="status">Carregando dados…</p>
-  <div class="modelar-table-wrap">
-    <table class="modelar-table"><thead><tr></tr></thead><tbody></tbody></table>
-  </div>
-  <div class="modelar-detail" aria-live="polite"></div>
-  </template>
 </div>

@@ -125,3 +125,5 @@ expand_geoinfra_site.ps1
 
 # Parity test: Pyodide for Node
 tests/parity/node_modules/
+.smoke-public/
+.claude/settings.local.json

@@ -64,7 +64,7 @@ const boot = async () => {
   };
   [
     ["[data-pilot-intro=\"sp\"]", "intro-sp"], ["[data-pilot-intro=\"es\"]", "intro-es"],
-    ["[data-view=\"dynamic\"]", "view-dynamic"], ["[data-view=\"inventory\"]", "view-inventory"], ["[data-view=\"corridors\"]", "view-corridors"],
+    ["[data-view=\"dynamic\"]", "view-dynamic"], ["[data-view=\"corridors\"]", "view-corridors"],
     ["[data-pilot-notes=\"sp\"]", "notes-sp"], ["[data-pilot-notes=\"es\"]", "notes-es"],
   ].forEach(([selector, label]) => makeTemplate(`template${selector}`, label));
 
@@ -84,7 +84,6 @@ const boot = async () => {
       GeoInfraPilots: { createLoader: () => ({ select: () => ({}) }) },
       GeoInfraViews: {
         dynamic: () => ({ state: () => ({}), destroy: () => views.push("destroy-dynamic") }),
-        inventory: () => ({ state: () => ({}), destroy: () => views.push("destroy-inventory") }),
         corridors: () => ({ state: () => ({}), destroy: () => views.push("destroy-corridors") }),
       },
     },

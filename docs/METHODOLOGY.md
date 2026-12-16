@@ -544,7 +544,7 @@ There is no ABNT source for the design of configuration c: the motivating study 
 | Contracts | [domain model](modeling/domain-model.md), [asset model](data/geospatial-asset-model.md), [asset scenarios](architecture/asset-centric-scenarios.md) |
 | Economics | [assumption register](economics/assumption-register.md) |
 | Legal and literature files | [`references/`](references/README.md) |
-| Historical, not the current plan | [research plan](research/research-plan.md), [early roadmap](research/roadmap-and-open-questions.md), [architecture overview](architecture/overview.md) |
+| Historical, not the current plan | [research plan](archive/research-plan.md), [early roadmap](research/roadmap-and-open-questions.md), [architecture overview](architecture/overview.md) |
 
 Source information lives in `sources.yaml` (one record per publisher), the SP-1A layer register (canonical for
 layer detail) and the ES `layers_inventory.csv` files; current project state is in [`STATUS.md`](../STATUS.md).

@@ -43,9 +43,9 @@
       block.append(element("summary", title), entries);
       return [block];
     });
-  // Summary cards for pilots whose view does not draw its own (the inventory view does).
+  // Summary cards for pilots whose view does not draw its own.
   const indicators = (pilot) => {
-    if (!pilot.indicators?.length || pilot.view === "inventory") return [];
+    if (!pilot.indicators?.length) return [];
     const row = element("div");
     row.className = "modelar-indicators";
     row.append(...pilot.indicators.map(([label, value, unit]) => {
