@@ -78,6 +78,11 @@ ALLOCATIONS = ("flow_km", "flow")
 # or every route of the graph (slow, may not prove the optimum within the time limit).
 SCOPES = ("reference_routes", "all_routes")
 REFERENCE_ROUTE = "R0"
+# HIPÓTESE (no source): the shortfall penalty the portal starts from, 1,000 per t
+# (about ten times the mean cost per tonne of the SP base preset). The engine itself has
+# no default penalty: delivery stays an equality unless a caller passes one. The portal
+# mirrors this value.
+DEFAULT_SHORTFALL_PENALTY_PER_KT = 1_000_000.0
 SCHEMA = "netopt/1"
 TOL = 1e-6
 REFERENCE_ALERT = "exige acordo com o operador; não é direito de passagem"
@@ -174,7 +179,11 @@ class NetoptParams:
         if self.target_kt is not None:
             found["TARGET"] = "USUÁRIO"
         if self.shortfall_penalty_per_kt is not None:
-            found["SHORTFALL-PENALTY"] = "USUÁRIO"
+            found["SHORTFALL-PENALTY"] = (
+                "HIPÓTESE"
+                if self.shortfall_penalty_per_kt == DEFAULT_SHORTFALL_PENALTY_PER_KT
+                else "USUÁRIO"
+            )
         if self.supply_override_kt:
             found["SUPPLY-OVERRIDE"] = "USUÁRIO"
         return found
@@ -1291,6 +1300,60 @@ def _display_name(config: str, solution: _Solution) -> str:
     return name
 
 
+def _unsolved_level1(
+    reason: str, params: NetoptParams, solution: _Solution
+) -> dict[str, Any]:
+    """Same keys as a solved ``level1``, every figure ``None`` (no key is dropped)."""
+    return {
+        "status_reason": reason,
+        "objective": {
+            "total": None,
+            "transport_cost": None,
+            "network_cost": None,
+            "direct_leg_cost": None,
+            "shortfall_penalty_cost": None,
+            "currency": params.currency,
+            "base_year": params.base_year,
+            "per": "year",
+            "kind": "annualized",
+            "partial": bool(params.not_included),
+        },
+        "delivered_kt_per_year": None,
+        "target_kt_per_year": solution.target_kt,
+        "delivery_rule": "penalty"
+        if params.shortfall_penalty_per_kt is not None
+        else "equality",
+        "unserved_kt_per_year": None,
+        "cost_per_t": None,
+        "decisions": None,
+        "pipeline_km": None,
+        "pipeline_km_trunk": None,
+        "pipeline_km_branch": None,
+        "pipeline_km_by_class": None,
+        "allocation": {"rule": None, "requested": params.allocation},
+        "territorial": {
+            "evaluated": False,
+            "exposed_km": None,
+            "crossings": None,
+            "note": "sem solução: nada a avaliar",
+        },
+        "multiple_optima": {"checked": False, "reason": "sem solução"},
+    }
+
+
+def _unsolved_balance() -> dict[str, Any]:
+    return {
+        "closed": None,
+        "note": "sem solução para conferir",
+        "cost_matches_objective": None,
+        "delivered_kt": None,
+        "delivered_by_destination_kt": None,
+        "supplied_served_kt": None,
+        "max_residual_kt": None,
+        "failures": None,
+    }
+
+
 def _assemble(
     model: _Model,
     params: NetoptParams,
@@ -1350,7 +1413,7 @@ def _assemble(
         )
     if solution.outcome.x is None:
         reason = solution.reason or "sem solução"
-        result["level1"] = {"status_reason": reason}
+        result["level1"] = _unsolved_level1(reason, params, solution)
         result["level2"] = {
             "sources": [
                 {
@@ -1365,7 +1428,7 @@ def _assemble(
             "legs": [],
         }
         result["geojson"] = {"type": "FeatureCollection", "features": []}
-        result["balance"] = {"closed": None, "note": "sem solução para conferir"}
+        result["balance"] = _unsolved_balance()
         warnings.append(reason)
         return result
 
@@ -1599,6 +1662,7 @@ def _assemble(
     delivered_kt = balance["delivered_kt"]
     unserved_kt = sum(v for s, v in model.sources.items() if s not in solution.served)
     result["level1"] = {
+        "status_reason": None,
         "objective": {
             "total": transport + penalty_cost,
             "transport_cost": transport,

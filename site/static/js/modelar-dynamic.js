@@ -96,7 +96,8 @@
     const parse = (control, node) => {
       if (control.kind === "bool") return node.checked;
       if (control.kind === "number") {
-        if (node.value === "") return control.default;
+        // an empty field is a choice for the penalty (delivery as an equality), not "back to default"
+        if (node.value === "") return control.alwaysSend ? null : control.default;
         const n = Number(node.value);
         return Number.isFinite(n) ? n : control.default;
       }
@@ -177,7 +178,9 @@
     let criteriaTable = null;
     const CUSTOM = "Personalizado";
     const criteriaBlock = () => {
-      const state = { name: presets[0].name, rules: { ...presets[0].rules }, supplyCase: "central" };
+      // Opens on "all SP-1c sources"; the Petrobras preset stays in the list (it selects zero plants).
+      const initial = core.defaultCriteriaPreset(presets);
+      const state = { name: initial.name, rules: { ...initial.rules }, supplyCase: "central" };
       const result = el("p", { class: "dyn-hint", role: "status", "aria-live": "polite" });
       const names = el("p", { class: "dyn-hint" });
       const nodes = {};
@@ -205,6 +208,7 @@
         edited();
       };
       nodes.preset = el("select", {}, [...presets.map((p) => p.name), CUSTOM].map((n) => el("option", { value: n, text: n })));
+      nodes.preset.value = initial.name;
       nodes.preset.addEventListener("change", () => {
         const chosen = presets.find((p) => p.name === nodes.preset.value);
         if (!chosen) return;
@@ -274,7 +278,12 @@
 
     const describeRun = () => {
       const t = run.timings || {};
-      return `Resultado de ${run.request.preset}; cálculo ${number((t.solve_ms || 0) / 1000, 1)} s${t.cold ? " (inclui carga do motor)" : ""}.`;
+      const alts = (run.result && run.result.alternatives) || [];
+      const without = alts.filter((a) => !core.hasSolution(a));
+      const tail = without.length
+        ? ` ${without.length} de ${alts.length} alternativas sem solução: ${without.map((a) => `${a.id} ${(core.STATUS_LABELS[a.status] || a.status)}`).join("; ")}.`
+        : "";
+      return `Resultado de ${run.request.preset}; cálculo ${number((t.solve_ms || 0) / 1000, 1)} s${t.cold ? " (inclui carga do motor)" : ""}.${tail}`;
     };
 
     /* ---------- run ---------- */
@@ -317,7 +326,7 @@
 
     const drawMap = (ranked) => {
       edgeLayer.clearLayers();
-      const picked = ranked.filter((a) => shown.has(a.id) && a.geojson);
+      const picked = ranked.filter((a) => shown.has(a.id) && core.hasSolution(a) && a.geojson);
       const verdict = core.comparable(picked);
       const metric = values.map_metric;
       const value = (f) => (metric === "cost_per_km" ? f.properties.cost / Math.max(f.properties.km, 1e-9) : f.properties.cost);
@@ -341,7 +350,7 @@
       updateContext({ alternatives: picked });
       const legend = $("legend-alternatives");
       legend.replaceChildren();
-      if (!picked.length) legend.append(el("p", { text: "Nenhuma alternativa no mapa." }));
+      if (!picked.length) legend.append(el("p", { text: ranked.some(core.hasSolution) ? "Nenhuma alternativa no mapa." : "Nenhuma alternativa com solução: nada a desenhar no mapa (veja o motivo na tabela)." }));
       else if (useCost) {
         const unit = metric === "cost_per_km" ? "/km·ano" : "/ano";
         const cur = picked[0].level1.objective.currency;
@@ -361,6 +370,10 @@
       const box = $("chart");
       box.replaceChildren();
       const rows = ranked.map((a) => ({ a, d: core.decompose(a, controls, run.values) })).filter((r) => r.d);
+      if (!rows.length) {
+        box.append(el("p", { class: "dyn-hint", text: "Gráfico indisponível: nenhuma alternativa tem solução (veja o motivo na tabela)." }));
+        return;
+      }
       const cur = rows[0]?.a.level1.objective.currency;
       const max = Math.max(1, ...rows.map((r) => (r.d.capex_annualized ?? r.d.network) + (r.d.opex ?? 0) + r.d.penalty));
       const left = 120, width = 640, rowH = 34;
@@ -389,6 +402,7 @@
 
     const level2 = (alt) => {
       const o = alt.level1.objective;
+      const l2sources = (alt.level2 && alt.level2.sources) || [];
       const ex = (alt.level1.territorial && alt.level1.territorial.exposed_km) || {};
       const rows = core.sourcesOfLevel2(alt, values.level2_rows);
       return el("div", { class: "dyn-l2" },
@@ -397,14 +411,38 @@
         el("table", { class: "modelar-table" },
           el("thead", {}, el("tr", {}, ["Fonte", "Oferta (kt/ano)", "Decisão", "Custo compartilhado", "Custo direto", "Total", `${o.currency}/t`].map((h) => el("th", { text: h })))),
           el("tbody", {}, rows.map((r) => el("tr", {}, [r.source, number(r.supply_kt, 1), r.decision, money(r.shared_cost, o.currency), money(r.direct_cost, o.currency), money(r.total_cost, o.currency), number(r.cost_per_t, 1)].map((v) => el("td", { text: v })))))),
-        el("p", { class: "dyn-hint", text: `Mostrando ${rows.length} de ${(alt.level2.sources || []).length} fontes (maior custo primeiro).` }));
+        el("p", { class: "dyn-hint", text: `Mostrando ${rows.length} de ${l2sources.length} fontes (maior custo primeiro).` }));
     };
 
     const drawTable = (ranked) => {
       const body = $("table").querySelector("tbody");
       body.replaceChildren();
       ranked.forEach((alt) => {
-        const o = alt.level1.objective;
+        // One broken alternative never takes the others down: it becomes a readable row.
+        try { drawRow(body, ranked, alt); } catch (error) {
+          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: 13, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
+        }
+      });
+    };
+
+    const drawRow = (body, ranked, alt) => {
+      {
+        const o = (alt.level1 && alt.level1.objective) || {};
+        const info = core.statusInfo(alt, run.request);
+        if (info && !core.hasSolution(alt)) {
+          // No solution: status, the engine's reason and what to try; no costs, no km, no flow.
+          const showBox = el("input", { type: "checkbox", disabled: true, "aria-label": `${alt.id} sem solução: nada a mostrar no mapa` });
+          body.append(el("tr", { class: "dyn-unsolved", "data-status": String(alt.status) },
+            el("td", {}), el("td", {}, showBox),
+            el("td", { text: `${alt.id} · ${alt.name || ""}` }),
+            el("td", { class: "dyn-status is-bad", text: info.label }),
+            ...Array.from({ length: 6 }, () => el("td", { text: "—" })),
+            el("td", {}, sealBadges(alt)), el("td", { text: "—" })));
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 13 },
+            el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. Motivo informado pelo motor: ${info.reason}` }),
+            info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
+          return;
+        }
         const ood = core.outOfDomain(alt);
         const facts = core.costFacts(alt);
         const open = expanded.has(alt.id);
@@ -415,7 +453,7 @@
         body.append(el("tr", { class: selected === alt.id ? "is-selected" : "" },
           el("td", {}, toggle), el("td", {}, showBox),
           el("td", { text: `${alt.id} · ${alt.name}` }),
-          el("td", { text: alt.status }),
+          el("td", { class: alt.status === "optimal" ? "dyn-status" : "dyn-status is-warn", text: core.STATUS_LABELS[alt.status] || alt.status }),
           el("td", { text: money(o.total).trim() }),
           el("td", { text: facts.currencyYear }),
           el("td", { text: facts.kind }),
@@ -425,23 +463,33 @@
           el("td", { text: number(facts.branchKm, 0) }),
           el("td", {}, sealBadges(alt)),
           el("td", {}, ood.length ? el("span", { class: "dyn-flag", title: ood.join("\n"), text: `fora do domínio (${ood.length})` }) : "—")));
+        if (info) {
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 13 },
+            el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. ${info.reason}` }),
+            info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
+        }
         if (open) body.append(el("tr", {}, el("td", { colSpan: 13 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
-      });
+      }
     };
 
     function renderResults() {
       const result = run.result;
       const ranked = core.rank(result, values.sort_by);
-      if (!shown.size && ranked.length) shown.add(ranked[0].id);
+      const firstSolved = ranked.find(core.hasSolution);
+      if (!shown.size && firstSolved) shown.add(firstSolved.id);
       $("notice").textContent = result.portal_notice || "Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.";
       const missing = core.notIncluded(result);
       const box = $("not-included");
       box.replaceChildren(...missing.map((w) => el("p", { class: "dyn-warn", text: w })));
       const omitted = Object.entries(result.omitted_configurations || {});
       if (omitted.length) box.append(el("p", { class: "dyn-hint", text: "Configurações omitidas: " + omitted.map(([k, v]) => `${k} (${v})`).join("; ") }));
-      drawMap(ranked);
-      drawChart(ranked);
-      drawTable(ranked);
+      // each part on its own: a failure in one never blanks the page, it says what failed
+      const failures = [];
+      const part = (name, fn) => { try { fn(); } catch (error) { failures.push(`${name}: ${error.message}`); } };
+      part("tabela", () => drawTable(ranked));
+      part("mapa", () => drawMap(ranked));
+      part("gráfico", () => drawChart(ranked));
+      if (failures.length) box.append(el("p", { class: "dyn-warn", role: "alert", text: `Parte do resultado não pôde ser exibida (${failures.join("; ")}). Os demais dados continuam disponíveis.` }));
       $("export").hidden = false;
     }
 

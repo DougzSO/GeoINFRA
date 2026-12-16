@@ -66,3 +66,29 @@ jobs:
       - name: Build portal
         working-directory: site
         run: hugo --gc --minify --baseURL https://dougzso.github.io/GeoINFRA/
+
+  portal-smoke:
+    # The page must load, start the engine and end in a result or a readable status
+    # for every SP preset and for ES, with no page error. Required: never skipped here.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - name: Install pytest and Playwright
+        run: python -m pip install -e ".[dev]"
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Build the portal for the local test server
+        working-directory: site
+        run: hugo --gc --minify --baseURL http://localhost:8766/
+      - name: Browser smoke test (Pyodide loads from the CDN)
+        env:
+          GEOINFRA_REQUIRE_SMOKE: "1"
+        run: python -m pytest tests/smoke -v

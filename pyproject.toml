@@ -21,6 +21,7 @@ dev = [
     "mypy>=1.15,<2",
     "numpy>=2,<3",
     "scipy>=1.13,<2",
+    "playwright>=1.40,<2",  # browser smoke test of the Modelar page (tests/smoke)
 ]
 geo = [
     "geopandas>=1.0,<2",
@@ -52,6 +53,9 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/smoke/*" = ["E501"]  # browser selectors and wait expressions read better unbroken
 
 [tool.mypy]
 python_version = "3.11"

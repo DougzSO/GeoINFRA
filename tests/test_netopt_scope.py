@@ -115,3 +115,126 @@ def test_reference_reduction_lowers_the_trunk_cost_only_in_c() -> None:
     assert cost(cut["b"]) == pytest.approx(cost(base["b"]))
     assert cost(cut["c"]) <= cost(base["c"]) + 1e-6
     assert any(netopt.REFERENCE_ALERT in w for w in cut["c"]["warnings"])
+
+
+# --------------------------------------------------------------------------- #
+# One skeleton for every status: a missing key never breaks a reader
+# --------------------------------------------------------------------------- #
+def _skeleton(value, path=""):
+    """Dotted key paths of the fixed part of an alternative (not the row lists)."""
+    keys: set[str] = set()
+    if isinstance(value, dict) and path not in ("seal.origins", "level1.decisions"):
+        for key, inner in value.items():
+            keys.add(f"{path}.{key}" if path else key)
+            keys |= _skeleton(inner, f"{path}.{key}" if path else key)
+    return keys
+
+
+FIXED = ("level1", "balance")
+
+
+def _fixed(alt):
+    return {k for k in _skeleton({n: alt[n] for n in FIXED}) if not _variable(k)}
+
+
+def _variable(key: str) -> bool:
+    """Keys that are labels of the data (classes, categories, destinations)."""
+    return key.split(".")[-2:-1] in (
+        ["pipeline_km_by_class"],
+        ["exposed_km"],
+        ["crossings"],
+    ) or ("delivered_by_destination_kt." in key)
+
+
+def _statuses(monkeypatch):
+    """One alternative ``b`` per status; the time-limit ones fake HiGHS' answer."""
+    import types
+
+    out = {}
+    graph = routed_case()
+    out["optimal"] = by_id(
+        netopt.alternatives(graph, None, make_params(), make_pilot())
+    )["b"]
+    out["infeasible"] = by_id(
+        netopt.alternatives(graph, None, make_params(target_kt=1e6), make_pilot())
+    )["b"]
+    real = netopt.milp
+
+    def fake(status, keep_x):
+        def run(*args, **kwargs):
+            result = real(*args, **kwargs)
+            return types.SimpleNamespace(
+                status=status,
+                x=result.x if keep_x else None,
+                fun=result.fun if keep_x else None,
+                mip_gap=0.04,
+                message="time limit",
+            )
+
+        return run
+
+    for name, keep in (("feasible_not_proven", True), ("no_solution_in_time", False)):
+        monkeypatch.setattr(netopt, "milp", fake(1, keep))
+        out[name] = by_id(
+            netopt.alternatives(
+                graph, None, make_params(multiple_optima_check=False), make_pilot()
+            )
+        )["b"]
+    monkeypatch.setattr(netopt, "milp", real)
+    return out
+
+
+def test_every_status_returns_the_same_skeleton_with_null_figures(monkeypatch) -> None:
+    alts = _statuses(monkeypatch)
+    assert {k: v["status"] for k, v in alts.items()} == {k: k for k in alts}
+    reference = _fixed(alts["optimal"])
+    assert "level1.objective.total" in reference and "balance.delivered_kt" in reference
+    for status, alt in alts.items():
+        missing = reference - _fixed(alt)
+        assert not missing, (status, sorted(missing))
+        for key in (
+            "level1",
+            "level2",
+            "balance",
+            "geojson",
+            "solver",
+            "seal",
+            "warnings",
+        ):
+            assert key in alt, (status, key)
+    for status in ("infeasible", "no_solution_in_time"):
+        level1 = alts[status]["level1"]
+        assert level1["status_reason"]
+        assert level1["objective"]["total"] is None
+        assert level1["pipeline_km"] is None and level1["delivered_kt_per_year"] is None
+        assert alts[status]["balance"]["delivered_kt"] is None
+        assert alts[status]["level2"]["edges"] == []
+    assert alts["optimal"]["level1"]["status_reason"] is None
+    assert alts["feasible_not_proven"]["level1"]["objective"]["total"] is not None
+
+
+def test_the_portal_default_penalty_is_declared_a_hypothesis_and_mirrored_in_js() -> (
+    None
+):
+    import re
+
+    js = (ROOT / "site/static/js/modelar-dynamic-core.js").read_text(encoding="utf-8")
+    match = re.search(r"DEFAULT_SHORTFALL_PENALTY = ([\d_]+);", js)
+    assert match and float(match.group(1)) == netopt.DEFAULT_SHORTFALL_PENALTY_PER_KT
+    default = netopt.NetoptParams(
+        classes=make_params().classes,
+        shortfall_penalty_per_kt=netopt.DEFAULT_SHORTFALL_PENALTY_PER_KT,
+    )
+    assert default.model_origins()["SHORTFALL-PENALTY"] == "HIPÓTESE"
+    edited = netopt.NetoptParams(
+        classes=make_params().classes, shortfall_penalty_per_kt=5.0
+    )
+    assert edited.model_origins()["SHORTFALL-PENALTY"] == "USUÁRIO"
+    # with the default, a delivery that does not fit is a result, not infeasible
+    result = netopt.alternatives(
+        routed_case(),
+        None,
+        make_params(shortfall_penalty_per_kt=netopt.DEFAULT_SHORTFALL_PENALTY_PER_KT),
+        make_pilot(),
+    )
+    assert {a["status"] for a in result["alternatives"]} == {"optimal"}

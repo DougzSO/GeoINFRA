@@ -35,6 +35,10 @@
     all_routes: "todas as rotas do grafo: lenta, pode não provar o ótimo no limite de tempo",
   };
   const ENGINE_DEFAULT = "PADRÃO DO MOTOR";
+  /* HIPÓTESE (no source): 1,000,000 currency units per kt = 1,000 per t, roughly ten times the mean
+   * cost per tonne measured on the SP base preset. Large enough that serving a source is always
+   * preferred when the network can carry it; the delivery equality stays an option (empty field). */
+  const DEFAULT_SHORTFALL_PENALTY = 1000000;
   const USER = "USUÁRIO";
 
   const GROUPS = {
@@ -100,8 +104,11 @@
     });
     add({
       id: "shortfall_penalty_per_kt", label: "Penalidade de déficit", group: "model", cls: "fast", kind: "number",
-      min: 0, default: null, unit: "moeda por kt", origin: ENGINE_DEFAULT,
-      target: { type: "option", key: "shortfall_penalty_per_kt" }, hint: "Vazio: entrega obrigatória (igualdade).",
+      min: 0, default: allowed.some((a) => a === "b" || a === "c") ? DEFAULT_SHORTFALL_PENALTY : null, unit: "moeda do cálculo por kt", origin: "HIPÓTESE",
+      alwaysSend: true, target: { type: "option", key: "shortfall_penalty_per_kt" },
+      hint: "Valor padrão = HIPÓTESE de triagem (cerca de 10 vezes o custo médio por kt do SP-1c, sem fonte): "
+        + "permite entregar menos que a oferta quando a rede não comporta tudo, em vez de ficar inviável. "
+        + "Vazio: entrega obrigatória (igualdade); pode sair inviável.",
     });
     add({
       id: "reference_reduction", label: "Redução de custo na infraestrutura de referência", group: "model",
@@ -209,7 +216,8 @@
       else if (c.target.type === "override") {
         if (isEdited(c, value) && Number.isFinite(Number(value))) overrides[c.target.key] = Number(value);
       } else if (c.target.type === "option") {
-        if (isEdited(c, value) && value !== null && value !== "" && value !== undefined) {
+        const present = value !== null && value !== "" && value !== undefined;
+        if ((c.alwaysSend || isEdited(c, value)) && present) {
           options[c.target.key] = c.kind === "number" ? Number(value) : value;
         }
       }
@@ -236,13 +244,61 @@
 
   /* ---- results ---- */
 
-  const objectiveOf = (alt) => alt.level1 && alt.level1.objective ? alt.level1.objective.total : Infinity;
+  /* Statuses that carry a solution. Anything else (infeasible, no_solution_in_time, a status the
+   * page does not know) has no figures: every reader goes through hasSolution(). */
+  const SOLVED = ["optimal", "feasible_not_proven"];
+  const STATUS_LABELS = {
+    optimal: "ótimo",
+    feasible_not_proven: "viável, ótimo não provado",
+    infeasible: "inviável",
+    no_solution_in_time: "sem solução no limite de tempo",
+  };
+
+  const objectiveTotal = (alt) => {
+    const total = alt && alt.level1 && alt.level1.objective ? alt.level1.objective.total : null;
+    return Number.isFinite(total) ? total : null;
+  };
+  function hasSolution(alt) {
+    return !!alt && SOLVED.includes(alt.status) && objectiveTotal(alt) !== null;
+  }
+  const objectiveOf = (alt) => (objectiveTotal(alt) === null ? Infinity : objectiveTotal(alt));
   const perTOf = (alt) => (alt.level1 && Number.isFinite(alt.level1.cost_per_t) ? alt.level1.cost_per_t : Infinity);
+
+  /* Readable text for an alternative without figures: label, the engine's reason and what to try.
+   * Returns null only for a proven optimum; feasible_not_proven keeps its figures AND gets a note. */
+  function statusInfo(alt, request) {
+    if (alt && alt.status === "optimal" && hasSolution(alt)) return null;
+    if (!alt) return { status: undefined, known: false, label: "alternativa ausente", reason: "o motor não devolveu a alternativa", tips: [] };
+    const status = alt.status;
+    const options = (request && request.params && request.params.options) || {};
+    const solver = alt.solver || {};
+    const scope = solver.network_scope || options.network_scope || "reference_routes";
+    const penalty = Number.isFinite(options.shortfall_penalty_per_kt);
+    const known = Object.prototype.hasOwnProperty.call(STATUS_LABELS, status);
+    const label = known ? STATUS_LABELS[status] : `status desconhecido (${status === undefined ? "ausente" : status})`;
+    const gap = alt.solver && Number.isFinite(alt.solver.mip_gap) ? ` (folga ${(100 * alt.solver.mip_gap).toFixed(1)} %)` : "";
+    const reason = (alt.level1 && alt.level1.status_reason)
+      || (status === "feasible_not_proven" ? `há solução, mas o ótimo não foi provado no limite de tempo${gap}; o custo é um limite superior`
+        : alt.balance && alt.balance.note) || "o motor não informou o motivo";
+    const tips = [];
+    if (status === "infeasible" || !known) {
+      if (!penalty) tips.push("Use a penalidade de déficit em vez da entrega obrigatória (igualdade): a rede pode entregar menos que a oferta.");
+      if (scope !== "all_routes") tips.push("Use todas as rotas (Escopo da rede = todas as rotas): mais lenta, mas considera as rotas alternativas.");
+      tips.push("Tente outro preset espacial (grafo).");
+    } else if (status === "no_solution_in_time") {
+      tips.push("Aumente o limite de tempo (resolvedor).");
+      if (scope === "all_routes") tips.push("Volte às rotas de referência: reduz a rede e costuma resolver em segundos.");
+      tips.push("Tente outro preset espacial (grafo).");
+    } else if (status === "feasible_not_proven") {
+      tips.push("Aumente o limite de tempo ou a folga aceita (mip_rel_gap) para provar o ótimo.");
+    }
+    return { status, known, label, reason, tips };
+  }
 
   /* Alternatives that solved come first, ordered by the objective (or cost per t). */
   function rank(result, sortBy) {
     const key = sortBy === "cost_per_t" ? perTOf : objectiveOf;
-    const solved = (a) => a.status === "optimal" || a.status === "feasible";
+    const solved = (a) => hasSolution(a);
     return [...(result.alternatives || [])].sort((a, b) => (solved(b) - solved(a)) || key(a) - key(b));
   }
 
@@ -256,7 +312,7 @@
    * A derivation from the parameters, not a separate engine output. */
   function decompose(alt, controls, values) {
     const o = alt.level1 && alt.level1.objective;
-    if (!o) return null;
+    if (!o || !hasSolution(alt)) return null;
     const crf = paramValue(controls, values, "PIPE-CRF");
     const om = paramValue(controls, values, "PIPE-OM");
     const network = o.network_cost || 0;
@@ -276,6 +332,7 @@
   function comparable(alts) {
     if (alts.length < 2) return { ok: true, reason: "" };
     const first = alts[0];
+    if (alts.some((a) => !hasSolution(a))) return { ok: false, reason: "alguma alternativa não tem solução" };
     const o = first.level1.objective;
     for (const a of alts.slice(1)) {
       const p = a.level1.objective;
@@ -315,7 +372,7 @@
 
   function sourcesOfLevel2(alt, limit) {
     const rows = [...((alt.level2 && alt.level2.sources) || [])];
-    rows.sort((a, b) => b.total_cost - a.total_cost);
+    rows.sort((a, b) => (b.total_cost || 0) - (a.total_cost || 0));
     return rows.slice(0, Math.max(1, limit | 0));
   }
 
@@ -331,10 +388,11 @@
   function costFacts(alt) {
     const l1 = alt.level1 || {};
     const o = l1.objective || {};
+    const solved = hasSolution(alt);
     const kind = o.kind === "annualized" ? "anualizado (por ano)" : o.per === "year" ? "anualizado (por ano)" : "total";
     return {
-      trunkKm: Number.isFinite(l1.pipeline_km_trunk) ? l1.pipeline_km_trunk : null,
-      branchKm: Number.isFinite(l1.pipeline_km_branch) ? l1.pipeline_km_branch : null,
+      trunkKm: solved && Number.isFinite(l1.pipeline_km_trunk) ? l1.pipeline_km_trunk : null,
+      branchKm: solved && Number.isFinite(l1.pipeline_km_branch) ? l1.pipeline_km_branch : null,
       currencyYear: o.currency ? `${o.currency} · ${o.base_year ?? "ano não informado"}` : "—",
       kind: `${kind}${o.partial ? ", parcial" : ""}`,
     };
@@ -345,7 +403,7 @@
     const header = [
       "pilot_id", "preset", "alternative", "name", "status", "objective_total", "currency", "base_year",
       "cost_per_t", "delivered_kt_per_year", "pipeline_km", "pipeline_km_trunk", "pipeline_km_branch",
-      "cost_kind", "cost_partial", "out_of_domain_warnings", "seal", "params",
+      "cost_kind", "cost_partial", "status_reason", "out_of_domain_warnings", "seal", "params",
     ];
     const seal = ((record.result.seal && record.result.seal.selo) || []).join("|");
     const params = JSON.stringify(record.request.params);
@@ -355,7 +413,7 @@
       return [
         record.pilot_id, record.request.preset, a.id, a.name, a.status, o.total, o.currency, o.base_year,
         l1.cost_per_t, l1.delivered_kt_per_year, l1.pipeline_km, l1.pipeline_km_trunk, l1.pipeline_km_branch,
-        o.kind, o.partial, outOfDomain(a).length, seal, params,
+        o.kind, o.partial, l1.status_reason, outOfDomain(a).length, seal, params,
       ];
     });
     return [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
@@ -381,15 +439,15 @@
     const ib = index(b);
     const ids = [...new Set([...Object.keys(ia), ...Object.keys(ib)])].sort();
     const same_basis = (() => {
-      const oa = Object.values(ia)[0]?.level1.objective;
-      const ob = Object.values(ib)[0]?.level1.objective;
+      const oa = Object.values(ia)[0]?.level1?.objective;
+      const ob = Object.values(ib)[0]?.level1?.objective;
       return Boolean(oa && ob && oa.currency === ob.currency && oa.base_year === ob.base_year);
     })();
     return {
       comparable_basis: same_basis,
       rows: ids.map((id) => {
-        const x = ia[id]?.level1.objective?.total ?? null;
-        const y = ib[id]?.level1.objective?.total ?? null;
+        const x = hasSolution(ia[id]) ? ia[id].level1.objective.total : null;
+        const y = hasSolution(ib[id]) ? ib[id].level1.objective.total : null;
         return {
           id, a: x, b: y,
           delta: x !== null && y !== null && same_basis ? y - x : null,
@@ -397,6 +455,13 @@
         };
       }),
     };
+  }
+
+  /* The criteria preset the page opens on: the one without rules ("all SP-1c sources"). The
+   * Petrobras preset stays in the list but is never the default (it selects zero plants on SP-1c). */
+  function defaultCriteriaPreset(presets) {
+    const list = presets || [];
+    return list.find((p) => !Object.keys(p.rules || {}).length) || list[0] || null;
   }
 
   /* Source-selection criteria (ADR-0025/0032). Mirror of geoinfra.criteria.select_sources:
@@ -443,6 +508,7 @@
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
+    hasSolution, statusInfo, STATUS_LABELS, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

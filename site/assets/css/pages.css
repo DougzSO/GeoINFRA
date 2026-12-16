@@ -1000,6 +1000,11 @@
 .dyn-keys{display:flex;gap:14px;font-size:12px;margin:4px 0}
 .dyn-toggle{border:0;background:none;cursor:pointer;font-size:14px}
 .dyn-flag{font:10px var(--mono);color:#9a4a00;border:1.5px dashed #9a4a00;padding:1px 5px}
+.dyn-status{font:11px var(--mono)}
+.dyn-status.is-warn{color:#9a4a00}
+.dyn-status.is-bad{color:#a02020;font-weight:600}
+.dyn-unsolved td{color:#5a6570}
+.dyn-tips{margin:4px 0 8px 18px;font-size:12px}
 .dyn-seals{display:flex;gap:4px;flex-wrap:wrap}
 .dyn-l2{padding:8px}
 .dyn-savebar{display:flex;gap:8px;margin-bottom:8px}.dyn-savebar input{flex:1;font:13px var(--sans);padding:6px;border:1px solid var(--line)}

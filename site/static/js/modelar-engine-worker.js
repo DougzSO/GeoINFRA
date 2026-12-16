@@ -3,7 +3,7 @@
  * Messages in:  { id, type: "init" } | { id, type: "run", pilot_id, preset, params }
  * Messages out: { id, ok: true, ...} | { id, ok: false, error }
  */
-import "./modelar-engine-core.js?v=20261215-5"; // sets self.ModelarEngineCore; bump with baseof.html
+import "./modelar-engine-core.js?v=20261215-11"; // sets self.ModelarEngineCore; bump with baseof.html
 
 const here = new URL(".", self.location.href); // .../js/
 const engineBase = new URL("../modelar/engine/", here);
@@ -22,10 +22,18 @@ async function fetchOk(path) {
 }
 
 const core = self.ModelarEngineCore;
-const { loadPyodide } = await import(core.PYODIDE_INDEX + "pyodide.mjs");
+
+/* onmessage is set synchronously below. A module worker that awaits at the top level and sets
+ * onmessage afterwards DROPS the messages that arrive meanwhile: the first run was lost and the
+ * page stayed on "Calculando" forever. Pyodide is therefore imported lazily, on first use. */
+let pyodideModule = null;
+async function loadPyodideLazily(options) {
+  if (!pyodideModule) pyodideModule = await import(core.PYODIDE_INDEX + "pyodide.mjs");
+  return pyodideModule.loadPyodide(options);
+}
 
 const engine = core.createEngine({
-  loadPyodide: (options) => loadPyodide(options),
+  loadPyodide: (options) => loadPyodideLazily(options),
   text: async (path) => (await fetchOk(path)).text(),
   bytes: async (path) => new Uint8Array(await (await fetchOk(path)).arrayBuffer()),
   optionalText: async (path) => {

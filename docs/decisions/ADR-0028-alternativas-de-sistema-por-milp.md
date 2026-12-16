@@ -123,6 +123,33 @@ sensibilidade r2 saem ótimos. Os quilômetros de ramal não são comparáveis a
 externos: o grafo leva cada fonte ao REPLAN por corredores novos e usa só 16 km de trechos de
 faixa em `c`.
 
+## Decisão de 15/12/2026 (2): a página nunca quebra; todo status é legível
+
+- **Defeito reproduzido** (Chromium/Playwright, carga padrão, SP, b+c, sem erro de console nem de
+  página): o estado ficava em "Calculando" sem fim. O worker de módulo usava `await import(...)`
+  no topo e só então definia `onmessage`; a primeira mensagem (`run`) chegava antes e era
+  descartada, e a segunda (nova chamada) funcionava. Correção: `onmessage` síncrono e Pyodide
+  carregado sob demanda. F5 e Ctrl+F5 conferidos.
+- **Esqueleto único**: `level1`, `balance`, `level2`, `geojson`, `solver`, `seal` e `warnings`
+  existem em todo status; sem solução, os valores de custo, km e fluxo são `null` (nunca chave
+  ausente) e `level1.status_reason` traz o motivo. Testes em Python (`test_netopt_scope`) e em JS
+  (`dynamic.test.cjs`) para `optimal`, `feasible_not_proven`, `infeasible`, `no_solution_in_time`
+  e um status desconhecido.
+- **Interface**: leitura de custo, km e fluxo só passa por `hasSolution`; a linha sem solução
+  mostra o status, o motivo do motor e sugestões (penalidade de déficit, todas as rotas, outro
+  preset, mais tempo), sem custos; as demais linhas, o mapa e o gráfico seguem. Uma falha ao
+  desenhar uma parte vira aviso legível, não página em branco.
+- **Padrões**: preset de critérios "all-sp1c-sources" (o do Petrobras segue disponível, não é o
+  padrão); entrega por **penalidade de déficit de 1.000.000 por kt (1.000 por t), HIPÓTESE sem
+  fonte** (cerca de dez vezes o custo médio por tonelada do preset base), no SP; campo vazio
+  volta à igualdade. Com ela, W2-ibge, W3-ibge e P-ana saem `optimal` com déficit declarado
+  (≈1.300 a 1.570 kt/ano sem entrega nos três; é resultado, não erro). O motor segue sem
+  penalidade por padrão, e o ES não muda (só `a`, igualdade). O selo marca a penalidade padrão
+  como HIPÓTESE e a editada como USUÁRIO.
+- **CI**: `tests/smoke/test_portal_smoke.py` (Playwright) carrega a página, espera o motor e exige
+  linha de resultado ou status legível, sem erro de página, em cada preset do SP, após F5, com
+  a igualdade inviável e no ES; o job `portal-smoke` o torna obrigatório.
+
 ## Limites
 
 - Custo por aresta no limite superior da classe (superestimativa até 19 % com K = 6, ADR-0027);

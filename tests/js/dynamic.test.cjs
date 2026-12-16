@@ -76,9 +76,13 @@ for (const id of pilots) {
     const request = core.toRunRequest(controls, core.defaultValues(controls));
     // SP opens on the shared networks b and c (ADR-0028); ES only allows a (ADR-0030)
     // the second MILP solve of the multiple-optima check stays off unless the user asks (ADR-0028)
+    // SP: delivery by shortfall penalty (HIPÓTESE) so no preset leaves the equality infeasible;
+    // ES keeps the engine's equality (only config a, results unchanged)
     assert.deepStrictEqual(request.params, {
       configs: id === "sp" ? ["b", "c"] : ["a"],
-      options: { multiple_optima_check: false },
+      options: id === "sp"
+        ? { multiple_optima_check: false, shortfall_penalty_per_kt: core.DEFAULT_SHORTFALL_PENALTY }
+        : { multiple_optima_check: false },
     });
     assert.ok(request.preset);
   });
@@ -103,7 +107,7 @@ test("editing a field makes its origin USUÁRIO and puts only that key in the re
   values.supply_case = "high";
   values.variant = "low";
   const { params } = core.toRunRequest(controls, values);
-  assert.deepStrictEqual(params.options, { multiple_optima_check: false, supply_case: "high", variant: "low", cost_overrides: { "PIPE-OM": 0.03 } });
+  assert.deepStrictEqual(params.options, { multiple_optima_check: false, shortfall_penalty_per_kt: core.DEFAULT_SHORTFALL_PENALTY, supply_case: "high", variant: "low", cost_overrides: { "PIPE-OM": 0.03 } });
   core.requestKeys({ params }).forEach((k) => assert.ok(ENGINE_KEYS.includes(k)));
   values[om.id] = om.default;
   assert.strictEqual(core.originOf(om, values[om.id]), "LITERATURA");
@@ -265,13 +269,14 @@ test("the network scope control feeds an engine option and defaults to the fast 
 
 test("cost facts: trunk and branch km, currency and base year, annualised and partial", () => {
   const a = {
+    status: "optimal",
     level1: {
       pipeline_km_trunk: 15.9, pipeline_km_branch: 9491.6,
       objective: { total: 1, currency: "USD", base_year: 2024, per: "year", kind: "annualized", partial: true },
     },
   };
   assert.deepStrictEqual(core.costFacts(a), { trunkKm: 15.9, branchKm: 9491.6, currencyYear: "USD · 2024", kind: "anualizado (por ano), parcial" });
-  const bare = core.costFacts({ level1: { objective: { total: 1 } } });
+  const bare = core.costFacts({ status: "optimal", level1: { objective: { total: 1 } } });
   assert.strictEqual(bare.trunkKm, null);
   assert.strictEqual(bare.currencyYear, "—");
 });
@@ -284,4 +289,111 @@ test("the CSV carries trunk, branch and cost kind", () => {
   const [header, row] = core.toCsv(record).trim().split("\n");
   assert.ok(header.includes("pipeline_km_trunk,pipeline_km_branch,cost_kind,cost_partial"));
   assert.ok(row.includes(",10,3,7,annualized,false,"));
+});
+
+// ---- every engine status is readable and never breaks a reader (skeleton of netopt._unsolved_*) ----
+const unsolved = (status, extra = {}) => ({
+  id: "b", name: "rede compartilhada", status, warnings: ["x"], solver: { network_scope: "reference_routes", mip_gap: null },
+  level1: {
+    status_reason: status === "infeasible" ? "sem solução viável: meta de igualdade" : status === "no_solution_in_time" ? "limite de tempo" : null,
+    objective: { total: null, transport_cost: null, network_cost: null, direct_leg_cost: null, shortfall_penalty_cost: null, currency: "USD", base_year: 2024, per: "year", kind: "annualized", partial: true },
+    delivered_kt_per_year: null, target_kt_per_year: null, delivery_rule: "equality", unserved_kt_per_year: null, cost_per_t: null,
+    decisions: null, pipeline_km: null, pipeline_km_trunk: null, pipeline_km_branch: null, pipeline_km_by_class: null,
+    territorial: { evaluated: false, exposed_km: null, crossings: null }, multiple_optima: { checked: false },
+  },
+  level2: { sources: [{ source: "s1", supply_kt: 5, decision: "excluded", reason: "alternativa sem solução" }], edges: [], legs: [] },
+  geojson: { type: "FeatureCollection", features: [] }, balance: { closed: null, note: "sem solução para conferir", delivered_kt: null },
+  ...extra,
+});
+
+test("statusInfo: every status has a label, the engine's reason and a suggestion; none breaks", () => {
+  const request = { preset: "W2-ibge", params: { configs: ["b"] } };
+  const bad = core.statusInfo(unsolved("infeasible"), request);
+  assert.strictEqual(bad.label, "inviável");
+  assert.match(bad.reason, /igualdade/);
+  const text = bad.tips.join(" ");
+  assert.match(text, /penalidade de déficit/);
+  assert.match(text, /todas as rotas/);
+  assert.match(text, /outro preset/);
+  // with the penalty already on and all routes, only the preset is left to try
+  const tried = core.statusInfo(unsolved("infeasible", { solver: { network_scope: "all_routes" } }),
+    { preset: "W2-ibge", params: { options: { shortfall_penalty_per_kt: 1e6 } } });
+  assert.deepStrictEqual(tried.tips.length, 1);
+  const slow = core.statusInfo(unsolved("no_solution_in_time"), request);
+  assert.strictEqual(slow.label, "sem solução no limite de tempo");
+  assert.match(slow.tips.join(" "), /limite de tempo/);
+  const open = core.statusInfo(unsolved("feasible_not_proven", {
+    solver: { mip_gap: 0.04 },
+    level1: { ...unsolved("optimal").level1, objective: { ...unsolved("optimal").level1.objective, total: 10 } },
+  }), request);
+  assert.strictEqual(open.label, "viável, ótimo não provado");
+  assert.match(open.reason, /4\.0 %/);
+  assert.strictEqual(core.statusInfo(alt("a", 5), request), null); // a proven optimum needs no note
+  // statuses the page does not know, and a result with no alternative at all
+  assert.strictEqual(core.statusInfo({ id: "z", status: "banana" }, request).known, false);
+  assert.match(core.statusInfo({ id: "z" }, request).label, /ausente/);
+  assert.ok(core.statusInfo(undefined, request).label);
+  // an "optimal" without a total is not trusted
+  assert.ok(core.statusInfo(unsolved("optimal"), request));
+});
+
+test("an alternative without a solution gives no cost, km, flow, scale or ranking advantage", () => {
+  const good = alt("a", 5);
+  const alts = ["infeasible", "no_solution_in_time", "banana"].map((s) => unsolved(s, { id: s }));
+  const result = { alternatives: [alts[0], good, alts[1], alts[2]] };
+  assert.strictEqual(core.rank(result, "objective")[0].id, "a");
+  assert.strictEqual(core.rank(result, "cost_per_t")[0].id, "a");
+  const withNoPerT = { alternatives: [alts[0], good] };
+  assert.strictEqual(core.rank(withNoPerT, "objective").at(-1).id, "infeasible");
+  for (const a of alts) {
+    assert.strictEqual(core.hasSolution(a), false);
+    assert.strictEqual(core.decompose(a, [], {}), null);
+    assert.deepStrictEqual(core.outOfDomain(a), ["x"].filter((w) => /^fora do domínio/.test(w)));
+    const facts = core.costFacts(a);
+    assert.strictEqual(facts.trunkKm, null);
+    assert.strictEqual(facts.branchKm, null);
+    assert.strictEqual(core.comparable([good, a]).ok, false);
+    assert.doesNotThrow(() => core.sourcesOfLevel2(a, 5));
+  }
+  // skeleton fields absent altogether (an older saved run) still cannot throw
+  for (const bare of [{ id: "b", status: "infeasible" }, { id: "b" }, { id: "b", status: "optimal", level1: {} }]) {
+    assert.doesNotThrow(() => core.rank({ alternatives: [bare, good] }, "objective"));
+    assert.doesNotThrow(() => core.costFacts(bare));
+    assert.doesNotThrow(() => core.statusInfo(bare, { params: {} }));
+    assert.doesNotThrow(() => core.toCsv({ pilot_id: "sp", request: { preset: "p", params: {} }, result: { alternatives: [bare, good] } }));
+    assert.doesNotThrow(() => core.compareRuns({ result: { alternatives: [bare] } }, { result: { alternatives: [good] } }));
+  }
+});
+
+test("CSV and comparison carry the status and the reason, with empty figures", () => {
+  const record = { pilot_id: "sp", name: "n", created: "2026-12-15T00:00:00Z", request: { preset: "W2-ibge", params: {} }, values: {},
+    result: { seal: { selo: [] }, alternatives: [unsolved("infeasible")] } };
+  const [header, row] = core.toCsv(record).trim().split("\n");
+  assert.ok(header.includes("status_reason"));
+  assert.match(row, /infeasible/);
+  assert.match(row, /sem solução viável: meta de igualdade/);
+  const diff = core.compareRuns(record, { result: { alternatives: [alt("b", 5)] } });
+  assert.strictEqual(diff.rows[0].a, null);
+  assert.strictEqual(diff.rows[0].delta, null);
+});
+
+test("the page opens on all SP-1c sources; Petrobras stays available but is not the default", () => {
+  const presets = contractOf("sp").criteria_presets;
+  assert.ok(presets.some((p) => p.name === "petrobras-criteria"));
+  assert.strictEqual(core.defaultCriteriaPreset(presets).name, "all-sp1c-sources");
+  assert.strictEqual(core.defaultCriteriaPreset([{ name: "x", rules: { a: 1 } }]).name, "x");
+  assert.strictEqual(core.defaultCriteriaPreset([]), null);
+});
+
+test("an empty penalty field means delivery as an equality; the default sends the declared hypothesis", () => {
+  const { controls } = core.buildControls(contractOf("sp"), costParams);
+  const values = core.defaultValues(controls);
+  const penalty = controls.find((c) => c.id === "shortfall_penalty_per_kt");
+  assert.strictEqual(penalty.origin, "HIPÓTESE");
+  assert.strictEqual(core.originOf(penalty, values.shortfall_penalty_per_kt), "HIPÓTESE");
+  assert.strictEqual(core.toRunRequest(controls, values).params.options.shortfall_penalty_per_kt, core.DEFAULT_SHORTFALL_PENALTY);
+  values.shortfall_penalty_per_kt = null;
+  assert.ok(!("shortfall_penalty_per_kt" in core.toRunRequest(controls, values).params.options));
+  values.shortfall_penalty_per_kt = 5;
+  assert.strictEqual(core.originOf(penalty, 5), "USUÁRIO");
 });
