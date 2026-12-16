@@ -72,7 +72,17 @@
     L.tileLayer(OSM, { maxZoom: 16, opacity: 0.55, attribution: ATTRIBUTION }).addTo(map);
     L.control.scale({ imperial: false, maxWidth: 160 }).addTo(map);
     if (pilot.bounds) map.fitBounds(pilot.bounds);
+    // The alternatives have a pane of their own, above every context layer, and an SVG renderer so
+    // that a context layer drawn below stays clickable where no alternative passes.
+    map.createPane("alternatives").style.zIndex = 420;
+    const altRenderer = L.svg({ pane: "alternatives" });
     const edgeLayer = L.layerGroup().addTo(map);
+    let context = null; // context layers of the pilot contract (portal.context_layers)
+    const contextState = { supplyCase: "central", selectedIds: null, trunks: [], alternatives: [] };
+    const updateContext = (patch = {}) => {
+      Object.assign(contextState, patch);
+      if (context) context.update(contextState);
+    };
 
     const setState = (text, kind = "") => {
       const node = $("state");
@@ -180,6 +190,7 @@
           : `0 usinas selecionadas de ${out.considered}. Resultado a mostrar, não erro: nenhuma fonte da base SP-1c atende aos critérios no cenário ${state.supplyCase}. Ajuste os limiares ou o cenário.`;
         if (out.withoutDistance) result.textContent += ` ${out.withoutDistance} fontes sem valor ou sem distância foram excluídas, não tratadas como zero.`;
         names.textContent = out.selected.slice(0, 12).map((s) => s.name).join(" · ") + (out.selected.length > 12 ? " …" : "");
+        updateContext({ supplyCase: state.supplyCase, selectedIds: new Set(out.selected.map((s) => s.facility_id)), trunks: r.trunks || [] });
       };
       const edited = () => { state.name = CUSTOM; nodes.preset.value = CUSTOM; refresh(); };
       const fill = () => {
@@ -315,6 +326,8 @@
       const neutral = ["#0b3a66", "#c0561b", "#5b7f2b", "#8a3f9a", "#8a96a3"];
       picked.forEach((alt, index) => {
         L.geoJSON(alt.geojson, {
+          pane: "alternatives",
+          renderer: altRenderer,
           style: (f) => ({
             color: useCost ? scale.color(value(f)) : neutral[index % neutral.length],
             weight: f.properties.reference ? 2 : 3,
@@ -325,7 +338,8 @@
             `${alt.id}: ${number(f.properties.km, 1)} km, custo ${money(f.properties.cost, alt.level1.objective.currency)}/ano — ${f.properties.geometry_kind}`),
         }).addTo(edgeLayer);
       });
-      const legend = $("legend");
+      updateContext({ alternatives: picked });
+      const legend = $("legend-alternatives");
       legend.replaceChildren();
       if (!picked.length) legend.append(el("p", { text: "Nenhuma alternativa no mapa." }));
       else if (useCost) {
@@ -499,6 +513,15 @@
       presets = (contract.criteria_presets || []).map((p) => ({ ...p, rules: p.rules || {} }));
       criteriaTable = presets.length ? await load(`../../modelar/engine/criteria/${pilot.id}.json`).catch(() => null) : null;
       if (!live()) return;
+      const contextSpecs = (contract.portal && contract.portal.context_layers) || [];
+      if (contextSpecs.length) {
+        context = window.ModelarContext.create({
+          map, specs: contextSpecs, load, live,
+          controlEl: $("context-layers"), legendEl: $("legend-context"),
+          onError: (error) => { if (!(error instanceof StaleSelection) && live()) setState(`Camada de contexto não carregada (${error.message}).`, "error"); },
+        });
+        context.update(contextState);
+      }
       values = saved && saved.dynamic ? { ...core.defaultValues(controls), ...saved.values } : core.defaultValues(controls);
       buildPanel();
       wire();
@@ -516,6 +539,7 @@
       destroy: () => {
         alive = false;
         generation += 1;
+        if (context) context.destroy();
         map.remove();
       },
     };

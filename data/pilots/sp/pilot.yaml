@@ -202,3 +202,139 @@ modes:
   road: {enabled: false, nodes: [], note: The pilot supplies no road terminals.}
   rail: {enabled: false, nodes: [], note: The pilot supplies no rail terminals.}
   waterway: {enabled: false, nodes: [], note: The pilot supplies no waterway terminals.}
+
+portal:
+  # Context layers of the dynamic map, drawn below the alternatives (ADR-0033).
+  # Files are relative to site/static/data/modelar/. Each entry reproduces a layer the
+  # inventory view drew (site/static/data/modelar/pilot-sp-0/meta.json), with the same
+  # style, label and popup fields. Reference geography only: nothing here is a route,
+  # a connection or a validated asset (CO2 supply per plant is a class C scenario).
+  context_layers:
+    - id: ctx_state
+      type: outline
+      file: pilot-sp-0/state.geojson
+      label: Limite do estado de São Paulo
+      legend: Limite do estado de São Paulo
+      visible: true
+      draw_order: 1
+      style: {color: "#071a2b", weight: 1.5}
+      attribution: IBGE, limite estadual (sp-1c). No municipality is highlighted in the SP inventory.
+    - id: ctx_conservation
+      type: areas
+      file: pilot-sp-0/conservation.geojson
+      label: Unidades de conservação (CNUC 2025-08)
+      legend: Unidades de conservação (CNUC 2025-08)
+      visible: false
+      draw_order: 2
+      style: {color: "#4a1486", weight: 1, fill_opacity: 0.3}
+      attribution: MMA/CNUC, 2025-08
+    - id: ctx_rings
+      type: rings
+      label: Anéis de distância da REPLAN
+      legend: Anéis de distância da REPLAN (soma das estimativas das usinas dentro dos critérios)
+      visible: true
+      draw_order: 3
+      center: {lat: -22.72946, lon: -47.14792}
+      radii_km: [100, 200, 300]
+      style: {color: "#5f6b7a", weight: 1, dash: "3 6", fill_opacity: 0.04}
+      sum_of: {layer: ctx_plants, field: "supply_{case}_kt", distance_field: dist_replan_km}
+      label_template: "{km} km: {sum_mt} Mt/ano estimados"
+      attribution: Geodesic circles around the REPLAN point (IPR-CCUS layer 11); straight-line distance, not a route.
+    - id: ctx_corridors
+      type: lines
+      file: pilot-sp-0/corridors.geojson
+      label: Dutos existentes OSBRA e GASBOL (referência geográfica)
+      legend: Linha contínua, duto existente mapeado; sem presunção de faixa disponível ou reuso para CO₂
+      visible: true
+      draw_order: 4
+      style:
+        weight: 1.5
+        weight_by: {field: role, values: {trunk: 3.5}}
+        color_by:
+          field: corridor
+          values:
+            OSBRA: ["#0097a7", "OSBRA: oleoduto existente"]
+            GASBOL: ["#e07b00", "GASBOL: gasoduto existente"]
+      popup_fields:
+        - {field: corridor, label: Duto}
+        - {field: name, label: Nome}
+        - {field: diameter_in, label: Diâmetro, unit: pol}
+        - {field: length_in_sp_km, label: Extensão medida em SP (GeoINFRA), unit: km}
+        - {field: published_extent_km, label: Extensão publicada na fonte, unit: km}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 366 (consulta de 13/12/2026)
+    - id: ctx_facilities
+      type: points
+      file: pilot-sp-0/facilities.geojson
+      label: Refinarias e terminais (contexto)
+      legend: Refinarias e terminais (contexto)
+      visible: true
+      draw_order: 5
+      style:
+        color: "#b3261e"
+        weight: 1.5
+        radius_by: {field: type, values: {refinery: 6}, default: 3}
+        fill_opacity_by: {field: type, values: {refinery: 0.9}, default: 0.4}
+      label_field: name
+      label_strip: "Refinaria de Paulinia - "
+      permanent_label_when:
+        - {field: type, equals: refinery}
+        - {field: name, matches: LOGUM}
+      popup_fields:
+        - {field: name, label: Nome}
+        - {field: type, label: Tipo}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 11, 21, 37 e 367 (consulta de 13/12/2026)
+    - id: ctx_ties
+      type: ties
+      file: pilot-sp-0/ties.json
+      label: Ligações esquemáticas em reta até o duto (não são traçado)
+      legend: Tracejada curta, reta esquemática da usina ao duto mais próximo; sem valor de traçado ou conexão
+      visible: true
+      draw_order: 6
+      follows: ctx_plants
+      style: {color: "#6a1b9a", weight: 2.5, dash: "6 5"}  # color is the legend swatch; each line takes the colour of its duct
+      attribution: GeoINFRA, straight line to the nearest mapped point of the trunk (SP-1b); no connectivity implied.
+    - id: ctx_plants
+      type: points
+      file: pilot-sp-0/plants.geojson
+      label: Usinas e outras unidades (área ∝ oferta estimada, classe C)
+      legend: Usinas e outras unidades (área ∝ oferta estimada, classe C); esmaecida, fora dos critérios, sem estimativa ou excluída pelo cálculo
+      visible: true
+      draw_order: 7
+      id_field: plant_id
+      node_map: pilot-sp-0/plant-nodes.json
+      style:
+        color: "#e0a800"
+        weight: 1
+        fill_opacity: 0.7
+        radius: {field: "supply_{case}_kt", base: 3, per_sqrt: 0.3333}
+      label_field: name
+      highlight_top: {count: 25, rank_by: "supply_{case}_kt"}
+      popup_fields:
+        - {field: name, label: Unidade}
+        - {field: subsector, label: Tipo}
+        - {field: "supply_{case}_kt", label: "Oferta estimada, cenário {case} (classe C, não é medição nem fluxo)", unit: kt CO₂/ano}
+        - {field: evidence_class, label: Classe}
+        - {field: dist_osbra_km, label: Até OSBRA (linha reta), unit: km}
+        - {field: dist_gasbol_km, label: Até GASBOL (linha reta), unit: km}
+        - {field: dist_replan_km, label: Até REPLAN (linha reta), unit: km}
+        - {field: quality_flags, label: Ressalvas}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 4 e 7 (localização); ANP (capacidade e produção). Supply is a scenario estimate.
+    - id: ctx_destination
+      type: markers
+      label: REPLAN (destino de referência)
+      legend: REPLAN, destino geográfico de referência (sem capacidade de recebimento documentada)
+      visible: true
+      draw_order: 8
+      items:
+        - {lat: -22.72946, lon: -47.14792, text: R, tooltip: "Refinaria de Paulínia - REPLAN · Ponto da refinaria; não representa recebimento, compressão, armazenamento ou injeção de CO₂."}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 11
+    - id: ctx_trunk_labels
+      type: labels
+      label: Rótulos dos troncos (extensão medida em SP)
+      legend: Rótulos dos troncos OSBRA e GASBOL (extensão medida em SP)
+      visible: true
+      draw_order: 9
+      items:
+        - {lat: -22.0337, lon: -47.3791, text: "Tronco OSBRA: 333,6 km em SP (medido)"}
+        - {lat: -21.699, lon: -49.4847, text: "Tronco GASBOL: 545,9 km em SP (medido)"}
+      attribution: GeoINFRA, length measured inside the state on the mapped trunk (SP-1b)

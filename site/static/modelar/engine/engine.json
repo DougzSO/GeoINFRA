@@ -16,8 +16,8 @@
       },
       "sp": {
         "file": "pilots/sp.json",
-        "bytes": 13002,
-        "sha256": "dd06515fae5237bb774dfcb2f0a453c7aefb504e51c226e6c2efe23c3ee9fe0f"
+        "bytes": 20427,
+        "sha256": "7d2f24a7dbedae3309325a669a5b4f60d1a5436f6adc1d9f122c11a58aa674df"
       }
     },
     "blocked": {}

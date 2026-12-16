@@ -198,6 +198,19 @@
         }
       }
     },
+    "portal": {
+      "type": "object",
+      "description": "Presentation of the pilot in the portal; never read by the engine (ADR-0033).",
+      "additionalProperties": false,
+      "properties": {
+        "context_layers": {
+          "type": "array",
+          "description": "Reference layers of the dynamic map, drawn below the alternatives in draw_order. Files are relative to site/static/data/modelar/.",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/contextLayer"}
+        }
+      }
+    },
     "modes": {
       "type": "object",
       "required": ["pipeline", "road", "rail", "waterway"],
@@ -225,6 +238,109 @@
           "note": {"type": "string"}
         }
       }
+    },
+    "fieldPick": {
+      "type": "object",
+      "description": "A value chosen by a property of the feature.",
+      "required": ["field", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "field": {"type": "string"},
+        "values": {"type": "object"},
+        "default": {}
+      }
+    },
+    "contextLayer": {
+      "type": "object",
+      "required": ["id", "type", "label", "legend", "visible", "draw_order", "attribution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^ctx_[a-z0-9_]+$", "description": "The ctx_ prefix keeps ids apart from the corridors view layers."},
+        "type": {"enum": ["outline", "areas", "lines", "points", "ties", "rings", "markers", "labels"]},
+        "file": {"type": "string", "description": "GeoJSON or JSON, relative to site/static/data/modelar/."},
+        "label": {"type": "string", "minLength": 1, "description": "Name in the layer control."},
+        "legend": {"type": "string", "minLength": 1},
+        "visible": {"type": "boolean", "description": "Visible by default."},
+        "draw_order": {"type": "integer", "minimum": 0, "maximum": 99, "description": "Ascending: higher is drawn above. Always below the alternatives."},
+        "attribution": {"type": "string", "minLength": 1, "description": "Source of the layer."},
+        "style": {
+          "type": "object",
+          "properties": {
+            "color": {"type": "string"},
+            "weight": {"type": "number"},
+            "dash": {"type": "string"},
+            "fill_opacity": {"type": "number", "minimum": 0, "maximum": 1},
+            "radius": {
+              "type": "object",
+              "required": ["field", "base", "per_sqrt"],
+              "additionalProperties": false,
+              "properties": {"field": {"type": "string"}, "base": {"type": "number"}, "per_sqrt": {"type": "number"}}
+            },
+            "radius_by": {"$ref": "#/$defs/fieldPick"},
+            "fill_opacity_by": {"$ref": "#/$defs/fieldPick"},
+            "weight_by": {"$ref": "#/$defs/fieldPick"},
+            "color_by": {"$ref": "#/$defs/fieldPick"}
+          }
+        },
+        "popup_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "label"],
+            "additionalProperties": false,
+            "properties": {"field": {"type": "string"}, "label": {"type": "string"}, "unit": {"type": "string"}}
+          }
+        },
+        "id_field": {"type": "string"},
+        "node_map": {"type": "string", "description": "JSON {feature id: engine node id}, to tell when the calculation excludes a feature."},
+        "label_field": {"type": "string"},
+        "label_strip": {"type": "string"},
+        "permanent_label_when": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field"],
+            "additionalProperties": false,
+            "properties": {"field": {"type": "string"}, "equals": {"type": "string"}, "matches": {"type": "string"}}
+          }
+        },
+        "highlight_top": {
+          "type": "object",
+          "required": ["count", "rank_by"],
+          "additionalProperties": false,
+          "properties": {"count": {"type": "integer", "minimum": 0}, "rank_by": {"type": "string"}}
+        },
+        "follows": {"type": "string", "description": "Another context layer whose highlighted features this layer connects."},
+        "center": {
+          "type": "object",
+          "required": ["lat", "lon"],
+          "additionalProperties": false,
+          "properties": {"lat": {"type": "number"}, "lon": {"type": "number"}}
+        },
+        "radii_km": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}},
+        "sum_of": {
+          "type": "object",
+          "required": ["layer", "field", "distance_field"],
+          "additionalProperties": false,
+          "properties": {"layer": {"type": "string"}, "field": {"type": "string"}, "distance_field": {"type": "string"}}
+        },
+        "label_template": {"type": "string"},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["lat", "lon", "text"],
+            "additionalProperties": false,
+            "properties": {"lat": {"type": "number"}, "lon": {"type": "number"}, "text": {"type": "string"}, "tooltip": {"type": "string"}}
+          }
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["outline", "areas", "lines", "points", "ties"]}}}, "then": {"required": ["file"]}},
+        {"if": {"properties": {"type": {"const": "rings"}}}, "then": {"required": ["center", "radii_km"]}},
+        {"if": {"properties": {"type": {"enum": ["markers", "labels"]}}}, "then": {"required": ["items"]}},
+        {"if": {"properties": {"type": {"const": "ties"}}}, "then": {"required": ["follows"]}}
+      ]
     },
     "mode": {
       "type": "object",

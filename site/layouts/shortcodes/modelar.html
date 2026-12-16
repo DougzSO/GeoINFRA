@@ -122,8 +122,12 @@
       </div>
       <div data-dyn="results" class="dyn-results">
         <div data-dyn="not-included"></div>
+        <fieldset class="modelar-layers dyn-context" data-dyn="context-layers" hidden></fieldset>
         <div class="modelar-map dyn-map" data-dyn="map" role="region" aria-label="Mapa das alternativas calculadas"></div>
-        <div class="dyn-legend" data-dyn="legend" aria-live="polite"></div>
+        <div class="dyn-legend" data-dyn="legend" aria-live="polite">
+          <div class="dyn-legend-context" data-dyn="legend-context"></div>
+          <div data-dyn="legend-alternatives"></div>
+        </div>
         <h3>Custo anual por alternativa</h3>
         <div data-dyn="chart"></div>
         <h3>Alternativas (nível 1; expanda para o nível 2)</h3>

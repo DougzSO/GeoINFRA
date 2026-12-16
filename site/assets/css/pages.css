@@ -987,6 +987,13 @@
 .dyn-results{transition:opacity .15s}
 .dyn-results.is-stale{opacity:.4;filter:grayscale(.6)}
 .dyn-map{height:520px}
+.dyn-context{flex-direction:row;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px}
+.dyn-context legend{font-weight:700;font-size:12px}
+.dyn-legend{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.dyn-legend-context{display:flex;flex-direction:column;gap:3px}
+.modelar-popup dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12px}
+.modelar-popup dt{color:var(--muted,#5f6b7a)}
+.modelar-popup dd{margin:0}
 .dyn-ramp{display:flex;height:10px;max-width:260px}.dyn-ramp i{flex:1}
 .dyn-chart{width:100%;height:auto;max-width:700px}
 .dyn-axis{font:11px var(--mono);fill:var(--ink)}
