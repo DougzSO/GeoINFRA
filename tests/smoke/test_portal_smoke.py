@@ -230,6 +230,37 @@ def _assert_legible(session: _Session, where: str) -> None:
     )
 
 
+def _assert_cost_curve(session: _Session) -> None:
+    """Real engine output: widths add up to the delivered kt; a clicked step marks map and row."""
+    page = session.page
+    # side by side on the 1300 px window, stacked on a narrow one
+    tops = "els => els.map(e => Math.round(e.getBoundingClientRect().top))"
+    assert len(set(page.eval_on_selector_all(".dyn-pair > section", tops))) == 1
+    page.set_viewport_size({"width": 700, "height": 900})
+    assert len(set(page.eval_on_selector_all(".dyn-pair > section", tops))) == 2
+    page.set_viewport_size({"width": 1300, "height": 900})
+    steps = page.locator("[data-dyn=chart-curve] rect.dyn-step")
+    assert steps.count() > 0
+    total = sum(
+        float(steps.nth(i).get_attribute("data-kt")) for i in range(steps.count())
+    )
+    delivered = page.inner_text("[data-dyn=table] tbody tr.is-selected td:nth-child(7)")
+    assert abs(total - float(delivered.replace(".", "").replace(",", "."))) <= 0.051
+    values = [
+        float(steps.nth(i).get_attribute("data-value")) for i in range(steps.count())
+    ]
+    assert values == sorted(values)
+    source = steps.last.get_attribute("data-source")
+    steps.last.focus()
+    page.keyboard.press("Enter")  # a narrow step is still reachable
+    assert (
+        page.locator(f"[data-dyn=table] tr.is-focus[data-source='{source}']").count()
+        == 1
+    )
+    assert page.locator(".leaflet-focus-pane path").count() >= 1
+    assert session.errors == [], session.errors
+
+
 def _assert_readable(session: _Session, where: str) -> None:
     state = session.page.inner_text("[data-dyn=state]")
     assert not state.startswith("Falha"), f"{where}: {state}"
@@ -300,8 +331,15 @@ def test_default_load_shows_results_and_survives_f5(browser_page: _Session) -> N
     assert page.eval_on_selector(".modelar-about", "d => d.open") is False
     # LCOT is the default metric of the chart; the annual cost is one click away
     assert page.locator("input[name=dyn-chart-metric]:checked").input_value() == "lcot"
+    _assert_cost_curve(browser_page)
     page.check("input[name=dyn-chart-metric][value=annual]")
     _assert_legible(browser_page, "annual metric")
+    for title in ("distance-title", "curve-title"):
+        assert "custo anual" in page.inner_text(f"[data-dyn={title}]").lower()
+    assert page.locator("[data-dyn=chart-curve] svg[data-metric=annual]").count() == 1
+    assert (
+        page.locator("[data-dyn=chart-distance] svg[data-metric=annual]").count() == 1
+    )
     page.check("input[name=dyn-chart-metric][value=lcot]")
     # the parameters panel collapses and the map keeps working
     page.click("[data-dyn=toggle-panel]")

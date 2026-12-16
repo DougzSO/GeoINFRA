@@ -482,10 +482,47 @@
         if (!r.decision || r.decision === "excluded" || !Number.isFinite(r.cost_per_t)) return;
         const km = Number.isFinite(r.km) ? r.km : Number.isFinite(r.mean_haul_km) ? r.mean_haul_km : null;
         if (km === null) return;
-        points.push({ alt: alt.id, mode: r.decision, source: r.source, km, lcot: r.cost_per_t, kt: r.supply_kt });
+        points.push({ alt: alt.id, mode: r.decision, source: r.source, km, lcot: r.cost_per_t, total: r.total_cost, kt: r.supply_kt });
       });
     });
     return points;
+  }
+
+  /* One palette per modal, shared by the charts. */
+  const MODE_COLORS = { pipeline: "#0b3a66", road: "#c0561b", truck: "#c0561b", rail: "#5b7f2b", waterway: "#8a3f9a" };
+  const modeColor = (mode) => MODE_COLORS[mode] || "#8a96a3";
+
+  /* The value a chart plots for a point or a step: LCOT (money per t) or annual cost (money). */
+  const metricValue = (item, metric) => (metric === "annual" ? item.total : item.lcot);
+
+  /* Transport cost curve of one alternative: one step per served source, cheapest first. The width
+   * of a step is the supply of the source, so the widths add up to the delivered kt per year. */
+  function supplyCurve(alt, metric) {
+    const rows = hasSolution(alt) ? (alt.level2 && alt.level2.sources) || [] : [];
+    const steps = rows
+      .filter((r) => r.decision && r.decision !== "excluded" && r.supply_kt > 0)
+      .map((r) => ({ source: r.source, mode: r.decision, kt: r.supply_kt, lcot: r.cost_per_t, total: r.total_cost }))
+      .filter((s) => Number.isFinite(metricValue(s, metric)))
+      .sort((a, b) => metricValue(a, metric) - metricValue(b, metric) || String(a.source).localeCompare(String(b.source)));
+    let x = 0;
+    steps.forEach((s) => { s.value = metricValue(s, metric); s.x0 = x; x += s.kt; s.x1 = x; });
+    return { steps, totalKt: x };
+  }
+
+  /* Source node -> the plants mapped to it (a node may hold more than one), with their positions.
+   * `nodeMap` is plant id -> node, as published with the context layer. */
+  function plantsByNode(features, nodeMap, idField, labelField) {
+    const out = new Map();
+    (features || []).forEach((f) => {
+      const node = nodeMap && nodeMap[f.properties[idField]];
+      if (!node) return;
+      const entry = out.get(node) || { names: [], points: [] };
+      entry.names.push(String(f.properties[labelField]));
+      const [lon, lat] = f.geometry.coordinates;
+      entry.points.push([lat, lon]);
+      out.set(node, entry);
+    });
+    return out;
   }
 
   /* LCOT: annualised transport cost per tonne of CO2 delivered (engine "cost_per_t"). */
@@ -601,7 +638,7 @@
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, configLabels, referenceIds, referenceLabel, DEFAULT_CONFIGS, canCalculate, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
-    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, lcotDistancePoints, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
+    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, lcotDistancePoints, supplyCurve, plantsByNode, metricValue, modeColor, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

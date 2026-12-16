@@ -454,3 +454,25 @@ test("modal per source: summary counts, single-modal explanation and LCOT x dist
   assert.deepStrictEqual(points.map((p) => [p.source, p.mode, p.km, p.lcot]), [["A", "pipeline", 80, 30], ["B", "pipeline", 120, 40], ["C", "road", 150, 10]]);
 });
 
+test("cost curve by plant: cheapest first, widths add up to the delivered kt, order follows the metric", () => {
+  const src = (source, decision, kt, perT) => ({ source, decision, supply_kt: kt, cost_per_t: perT, total_cost: perT * kt * 1000 });
+  const chosen = { id: "d", status: "optimal", level1: { objective: { total: 1 }, delivered_kt_per_year: 170.5 },
+    level2: { sources: [src("A", "pipeline", 100, 30), src("B", "road", 50.5, 40), src("C", "road", 20, 45), { source: "X", decision: "excluded", supply_kt: 9 }, { source: "Y", decision: "excluded", supply_kt: null }] } };
+  for (const metric of ["lcot", "annual"]) {
+    const { steps, totalKt } = core.supplyCurve(chosen, metric);
+    const values = steps.map((s) => s.value);
+    assert.deepStrictEqual(values, [...values].sort((a, b) => a - b), metric);
+    assert.ok(Math.abs(steps.reduce((sum, s) => sum + (s.x1 - s.x0), 0) - chosen.level1.delivered_kt_per_year) < 1e-9, metric);
+    assert.strictEqual(totalKt, chosen.level1.delivered_kt_per_year);
+    steps.slice(1).forEach((s, i) => assert.strictEqual(s.x0, steps[i].x1));
+  }
+  assert.deepStrictEqual(core.supplyCurve(chosen, "lcot").steps.map((s) => s.source), ["A", "B", "C"]);
+  assert.deepStrictEqual(core.supplyCurve(chosen, "annual").steps.map((s) => s.source), ["C", "B", "A"]);
+  assert.deepStrictEqual(core.supplyCurve({ ...chosen, status: "infeasible" }, "lcot"), { steps: [], totalKt: 0 });
+});
+
+test("plants by source node: a node may hold more than one plant; unmapped plants are left out", () => {
+  const plant = (plant_id, name, lon) => ({ properties: { plant_id, name }, geometry: { coordinates: [lon, -22] } });
+  const out = core.plantsByNode([plant("p1", "Um", -48), plant("p2", "Dois", -47), plant("p3", "Fora", -46)], { p1: "N1", p2: "N1" }, "plant_id", "name");
+  assert.deepStrictEqual([...out], [["N1", { names: ["Um", "Dois"], points: [[-22, -48], [-22, -47]] }]]);
+});
