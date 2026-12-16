@@ -330,8 +330,12 @@ trunk on the existing right-of-way with branches, mixed, truck only) and chooses
 small MILP (HiGHS) ([ADR-0028](decisions/ADR-0028-alternativas-de-sistema-por-milp.md)).
 Capacity classes (K = 6 by default) price at the class upper bound, so the discretisation only
 overestimates. On the SP base of 131 sources the routes-only configuration solves in 0.17 s;
-the shared-network configuration did not solve within 60 s and the right-of-way trunk
-configuration needs `edge.reference` in the graph. Right-of-way sharing uses the OSBRA and GASBOL
+the shared-network configuration did not solve within 60 s. The right-of-way configuration (c)
+uses the reference network of [ADR-0034](decisions/ADR-0034-rede-de-referencia-ramais-tronco-ligacao.md):
+a ramal from each plant to the right of way, a trunk along OSBRA/GASBOL with nodes every N km
+(default 10) and a computed link to the destination; on W1-ibge about 70 % of the reference-edge
+km are used by the trunk, and it solves in 5 to 13 s (b stays under 2 s). There is no ABNT source for
+this design: the motivating study is internal and is not cited. Right-of-way sharing uses the OSBRA and GASBOL
 corridors as explicit alternatives, with the cost reduction defaulting to 0 %
 ([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)).
 

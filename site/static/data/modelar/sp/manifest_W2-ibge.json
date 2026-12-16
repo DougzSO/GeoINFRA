@@ -9,30 +9,31 @@
   "data/supply/sp2/alternatives/alt-sp2-v3-W2-131src/route_cells.npz": "5403b1a79f37aecd6b3c956c5a911ebe351ebc37ff79ca961ee3f1b0075ef7aa",
   "data/supply/sp2/alternatives/alt-sp2-v3-W2-131src/catalogue.csv": "634c3b0da4a35e01990e4a94645ced8132e5bcdc6668d52900893d1d0ad10df9"
  },
- "pilot_yaml_sha256": "15cccc283bacef4a0dcaa7abb2d304e06e2c3bd59f788c8f5b57a8a4aa3b9601",
+ "pilot_yaml_sha256": "72d92ba1067264503e67d5f62003155039b772448d31dba704760ed98a86cf1a",
  "code_sha256": {
-  "scripts/build_corridor_graph.py": "c2caea6925bb3e0bfcba9841f2bc767e53b016d7de7ca9a0717d34cd42e3cc5c",
-  "src/geoinfra/corridor_graph.py": "4ae05a4913f48c8d6d89d4840d28713b26234e7c074e7f2115f12eb0f280f7e6"
+  "scripts/build_corridor_graph.py": "0fdd55dc881ab2da0f65ef3c3514e628920bd75ddc7beeabe8dcf17eca68e97f",
+  "src/geoinfra/corridor_graph.py": "f01f3c480297de191b3904d5036ae0c3e9e8e934026b1a8c8d2cbde1adf3c26b"
  },
  "outputs_sha256": {
-  "graph_W2-ibge.json": "2cc2724587022108bde319250c8f37522f2c5c80abe5602a0c3dc1cb76685147",
-  "graph_W2-ibge.geojson": "5531505c039822e3e27af78a485aa0741738ac413a5cea6988fb7a0df7ea10a1",
+  "graph_W2-ibge.json": "0e55d1643217db6462a82ec40d4048b45a63dbd5f88aacd7688fbf1c19d2a391",
+  "graph_W2-ibge.geojson": "a360a4f0b6cc09fa1fe02125e5b03f505f73c02f7c728a543e324f152d5d970e",
   "road_matrix_W2-ibge.json": "296afa6743d00a0329560b60b0a081c258f86caaf45105c8054715dd8f3ff1fc"
  },
  "output_bytes": {
-  "graph_W2-ibge.json": 2123894,
-  "graph_W2-ibge.geojson": 1140878,
+  "graph_W2-ibge.json": 3436241,
+  "graph_W2-ibge.geojson": 1769721,
   "road_matrix_W2-ibge.json": 26209
  },
  "counts": {
-  "nodes": 2869,
-  "edges": 4650,
+  "nodes": 4845,
+  "edges": 7782,
   "routes": 516,
   "nodes_by_kind": {
    "destination": 1,
-   "junction": 2533,
-   "reference_entry": 204,
-   "source": 131
+   "junction": 4316,
+   "reference_entry": 276,
+   "source": 131,
+   "trunk_mark": 121
   }
  },
  "coverage": {

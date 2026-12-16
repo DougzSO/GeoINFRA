@@ -9,30 +9,31 @@
   "data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2/route_cells.npz": "b0d1c0f2d484be5aac82c3f47c535b45e24bc159941a4f2806272837f6a31936",
   "data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2/catalogue.csv": "c4f265c36b1c402bf51947c8516c65423650b98f3ff275b037cd106f54373971"
  },
- "pilot_yaml_sha256": "15cccc283bacef4a0dcaa7abb2d304e06e2c3bd59f788c8f5b57a8a4aa3b9601",
+ "pilot_yaml_sha256": "72d92ba1067264503e67d5f62003155039b772448d31dba704760ed98a86cf1a",
  "code_sha256": {
-  "scripts/build_corridor_graph.py": "c2caea6925bb3e0bfcba9841f2bc767e53b016d7de7ca9a0717d34cd42e3cc5c",
-  "src/geoinfra/corridor_graph.py": "4ae05a4913f48c8d6d89d4840d28713b26234e7c074e7f2115f12eb0f280f7e6"
+  "scripts/build_corridor_graph.py": "0fdd55dc881ab2da0f65ef3c3514e628920bd75ddc7beeabe8dcf17eca68e97f",
+  "src/geoinfra/corridor_graph.py": "f01f3c480297de191b3904d5036ae0c3e9e8e934026b1a8c8d2cbde1adf3c26b"
  },
  "outputs_sha256": {
-  "graph_W2-ibge-sensitivity-r2.json": "9f30d46b451c6dfe5f2791682d47b55a51cee035d2509fbe8560899cc58b424c",
-  "graph_W2-ibge-sensitivity-r2.geojson": "dddc8be7c5de7e3a591680a439073c95fab29d94a17635bd937614a60b7e7cd4",
+  "graph_W2-ibge-sensitivity-r2.json": "d580d8273294aec2d3808bbf5ba429b948708d941182e3b4ca4096a7140204dd",
+  "graph_W2-ibge-sensitivity-r2.geojson": "1cd309256e3da83c9cccbc26e0d64d714216ce81c46da001ae7317a41a50b29c",
   "road_matrix_W2-ibge-sensitivity-r2.json": "e74b18ef054b177db76b2693ee1263319f4edb58cec0b8d9b2fe526ba0213a7d"
  },
  "output_bytes": {
-  "graph_W2-ibge-sensitivity-r2.json": 352850,
-  "graph_W2-ibge-sensitivity-r2.geojson": 259398,
+  "graph_W2-ibge-sensitivity-r2.json": 894178,
+  "graph_W2-ibge-sensitivity-r2.geojson": 514242,
   "road_matrix_W2-ibge-sensitivity-r2.json": 5449
  },
  "counts": {
-  "nodes": 555,
-  "edges": 812,
+  "nodes": 1611,
+  "edges": 2070,
   "routes": 96,
   "nodes_by_kind": {
    "destination": 1,
-   "junction": 419,
-   "reference_entry": 111,
-   "source": 24
+   "junction": 1327,
+   "reference_entry": 134,
+   "source": 24,
+   "trunk_mark": 125
   }
  },
  "coverage": {

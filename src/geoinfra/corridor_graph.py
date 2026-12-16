@@ -24,12 +24,13 @@ from __future__ import annotations
 import heapq
 import math
 from collections import defaultdict
-from collections.abc import Hashable, Mapping, Sequence
+from collections.abc import Collection, Hashable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 import numpy as np
 
 SIMPLIFY_TOLERANCE_M = 100.0
+DEFAULT_NODE_SPACING_KM = 10.0  # trunk node every N km along a reference right of way
 ROUND_KM = 3
 
 
@@ -46,6 +47,10 @@ class Route:
     step_cost: np.ndarray | None = None
     step_attrs: Mapping[str, np.ndarray] = field(default_factory=dict)
     reference_cost: float | None = None
+    # "route": a computed corridor (source to destination). The others belong to the
+    # reference network (ADR-0034): "ramal" source to the right of way, "trunk" a path
+    # along it, "link" right of way to destination. Only "route" is counted as a route.
+    role: str = "route"
 
     def __post_init__(self) -> None:
         steps = len(self.vertices) - 1
@@ -80,6 +85,8 @@ class Graph:
     routes: list[Route]
     route_edges: list[list[int]]  # signed edge ids: +id forward, -(id+1) reversed
     vertex_of: dict[str, Hashable]
+    extra: list[Route] = field(default_factory=list)  # ramal / trunk / link paths
+    extra_edges: list[list[int]] = field(default_factory=list)
 
 
 def _key(a: Hashable, b: Hashable) -> tuple[Hashable, Hashable]:
@@ -95,8 +102,18 @@ def build_graph(
     reference_vertices: Mapping[str, set[Hashable]] | None = None,
     supply: Mapping[str, Mapping[str, float | None]] | None = None,
     tolerance: float = 1e-6,
+    extra: Sequence[Route] = (),
+    marks: Collection[Hashable] = (),
 ) -> Graph:
-    """Assemble nodes and edges from the shared steps of ``routes``."""
+    """Assemble nodes and edges from the shared steps of ``routes``.
+
+    ``extra`` are paths of the reference network (ramais, trunk, link): their steps
+    become edges like any other, but they are not routes: they do not count as users
+    of an edge, do not appear in ``routes`` and name no destination of their own.
+    ``marks`` are vertices that must be nodes (the trunk stations every N km).
+    """
+    n_routes = len(routes)
+    routes = [*routes, *extra]  # indices >= n_routes are the extra paths
     step_data: dict[tuple, tuple[float, float | None, dict[str, float]]] = {}
     users: dict[tuple, set[int]] = defaultdict(set)
     neighbours: dict[Hashable, set[Hashable]] = defaultdict(set)
@@ -122,16 +139,23 @@ def build_graph(
                         f"step {key} has different values in two routes "
                         f"({known[:2]} vs {km, cost}); the routes use different graphs"
                     )
-            users[key].add(index)
+            if index < n_routes:
+                users[key].add(index)
             neighbours[a].add(b)
             neighbours[b].add(a)
 
     node_vertices: set[Hashable] = set()
     kind_of: dict[Hashable, set[str]] = defaultdict(set)
     for route in routes:
-        node_vertices |= {route.vertices[0], route.vertices[-1]}
-        kind_of[route.vertices[0]].add("source")
-        kind_of[route.vertices[-1]].add("destination")
+        if route.role in ("route", "ramal"):
+            node_vertices.add(route.vertices[0])
+            kind_of[route.vertices[0]].add("source")
+        if route.role in ("route", "link"):
+            node_vertices.add(route.vertices[-1])
+            kind_of[route.vertices[-1]].add("destination")
+    for vertex in marks:
+        node_vertices.add(vertex)
+        kind_of[vertex].add("trunk_mark")
     for vertex, around in neighbours.items():
         if len(around) != 2 and vertex not in node_vertices:
             node_vertices.add(vertex)
@@ -152,13 +176,21 @@ def build_graph(
     # Node ids: stable, ordered by role then by vertex.
     names: dict[Hashable, str] = {}
     for route in routes:
-        names.setdefault(route.vertices[0], route.source_id)
-        names.setdefault(route.vertices[-1], route.destination_id)
+        if route.role in ("route", "ramal"):
+            names.setdefault(route.vertices[0], route.source_id)
+        if route.role in ("route", "link"):
+            names.setdefault(route.vertices[-1], route.destination_id)
     counter = 0
     for vertex in sorted(node_vertices, key=repr):
         if vertex not in names:
             counter += 1
-            tag = "E" if "reference_entry" in kind_of[vertex] else "J"
+            tag = (
+                "E"
+                if "reference_entry" in kind_of[vertex]
+                else "T"
+                if "trunk_mark" in kind_of[vertex]
+                else "J"
+            )
             names[vertex] = f"{tag}{counter}"
     # a vertex that is a source of one route and a pass-through of another keeps
     # its source name; a destination wins over a source.
@@ -186,7 +218,7 @@ def build_graph(
         attrs = {
             n: sum(step_data[k][2].get(n, 0.0) for k in keys) for n in sorted(names_)
         }
-        used = sorted(set.union(*(users[k] for k in keys)))
+        used = sorted(set().union(*(users[k] for k in keys)))
         # A chain follows a reference when every step has both vertices on it.
         # Transitions
         # always fall on a node (the entry vertex), so a chain is wholly on or off a
@@ -248,6 +280,8 @@ def build_graph(
             if "source" in kinds
             else "reference_entry"
             if "reference_entry" in kinds
+            else "trunk_mark"
+            if "trunk_mark" in kinds
             else "junction"
         )
         nodes[names[vertex]] = {
@@ -258,7 +292,93 @@ def build_graph(
         if role == "source" and supply and names[vertex] in supply:
             nodes[names[vertex]]["supply"] = dict(supply[names[vertex]])
     vertex_of = {names[v]: v for v in node_vertices}
-    return Graph(nodes, edges, list(routes), route_edges, vertex_of)
+    return Graph(
+        nodes,
+        edges,
+        list(routes[:n_routes]),
+        route_edges[:n_routes],
+        vertex_of,
+        list(routes[n_routes:]),
+        route_edges[n_routes:],
+    )
+
+
+# --------------------------------------------------------------------------- #
+# Reference network on a regular grid (ADR-0034)
+# --------------------------------------------------------------------------- #
+# The trunk follows the cells that rasterise a declared reference infrastructure; it is
+# a path through those cells, never a link made because two cells are near each other.
+_STEPS8 = tuple(
+    (dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr, dc) != (0, 0)
+)
+
+
+def nearest_cell(cells: Collection[int], target: int, cols: int) -> int:
+    """The cell of ``cells`` closest to ``target`` (straight line, grid units)."""
+    tr, tc = divmod(target, cols)
+    return min(
+        cells,
+        key=lambda c: ((c // cols - tr) ** 2 + (c % cols - tc) ** 2, c),
+    )
+
+
+def trunk_tree(
+    cells: Collection[int], cols: int, anchor: int, cell_km: float
+) -> tuple[dict[int, int], dict[int, float]]:
+    """Shortest-km tree over ``cells`` (8-neighbours) from ``anchor``.
+
+    Returns ``(parent, distance_km)`` for the cells reachable from the anchor through
+    other cells of the set; cells of the set that are not reachable are left out.
+    """
+    members = set(cells)
+    if anchor not in members:
+        raise ValueError("the anchor must be one of the reference cells")
+    dist = {anchor: 0.0}
+    parent: dict[int, int] = {}
+    queue = [(0.0, anchor)]
+    while queue:
+        d, cell = heapq.heappop(queue)
+        if d > dist[cell]:
+            continue
+        row, col = divmod(cell, cols)
+        for dr, dc in _STEPS8:
+            if not 0 <= col + dc < cols:
+                continue
+            other = cell + dr * cols + dc
+            if other not in members:
+                continue
+            step = cell_km * (math.sqrt(2.0) if dr and dc else 1.0)
+            if d + step < dist.get(other, math.inf) - 1e-12:
+                dist[other] = d + step
+                parent[other] = cell
+                heapq.heappush(queue, (d + step, other))
+    return parent, dist
+
+
+def trunk_paths(parent: Mapping[int, int], anchor: int) -> list[list[int]]:
+    """One path leaf -> anchor per leaf of the tree; together they cover every step."""
+    parents = set(parent.values())
+    leaves = sorted(c for c in parent if c not in parents)
+    paths = []
+    for leaf in leaves:
+        path = [leaf]
+        while path[-1] != anchor:
+            path.append(parent[path[-1]])
+        paths.append(path)
+    return paths
+
+
+def trunk_marks(
+    parent: Mapping[int, int], dist: Mapping[int, float], spacing_km: float
+) -> set[int]:
+    """Cells where the distance from the anchor crosses a multiple of ``spacing_km``."""
+    if not spacing_km > 0:
+        raise ValueError("the trunk node spacing must be positive")
+    return {
+        cell
+        for cell, above in parent.items()
+        if int(dist[cell] // spacing_km) > int(dist[above] // spacing_km)
+    }
 
 
 # --------------------------------------------------------------------------- #

@@ -118,7 +118,16 @@
         "pipelines": {"$ref": "#/$defs/infraList"},
         "roads": {"$ref": "#/$defs/infraList"},
         "rail": {"$ref": "#/$defs/infraList"},
-        "terminals": {"$ref": "#/$defs/infraList"}
+        "terminals": {"$ref": "#/$defs/infraList"},
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "How the graph builder lays the reference network on the declared pipelines (ADR-0034). Omitted: 10 km, no limit.",
+          "properties": {
+            "node_spacing_km": {"type": "number", "exclusiveMinimum": 0, "description": "A trunk node every N km along the right of way."},
+            "max_branch_km": {"type": ["number", "null"], "minimum": 0, "description": "Longest branch from a source to the right of way the portal offers; null: no limit."}
+          }
+        }
       }
     },
     "spatial_presets": {

@@ -24,6 +24,7 @@ MODEL_OPTIONS = (
     "reference_reduction",
     "allocation",
     "network_scope",
+    "max_branch_km",
     "time_limit_s",
     "mip_rel_gap",
     "multiple_optima_check",

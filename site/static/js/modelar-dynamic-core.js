@@ -15,7 +15,7 @@
   const COST_OPTIONS = ["k", "variant", "target_year", "target_currency", "cost_overrides"];
   const MODEL_OPTIONS = [
     "supply_case", "supply_override_kt", "target_kt", "shortfall_penalty_per_kt",
-    "reference_reduction", "allocation", "network_scope", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
+    "reference_reduction", "allocation", "network_scope", "max_branch_km", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
   ];
   // Keys of the view state that the renderer reads (instant controls).
   const VIEW_KEYS = ["sort_by", "map_metric", "level2_rows"];
@@ -24,7 +24,7 @@
   const CONFIG_NAMES = {
     a: "rotas independentes (comparação)",
     b: "rede compartilhada (rotas de referência)",
-    c: "tronco pela faixa de referência (OSBRA/GASBOL) com ramais",
+    c: "ramais até a faixa + tronco pela faixa de referência (OSBRA/GASBOL)",
     d: "misto (rede, caminhão ou ferrovia), por MILP",
     e: "só caminhão",
   };
@@ -114,6 +114,12 @@
       id: "reference_reduction", label: "Redução de custo na infraestrutura de referência", group: "model",
       cls: "fast", kind: "number", min: 0, max: 0.99, step: 0.05, default: 0, unit: "fração (0 a <1)",
       origin: ENGINE_DEFAULT, target: { type: "option", key: "reference_reduction" },
+    });
+    add({
+      id: "max_branch_km", label: "Distância máxima do ramal até a faixa (c)", group: "model", cls: "fast",
+      kind: "number", min: 0, default: null, unit: "km", origin: ENGINE_DEFAULT,
+      target: { type: "option", key: "max_branch_km" },
+      hint: "Vazio: sem limite. Fontes cujo ramal até a faixa de referência passa do limite ficam fora da rede c.",
     });
     add({
       id: "allocation", label: "Rateio do custo da rede compartilhada", group: "model", cls: "fast", kind: "select",

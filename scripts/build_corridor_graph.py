@@ -36,6 +36,7 @@ import yaml
 from pyproj import Transformer
 
 from geoinfra import corridor_graph as cg
+from geoinfra.exploratory import path_to, shortest_tree
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_CRS = "EPSG:4674"
@@ -236,6 +237,159 @@ def read_geometry_routes(pilot: dict, preset: dict):
 # --------------------------------------------------------------------------- #
 # Build
 # --------------------------------------------------------------------------- #
+def reference_paths(pilot: dict, surface, ctx, routes, reference, spacing_km=None):
+    """Trunk, link and branch paths of the reference network (ADR-0034), or None.
+
+    Only for pilots that declare reference pipelines AND whose surface adapter returns
+    their cells. Everything is computed on the surface of the preset: the trunk is a
+    path through the reference cells, each branch is the least-cost path from a source to
+    the nearest trunk cell (multi-target search), and the link runs from the trunk cell
+    nearest to the destination to the destination, as a computed corridor.
+    """
+    declared = {
+        p["id"]
+        for p in ((pilot.get("reference_infrastructure") or {}).get("pipelines") or [])
+    }
+    refs = {k: v for k, v in (reference or {}).items() if k in declared and v}
+    if surface is None or not refs:
+        return None
+    config = (pilot["reference_infrastructure"].get("network")) or {}
+    spacing = float(
+        spacing_km or config.get("node_spacing_km") or cg.DEFAULT_NODE_SPACING_KM
+    )
+    cols = surface.cols
+    shape = surface.model.shape
+    destination_cell = int(routes[0].vertices[-1])
+    extra: list[cg.Route] = []
+    marks: set[int] = set()
+    anchors: dict[str, int] = {}
+    cells_of: dict[str, set[int]] = {}
+    unreached_cells: dict[str, int] = {}
+    destination_id = routes[0].destination_id
+    link_cells: set[int] = set()
+
+    def make(role, route_id, source_id, target_id, alternative, path):
+        km, cost, attrs = surface.route_steps(np.array(path, np.int64))
+        return cg.Route(
+            route_id, source_id, target_id, alternative, [int(c) for c in path],
+            km, cost, attrs, role=role,
+        )  # fmt: skip
+
+    for ref_id, cells in sorted(refs.items()):
+        anchor = cg.nearest_cell(cells, destination_cell, cols)
+        parent, dist = cg.trunk_tree(cells, cols, anchor, surface.cell_km)
+        anchors[ref_id] = anchor
+        cells_of[ref_id] = set(dist)
+        unreached_cells[ref_id] = len(cells) - len(dist)
+        marks |= cg.trunk_marks(parent, dist, spacing)
+        for path in cg.trunk_paths(parent, anchor):
+            extra.append(
+                make(
+                    "trunk", f"{ref_id}|TRUNK|{path[0]}", ref_id, ref_id, "TRUNK", path
+                )
+            )
+        if anchor != destination_cell:
+            # one corridor per right of way, none through another's cells: two
+            # pipelines into the destination are two lines, not one shared last edge
+            best_link, previous_link = shortest_tree(
+                surface.weights, shape, {anchor: 0.0},
+                fixed=link_cells - {anchor, destination_cell}, goals=[destination_cell],
+            )  # fmt: skip
+            link = (
+                np.array(path_to(previous_link, destination_cell)[::-1], np.int64)
+                if np.isfinite(best_link[destination_cell])
+                else None
+            )
+            if link is not None:
+                link_cells |= set(link.tolist())
+            if link is None:
+                raise SystemExit(
+                    f"{ref_id}: no corridor from the right of way to {destination_id}"
+                )
+            extra.append(make("link", f"{ref_id}|LINK", ref_id, destination_id, "LINK", link.tolist()))  # fmt: skip
+    seeds = {c: 0.0 for cells in cells_of.values() for c in cells}
+    source_cells = {
+        s: int(r) * cols + int(c) for s, (r, c) in ctx["source_cell"].items()
+    }
+    best, previous = shortest_tree(
+        surface.weights, shape, seeds, goals=set(source_cells.values())
+    )
+    unreached_sources = []
+    arrival: dict[str, tuple[str | None, int]] = {}
+    for source, cell in sorted(source_cells.items()):
+        if not np.isfinite(best[cell]):
+            unreached_sources.append(source)
+            continue
+        path = path_to(previous, cell)
+        end = path[-1]
+        holder = next((r for r, c in sorted(cells_of.items()) if end in c), None)
+        arrival[source] = (holder, len(path))
+        if len(path) > 1:
+            extra.append(
+                make("ramal", f"{source}|RAMAL", source, "TRUNK", "RAMAL", path)
+            )
+    return {
+        "extra": extra, "marks": marks, "spacing": spacing, "anchors": anchors,
+        "unreached_cells": unreached_cells, "unreached_sources": unreached_sources,
+        "arrival": arrival, "source_cells": source_cells,
+    }  # fmt: skip
+
+
+def reference_network_doc(graph, plan, r3):
+    """JSON block: trunks, links and branches in terms of node and edge ids."""
+    name_of = {v: n for n, v in graph.vertex_of.items()}
+    by_route = dict(
+        zip((r.route_id for r in graph.extra), graph.extra_edges, strict=True)
+    )
+    trunks = []
+    for ref_id, anchor in plan["anchors"].items():
+        along = [e for e in graph.edges if ref_id in e.reference]
+        trunks.append(
+            {
+                "reference": ref_id,
+                "anchor": name_of[anchor],
+                "km": r3(sum(e.km for e in along)),
+                "edges": [e.edge_id for e in along],
+                "unreached_cells": plan["unreached_cells"][ref_id],
+            }
+        )
+    links = [
+        {
+            "reference": r.source_id,
+            "from": name_of[r.vertices[0]],
+            "to": name_of[r.vertices[-1]],
+            "km": r3(r.step_km.sum()),
+            "km_eq": r3(r.step_cost.sum()) if r.step_cost is not None else None,
+            "edges": by_route[r.route_id],
+        }
+        for r in graph.extra
+        if r.role == "link"
+    ]
+    ramais = {r.source_id: r for r in graph.extra if r.role == "ramal"}
+    branches = []
+    for source, (holder, _size) in sorted(plan["arrival"].items()):
+        route = ramais.get(source)
+        branches.append(
+            {
+                "source": source,
+                "entry": name_of[route.vertices[-1]] if route else source,
+                "reference": holder,
+                "km": r3(route.step_km.sum()) if route else 0.0,
+                "km_eq": r3(route.step_cost.sum())
+                if route is not None and route.step_cost is not None
+                else (0.0 if route is None else None),
+                "edges": by_route[route.route_id] if route else [],
+            }
+        )
+    return {
+        "node_spacing_km": plan["spacing"],
+        "trunks": trunks,
+        "links": links,
+        "branches": branches,
+        "unreached_sources": plan["unreached_sources"],
+    }
+
+
 def r3(value: float | None) -> float | None:
     return None if value is None else round(float(value), 3)
 
@@ -257,7 +411,18 @@ def build(pilot_id: str, preset_name: str, out_root: Path) -> dict:
 
     supply = read_supply(pilot, preset)
     reference = surface.reference_vertices() if surface else None
-    graph = cg.build_graph(routes, reference, supply)
+    plan = (
+        reference_paths(pilot, surface, ctx, routes, reference)
+        if kind == "cells"
+        else None
+    )
+    graph = cg.build_graph(
+        routes,
+        reference,
+        supply,
+        extra=plan["extra"] if plan else (),
+        marks=plan["marks"] if plan else (),
+    )
     has_cost = all(r.step_cost is not None for r in routes)
     weight = "km_eq" if has_cost else "km"
 
@@ -361,10 +526,16 @@ def build(pilot_id: str, preset_name: str, out_root: Path) -> dict:
         "nodes": nodes_out,
         "edges": edges_out,
         "routes": routes_out,
+        **(
+            {"reference_network": reference_network_doc(graph, plan, r3)}
+            if plan
+            else {}
+        ),
         "notes": [
             "Nodes are route endpoints, junctions shared by computed routes, and entries to reference infrastructure.",
             "An edge with a reference field runs along that right of way (every step on it); this is not proof that the right of way is available or reusable.",
             "Connectivity comes only from routes already computed, never from proximity.",
+            "reference_network: the trunk is a path through the cells of the declared right of way, each branch is a least-cost path on the preset surface from a source to the trunk, and the link is a computed corridor from the trunk to the destination (ADR-0034).",
             "Exposures are screening values from portal layers; not recomputed where an edge lists none.",
         ],
     }

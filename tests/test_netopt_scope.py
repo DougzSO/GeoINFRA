@@ -80,32 +80,120 @@ def test_unknown_scope_is_refused() -> None:
     assert "network_scope" in engine.MODEL_OPTIONS
 
 
+def network_case():
+    """Ramais S1->J (10 km) and S2->J (60 km), trunk J->D on the right of way, and a
+    direct S1-D edge that is not part of the reference network (ADR-0034)."""
+    edges = [
+        ("S1", "J", 10),
+        ("S2", "J", 60),
+        ("J", "D", 100, {"reference": ["TRUNK"]}),
+        ("S1", "D", 120),
+    ]
+    graph = make_graph(edges, {"S1": 40.0, "S2": 40.0})
+    graph["reference_network"] = {
+        "node_spacing_km": 10.0,
+        "branches": [
+            {"source": "S1", "entry": "J", "km": 10.0, "edges": [0]},
+            {"source": "S2", "entry": "J", "km": 60.0, "edges": [1]},
+        ],
+        "links": [],
+        "trunks": [],
+        "unreached_sources": [],
+    }  # fmt: skip
+    return graph
+
+
+def test_c_uses_ramais_and_trunk_only_and_ramais_are_one_way() -> None:
+    graph = network_case()
+    alts = by_id(netopt.alternatives(graph, None, make_params(), make_pilot()))
+    c = alts["c"]
+    assert c["status"] == "optimal"
+    assert c["solver"]["candidate_edges"] == 3  # ramais + trunk, not the S1-D edge
+    assert c["name"].endswith("(ramais até a faixa)")
+    assert c["level1"]["pipeline_km_trunk"] == pytest.approx(100.0)
+    assert c["level1"]["pipeline_km_branch"] == pytest.approx(70.0)
+    assert any("rede de referência" in w for w in c["warnings"])
+
+
+def test_max_branch_km_leaves_out_far_sources_with_a_reason() -> None:
+    graph = network_case()
+    params = make_params(max_branch_km=30.0, shortfall_penalty_per_kt=1e6)
+    c = by_id(netopt.alternatives(graph, None, params, make_pilot()))["c"]
+    assert c["status"] == "optimal"
+    assert c["level1"]["delivered_kt_per_year"] == pytest.approx(40.0)
+    assert c["level1"]["pipeline_km_branch"] == pytest.approx(10.0)
+    assert "excede o limite de 30" in json.dumps(c, ensure_ascii=False)
+    with pytest.raises(netopt.NetoptError):
+        make_params(max_branch_km=-1.0)
+
+
+def test_es_graph_has_no_reference_network_so_c_is_not_generated() -> None:
+    graph = json.loads(
+        (ROOT / "site/static/data/modelar/es/graph_corridors-8E.json").read_text(
+            "utf-8"
+        )
+    )
+    assert "reference_network" not in graph
+
+
 def _portal_run(preset: str, **options):
     graph = json.loads((PORTAL / f"graph_{preset}.json").read_text("utf-8"))
     pilot = (ROOT / "site/static/modelar/engine/pilots/sp.json").read_text("utf-8")
     return by_id(engine.run(pilot, graph, None, options, ["a", "b", "c"]))
 
 
-def test_sp_base_preset_solves_b_and_c_to_optimality_in_under_two_seconds() -> None:
+def test_sp_base_preset_solves_b_and_c_to_optimality() -> None:
     alts = _portal_run("W1-ibge")
+    # ADR-0028: b is the fast result. ADR-0034: c is a larger MILP; only optimality,
+    # balance and a loose bound are asserted (the measured time is in the ADR).
+    assert alts["b"]["solver"]["seconds"] < 2.0
+    assert alts["c"]["solver"]["seconds"] < 60.0
     for config in ("b", "c"):
         assert alts[config]["status"] == "optimal", config
-        assert alts[config]["solver"]["seconds"] < 2.0
         assert alts[config]["balance"]["closed"] is True
         assert alts[config]["level1"]["delivered_kt_per_year"] == pytest.approx(
             alts["a"]["level1"]["delivered_kt_per_year"]
         )
     # one shared network instead of independent routes
     assert alts["b"]["level1"]["pipeline_km"] < alts["a"]["level1"]["pipeline_km"] / 3
-    assert alts["c"]["level1"]["objective"]["total"] <= (
-        alts["b"]["level1"]["objective"]["total"] + 1e-6
-    )
 
 
 def test_sp_graphs_mark_the_reference_edges() -> None:
     graph = json.loads((PORTAL / "graph_W1-ibge.json").read_text("utf-8"))
     ref = [e for e in graph["edges"] if e.get("reference")]
     assert ref and {r for e in ref for r in e["reference"]} == {"OSBRA", "GASBOL"}
+
+
+def test_sp_graphs_carry_the_reference_network_with_every_source_branched() -> None:
+    graph = json.loads((PORTAL / "graph_W1-ibge.json").read_text("utf-8"))
+    net = graph["reference_network"]
+    sources = {n["id"] for n in graph["nodes"] if n["kind"] == "source"}
+    assert {b["source"] for b in net["branches"]} == sources
+    assert not net["unreached_sources"]
+    assert net["node_spacing_km"] > 0
+    link_edges = [e for link in net["links"] for e in link["edges"]]
+    assert len(link_edges) == len(set(link_edges))  # links do not share edges
+
+
+def test_c_follows_the_right_of_way_for_most_of_the_trunk() -> None:
+    graph = json.loads((PORTAL / "graph_W1-ibge.json").read_text("utf-8"))
+    ref_km = sum(e["km"] for e in graph["edges"] if e.get("reference"))
+    alt = _portal_run("W1-ibge")["c"]
+    assert alt["status"] == "optimal"
+    used = alt["level1"]["pipeline_km_trunk"]
+    assert used > 0.5 * ref_km
+
+
+def test_branch_limit_excludes_far_sources() -> None:
+    alts = _portal_run("W1-ibge", max_branch_km=100)
+    c = alts["c"]
+    assert c["status"] == "optimal"
+    assert c["balance"]["closed"] is True
+    # sources whose ramal exceeds the limit are out of the network, not silently kept
+    assert (
+        c["level1"]["delivered_kt_per_year"]
+        < (alts["a"]["level1"]["delivered_kt_per_year"])
+    )
 
 
 def test_reference_reduction_lowers_the_trunk_cost_only_in_c() -> None:

@@ -66,6 +66,11 @@ reference_infrastructure:
       name: Railway segments (BC250 2023)
       source: IBGE
   terminals: []
+  # How the graph builder lays the reference network (ADR-0034): a trunk node every
+  # node_spacing_km along the declared pipelines; no limit on the branch from a source.
+  network:
+    node_spacing_km: 10
+    max_branch_km: null
 
 spatial_presets:
   # SP-2 stage 2 v3 runs: 131 supply nodes, penalised and exclusion generation.

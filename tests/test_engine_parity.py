@@ -2,7 +2,11 @@
 
 Each case runs ``geoinfra.engine.run_json`` natively and inside Pyodide with the
 built wheel, and every number must agree within 1e-9 (relative). Wall-clock fields
-are the only ones left out. Needs Node and ``npm ci`` in ``tests/parity``; without
+are the only ones left out. The exception is a configuration listed in a case's
+``summary_configs`` (c, ADR-0034): its MILP has co-optimal networks, so two HiGHS builds
+may pick different ones within the gap; there status, delivered kt, balance and the
+objective (1e-5) must agree, not the edge-by-edge result. Needs Node and
+``npm ci`` in ``tests/parity``; without
 them the test is skipped, unless ``GEOINFRA_REQUIRE_PARITY=1`` (CI), which fails.
 """
 
@@ -123,30 +127,62 @@ def _native(case: dict[str, Any], engine_dir: Path) -> dict[str, Any]:
     return json.loads(text)
 
 
+def _check_summaries(
+    native: dict[str, Any], browser: dict[str, Any], configs: set[str], label: str
+) -> None:
+    by_id = {a["id"]: a for a in browser["alternatives"]}
+    for alt in native["alternatives"]:
+        if alt["id"] not in configs:
+            continue
+        other = by_id[alt["id"]]
+        where = f"{label}/{alt['id']}"
+        assert alt["status"] == other["status"], where
+        assert alt["balance"]["closed"] == other["balance"]["closed"], where
+        one, two = alt["level1"], other["level1"]
+        assert one["delivered_kt_per_year"] == pytest.approx(
+            two["delivered_kt_per_year"], rel=1e-9
+        ), where
+        assert one["objective"]["total"] == pytest.approx(
+            two["objective"]["total"], rel=1e-5
+        ), where
+
+
 @pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])
 def test_pyodide_matches_native(
     case: dict[str, Any], pyodide_results: dict[str, Any]
 ) -> None:
     native = engine.without_volatile(_native(case, pyodide_results["_engine_dir"]))
     browser = engine.without_volatile(pyodide_results[case["id"]])
+    summary = set(case.get("summary_configs", []))
+    if summary:
+        _check_summaries(native, browser, summary, case["id"])
+        for doc in (native, browser):
+            doc["alternatives"] = [
+                a for a in doc["alternatives"] if a["id"] not in summary
+            ]
     stats = {"max_rel": 0.0, "numbers": 0}
     differences = compare(native, browser, case["id"], stats)
     print(f"{case['id']}: numbers={stats['numbers']} max_rel={stats['max_rel']:.3e}")
     assert not differences, "\n".join(differences[:15])
     assert math.isfinite(stats["max_rel"])
-    assert [a["status"] for a in native["alternatives"]]  # at least one alternative
+    assert summary or native["alternatives"]  # at least one alternative
 
 
-def test_shared_networks_solve_in_under_two_seconds_after_the_engine_loads(
+def test_shared_networks_solve_after_the_engine_loads(
     pyodide_results: dict[str, Any],
 ) -> None:
-    """ADR-0028: b and c on the SP base preset are optimal and fast once Pyodide is
-    loaded."""
+    """ADR-0028: b solves in under two seconds once Pyodide is loaded. ADR-0034: c
+    (ramais + trunk on the right of way) is larger; it must be optimal and finish
+    within a generous bound, and its time is recorded, not promised."""
     timings = pyodide_results["_timings"]
     print(f"engine load: {timings['load']}")
+    t = timings["cases"]["sp-W1-ibge-b"]
+    print(f"sp-W1-ibge-b: {t}")
+    assert t["solve_ms"] < 2000, t
+    assert pyodide_results["sp-W1-ibge-b"]["alternatives"][0]["status"] == "optimal"
     for case in ("sp-W1-ibge-bc", "sp-W1-ibge-bc-reduction"):
         t = timings["cases"][case]
         print(f"{case}: {t}")
-        assert t["solve_ms"] < 2000, (case, t)
+        assert t["solve_ms"] < 90000, (case, t)
         statuses = {a["id"]: a["status"] for a in pyodide_results[case]["alternatives"]}
         assert statuses == {"b": "optimal", "c": "optimal"}

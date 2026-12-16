@@ -3,7 +3,7 @@
  * Messages in:  { id, type: "init" } | { id, type: "run", pilot_id, preset, params }
  * Messages out: { id, ok: true, ...} | { id, ok: false, error }
  */
-import "./modelar-engine-core.js?v=20261215-11"; // sets self.ModelarEngineCore; bump with baseof.html
+import "./modelar-engine-core.js?v=20261215-12"; // sets self.ModelarEngineCore; bump with baseof.html
 
 const here = new URL(".", self.location.href); // .../js/
 const engineBase = new URL("../modelar/engine/", here);

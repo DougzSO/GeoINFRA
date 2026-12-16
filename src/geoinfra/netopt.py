@@ -16,14 +16,14 @@ default
   to optimality in a fraction of a second; ``network_scope="all_routes"`` offers every
   edge
   of the graph, which can exceed the time limit (``feasible_not_proven``, ADR-0028);
-* ``c`` trunk on the reference infrastructure with branches (ADR-0024): like
-  ``b``, but a branch never leaves the trunk and the trunk (edges with the ``reference``
-  field, written by the graph builder) may carry a user reduction (default 0 %, origin
-  HIPÓTESE, "exige acordo com o operador"). With the default candidates (the R0 edges
-  plus
-  the reference edges) the branch rule is not applied: measured on the SP base preset it
-  would leave 72 % of the supply unserved, because both pipelines start at the refinery;
-  the rule holds with ``network_scope="all_routes"``;
+* ``c`` reference network (ADR-0034, ADR-0024): a ramal from each source to the right
+  of way (one way, toward the trunk), the trunk along OSBRA/GASBOL (edges with the
+  ``reference`` field) and the computed link to the destination, all from the graph's
+  ``reference_network`` block. Trunk edges may carry a user reduction (default 0 %,
+  origin HIPÓTESE, "exige acordo com o operador"); ``max_branch_km`` leaves out sources
+  whose ramal is longer. Without that block (e.g. ES) c keeps the older meaning: trunk
+  edges on top of the R0 routes. Unlike b, c is not solved in under 2 s (5 to 13 s on
+  the SP base preset);
 * ``d`` mixed: shared network plus truck/rail legs to the destination or to a
   declared hub, decided source by source, or exclusion;
 * ``e`` truck only.
@@ -51,7 +51,7 @@ import re
 import time
 from collections import defaultdict, deque
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -136,6 +136,7 @@ class NetoptParams:
     reference_reduction: float = 0.0  # ADR-0024; 0 % is the default
     allocation: str = "flow_km"
     network_scope: str = "reference_routes"
+    max_branch_km: float | None = None  # c: longest ramal offered; None: no limit
     time_limit_s: float = 60.0
     mip_rel_gap: float = 0.01
     multiple_optima_check: bool = True
@@ -155,6 +156,8 @@ class NetoptParams:
             raise NetoptError(f"allocation must be one of {ALLOCATIONS}")
         if self.network_scope not in SCOPES:
             raise NetoptError(f"network_scope must be one of {SCOPES}")
+        if self.max_branch_km is not None and not self.max_branch_km >= 0:
+            raise NetoptError("max_branch_km must not be negative")
         if self.target_kt is not None and self.target_kt < 0:
             raise NetoptError("target_kt must not be negative")
         if self.shortfall_penalty_per_kt is not None and (
@@ -491,6 +494,11 @@ class _Model:
     modes: dict[str, bool]
     reference_edges: set[int]  # edge positions
     reference_route_edges: set[int]  # edges of the R0 routes (empty: graph has none)
+    # Reference network of the graph (ADR-0034): ramais, trunk and link. Empty when the
+    # graph has none; then c keeps the older meaning (R0 plus the reference edges).
+    network_edges: set[int] = field(default_factory=set)
+    branch_arcs: dict[int, tuple[str, str]] = field(default_factory=dict)
+    branch_km: dict[str, float] = field(default_factory=dict)
 
 
 def _unit_factor(unit: str) -> float:
@@ -610,6 +618,24 @@ def _prepare(
         used = {index[c if c >= 0 else -c - 1] for c in route.get("edges") or []}
         if route.get("alternative") == REFERENCE_ROUTE:
             r0 |= used
+    network_edges: set[int] = set()
+    branch_arcs: dict[int, tuple[str, str]] = {}
+    branch_km: dict[str, float] = {}
+    block = graph.get("reference_network") or {}
+    for branch in block.get("branches") or []:
+        branch_km[str(branch["source"])] = float(branch["km"])
+        for code in branch.get("edges") or []:
+            position = index[code if code >= 0 else -code - 1]
+            e = edges[position]
+            # a ramal is used only toward the trunk: the direction of its own path
+            branch_arcs[position] = (e["u"], e["v"]) if code >= 0 else (e["v"], e["u"])
+            network_edges.add(position)
+    for link in block.get("links") or []:
+        network_edges |= {
+            index[c if c >= 0 else -c - 1] for c in link.get("edges") or []
+        }
+    if block:
+        network_edges |= reference
     return _Model(
         node_ids=list(nodes),
         node_kind={i: n["kind"] for i, n in nodes.items()},
@@ -623,6 +649,36 @@ def _prepare(
         modes=modes,
         reference_edges=reference,
         reference_route_edges=r0,
+        network_edges=network_edges,
+        branch_arcs=branch_arcs,
+        branch_km=branch_km,
+    )
+
+
+def _with_branch_limit(model: _Model, params: NetoptParams) -> _Model:
+    """The model of config c: sources whose ramal exceeds ``max_branch_km`` are out.
+
+    A source without a ramal in the graph (none reached the trunk) is out too, but only
+    when a limit is set; without one the solver simply finds no path for it.
+    """
+    limit = params.max_branch_km
+    if limit is None or not model.branch_km:
+        return model
+    out: dict[str, str] = {}
+    for source in model.sources:
+        km = model.branch_km.get(source)
+        if km is None:
+            out[source] = "sem ramal até a faixa de referência no grafo"
+        elif km > limit:
+            out[source] = (
+                f"ramal de {km:.1f} km excede o limite de {limit:g} km até a faixa"
+            )
+    if not out:
+        return model
+    return replace(
+        model,
+        sources={s: v for s, v in model.sources.items() if s not in out},
+        excluded={**model.excluded, **out},
     )
 
 
@@ -636,7 +692,11 @@ def _candidate_edges(
     along the reference). A graph without R0 routes cannot be restricted and keeps every
     edge.
     """
-    if params.network_scope == "all_routes" or not model.reference_route_edges:
+    if params.network_scope == "all_routes":
+        return None
+    if trunk and model.network_edges:
+        return model.network_edges
+    if not model.reference_route_edges:
         return None
     if trunk:
         return model.reference_route_edges | model.reference_edges
@@ -802,7 +862,14 @@ def _network_solution(
     arcs = [
         a
         for a in _arcs(model, trunk and scope is None)
-        if scope is None or a[0] in scope
+        if (scope is None or a[0] in scope)
+        # a ramal carries flow toward the trunk only, never away from it
+        and (
+            scope is None
+            or not trunk
+            or a[0] not in model.branch_arcs
+            or model.branch_arcs[a[0]] == (a[1], a[2])
+        )
     ]
     reach = _reaching(model, arcs)
     servable = _servable_total(model, reach, with_legs)
@@ -829,25 +896,40 @@ def _network_solution(
             break
     reduction = params.reference_reduction if trunk else 0.0
 
+    candidates = range(len(model.edges)) if scope is None else sorted(scope)
+    # Chains of candidate edges through nodes that only pass flow become one unit: same
+    # flow and one class along the chain, so the model is smaller with the same optimum.
+    special = (
+        set(servable)
+        | set(model.sinks)
+        | {e.target for e in entries}
+        | {e.source for e in entries}
+    )
+    units = _chains(model, candidates, arcs, special, reduction)
+    bounds = None if entries else _orient_forest(units, model.sinks, servable)
+    if bounds is not None:
+        keep = [n for n, unit in enumerate(units) if unit.arcs]
+        units = [units[n] for n in keep]
+        bounds = [bounds[n] for n in keep]
+    arcs = [(n, tail, head) for n, unit in enumerate(units) for tail, head in unit.arcs]
+
     mip = _Mip()
     flow: dict[tuple[int, str, str], int] = {}
     for arc in arcs:
         flow[arc] = mip.var(0.0)
     y: dict[tuple[int, int], int] = {}
-    candidates = range(len(model.edges)) if scope is None else sorted(scope)
-    for i in candidates:
-        e = model.edges[i]
-        factor = 1.0 - (reduction if i in model.reference_edges else 0.0)
+    for n, unit in enumerate(units):
         for k, c in enumerate(used_classes):
-            y[i, k] = mip.var(e["km"] * c.fixed_cost_per_km * factor, 0.0, 1.0, True)
-        mip.row([(y[i, k], 1.0) for k in range(len(used_classes))], -math.inf, 1.0)
+            y[n, k] = mip.var(unit.cost_km * c.fixed_cost_per_km, 0.0, 1.0, True)
+        mip.row([(y[n, k], 1.0) for k in range(len(used_classes))], -math.inf, 1.0)
     by_edge: dict[int, list[int]] = defaultdict(list)
     for (i, _, _), column in flow.items():
         by_edge[i].append(column)
     for i, columns in by_edge.items():
         terms = [(c, 1.0) for c in columns]
         terms += [
-            (y[i, k], -min(c.capacity_kt, total))  # tight: never above supply
+            # tight: never above the supply that can reach the edge
+            (y[i, k], -min(c.capacity_kt, total if bounds is None else bounds[i]))
             for k, c in enumerate(used_classes)
         ]
         mip.row(terms, -math.inf, 0.0)
@@ -930,18 +1012,178 @@ def _network_solution(
                 if (e.source, e.target, e.mode) == (s, target_node, mode)
             )
             solution.served[s] = {"mode": mode, "to": target_node, "km": km}
-    by_pair: dict[int, float] = defaultdict(float)
-    for (i, tail, _), column in flow.items():
-        sign = 1.0 if tail == model.edges[i]["u"] else -1.0
-        by_pair[i] += sign * x[column]
-    for i, net in by_pair.items():
+    by_unit: dict[int, float] = defaultdict(float)
+    for (n, tail, _), column in flow.items():
+        by_unit[n] += (1.0 if tail == units[n].start else -1.0) * x[column]
+    for n, net in by_unit.items():
         if abs(net) > TOL:
-            solution.edge_flow[i] = net
-            solution.edge_class[i] = int(
-                max(range(len(used_classes)), key=lambda k: x[y[i, k]])
-            )
+            chosen = int(max(range(len(used_classes)), key=lambda k: x[y[n, k]]))
+            for i, sign in units[n].members:  # every edge of the chain carries the flow
+                solution.edge_flow[i] = sign * net
+                solution.edge_class[i] = chosen
     solution.multiple_optima = _check_multiple(mip, outcome, params)
     return solution
+
+
+def _orient_forest(
+    units: list[_Unit], sinks: Mapping[str, Any], servable: Mapping[str, float]
+) -> list[float] | None:
+    """Orient the units toward the destination when the candidate network is a forest.
+
+    In a tree with one destination every flow runs toward it, so the other direction can
+    never carry flow in a feasible solution: it is removed (exact, not a heuristic), and
+    each unit gets the supply upstream of it, a tight bound for its capacity rows.
+    Returns None, changing nothing, when the network has a cycle or a tree with two
+    destinations (then the flow direction is a real decision).
+    """
+    parent: dict[str, str] = {}
+
+    def find(node: str) -> str:
+        parent.setdefault(node, node)
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    for unit in units:
+        a, b = find(unit.start), find(unit.end)
+        if a == b:
+            return None  # a cycle (or a parallel unit): not a forest
+        parent[a] = b
+    around: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for n, unit in enumerate(units):
+        around[unit.start].append((n, unit.end))
+        around[unit.end].append((n, unit.start))
+    sinks_in: dict[str, list[str]] = defaultdict(list)
+    for node in around:
+        if node in sinks:
+            sinks_in[find(node)].append(node)
+    if any(len(v) > 1 for v in sinks_in.values()):
+        return None
+    bounds = [0.0] * len(units)
+    for roots in sinks_in.values():
+        root = roots[0]
+        order = [root]
+        up: dict[str, tuple[int, str] | None] = {root: None}  # node -> (unit, parent)
+        for node in order:
+            for n, other in around[node]:
+                if other not in up:
+                    up[other] = (n, node)
+                    order.append(other)
+        supply = {node: float(servable.get(node, 0.0)) for node in order}
+        for node in reversed(order[1:]):
+            n, above = up[node]  # type: ignore[misc]
+            bounds[n] = supply[node]
+            supply[above] += supply[node]
+            unit = units[n]
+            unit.arcs = [(node, above)] if (node, above) in unit.arcs else []
+    for unit in units:  # trees without a destination cannot deliver anything
+        if unit.arcs and find(unit.start) not in sinks_in:
+            unit.arcs = []
+    return bounds
+
+
+@dataclass
+class _Unit:
+    """Candidate edges merged into one decision (a chain through pass-through nodes)."""
+
+    members: list[tuple[int, float]]  # (edge position, +1 if u -> v follows the chain)
+    start: str
+    end: str
+    cost_km: float  # km weighted by the reference reduction
+    arcs: list[tuple[str, str]]
+
+
+def _chains(
+    model: _Model,
+    candidates: Iterable[int],
+    arcs: Sequence[tuple[int, str, str]],
+    special: set[str],
+    reduction: float,
+) -> list[_Unit]:
+    """Group candidate edges through nodes with exactly two candidate edges.
+
+    A node is kept when it injects or absorbs flow, has other than two candidate edges,
+    or joins edges of different reference status (their costs differ). A chain keeps an
+    arc only when every edge of it allows that direction, which is the same set of paths
+    the separate edges allowed.
+    """
+    allowed = set(arcs)
+    candidate_list = sorted(candidates)
+    incident: dict[str, list[int]] = defaultdict(list)
+    for i in candidate_list:
+        incident[model.edges[i]["u"]].append(i)
+        incident[model.edges[i]["v"]].append(i)
+
+    def factor(i: int) -> float:
+        return 1.0 - (reduction if i in model.reference_edges else 0.0)
+
+    def passes(node: str) -> bool:
+        around = incident[node]
+        return (
+            node not in special
+            and len(around) == 2
+            and around[0] != around[1]
+            and (around[0] in model.reference_edges)
+            == (around[1] in model.reference_edges)
+        )
+
+    def other(i: int, node: str) -> str:
+        e = model.edges[i]
+        return e["v"] if e["u"] == node else e["u"]
+
+    seen: set[int] = set()
+    units: list[_Unit] = []
+    for first in candidate_list:
+        if first in seen:
+            continue
+        # back to the start of the chain: a kept node, or the loop closing on itself
+        start, current = model.edges[first]["u"], first
+        walked = {first}
+        while passes(start):
+            around = incident[start]
+            nxt = around[0] if around[1] == current else around[1]
+            if nxt in walked:
+                break
+            walked.add(nxt)
+            current, start = nxt, other(nxt, start)
+        # and forward from there
+        members: list[tuple[int, float]] = []
+        node, edge = start, current
+        while True:
+            seen.add(edge)
+            members.append((edge, 1.0 if model.edges[edge]["u"] == node else -1.0))
+            node = other(edge, node)
+            if not passes(node):
+                break
+            around = incident[node]
+            nxt = around[0] if around[1] == edge else around[1]
+            if nxt in seen:
+                break
+            edge = nxt
+        if node == start:
+            continue  # a closed loop of pass-through nodes carries nothing useful
+        pairs = []
+        for tail, head in ((start, node), (node, start)):
+            walker, ok = tail, True
+            for i, _ in members if tail == start else reversed(members):
+                nxt_node = other(i, walker)
+                if (i, walker, nxt_node) not in allowed:
+                    ok = False
+                    break
+                walker = nxt_node
+            if ok:
+                pairs.append((tail, head))
+        units.append(
+            _Unit(
+                members,
+                start,
+                node,
+                sum(model.edges[i]["km"] * factor(i) for i, _ in members),
+                pairs,
+            )
+        )
+    return units
 
 
 def _no_solution_reason(
@@ -1289,10 +1531,12 @@ def _alert_totals(model: _Model, edge_ids: Iterable[int]) -> dict[str, Any]:
     }
 
 
-def _display_name(config: str, solution: _Solution) -> str:
+def _display_name(config: str, solution: _Solution, network: bool = False) -> str:
     """Configuration name, with the candidate-edge scope for the network
     configurations."""
     name = CONFIGS[config]
+    if network and solution.scope == "reference_routes":
+        return f"{name} (ramais até a faixa)"
     if solution.scope == "reference_routes":
         return f"{name} (rotas de referência)"
     if solution.scope == "all_routes" and config in ("b", "c", "d"):
@@ -1380,7 +1624,9 @@ def _assemble(
     warnings: list[str] = []
     result: dict[str, Any] = {
         "id": config,
-        "name": _display_name(config, solution),
+        "name": _display_name(
+            config, solution, bool(model.network_edges) and config == "c"
+        ),
         "status": solution.outcome.status,
         "solver": {
             "seconds": round(solution.outcome.seconds, 4),
@@ -1394,7 +1640,15 @@ def _assemble(
         "seal": {"origins": origins, "selo": selo},
         "warnings": warnings,
     }
-    if solution.scope == "reference_routes":
+    network = config == "c" and bool(model.network_edges)
+    if network and solution.scope == "reference_routes":
+        warnings.append(
+            "rede de referência (ADR-0034): ramais de cada fonte até a faixa, tronco "
+            "ao longo da faixa e ligação final calculada até o destino; "
+            f"{solution.candidate_edges} trechos candidatos; rotas alternativas não "
+            "consideradas (opção network_scope=all_routes, lenta)"
+        )
+    elif solution.scope == "reference_routes":
         warnings.append(
             "rede restrita às rotas de referência (R0"
             + (" e trechos da faixa" if config == "c" else "")
@@ -1784,6 +2038,7 @@ def alternatives(
 
     results = []
     for config in plan:
+        used = _with_branch_limit(model, params) if config == "c" else model
         if config == "a":
             solution = _independent_solution(model, params)
         elif config == "e":
@@ -1791,12 +2046,12 @@ def alternatives(
         else:
             solution = _network_solution(
                 config,
-                model,
+                used,
                 params,
                 trunk=config == "c",
                 with_legs=config == "d",
             )
-        results.append(_assemble(model, params, solution, edge_geometry, nodes))
+        results.append(_assemble(used, params, solution, edge_geometry, nodes))
     origins: dict[str, str] = {}
     for r in results:
         origins.update(r["seal"]["origins"])

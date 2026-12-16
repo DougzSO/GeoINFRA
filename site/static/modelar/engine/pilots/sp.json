@@ -469,6 +469,10 @@
   ]
  },
  "reference_infrastructure": {
+  "network": {
+   "max_branch_km": null,
+   "node_spacing_km": 10
+  },
   "pipelines": [
    {
     "id": "OSBRA",

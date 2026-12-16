@@ -11,6 +11,14 @@ Status: accepted (2026-12-15). Scope: `scripts/build_corridor_graph.py`, `src/ge
 5. **Road matrix.** Dijkstra over 8-neighbour contact of the cells that hold a mapped road (IBGE road raster). This rasterises mapped lines; it is not a verified road network. The destination's road component is used; each source reaches its nearest cell of that component through an off-road access leg, reported separately. Without a road raster in the contract, the truck mode is disabled and nothing is estimated. The matrix does not change `modes.road.enabled` of the contract.
 6. **Geometry.** Edge geometry is simplified with Douglas-Peucker, tolerance 100 m in the grid CRS, declared in the GeoJSON and in the manifest. Output CRS is EPSG:4674.
 
+7. **Reference network (ADR-0034).** When the contract declares `reference_infrastructure`, the
+   graph also carries the trunk along the right of way (edges with `reference`, nodes every
+   `node_spacing_km`), the final link to the destination and one ramal per source, in the JSON
+   block `reference_network` (`trunks`, `links`, `branches`, `unreached_sources`). These paths are
+   edges of the graph but not routes: `routes` and the per-edge users are unchanged. Node kinds:
+   `trunk_mark` (and `reference_entry`) in addition to source, destination and junction. ES has
+   no such block.
+
 ## Limits
 
 - Screening aid. Not a route, feasibility, CAPEX or OPEX result; no ranking.

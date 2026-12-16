@@ -213,3 +213,43 @@ def test_edge_reference_needs_both_ends_of_every_step() -> None:
     routes = [_route("a", "A", ["A", 1, 2, 3, 4, "D"])]
     graph = cg.build_graph(routes, {"PIPE": {2, 4}})
     assert [e.reference for e in graph.edges] == [[]] * len(graph.edges)
+
+
+# --- reference network (ADR-0034) -------------------------------------------------
+def test_nearest_cell_and_trunk_tree_follow_the_right_of_way() -> None:
+    cols = 10
+    faixa = {0, 1, 2, 3, 4, 5}  # one row of six cells
+    assert cg.nearest_cell(faixa, 9 * cols + 4, cols) == 4
+    parent, dist = cg.trunk_tree(faixa, cols, 0, 0.5)
+    assert parent == {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}
+    assert dist[5] == pytest.approx(2.5)
+    assert cg.trunk_paths(parent, 0) == [[5, 4, 3, 2, 1, 0]]
+    # a cell outside the set is not an anchor; unreachable cells are left out
+    with pytest.raises(ValueError):
+        cg.trunk_tree(faixa, cols, 7, 0.5)
+    parent, _ = cg.trunk_tree(faixa | {50}, cols, 0, 0.5)
+    assert 50 not in parent
+
+
+def test_trunk_marks_every_n_km() -> None:
+    parent = {i: i - 1 for i in range(1, 11)}
+    dist = {i: i * 1.0 for i in range(11)}
+    assert cg.trunk_marks(parent, dist, 5.0) == {5, 10}
+    with pytest.raises(ValueError):
+        cg.trunk_marks(parent, dist, 0.0)
+
+
+def test_extra_paths_become_edges_but_are_not_routes() -> None:
+    route = _route("a", "A", ["A", 1, 2, "D"])
+    ramal = cg.Route(
+        "ramal-B", "B", "D", "R0", ["B", 5, 2], np.full(2, 1.0), np.full(2, 2.0),
+        {"crossings_river": np.zeros(2)}, None, "ramal",
+    )  # fmt: skip
+    graph = cg.build_graph([route], extra=[ramal], marks={5})
+    assert [r.route_id for r in graph.routes] == ["a"]
+    assert len(graph.extra_edges) == 1 and graph.extra_edges[0]
+    edges = {e.edge_id: e for e in graph.edges}
+    ramal_edges = [edges[i if i >= 0 else -i - 1] for i in graph.extra_edges[0]]
+    assert sum(e.km for e in ramal_edges) == pytest.approx(2.0)
+    assert all(e.routes == [] for e in ramal_edges)  # an extra path is no route user
+    assert any(n["kind"] == "trunk_mark" for n in graph.nodes.values())
