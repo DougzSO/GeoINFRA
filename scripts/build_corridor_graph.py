@@ -295,6 +295,8 @@ def build(pilot_id: str, preset_name: str, out_root: Path) -> dict:
             "km_eq": r3(edge.km_eq),
             "routes": edge.routes,
         }
+        if edge.reference:
+            entry["reference"] = edge.reference  # chain along OSBRA/GASBOL (ADR-0024)
         if crossings:
             entry["crossings"] = crossings
         if exposed:
@@ -361,6 +363,7 @@ def build(pilot_id: str, preset_name: str, out_root: Path) -> dict:
         "routes": routes_out,
         "notes": [
             "Nodes are route endpoints, junctions shared by computed routes, and entries to reference infrastructure.",
+            "An edge with a reference field runs along that right of way (every step on it); this is not proof that the right of way is available or reusable.",
             "Connectivity comes only from routes already computed, never from proximity.",
             "Exposures are screening values from portal layers; not recomputed where an edge lists none.",
         ],

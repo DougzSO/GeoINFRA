@@ -23,6 +23,7 @@ MODEL_OPTIONS = (
     "shortfall_penalty_per_kt",
     "reference_reduction",
     "allocation",
+    "network_scope",
     "time_limit_s",
     "mip_rel_gap",
     "multiple_optima_check",

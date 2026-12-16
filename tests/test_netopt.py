@@ -596,7 +596,7 @@ def test_sp_base_preset_independent_routes_and_bounded_shared_network():
     result = netopt.alternatives(graph, road, params, pilot, configs=("a", "b"))
     alts = by_id(result)
     # the road matrix exists but the pilot does not enable the truck: no d, no e
-    assert set(result["omitted_configurations"]) == {"c", "d", "e"}
+    assert set(result["omitted_configurations"]) == {"d", "e"}
     a = alts["a"]
     assert a["status"] == "optimal" and a["balance"]["closed"] is True
     assert sum(r["decision"] == "pipeline" for r in a["level2"]["sources"]) == 131

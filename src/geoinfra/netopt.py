@@ -9,10 +9,21 @@ Configurations (a configuration whose mode the pilot does not enable is not
 generated):
 
 * ``a`` independent routes: every served source pays its own shortest path;
-* ``b`` shared network: pipeline only, edges shared, one capacity class per edge;
+* ``b`` shared network: pipeline only, edges shared, one capacity class per edge. By
+default
+  only the edges of the reference routes (R0, one per source) are candidates, which
+  solves
+  to optimality in a fraction of a second; ``network_scope="all_routes"`` offers every
+  edge
+  of the graph, which can exceed the time limit (``feasible_not_proven``, ADR-0028);
 * ``c`` trunk on the reference infrastructure with branches (ADR-0024): like
-  ``b``, but a branch never leaves the trunk and the trunk may carry a user
-  reduction (default 0 %, origin HIPÓTESE, "exige acordo com o operador");
+  ``b``, but a branch never leaves the trunk and the trunk (edges with the ``reference``
+  field, written by the graph builder) may carry a user reduction (default 0 %, origin
+  HIPÓTESE, "exige acordo com o operador"). With the default candidates (the R0 edges
+  plus
+  the reference edges) the branch rule is not applied: measured on the SP base preset it
+  would leave 72 % of the supply unserved, because both pipelines start at the refinery;
+  the rule holds with ``network_scope="all_routes"``;
 * ``d`` mixed: shared network plus truck/rail legs to the destination or to a
   declared hub, decided source by source, or exclusion;
 * ``e`` truck only.
@@ -62,6 +73,11 @@ CONFIGS: dict[str, str] = {
     "e": "só caminhão",
 }
 ALLOCATIONS = ("flow_km", "flow")
+# Candidate edges of the network configurations (ADR-0028): the reference routes only
+# (fast)
+# or every route of the graph (slow, may not prove the optimum within the time limit).
+SCOPES = ("reference_routes", "all_routes")
+REFERENCE_ROUTE = "R0"
 SCHEMA = "netopt/1"
 TOL = 1e-6
 REFERENCE_ALERT = "exige acordo com o operador; não é direito de passagem"
@@ -114,6 +130,7 @@ class NetoptParams:
     shortfall_penalty_per_kt: float | None = None  # None: delivery is an equality
     reference_reduction: float = 0.0  # ADR-0024; 0 % is the default
     allocation: str = "flow_km"
+    network_scope: str = "reference_routes"
     time_limit_s: float = 60.0
     mip_rel_gap: float = 0.01
     multiple_optima_check: bool = True
@@ -131,6 +148,8 @@ class NetoptParams:
             raise NetoptError("reference_reduction must be in [0, 1)")
         if self.allocation not in ALLOCATIONS:
             raise NetoptError(f"allocation must be one of {ALLOCATIONS}")
+        if self.network_scope not in SCOPES:
+            raise NetoptError(f"network_scope must be one of {SCOPES}")
         if self.target_kt is not None and self.target_kt < 0:
             raise NetoptError("target_kt must not be negative")
         if self.shortfall_penalty_per_kt is not None and (
@@ -462,6 +481,7 @@ class _Model:
     excluded: dict[str, str]  # source -> reason
     modes: dict[str, bool]
     reference_edges: set[int]  # edge positions
+    reference_route_edges: set[int]  # edges of the R0 routes (empty: graph has none)
 
 
 def _unit_factor(unit: str) -> float:
@@ -575,6 +595,12 @@ def _prepare(
         entries = []
     index = {e["id"]: i for i, e in enumerate(edges)}
     reference = {index[e["id"]] for e in edges if e.get("reference")}
+    r0: set[int] = set()
+    for route in graph.get("routes") or []:
+        # signed ids: +id forward, -(id+1) reversed (corridor_graph.Graph.route_edges)
+        used = {index[c if c >= 0 else -c - 1] for c in route.get("edges") or []}
+        if route.get("alternative") == REFERENCE_ROUTE:
+            r0 |= used
     return _Model(
         node_ids=list(nodes),
         node_kind={i: n["kind"] for i, n in nodes.items()},
@@ -587,7 +613,25 @@ def _prepare(
         excluded=excluded,
         modes=modes,
         reference_edges=reference,
+        reference_route_edges=r0,
     )
+
+
+def _candidate_edges(
+    model: _Model, params: NetoptParams, trunk: bool
+) -> set[int] | None:
+    """Edge positions the MILP may use, or ``None`` for every edge of the graph.
+
+    ``reference_routes`` keeps the R0 edges (plus, for the trunk configuration, the
+    edges
+    along the reference). A graph without R0 routes cannot be restricted and keeps every
+    edge.
+    """
+    if params.network_scope == "all_routes" or not model.reference_route_edges:
+        return None
+    if trunk:
+        return model.reference_route_edges | model.reference_edges
+    return model.reference_route_edges
 
 
 def _arcs(model: _Model, trunk: bool) -> list[tuple[int, str, str]]:
@@ -651,6 +695,8 @@ class _Solution:
     skipped: dict[str, str] = field(default_factory=dict)
     n_binaries: int = 0
     n_rows: int = 0
+    candidate_edges: int | None = None  # network configurations only
+    scope: str | None = None
 
 
 def _servable_total(
@@ -740,7 +786,15 @@ def _network_solution(
     trunk: bool,
     with_legs: bool,
 ) -> _Solution:
-    arcs = _arcs(model, trunk)
+    scope = _candidate_edges(model, params, trunk)
+    # The branch rule needs the routes that join the trunk; on the reference routes
+    # alone it
+    # would exclude most sources, so it applies only when every edge is a candidate.
+    arcs = [
+        a
+        for a in _arcs(model, trunk and scope is None)
+        if scope is None or a[0] in scope
+    ]
     reach = _reaching(model, arcs)
     servable = _servable_total(model, reach, with_legs)
     entries = [e for e in model.entries if with_legs and e.source in servable]
@@ -771,7 +825,9 @@ def _network_solution(
     for arc in arcs:
         flow[arc] = mip.var(0.0)
     y: dict[tuple[int, int], int] = {}
-    for i, e in enumerate(model.edges):
+    candidates = range(len(model.edges)) if scope is None else sorted(scope)
+    for i in candidates:
+        e = model.edges[i]
         factor = 1.0 - (reduction if i in model.reference_edges else 0.0)
         for k, c in enumerate(used_classes):
             y[i, k] = mip.var(e["km"] * c.fixed_cost_per_km * factor, 0.0, 1.0, True)
@@ -817,13 +873,14 @@ def _network_solution(
     absorb: dict[str, int] = {}
     for sink, capacity in model.sinks.items():
         absorb[sink] = mip.var(0.0, 0.0, math.inf if capacity is None else capacity)
+    # One pass over the arcs (same term order as scanning them for every node, which was
+    # O(nodes x arcs) and dominated the run time).
+    balance_terms: dict[str, list[tuple[int, float]]] = defaultdict(list)
+    for arc, column in flow.items():
+        balance_terms[arc[1]].append((column, 1.0))
+        balance_terms[arc[2]].append((column, -1.0))
     for node in model.node_ids:
-        terms = []
-        for arc, column in flow.items():
-            if arc[1] == node:
-                terms.append((column, 1.0))
-            elif arc[2] == node:
-                terms.append((column, -1.0))
+        terms = list(balance_terms.get(node, ()))
         terms += [(c, -v) for c, v in inject.get(node, [])]
         if node in absorb:
             terms.append((absorb[node], 1.0))
@@ -840,9 +897,17 @@ def _network_solution(
         servable=dict(servable),
         n_binaries=mip.binaries,
         n_rows=len(mip.rlo),
+        candidate_edges=len(candidates),
+        scope=params.network_scope if scope is not None else "all_routes",
     )
     if outcome.x is None:
         solution.reason = _no_solution_reason(outcome, model, params, servable, target)
+        if scope is not None and outcome.status == "infeasible":
+            solution.reason += (
+                "; a rede está restrita às rotas de referência, que podem concentrar "
+                "a oferta em poucos trechos de chegada: use network_scope=all_routes "
+                "(lenta) ou uma penalidade de déficit"
+            )
         return solution
     x = outcome.x
     for s, column in xp.items():
@@ -1215,6 +1280,17 @@ def _alert_totals(model: _Model, edge_ids: Iterable[int]) -> dict[str, Any]:
     }
 
 
+def _display_name(config: str, solution: _Solution) -> str:
+    """Configuration name, with the candidate-edge scope for the network
+    configurations."""
+    name = CONFIGS[config]
+    if solution.scope == "reference_routes":
+        return f"{name} (rotas de referência)"
+    if solution.scope == "all_routes" and config in ("b", "c", "d"):
+        return f"{name} (todas as rotas)"
+    return name
+
+
 def _assemble(
     model: _Model,
     params: NetoptParams,
@@ -1241,7 +1317,7 @@ def _assemble(
     warnings: list[str] = []
     result: dict[str, Any] = {
         "id": config,
-        "name": CONFIGS[config],
+        "name": _display_name(config, solution),
         "status": solution.outcome.status,
         "solver": {
             "seconds": round(solution.outcome.seconds, 4),
@@ -1249,10 +1325,24 @@ def _assemble(
             "binaries": solution.n_binaries,
             "rows": solution.n_rows,
             "message": solution.outcome.message,
+            "candidate_edges": solution.candidate_edges,
+            "network_scope": solution.scope,
         },
         "seal": {"origins": origins, "selo": selo},
         "warnings": warnings,
     }
+    if solution.scope == "reference_routes":
+        warnings.append(
+            "rede restrita às rotas de referência (R0"
+            + (" e trechos da faixa" if config == "c" else "")
+            + f"): {solution.candidate_edges} trechos candidatos; rotas alternativas "
+            "não foram consideradas (opção network_scope=all_routes, lenta)"
+            + (
+                "; regra 'ramal não sai do tronco' não aplicada"
+                if config == "c"
+                else ""
+            )
+        )
     if solution.outcome.status == "feasible_not_proven":
         warnings.append(
             f"ótimo não provado: folga de {solution.outcome.gap:.2%} no limite de "
@@ -1496,6 +1586,13 @@ def _assemble(
     if not uses_pipe and config in ("a", "b", "c"):
         warnings.append("nenhuma fonte atendida por duto nesta alternativa")
 
+    # Trunk km: pipeline on edges that run along OSBRA/GASBOL; branch km: the rest. In
+    # configuration a every independent route counts its own km, as in pipeline_km.
+    trunk_km = sum(
+        row["km"] * row.get("independent_routes", 1)
+        for row in edge_rows
+        if row.get("reference")
+    )
     decisions: dict[str, int] = defaultdict(int)
     for row in source_rows:
         decisions[row["decision"]] += 1
@@ -1511,6 +1608,7 @@ def _assemble(
             "currency": params.currency,
             "base_year": params.base_year,
             "per": "year",
+            "kind": "annualized",
             "partial": bool(params.not_included),
         },
         "delivered_kt_per_year": delivered_kt,
@@ -1522,6 +1620,8 @@ def _assemble(
         "cost_per_t": transport / (delivered_kt * 1000.0) if delivered_kt else None,
         "decisions": dict(sorted(decisions.items())),
         "pipeline_km": sum(pipe_km_by_class.values()),
+        "pipeline_km_trunk": trunk_km,
+        "pipeline_km_branch": sum(pipe_km_by_class.values()) - trunk_km,
         "pipeline_km_by_class": {
             str(params.classes[k].index): round(v, 3)
             for k, v in sorted(pipe_km_by_class.items())

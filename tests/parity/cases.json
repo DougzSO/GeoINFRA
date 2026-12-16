@@ -8,6 +8,9 @@
     {"id": "sp-P-ana-a", "pilot": "sp", "preset": "P-ana", "configs": ["a"], "options": {}},
     {"id": "sp-W2-sens-r2-a", "pilot": "sp", "preset": "W2-ibge-sensitivity-r2", "configs": ["a"], "options": {}},
     {"id": "sp-W1-ibge-a-high-brl", "pilot": "sp", "preset": "W1-ibge", "configs": ["a"], "options": {"variant": "high", "target_currency": "BRL"}},
+    {"id": "sp-W1-ibge-bc", "pilot": "sp", "preset": "W1-ibge", "configs": ["b", "c"], "options": {"multiple_optima_check": false}},
+    {"id": "sp-W1-ibge-bc-reduction", "pilot": "sp", "preset": "W1-ibge", "configs": ["b", "c"], "options": {"reference_reduction": 0.3, "multiple_optima_check": false}},
+    {"id": "sp-W2-ibge-bc", "pilot": "sp", "preset": "W2-ibge", "configs": ["b", "c"], "options": {}},
     {"id": "es-8E-a", "pilot": "es", "preset": "corridors-8E", "configs": ["a"], "options": {}},
     {"id": "es-8E-ab", "pilot": "es", "preset": "corridors-8E", "configs": ["a", "b"], "options": {}, "harness_only": true}
   ]

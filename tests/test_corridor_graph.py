@@ -195,3 +195,21 @@ def test_p_cpla_is_not_built() -> None:
     assert preset["portal_graph"] is False
     with pytest.raises(SystemExit):
         _builder().build("sp", "P-cpla", Path("."))
+
+
+def test_edge_reference_marks_only_chains_wholly_on_the_right_of_way() -> None:
+    # A-1-2-3-4-D: the route runs along PIPE on vertices 2, 3 and 4 only
+    routes = [_route("a", "A", ["A", 1, 2, 3, 4, "D"])]
+    graph = cg.build_graph(routes, {"PIPE": {2, 3, 4}})
+    along = [e for e in graph.edges if e.reference]
+    assert [e.reference for e in along] == [["PIPE"]]
+    assert along[0].vertices == [2, 3, 4]
+    assert sum(1 for e in graph.edges if not e.reference) == len(graph.edges) - 1
+    assert all(e.reference == [] for e in cg.build_graph(routes).edges)
+
+
+def test_edge_reference_needs_both_ends_of_every_step() -> None:
+    # vertex 3 is off the right of way: no chain is wholly on it
+    routes = [_route("a", "A", ["A", 1, 2, 3, 4, "D"])]
+    graph = cg.build_graph(routes, {"PIPE": {2, 4}})
+    assert [e.reference for e in graph.edges] == [[]] * len(graph.edges)

@@ -68,6 +68,9 @@ class Edge:
     km_eq: float | None
     attrs: dict[str, float]
     routes: list[int]
+    # Reference infrastructure the whole chain runs along (ADR-0024); empty when it
+    # does not.
+    reference: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -184,8 +187,28 @@ def build_graph(
             n: sum(step_data[k][2].get(n, 0.0) for k in keys) for n in sorted(names_)
         }
         used = sorted(set.union(*(users[k] for k in keys)))
+        # A chain follows a reference when every step has both vertices on it.
+        # Transitions
+        # always fall on a node (the entry vertex), so a chain is wholly on or off a
+        # reference.
+        along = sorted(
+            ref_id
+            for ref_id, cells in (reference_vertices or {}).items()
+            if all(
+                chain[i] in cells and chain[i + 1] in cells
+                for i in range(len(chain) - 1)
+            )
+        )
         edge = Edge(
-            len(edges), names[chain[0]], names[chain[-1]], chain, km, km_eq, attrs, used
+            len(edges),
+            names[chain[0]],
+            names[chain[-1]],
+            chain,
+            km,
+            km_eq,
+            attrs,
+            used,
+            along,
         )
         edges.append(edge)
         for i in range(len(keys)):

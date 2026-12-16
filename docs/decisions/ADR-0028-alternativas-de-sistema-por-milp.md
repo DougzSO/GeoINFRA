@@ -1,7 +1,7 @@
 # ADR-0028 — Alternativas de sistema por fonte (módulo `geoinfra.netopt`)
 
-Data: 15/12/2026. Situação: **PROPOSED** (implementação e testes prontos; formato dos níveis 1 e 2
-e redução de tempo aguardam confirmação do responsável).
+Data: 15/12/2026. Situação: **ACCEPTED** (15/12/2026: redução de rede aplicada como padrão; ver "Decisão de
+15/12/2026" abaixo).
 Usa o [ADR-0024](ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md) (faixa de referência),
 o [ADR-0026](ADR-0026-grafo-compacto-de-corredores.md) (grafo) e o
 [ADR-0027](ADR-0027-motor-de-custos-por-modal.md) (custos e classes).
@@ -74,13 +74,54 @@ Acima de 2 s: registrado. O limite padrão de 60 s e a folga de 1 % ficam como p
 resultado sem prova de ótimo sai como `feasible_not_proven` (com a folga) e sem solução como
 `no_solution_in_time`, nunca como inviável.
 
-**Reduções propostas (não aplicadas):** (1) restringir a rede da configuração `b`/`d` às rotas
+**Reduções propostas (a 1 foi aplicada em 15/12/2026, abaixo):** (1) restringir a rede da configuração `b`/`d` às rotas
 R0 (uma por fonte) — ótimo em 0,17 s, ao custo de não considerar as rotas alternativas P1 a P3;
 (2) incluir R0 + P1 só com solução inicial (exige `highspy`, que aceita ponto de partida; o
 `scipy.milp` não); (3) heurística primal (árvore de caminhos mínimos com classes por fluxo
 agregado) como solução de partida e reserva rotulada; (4) K = 4 com folga 5 % quando a oferta
 total cabe em uma classe. A oferta total do SP (8.422 kt/ano) excede a maior classe
 (5.840 kt/ano); só as 5 arestas de chegada ao REPLAN permitem a meta de igualdade.
+
+## Decisão de 15/12/2026: rede compartilhada como resultado padrão
+
+1. **Opção `network_scope`** (`reference_routes`, padrão; `all_routes`). Em `reference_routes` as
+   configurações `b` e `d` usam só os trechos das rotas R0; `c` usa R0 ∪ trechos que correm ao
+   longo da faixa OSBRA/GASBOL. Nome exibido: "rede compartilhada (rotas de referência)".
+   `all_routes` é a versão completa: lenta, com limite de tempo, status `feasible_not_proven`
+   quando há solução sem prova e `no_solution_in_time` sem solução. Não perde nada: só o ótimo
+   deixa de considerar as rotas P1 a P3 (o resultado é "ótimo na rede restrita").
+2. **`edge.reference`**: o construtor do grafo grava, em cada trecho cujos vértices estão todos
+   em células de uma faixa, os identificadores das faixas. É geometria de trajeto, não prova de
+   disponibilidade da faixa (ADR-0024). No SP/W1: 93 trechos, 116 km (47 OSBRA, 46 GASBOL); R0
+   usa 14 deles. Grafos e manifestos do SP regenerados; o do ES não tem faixa.
+3. **Configuração `c`**: tronco sobre a faixa, com a redução de custo da faixa compartilhada do
+   ADR-0024 (padrão 0 %, hipótese; exige acordo com o operador). A regra "o ramal não sai do
+   tronco" só vale em `all_routes`: em R0 as duas faixas começam no REPLAN e quase todo
+   caminho R0 passa por um nó do tronco, e a regra entregava apenas 2.329 de 8.422 kt/ano;
+   com R0 ∪ trechos da faixa o MILP completo não achou solução em 60 s. O aviso do resultado
+   diz que a regra não foi aplicada.
+4. **Padrão ao carregar**: `b` e `c`; `a` (rotas independentes) segue disponível para
+   comparação. O ES continua só com `a` (ADR-0030).
+5. **Tabela**: tronco (km), ramal (km), custo anualizado do sistema, moeda e ano-base, tipo de
+   custo (anualizado, parcial) e custo por t. `level1` ganha `pipeline_km_trunk` e
+   `pipeline_km_branch`; o CSV exporta as mesmas colunas.
+6. **Verificação de ótimos múltiplos**: é uma segunda resolução, tão longa quanto a primeira ou
+   mais; a vista dinâmica a deixa desligada (ligável no controle). O padrão do motor continua
+   ligado.
+
+**Medidas (preset W1-ibge, 131 fontes; `b` e `c` em `reference_routes`):** `b` e `c` com status
+`optimal`; o MILP leva 0,17 a 0,29 s. No motor em Pyodide (Node), com o motor já carregado e a
+verificação desligada, `b` + `c` juntos levam 1,1 a 1,5 s (< 2 s), com paridade com o Python
+nativo ≤ 2·10⁻¹⁶ (relativo); a montagem do modelo foi reduzida (balanço de fluxo em uma
+passagem pelos arcos). A medida registra-se em `_timings.json` (`fetch_ms`, `solve_ms`) e o
+teste `test_shared_networks_solve_in_under_two_seconds_after_the_engine_loads` a impõe.
+
+**Consequência a declarar:** com `reference_routes`, os presets W2-ibge, W3-ibge e P-ana saem
+`infeasible` sob a regra de igualdade (a árvore R0 concentra a oferta em poucos trechos de
+chegada); a mensagem sugere `network_scope=all_routes` ou penalidade de déficit. W1-ibge e a
+sensibilidade r2 saem ótimos. Os quilômetros de ramal não são comparáveis a "coleta" de estudos
+externos: o grafo leva cada fonte ao REPLAN por corredores novos e usa só 16 km de trechos de
+faixa em `c`.
 
 ## Limites
 

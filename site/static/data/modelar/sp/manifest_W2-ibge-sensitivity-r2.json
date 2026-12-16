@@ -9,18 +9,18 @@
   "data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2/route_cells.npz": "b0d1c0f2d484be5aac82c3f47c535b45e24bc159941a4f2806272837f6a31936",
   "data/supply/sp2/alternatives/alt-sp2-v3-sens-W2-r2/catalogue.csv": "c4f265c36b1c402bf51947c8516c65423650b98f3ff275b037cd106f54373971"
  },
- "pilot_yaml_sha256": "d960c7810bd830ae731dc212e294498d40004d5be7bf2d0ca11cb9ec65738db6",
+ "pilot_yaml_sha256": "15cccc283bacef4a0dcaa7abb2d304e06e2c3bd59f788c8f5b57a8a4aa3b9601",
  "code_sha256": {
-  "scripts/build_corridor_graph.py": "93bd241491891e6bb1ccaf1200f941adecf649b52c211d4274385064f2c6d661",
-  "src/geoinfra/corridor_graph.py": "1fe7910c44a181415ac4d53f641a29a402a116df7edb74be0d7555396c0aff82"
+  "scripts/build_corridor_graph.py": "c2caea6925bb3e0bfcba9841f2bc767e53b016d7de7ca9a0717d34cd42e3cc5c",
+  "src/geoinfra/corridor_graph.py": "4ae05a4913f48c8d6d89d4840d28713b26234e7c074e7f2115f12eb0f280f7e6"
  },
  "outputs_sha256": {
-  "graph_W2-ibge-sensitivity-r2.json": "93dc8000257787b0243544bb589bb2dd41f6edea9751f8d19934448d40921c9f",
+  "graph_W2-ibge-sensitivity-r2.json": "9f30d46b451c6dfe5f2791682d47b55a51cee035d2509fbe8560899cc58b424c",
   "graph_W2-ibge-sensitivity-r2.geojson": "dddc8be7c5de7e3a591680a439073c95fab29d94a17635bd937614a60b7e7cd4",
   "road_matrix_W2-ibge-sensitivity-r2.json": "e74b18ef054b177db76b2693ee1263319f4edb58cec0b8d9b2fe526ba0213a7d"
  },
  "output_bytes": {
-  "graph_W2-ibge-sensitivity-r2.json": 351656,
+  "graph_W2-ibge-sensitivity-r2.json": 352850,
   "graph_W2-ibge-sensitivity-r2.geojson": 259398,
   "road_matrix_W2-ibge-sensitivity-r2.json": 5449
  },

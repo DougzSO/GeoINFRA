@@ -135,3 +135,18 @@ def test_pyodide_matches_native(
     assert not differences, "\n".join(differences[:15])
     assert math.isfinite(stats["max_rel"])
     assert [a["status"] for a in native["alternatives"]]  # at least one alternative
+
+
+def test_shared_networks_solve_in_under_two_seconds_after_the_engine_loads(
+    pyodide_results: dict[str, Any],
+) -> None:
+    """ADR-0028: b and c on the SP base preset are optimal and fast once Pyodide is
+    loaded."""
+    timings = pyodide_results["_timings"]
+    print(f"engine load: {timings['load']}")
+    for case in ("sp-W1-ibge-bc", "sp-W1-ibge-bc-reduction"):
+        t = timings["cases"][case]
+        print(f"{case}: {t}")
+        assert t["solve_ms"] < 2000, (case, t)
+        statuses = {a["id"]: a["status"] for a in pyodide_results[case]["alternatives"]}
+        assert statuses == {"b": "optimal", "c": "optimal"}

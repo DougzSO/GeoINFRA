@@ -9,18 +9,18 @@
   "data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src/route_cells.npz": "d5b846590585980aac5c4133660739783fd0bc6ab3852caa952190f6a6533e04",
   "data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src/catalogue.csv": "90a0bd7d76effa75ccc9ee63379f28cefd99079581bdc21120dd36953568b2ea"
  },
- "pilot_yaml_sha256": "d960c7810bd830ae731dc212e294498d40004d5be7bf2d0ca11cb9ec65738db6",
+ "pilot_yaml_sha256": "15cccc283bacef4a0dcaa7abb2d304e06e2c3bd59f788c8f5b57a8a4aa3b9601",
  "code_sha256": {
-  "scripts/build_corridor_graph.py": "93bd241491891e6bb1ccaf1200f941adecf649b52c211d4274385064f2c6d661",
-  "src/geoinfra/corridor_graph.py": "1fe7910c44a181415ac4d53f641a29a402a116df7edb74be0d7555396c0aff82"
+  "scripts/build_corridor_graph.py": "c2caea6925bb3e0bfcba9841f2bc767e53b016d7de7ca9a0717d34cd42e3cc5c",
+  "src/geoinfra/corridor_graph.py": "4ae05a4913f48c8d6d89d4840d28713b26234e7c074e7f2115f12eb0f280f7e6"
  },
  "outputs_sha256": {
-  "graph_P-ana.json": "6ed8733ec35c9c83a11d86607afba0d91e5182140385d663a1ba89bb9642be99",
+  "graph_P-ana.json": "0baefee604f17c9090b5288bb5949fda274d945bf303d170e4a62bf0c37a4593",
   "graph_P-ana.geojson": "a2839d20f0aa527767d095e7ee55b5dca4c61c416444e8d72e795d4d14ea3c50",
   "road_matrix_P-ana.json": "980a414356e57a90bb9af187f1f1a410557d8167ccd6a1c1b0031c14ec4255ee"
  },
  "output_bytes": {
-  "graph_P-ana.json": 2279176,
+  "graph_P-ana.json": 2282425,
   "graph_P-ana.geojson": 1192474,
   "road_matrix_P-ana.json": 26207
  },

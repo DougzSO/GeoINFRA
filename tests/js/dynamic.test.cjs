@@ -71,10 +71,15 @@ for (const id of pilots) {
     assert.deepStrictEqual([...overrides, ...notIncluded.map((n) => n.id)].sort(), Object.keys(costParams.parameters).sort());
   });
 
-  test(`${id}: the default request is the engine's default plus the fast configuration`, () => {
+  test(`${id}: the default request is the engine's default plus the pilot's default configurations`, () => {
     const { controls } = core.buildControls(contractOf(id), costParams);
     const request = core.toRunRequest(controls, core.defaultValues(controls));
-    assert.deepStrictEqual(request.params, { configs: ["a"] });
+    // SP opens on the shared networks b and c (ADR-0028); ES only allows a (ADR-0030)
+    // the second MILP solve of the multiple-optima check stays off unless the user asks (ADR-0028)
+    assert.deepStrictEqual(request.params, {
+      configs: id === "sp" ? ["b", "c"] : ["a"],
+      options: { multiple_optima_check: false },
+    });
     assert.ok(request.preset);
   });
 }
@@ -98,7 +103,7 @@ test("editing a field makes its origin USUÁRIO and puts only that key in the re
   values.supply_case = "high";
   values.variant = "low";
   const { params } = core.toRunRequest(controls, values);
-  assert.deepStrictEqual(params.options, { supply_case: "high", variant: "low", cost_overrides: { "PIPE-OM": 0.03 } });
+  assert.deepStrictEqual(params.options, { multiple_optima_check: false, supply_case: "high", variant: "low", cost_overrides: { "PIPE-OM": 0.03 } });
   core.requestKeys({ params }).forEach((k) => assert.ok(ENGINE_KEYS.includes(k)));
   values[om.id] = om.default;
   assert.strictEqual(core.originOf(om, values[om.id]), "LITERATURA");
@@ -244,4 +249,39 @@ test("criteria presets: the Petrobras preset selects zero on SP-1c and mirrors t
   const out = core.selectByCriteria(rows, { min_supply_kt_per_year: 200, max_distance_to_right_of_way_km: 100, trunks: ["GASBOL"] }, "central");
   assert.strictEqual(out.selected.length, 0);
   assert.strictEqual(out.withoutDistance, 1);
+});
+
+test("the network scope control feeds an engine option and defaults to the fast reference routes", () => {
+  const { controls } = core.buildControls(contractOf("sp"), costParams);
+  const scope = controls.find((c) => c.id === "network_scope");
+  assert.deepStrictEqual(scope.options, ["reference_routes", "all_routes"]);
+  assert.strictEqual(scope.default, "reference_routes");
+  assert.ok(core.MODEL_OPTIONS.includes(scope.target.key));
+  const values = { ...core.defaultValues(controls), network_scope: "all_routes" };
+  assert.strictEqual(core.toRunRequest(controls, values).params.options.network_scope, "all_routes");
+  assert.strictEqual(core.defaultValues(controls).configs.includes("a"), false); // a stays selectable
+  assert.ok(controls.find((c) => c.id === "configs").options.includes("a"));
+});
+
+test("cost facts: trunk and branch km, currency and base year, annualised and partial", () => {
+  const a = {
+    level1: {
+      pipeline_km_trunk: 15.9, pipeline_km_branch: 9491.6,
+      objective: { total: 1, currency: "USD", base_year: 2024, per: "year", kind: "annualized", partial: true },
+    },
+  };
+  assert.deepStrictEqual(core.costFacts(a), { trunkKm: 15.9, branchKm: 9491.6, currencyYear: "USD · 2024", kind: "anualizado (por ano), parcial" });
+  const bare = core.costFacts({ level1: { objective: { total: 1 } } });
+  assert.strictEqual(bare.trunkKm, null);
+  assert.strictEqual(bare.currencyYear, "—");
+});
+
+test("the CSV carries trunk, branch and cost kind", () => {
+  const record = {
+    pilot_id: "sp", name: "n", created: "2026-12-15T00:00:00Z", request: { preset: "W1-ibge", params: {} }, values: {},
+    result: { seal: { selo: [] }, alternatives: [alt("b", 5, { level1: { objective: { total: 5, currency: "USD", base_year: 2024, kind: "annualized", partial: false }, pipeline_km: 10, pipeline_km_trunk: 3, pipeline_km_branch: 7, delivered_kt_per_year: 1, cost_per_t: 1 } })] },
+  };
+  const [header, row] = core.toCsv(record).trim().split("\n");
+  assert.ok(header.includes("pipeline_km_trunk,pipeline_km_branch,cost_kind,cost_partial"));
+  assert.ok(row.includes(",10,3,7,annualized,false,"));
 });

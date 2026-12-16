@@ -4,8 +4,8 @@
     "sha256": "3fa5f9fe5d416f7b94d11527c441bcf24647d0ba98d235c65dee06af3d56cb6d"
   },
   "wheel": "geoinfra_engine-0.1.0-py3-none-any.whl",
-  "bytes": 49561,
-  "sha256": "8ee83fef5001393b0914b8a03f70a584b398080cf8512fb3682772d398c54368",
+  "bytes": 51024,
+  "sha256": "cd3e1101044a1e6298184109a5e6ef5e8730caeff01062a5f4be2959fc50ee2c",
   "version": "0.1.0",
   "pilots": {
     "compiled": {

@@ -123,7 +123,7 @@
       const entry = { badge: el("span", { class: "dyn-origin" }) };
       let node;
       if (control.kind === "select") {
-        node = el("select", {}, control.options.map((o) => el("option", { value: o, text: o })));
+        node = el("select", {}, control.options.map((o) => el("option", { value: o, text: (control.labels && control.labels[o]) || o })));
         node.value = values[control.id];
         node.addEventListener("change", () => { values[control.id] = parse(control, node); onEdit(control); });
         entry.nodes = [node];
@@ -406,6 +406,7 @@
       ranked.forEach((alt) => {
         const o = alt.level1.objective;
         const ood = core.outOfDomain(alt);
+        const facts = core.costFacts(alt);
         const open = expanded.has(alt.id);
         const toggle = el("button", { type: "button", class: "dyn-toggle", "aria-expanded": String(open), text: open ? "▾" : "▸" });
         const showBox = el("input", { type: "checkbox", checked: shown.has(alt.id), "aria-label": `Mostrar ${alt.id} no mapa` });
@@ -415,13 +416,16 @@
           el("td", {}, toggle), el("td", {}, showBox),
           el("td", { text: `${alt.id} · ${alt.name}` }),
           el("td", { text: alt.status }),
-          el("td", { text: money(o.total, o.currency) + (o.partial ? " (parcial)" : "") }),
+          el("td", { text: money(o.total).trim() }),
+          el("td", { text: facts.currencyYear }),
+          el("td", { text: facts.kind }),
           el("td", { text: number(alt.level1.cost_per_t, 1) }),
           el("td", { text: number(alt.level1.delivered_kt_per_year, 1) }),
-          el("td", { text: number(alt.level1.pipeline_km, 0) }),
+          el("td", { text: number(facts.trunkKm, 0) }),
+          el("td", { text: number(facts.branchKm, 0) }),
           el("td", {}, sealBadges(alt)),
           el("td", {}, ood.length ? el("span", { class: "dyn-flag", title: ood.join("\n"), text: `fora do domínio (${ood.length})` }) : "—")));
-        if (open) body.append(el("tr", {}, el("td", { colSpan: 10 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
+        if (open) body.append(el("tr", {}, el("td", { colSpan: 13 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
       });
     };
 

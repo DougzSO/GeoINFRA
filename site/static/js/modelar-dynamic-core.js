@@ -15,19 +15,25 @@
   const COST_OPTIONS = ["k", "variant", "target_year", "target_currency", "cost_overrides"];
   const MODEL_OPTIONS = [
     "supply_case", "supply_override_kt", "target_kt", "shortfall_penalty_per_kt",
-    "reference_reduction", "allocation", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
+    "reference_reduction", "allocation", "network_scope", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
   ];
   // Keys of the view state that the renderer reads (instant controls).
   const VIEW_KEYS = ["sort_by", "map_metric", "level2_rows"];
-  // Configurations of geoinfra.netopt.CONFIGS; the default is the fast one (ADR-0029/0030).
+  // Configurations of geoinfra.netopt.CONFIGS. The defaults are the shared-network ones, b and c
+  // on the reference routes (ADR-0028); a stays available for comparison.
   const CONFIG_NAMES = {
-    a: "rotas independentes",
-    b: "rede compartilhada (lenta)",
-    c: "tronco pela infraestrutura de referência com ramais",
+    a: "rotas independentes (comparação)",
+    b: "rede compartilhada (rotas de referência)",
+    c: "tronco pela faixa de referência (OSBRA/GASBOL) com ramais",
     d: "misto (rede, caminhão ou ferrovia), por MILP",
     e: "só caminhão",
   };
-  const DEFAULT_CONFIGS = ["a"];
+  const DEFAULT_CONFIGS = ["b", "c"];
+  // Candidate edges of the network configurations (geoinfra.netopt.SCOPES).
+  const SCOPE_LABELS = {
+    reference_routes: "só rotas de referência (R0): rápida, ótimo provado",
+    all_routes: "todas as rotas do grafo: lenta, pode não provar o ótimo no limite de tempo",
+  };
   const ENGINE_DEFAULT = "PADRÃO DO MOTOR";
   const USER = "USUÁRIO";
 
@@ -37,6 +43,12 @@
     cost: "Base de custo",
     view: "Exibição",
   };
+
+  // The shared-network defaults, limited to what the pilot allows (ES: only a, ADR-0030).
+  function defaultConfigs(allowed) {
+    const chosen = DEFAULT_CONFIGS.filter((a) => allowed.includes(a));
+    return chosen.length ? chosen : allowed.filter((a) => CONFIG_NAMES[a]).slice(0, 1);
+  }
 
   function overrideGroup(id) {
     if (id.startsWith("PIPE-")) return "Parâmetros de dutos (literatura e hipóteses)";
@@ -67,9 +79,9 @@
     add({
       id: "configs", label: "Configurações de rede", group: "scenario", cls: "preset",
       kind: "configs", options: allowed.filter((a) => CONFIG_NAMES[a]), labels: CONFIG_NAMES,
-      default: DEFAULT_CONFIGS.filter((a) => allowed.includes(a)),
+      default: defaultConfigs(allowed),
       unit: "—", origin: ENGINE_DEFAULT, target: { type: "configs" },
-      hint: "a roda em segundos; b exige minutos.",
+      hint: "b e c resolvem em menos de 2 s nas rotas de referência; a (rotas independentes) serve de comparação.",
     });
     add({
       id: "supply_case", label: "Cenário de oferta", group: "scenario", cls: "fast", kind: "select",
@@ -102,6 +114,12 @@
       target: { type: "option", key: "allocation" },
     });
     add({
+      id: "network_scope", label: "Trechos candidatos da rede (b, c)", group: "model", cls: "fast", kind: "select",
+      options: Object.keys(SCOPE_LABELS), labels: SCOPE_LABELS, default: "reference_routes", unit: "escopo",
+      origin: ENGINE_DEFAULT, target: { type: "option", key: "network_scope" },
+      hint: "A versão completa é lenta: o limite de tempo abaixo vale e o resultado pode sair como ótimo não provado.",
+    });
+    add({
       id: "time_limit_s", label: "Limite de tempo do solver", group: "model", cls: "fast", kind: "number", min: 1,
       default: 60, unit: "s", origin: ENGINE_DEFAULT, target: { type: "option", key: "time_limit_s" },
     });
@@ -112,7 +130,7 @@
     });
     add({
       id: "multiple_optima_check", label: "Verificar ótimos múltiplos", group: "model", cls: "fast", kind: "bool",
-      default: true, unit: "—", origin: ENGINE_DEFAULT, target: { type: "option", key: "multiple_optima_check" },
+      default: false, unit: "—", origin: ENGINE_DEFAULT, target: { type: "option", key: "multiple_optima_check" },
     });
     add({
       id: "k", label: "Número de classes de capacidade de duto", group: "cost", cls: "fast", kind: "number",
@@ -178,7 +196,9 @@
 
   /* Values -> the exact arguments of ModelarEngine.run: { preset, params: { options?, configs } }. */
   function toRunRequest(controls, values) {
-    const options = {};
+    // The multiple-optima check is a second MILP solve (about as long as the first, and
+    // longer on the shared networks): the view leaves it off unless the user turns it on.
+    const options = { multiple_optima_check: false };
     const overrides = {};
     let preset = null;
     let configs = [...DEFAULT_CONFIGS];
@@ -306,11 +326,26 @@
     return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
 
+  /* What the table shows besides the amount: trunk and branch km, currency and base year, and
+   * whether the cost is the annualised total of the system (never per tonne) and partial. */
+  function costFacts(alt) {
+    const l1 = alt.level1 || {};
+    const o = l1.objective || {};
+    const kind = o.kind === "annualized" ? "anualizado (por ano)" : o.per === "year" ? "anualizado (por ano)" : "total";
+    return {
+      trunkKm: Number.isFinite(l1.pipeline_km_trunk) ? l1.pipeline_km_trunk : null,
+      branchKm: Number.isFinite(l1.pipeline_km_branch) ? l1.pipeline_km_branch : null,
+      currencyYear: o.currency ? `${o.currency} · ${o.base_year ?? "ano não informado"}` : "—",
+      kind: `${kind}${o.partial ? ", parcial" : ""}`,
+    };
+  }
+
   /* One row per alternative (level 1) with the parameters and the origin seal. */
   function toCsv(record) {
     const header = [
       "pilot_id", "preset", "alternative", "name", "status", "objective_total", "currency", "base_year",
-      "cost_per_t", "delivered_kt_per_year", "pipeline_km", "out_of_domain_warnings", "seal", "params",
+      "cost_per_t", "delivered_kt_per_year", "pipeline_km", "pipeline_km_trunk", "pipeline_km_branch",
+      "cost_kind", "cost_partial", "out_of_domain_warnings", "seal", "params",
     ];
     const seal = ((record.result.seal && record.result.seal.selo) || []).join("|");
     const params = JSON.stringify(record.request.params);
@@ -319,7 +354,8 @@
       const o = l1.objective || {};
       return [
         record.pilot_id, record.request.preset, a.id, a.name, a.status, o.total, o.currency, o.base_year,
-        l1.cost_per_t, l1.delivered_kt_per_year, l1.pipeline_km, outOfDomain(a).length, seal, params,
+        l1.cost_per_t, l1.delivered_kt_per_year, l1.pipeline_km, l1.pipeline_km_trunk, l1.pipeline_km_branch,
+        o.kind, o.partial, outOfDomain(a).length, seal, params,
       ];
     });
     return [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
@@ -406,7 +442,7 @@
   const api = {
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
-    isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2,
+    isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
