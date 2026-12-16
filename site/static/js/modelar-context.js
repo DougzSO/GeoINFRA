@@ -35,6 +35,14 @@
       return [resolve(label, supplyCase), hasValue(value) && unit ? `${formatValue(value)} ${unit}` : formatValue(value)];
     });
 
+  // The popup heading is the layer's label field (or its first popup field); that field is not
+  // repeated as a row.
+  const popupContent = (spec, props, supplyCase) => {
+    const titleField = spec.label_field ?? spec.popup_fields?.[0]?.field;
+    const rows = popupRows({ ...spec, popup_fields: (spec.popup_fields || []).filter((f) => f.field !== titleField) }, props, supplyCase);
+    return { title: hasValue(props[titleField]) ? String(props[titleField]) : spec.label, rows };
+  };
+
   // Plants the run leaves out: every shown alternative that reports the plant's node says "excluded".
   const excludedIds = (alternatives, nodeMap) => {
     const solved = (alternatives || []).filter((alt) => alt.level2 && Array.isArray(alt.level2.sources));
@@ -82,7 +90,7 @@
 
   const ordered = (specs) => [...specs].sort((a, b) => a.draw_order - b.draw_order);
 
-  const api = { resolve, pick, radiusOf, formatValue, popupRows, excludedIds, fadeReasons, highlighted, nearestTrunk, ringSum, ordered };
+  const api = { resolve, pick, radiusOf, formatValue, popupRows, popupContent, excludedIds, fadeReasons, highlighted, nearestTrunk, ringSum, ordered };
 
   /* ---------- Leaflet part (browser only) ---------- */
   api.create = ({ map, specs, load, live, controlEl, legendEl, onError }) => {
@@ -110,9 +118,10 @@
 
     const popupOf = (spec, props, extra = []) => {
       const box = element("div", undefined, "modelar-popup");
-      box.append(element("strong", props[spec.label_field ?? spec.popup_fields?.[0]?.field] ?? spec.label));
+      const { title, rows } = popupContent(spec, props, state.supplyCase);
+      box.append(element("strong", title));
       const list = element("dl");
-      popupRows(spec, props, state.supplyCase).forEach(([label, text]) => list.append(element("dt", label), element("dd", text)));
+      rows.forEach(([label, text]) => list.append(element("dt", label), element("dd", text)));
       extra.forEach((reason) => list.append(element("dt", "Situação"), element("dd", reason)));
       box.append(list);
       return box;

@@ -58,6 +58,17 @@ test("the plant popup shows name, supply of the chosen case, class and distances
   assert.strictEqual(rows["Ressalvas"], "não informado");
 });
 
+test("the popup heading is not repeated as a row", () => {
+  const { title, rows } = ctx.popupContent(plants, row("P1", 80, { evidence_class: "C" }), "central");
+  assert.strictEqual(title, "P1");
+  assert.ok(!rows.some(([label]) => label === "Unidade"));
+  assert.ok(rows.some(([label]) => label === "Classe"));
+  const duct = specs.find((s) => s.id === "ctx_corridors");
+  const d = ctx.popupContent(duct, { corridor: "OSBRA", name: "X" }, "central");
+  assert.strictEqual(d.title, "OSBRA");
+  assert.ok(!d.rows.some(([label]) => label === "Duto"));
+});
+
 test("nearest trunk uses the criteria trunks, straight-line distance only", () => {
   const p = row("A", 1, { dist_osbra_km: 30, dist_gasbol_km: 20 });
   assert.strictEqual(ctx.nearestTrunk(p, ["OSBRA", "GASBOL"]), "GASBOL");
