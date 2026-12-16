@@ -110,7 +110,7 @@ const summaries = (stage) =>
 test("the seven sections sit in the pilot header, not in the stage", async () => {
   const { stage, info } = await boot();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-sp", "view-dynamic", "notes-sp"]);
+  assert.deepStrictEqual(markers, ["intro-sp", "view-dynamic", "section"]);
   assert.strictEqual(summaries(info).length, 7);
   assert.strictEqual(summaries(info)[0], "Identificação");
 });
@@ -120,7 +120,7 @@ test("switching to ES shows the ES text only and destroys the SP view", async ()
   chooser.value = "es";
   await chooser.listeners.change();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-es", "div", "view-corridors", "notes-es"]);
+  assert.deepStrictEqual(markers, ["intro-es", "div", "view-corridors", "section"]);
   assert.deepStrictEqual(views, ["destroy-dynamic"]);
   const cards = stage.find((n) => n.tag === "div" && n.children.length === 8);
   assert.strictEqual(cards.length, 1);

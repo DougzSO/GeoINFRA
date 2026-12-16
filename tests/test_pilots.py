@@ -142,3 +142,19 @@ def test_adjustable_controls_listed_for_es_match_the_page() -> None:
         assert f'data-filter="{name}"' in page
     for label in ("Origem", "Destino", "Cenário", "Condicionante"):
         assert label in es_text
+
+
+@pytest.mark.parametrize("pilot_id", ["sp", "es"])
+def test_modes_shown_on_the_page_match_pilot_yaml(pilot_id: str) -> None:
+    """Modes listed on the page match pilot.yaml (the source of truth)."""
+    import yaml
+
+    declared = yaml.safe_load(
+        (ROOT / "data" / "pilots" / pilot_id / "pilot.yaml").read_text("utf-8")
+    )["modes"]
+    shown = get_pilot(pilot_id)["modes"]
+    assert set(shown) == set(declared)
+    for mode, spec in declared.items():
+        assert shown[mode]["enabled"] is spec["enabled"], mode
+        assert shown[mode]["nodes"] == spec["nodes"], mode
+        assert shown[mode]["note"], f"{mode}: the page needs a reason/note"

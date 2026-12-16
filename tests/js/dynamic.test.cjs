@@ -209,16 +209,25 @@ test("saved runs live in their own database, never in the scenario builder's", (
   assert.strictEqual(typeof createStore, "function");
 });
 
-// ---- ES stays as published (values pinned from commit 7ce2da0) ----
+// ---- ES stays as published (values pinned from commit 7ce2da0; re-pinned 2026-12-16) ----
+// 2026-12-16 (readable page): ES data is unchanged. Presentation changed on purpose: the long
+// warning moved verbatim into the collapsed "Sobre este caso de estudo" block (notes template),
+// the intro became one line, the side panel is a <details>. The registry pin below ignores the two
+// presentation fields added that day (modes, case_document); modes is checked against pilot.yaml in
+// tests/test_pilots.py.
 test("ES: registry entry, corridors view and texts are identical to the published ones", () => {
   const es = registry.pilots.find((p) => p.id === "es");
-  const canonical = JSON.stringify(sortKeys(es));
+  const { modes, case_document, ...data } = es;
+  assert.ok(modes && case_document);
+  const canonical = JSON.stringify(sortKeys(data));
   assert.strictEqual(sha(canonical), "bd5a8c8eca6d9c36fe4105b69a383db84e9ce25df056fd68c88c554c1000f320");
   const html = readLF("site/layouts/shortcodes/modelar.html");
   const block = (open) => html.match(new RegExp(`<template ${open}>[\\s\\S]*?</template>`))[0];
-  assert.strictEqual(sha(block('data-view="corridors"')), "df0b1ec1178e26f9735b56f1b1a5a1e78663089c5c188a547a49e0ede9c82427");
-  assert.strictEqual(sha(block('data-pilot-intro="es"')), "677ec0f2e8e23bcb91e4bfbe58773d57cbdc0436ab3ac650acb7a5475b582ed4");
-  assert.strictEqual(sha(block('data-pilot-notes="es"')), "9fda27b1ce087454719532bc6f6883f505b9911ba803b7c981025d15334e0091");
+  assert.strictEqual(sha(block('data-view="corridors"')), "f19c2add189235aab47cc703b2e0b0c1bb3e2d9c5043917d95314914cb2200b1");
+  assert.strictEqual(sha(block('data-pilot-intro="es"')), "07c2494611349961e8c990e9c5cf0bffcf2152cea4c299a0f024c84b6ba21718");
+  assert.strictEqual(sha(block('data-pilot-notes="es"')), "0bbbf4f9734e3e257a29692da871848299976fa41e6942234d41a078e06d850c");
+  // the warning text itself, word for word, still reaches the page (inside the about block)
+  assert.match(block('data-pilot-notes="es"'), /Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização\. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental<\/strong>\. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho\. Esta triagem não é parecer jurídico\./);
   assert.strictEqual(sha(readLF("site/static/js/modelar.js")), "da9e799ead0bd66ecaff0531a275d2b0a12678eb661771d7d76fac34b539aa5d");
   assert.strictEqual(es.view, "corridors");
 });
@@ -396,4 +405,15 @@ test("an empty penalty field means delivery as an equality; the default sends th
   assert.ok(!("shortfall_penalty_per_kt" in core.toRunRequest(controls, values).params.options));
   values.shortfall_penalty_per_kt = 5;
   assert.strictEqual(core.originOf(penalty, 5), "USUÁRIO");
+});
+
+test("modal and LCOT: the modal comes from the decisions, the LCOT from the engine's cost per tonne", () => {
+  const solved = (id, decisions, perT) => ({ id, status: "optimal", level1: { objective: { total: 10 }, decisions, cost_per_t: perT } });
+  assert.deepStrictEqual(core.modalsOf(solved("c", { pipeline: 4, excluded: 2 }, 5)), ["duto"]);
+  assert.deepStrictEqual(core.modalsOf(solved("d", { pipeline: 3, road: 1 }, 5)), ["duto", "rodoviário (caminhão)"]);
+  assert.deepStrictEqual(core.modalsOf({ id: "e", status: "infeasible", level1: {} }), ["rodoviário (caminhão)"]);
+  assert.deepStrictEqual(core.modalsOf({ id: "b", status: "infeasible" }), ["duto"]);
+  assert.strictEqual(core.lcotOf(solved("a", { pipeline: 1 }, 12.5)), 12.5);
+  assert.strictEqual(core.lcotOf(solved("a", { pipeline: 1 }, null)), null);
+  assert.strictEqual(core.lcotOf({ id: "a", status: "infeasible", level1: { cost_per_t: 3 } }), null);
 });

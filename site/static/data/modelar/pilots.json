@@ -89,7 +89,32 @@
           "Registrar os parâmetros que faltam (SP-2.5): capacidade de recebimento, especificação do CO₂, perdas, fluxos por unidade, custos e condição legal dos corredores.",
           "Depois: comparar rotas alternativas e, só com parâmetros documentados, otimizar fluxo e avaliar outros modais."
         ]
-      }
+      },
+      "modes": {
+        "pipeline": {
+          "enabled": true,
+          "nodes": [
+            "REPLAN"
+          ],
+          "note": "somente alternativas por duto (SP-2, etapa 2)"
+        },
+        "road": {
+          "enabled": false,
+          "nodes": [],
+          "note": "o piloto não fornece terminais rodoviários"
+        },
+        "rail": {
+          "enabled": false,
+          "nodes": [],
+          "note": "o piloto não fornece terminais ferroviários"
+        },
+        "waterway": {
+          "enabled": false,
+          "nodes": [],
+          "note": "o piloto não fornece terminais hidroviários"
+        }
+      },
+      "case_document": "docs/research/pilot-sp-sp1c.md"
     },
     {
       "id": "es",
@@ -210,7 +235,34 @@
           "66 de 66",
           ""
         ]
-      ]
+      ],
+      "modes": {
+        "pipeline": {
+          "enabled": true,
+          "nodes": [
+            "D1",
+            "D2",
+            "D-MUCURI"
+          ],
+          "note": "somente corredores hipotéticos; o modal real ainda não foi definido"
+        },
+        "road": {
+          "enabled": false,
+          "nodes": [],
+          "note": "o piloto não fornece terminais rodoviários"
+        },
+        "rail": {
+          "enabled": false,
+          "nodes": [],
+          "note": "o piloto não fornece terminais ferroviários"
+        },
+        "waterway": {
+          "enabled": false,
+          "nodes": [],
+          "note": "o piloto não fornece terminais hidroviários"
+        }
+      },
+      "case_document": "docs/research/pilot-es-network.md"
     }
   ],
   "explainer_sections": [

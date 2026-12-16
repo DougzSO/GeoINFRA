@@ -57,23 +57,65 @@
   };
   const ready = (pilot) => Boolean(pilot.view && pilot.data);
 
-  const describe = (pilot) => {
-    badge.textContent = pilot.status;
-    info.replaceChildren(
-      element("h2", `Piloto ${pilot.name}`),
+  // Long texts (description, seven sections, sources, protected content, methodological notes)
+  // live in one collapsed block; above the map there is a single warning line.
+  const MODAL_NAMES = { pipeline: "Duto", road: "Rodoviário", rail: "Ferroviário", waterway: "Hidroviário" };
+  const about = (pilot, notes) => {
+    const block = element("details");
+    block.className = "modelar-about";
+    block.dataset.about = pilot.id;
+    const document_ = pilot.case_document && root.dataset.repo
+      ? (() => {
+        const link = element("a", "Documento do caso (repositório)");
+        link.href = `${root.dataset.repo}/blob/main/${pilot.case_document}`;
+        const p = element("p");
+        p.append(link);
+        return [p];
+      })()
+      : [];
+    block.append(
+      element("summary", "Sobre este caso de estudo"),
       element("p", pilot.description),
       element("p", pilot.view === "dynamic"
         ? "Esta visão executa o motor de triagem no seu navegador (Pyodide): alternativas exploratórias a partir de grafos pré-calculados; não são rotas aprovadas."
         : "Portal estático: a troca de piloto carrega dados já gravados e não recalcula rotas nem redes."),
       ...explainer(pilot),
       ...list("Fontes do piloto", pilot.sources),
-      ...list("Conteúdo protegido", [pilot.protected_content])
+      ...list("Conteúdo protegido", [pilot.protected_content]),
+      ...notes,
+      ...document_
     );
+    return block;
+  };
+
+  // Analysed modes and the ones not enabled (with the reason), from the pilot contract.
+  const modesBlock = (pilot) => {
+    const entries = Object.entries(pilot.modes ?? {});
+    if (!entries.length) return [];
+    const on = entries.filter(([, m]) => m.enabled);
+    const off = entries.filter(([, m]) => !m.enabled);
+    const block = element("section");
+    block.className = "modelar-modes";
+    const analysed = element("p");
+    analysed.append(element("strong", "Modais analisados: "));
+    analysed.append(on.length
+      ? on.map(([k, m]) => `${MODAL_NAMES[k] ?? k}${m.nodes?.length ? ` (nós: ${m.nodes.join(", ")})` : ""}: ${m.note}`).join("; ")
+      : "nenhum");
+    const blocked = element("p");
+    blocked.append(element("strong", "Modais não habilitados: "));
+    blocked.append(off.length ? off.map(([k, m]) => `${MODAL_NAMES[k] ?? k}, porque ${m.note}`).join("; ") : "nenhum");
+    block.append(analysed, blocked);
+    return [block];
   };
 
   const clone = (selector) => {
     const template = root.querySelector(`template${selector}`);
     return template ? [template.content.cloneNode(true)] : [];
+  };
+
+  const describe = (pilot) => {
+    badge.textContent = pilot.status;
+    info.replaceChildren(element("h2", `Piloto ${pilot.name}`), about(pilot, clone(`[data-pilot-notes="${pilot.id}"]`)));
   };
 
   const show = (pilot) => {
@@ -93,7 +135,7 @@
       stage.append(element("p", `Piloto em preparação: ainda não há dados publicados de ${pilot.name}.`));
       return;
     }
-    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...indicators(pilot), ...clone(`[data-view="${pilot.view}"]`), ...clone(`[data-pilot-notes="${pilot.id}"]`));
+    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...indicators(pilot), ...clone(`[data-view="${pilot.view}"]`), ...modesBlock(pilot));
     view = factory(stage, context, saved[pilot.id]);
   };
 

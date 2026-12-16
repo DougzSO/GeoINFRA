@@ -1,4 +1,4 @@
-<div id="modelar" class="modelar" data-root="{{ "data/modelar/" | relURL }}">
+<div id="modelar" class="modelar" data-root="{{ "data/modelar/" | relURL }}" data-repo="{{ site.Params.repository }}">
   <div class="modelar-pilot">
     <label for="modelar-pilot-select">Piloto em análise</label>
     <select id="modelar-pilot-select" disabled></select>
@@ -10,21 +10,16 @@
 
   <template data-pilot-intro="es">
   <p class="modelar-path">Estudos espaciais preliminares → Piloto Espírito Santo → Corredores hipotéticos</p>
-  <div class="modelar-warning">
-    <strong>Corredores terrestres preliminares — modal ainda não definido.</strong>
-    Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental</strong>. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho. Esta triagem não é parecer jurídico.
-  </div>
-
+  <p class="modelar-warning modelar-warning-line"><strong>Corredores terrestres hipotéticos, modal não definido.</strong> Sem traçado de engenharia, custo nem otimização; não é parecer jurídico. Detalhes em “Sobre este caso de estudo”.</p>
   </template>
 
   <template data-pilot-intro="sp">
-  <div class="modelar-warning">
-    <strong>Estudo preliminar de São Paulo até a REPLAN — oferta em cenários e alternativas de triagem, sem rota aprovada.</strong>
-    Os valores de CO₂ por unidade são estimativas hipotéticas (classe C), não medições: não são oferta disponível nem fluxo garantido. A REPLAN é um destino geográfico de referência, sem capacidade de recebimento de CO₂ documentada. As linhas do mapa são retas esquemáticas entre nós do grafo, não traçados nem ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.
-  </div>
+  <p class="modelar-warning modelar-warning-line"><strong>Triagem exploratória, sem rota aprovada.</strong> Oferta de CO₂ estimada (classe C) e linhas retas esquemáticas, não traçados. Detalhes em “Sobre este caso de estudo”.</p>
   </template>
 
   <template data-pilot-notes="sp">
+  <p><strong>Estudo preliminar de São Paulo até a REPLAN — oferta em cenários e alternativas de triagem, sem rota aprovada.</strong>
+    Os valores de CO₂ por unidade são estimativas hipotéticas (classe C), não medições: não são oferta disponível nem fluxo garantido. A REPLAN é um destino geográfico de referência, sem capacidade de recebimento de CO₂ documentada. As linhas do mapa são retas esquemáticas entre nós do grafo, não traçados nem ramais projetados. OSBRA e GASBOL são dutos existentes usados só como referência geográfica.</p>
   <h2>SP-1c — Qualificação preliminar da oferta</h2>
   <ul>
     <li><strong>Produção de etanol (observada, agregada):</strong> 11,9 a 13,7 milhões de m³ por ano no estado, de 2021 a 2025 (ANP). É produção de etanol, não emissão de CO₂.</li>
@@ -53,7 +48,8 @@
 
   <div class="modelar-layout">
     <div class="modelar-map" role="region" aria-label="Mapa dos corredores hipotéticos"></div>
-    <div class="modelar-side">
+    <details class="modelar-side modelar-side-details" open>
+      <summary>Camadas e legenda</summary>
       <fieldset class="modelar-layers">
         <legend>Camadas</legend>
         <label><input type="checkbox" data-layer="constraints" checked> Unidades de conservação, terras indígenas, quilombolas e assentamentos</label>
@@ -66,7 +62,7 @@
         <label><input type="checkbox" data-layer="original"> Traçados da versão anterior (8D, referência histórica)</label>
       </fieldset>
       <div class="modelar-legend" aria-live="polite"></div>
-    </div>
+    </details>
   </div>
 
   <p class="modelar-status" role="status">Carregando dados…</p>
@@ -87,6 +83,8 @@
   </template>
 
   <template data-pilot-notes="es">
+  <p><strong>Corredores terrestres preliminares — modal ainda não definido.</strong>
+    Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental</strong>. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho. Esta triagem não é parecer jurídico.</p>
   <h2>Limitações desta triagem</h2>
   <ul>
     <li>Pesos de resistência são hipóteses exploratórias, não calibradas. As cores do mapa identificam categorias; não representam custo.</li>
@@ -111,29 +109,35 @@
   </template>
 
   <template data-view="dynamic">
-  <p class="dyn-notice" data-dyn="notice" role="note">Alternativas de triagem exploratória calculadas no seu navegador a partir dos parâmetros ao lado. Não são rotas aprovadas, viabilidade nem engenharia. Os traçados são linhas retas esquemáticas.</p>
-  <div class="dyn-layout">
+  <div class="dyn-layout" data-dyn="layout">
     <aside class="dyn-panel" data-dyn="panel" aria-label="Parâmetros"><p>Carregando parâmetros…</p></aside>
     <div class="dyn-main">
       <div class="dyn-bar">
         <button type="button" data-dyn="calc" class="dyn-calc">Calcular</button>
         <button type="button" data-dyn="reset">Restaurar padrão</button>
+        <button type="button" data-dyn="toggle-panel" class="dyn-toggle-panel" aria-expanded="true">Ocultar parâmetros</button>
         <span data-dyn="state" role="status" aria-live="polite">Carregando…</span>
       </div>
       <div data-dyn="results" class="dyn-results">
-        <div data-dyn="not-included"></div>
         <fieldset class="modelar-layers dyn-context" data-dyn="context-layers" hidden></fieldset>
         <div class="modelar-map dyn-map" data-dyn="map" role="region" aria-label="Mapa das alternativas calculadas"></div>
         <div class="dyn-legend" data-dyn="legend" aria-live="polite">
           <div class="dyn-legend-context" data-dyn="legend-context"></div>
           <div data-dyn="legend-alternatives"></div>
         </div>
-        <h3>Custo anual por alternativa</h3>
+        <div data-dyn="not-included"></div>
+        <div class="dyn-chart-head">
+          <h3 data-dyn="chart-title">Custo de transporte de CO₂ por alternativa</h3>
+          <div class="dyn-metric" role="radiogroup" aria-label="Métrica do gráfico">
+            <label><input type="radio" name="dyn-chart-metric" value="lcot" checked> LCOT (moeda/t entregue)</label>
+            <label><input type="radio" name="dyn-chart-metric" value="annual"> Custo anual</label>
+          </div>
+        </div>
         <div data-dyn="chart"></div>
         <h3>Alternativas (nível 1; expanda para o nível 2)</h3>
         <div class="modelar-table-wrap">
           <table class="modelar-table" data-dyn="table">
-            <thead><tr><th></th><th>Mapa</th><th>Alternativa</th><th>Estado</th><th>Custo anualizado (sistema)</th><th>Moeda · ano-base</th><th>Tipo de custo</th><th>Custo por t</th><th>Entregue (kt/ano)</th><th>Tronco (km)</th><th>Ramal (km)</th><th>Selos de origem</th><th>Domínio</th></tr></thead>
+            <thead><tr><th></th><th>Mapa</th><th>Alternativa</th><th>Modal</th><th>Estado</th><th class="dyn-main-col" title="Custo anualizado de transporte dividido pelo CO₂ entregue; não inclui captura nem os itens não incluídos no custo">LCOT (moeda/t entregue)</th><th>Entregue (kt/ano)</th><th class="dyn-minor">Custo anualizado (sistema)</th><th class="dyn-minor">Moeda · ano-base</th><th class="dyn-minor">Tipo de custo</th><th class="dyn-minor">Tronco (km)</th><th class="dyn-minor">Ramal (km)</th><th>Selos de origem</th><th>Domínio</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -164,10 +168,11 @@
   <p class="modelar-hint">Os cenários de oferta Baixo, Central e Alto são anuais (kt CO₂/ano). Julho não é opção deste seletor: é um cenário sazonal separado (cerca de 1,87 vez o mês médio, mesma taxa para todas as usinas), descrito na nota acima e na documentação, e não um pico diário medido.</p>
   <div class="modelar-layout">
     <div class="modelar-map" role="region" aria-label="Mapa do inventário do piloto"></div>
-    <div class="modelar-side">
+    <details class="modelar-side modelar-side-details" open>
+      <summary>Camadas e legenda</summary>
       <fieldset class="modelar-layers"><legend>Camadas</legend></fieldset>
       <div class="modelar-legend" aria-live="polite"></div>
-    </div>
+    </details>
   </div>
   <p class="modelar-status" role="status">Carregando dados…</p>
   <div class="modelar-table-wrap">

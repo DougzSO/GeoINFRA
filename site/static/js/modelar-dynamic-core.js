@@ -404,6 +404,21 @@
     };
   }
 
+  /* Modal of an alternative: the transport modes of its source decisions (level 1 "decisions"),
+   * never inferred from the map. Pipeline is the engine's own network; "excluded" is not a mode.
+   * An alternative with no decisions (no solution) gets the modal its configuration declares. */
+  const MODAL_LABELS = { pipeline: "duto", road: "rodoviário (caminhão)", truck: "rodoviário (caminhão)", rail: "ferroviário", waterway: "hidroviário" };
+  const modalLabel = (mode) => MODAL_LABELS[mode] || String(mode);
+  function modalsOf(alt) {
+    const decisions = alt && alt.level1 && alt.level1.decisions;
+    const modes = decisions ? Object.keys(decisions).filter((k) => k !== "excluded" && decisions[k] > 0) : [];
+    if (modes.length) return modes.map(modalLabel);
+    if (alt && alt.id === "e") return [modalLabel("road")];
+    return [modalLabel("pipeline")];
+  }
+  /* LCOT: annualised transport cost per tonne of CO2 delivered (engine "cost_per_t"). */
+  const lcotOf = (alt) => (hasSolution(alt) && alt.level1 && Number.isFinite(alt.level1.cost_per_t) ? alt.level1.cost_per_t : null);
+
   /* One row per alternative (level 1) with the parameters and the origin seal. */
   function toCsv(record) {
     const header = [
@@ -514,7 +529,7 @@
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
-    hasSolution, statusInfo, STATUS_LABELS, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
+    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

@@ -148,6 +148,66 @@ def browser_page(site: str) -> Iterator[_Session]:
         browser.close()
 
 
+# (preset, displayed value, alternatives, raw values): every group of bars that show the same
+# number, with the raw engine values they were drawn from. Printed by the run (pytest -s).
+EQUAL_VALUE_CHECKS: list[tuple[str, str, list[str], list[str]]] = []
+
+
+def _assert_legible(session: _Session, where: str) -> None:
+    """No undefined/NaN/empty label; every bar has its number; modal visible everywhere."""
+    page = session.page
+    bars = page.eval_on_selector_all(
+        ".dyn-bar-row",
+        """rows => rows.map(r => ({
+            alt: r.dataset.alt, raw: r.dataset.raw,
+            label: r.querySelector('.dyn-bar-label').innerText.trim(),
+            value: r.querySelector('.dyn-bar-value').innerText.trim(),
+            segments: r.querySelectorAll('.dyn-seg').length}))""",
+    )
+    for bar in bars:
+        text = f"{bar['label']} {bar['value']}"
+        assert not any(bad in text for bad in BAD_TEXT), f"{where}: {bar}"
+        assert bar["label"] and bar["value"], f"{where}: empty label or value {bar}"
+        if bar["raw"]:  # solved: a number in the label column and a drawn bar
+            assert any(c.isdigit() for c in bar["value"]), f"{where}: {bar}"
+            assert bar["segments"] >= 1, f"{where}: bar without a segment {bar}"
+        assert "(" in bar["label"] and ")" in bar["label"], (
+            f"{where}: modal missing {bar}"
+        )
+    # equal numbers on the chart must come from equal engine values (rounding never hides a gap)
+    by_value: dict[str, list[dict]] = {}
+    for bar in bars:
+        if bar["raw"]:
+            by_value.setdefault(bar["value"], []).append(bar)
+    for shown, group in by_value.items():
+        if len(group) > 1:
+            raws = [float(b["raw"]) for b in group]
+            EQUAL_VALUE_CHECKS.append(
+                (where, shown, [b["alt"] for b in group], [b["raw"] for b in group])
+            )
+            for r in raws[1:]:
+                assert abs(r - raws[0]) <= 1e-9 * max(1.0, abs(raws[0])), (
+                    f"{where}: bars show {shown!r} but the raw values differ: {group}"
+                )
+    rows = page.eval_on_selector_all(
+        "[data-dyn=table] tbody tr:not(.dyn-unsolved-detail)",
+        """rows => rows.filter(r => r.cells.length >= 6 && !r.querySelector('table')).map(r => ({
+            modal: (r.cells[3] || {}).innerText || '', cls: r.className}))""",
+    )
+    assert rows, where
+    for row in rows:
+        assert row["modal"].strip(), f"{where}: row without modal {row}"
+    header = page.inner_text("[data-dyn=table] thead")
+    assert "Modal" in header and "LCOT" in header, header
+    modes = page.inner_text(".modelar-modes")
+    assert "Modais analisados" in modes and "Modais não habilitados" in modes, modes
+    assert "Rodoviário" in modes and "porque" in modes, modes
+    assert (
+        "Modal dos trechos" in page.inner_text("[data-dyn=legend-alternatives]")
+        or not bars
+    )
+
+
 def _assert_readable(session: _Session, where: str) -> None:
     state = session.page.inner_text("[data-dyn=state]")
     assert not state.startswith("Falha"), f"{where}: {state}"
@@ -164,6 +224,7 @@ def _assert_readable(session: _Session, where: str) -> None:
         # the next row carries the engine's reason and a suggestion
         assert any("Motivo informado pelo motor" in r["text"] for r in rows), where
     assert session.errors == [], f"{where}: {session.errors}"
+    _assert_legible(session, where)
 
 
 def test_default_load_shows_results_and_survives_f5(browser_page: _Session) -> None:
@@ -180,6 +241,27 @@ def test_default_load_shows_results_and_survives_f5(browser_page: _Session) -> N
         "details select:has(option[value='petrobras-criteria'])"
     )
     assert preset.input_value() == "all-sp1c-sources"
+    page = browser_page.page
+    # the map is at least 75% of the window; the long texts are in a collapsed block
+    assert (
+        page.eval_on_selector("[data-dyn=map]", "m => m.getBoundingClientRect().height")
+        >= 0.75 * 900
+    )
+    assert page.eval_on_selector(".modelar-about", "d => d.open") is False
+    # LCOT is the default metric of the chart; the annual cost is one click away
+    assert page.locator("input[name=dyn-chart-metric]:checked").input_value() == "lcot"
+    page.check("input[name=dyn-chart-metric][value=annual]")
+    _assert_legible(browser_page, "annual metric")
+    page.check("input[name=dyn-chart-metric][value=lcot]")
+    # the parameters panel collapses and the map keeps working
+    page.click("[data-dyn=toggle-panel]")
+    assert page.is_hidden("[data-dyn=panel]")
+    page.click("[data-dyn=toggle-panel]")
+    assert page.is_visible("[data-dyn=panel]")
+    shot = os.environ.get("GEOINFRA_SCREENSHOT")
+    if shot:  # docs/figures/... of the default SP page (run by hand, not by CI)
+        page.wait_for_timeout(2500)  # basemap tiles
+        page.screenshot(path=shot, full_page=True)
 
 
 @pytest.mark.parametrize("preset", _sp_presets())
@@ -238,4 +320,23 @@ def test_es_pilot_loads_without_page_error(site: str, browser_page: _Session) ->
     )
     assert not any(bad in content for bad in BAD_TEXT[:2]), content[:300]
     assert session.errors == [], session.errors
-    session.page.close()
+    page = session.page
+    # same pattern as SP: one warning line, long texts in the collapsed block, modal everywhere
+    assert page.eval_on_selector(".modelar-about", "d => d.open") is False
+    assert page.locator(".modelar-warning-line").count() == 1
+    assert (
+        page.eval_on_selector(".modelar-map", "m => m.getBoundingClientRect().height")
+        >= 0.75 * 900
+    )
+    modes = page.inner_text(".modelar-modes")
+    assert "Modais analisados" in modes and "Modais não habilitados" in modes, modes
+    assert "Modal" in page.inner_text(".modelar-table thead")
+    body = page.inner_text(".modelar-table tbody")
+    assert not any(bad in body for bad in BAD_TEXT), body[:300]
+    page.close()
+
+
+def test_zz_equal_value_bars_were_checked_against_the_raw_results() -> None:
+    """Records which alternatives showed the same number and that their raw values are equal."""
+    for where, shown, alts, raws in EQUAL_VALUE_CHECKS:
+        print(f"EQUAL BARS [{where}] {shown}: {alts} raw={raws}")

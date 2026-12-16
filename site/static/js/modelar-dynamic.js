@@ -67,6 +67,7 @@
     let shown = new Set();
     const expanded = new Set();
     const compareSel = new Set();
+    let chartMetric = "lcot"; // "lcot" (money per tonne delivered) or "annual" (money per year)
 
     const map = L.map($("map"), { preferCanvas: true });
     L.tileLayer(OSM, { maxZoom: 16, opacity: 0.55, attribution: ATTRIBUTION }).addTo(map);
@@ -344,12 +345,16 @@
             opacity: 0.9,
           }),
           onEachFeature: (f, layer) => layer.bindTooltip(
-            `${alt.id}: ${number(f.properties.km, 1)} km, custo ${money(f.properties.cost, alt.level1.objective.currency)}/ano — ${f.properties.geometry_kind}`),
+            `${alt.id} · modal: ${core.modalsOf(alt).join(" + ")} — ${number(f.properties.km, 1)} km, custo ${money(f.properties.cost, alt.level1.objective.currency)}/ano — ${f.properties.geometry_kind}`),
         }).addTo(edgeLayer);
       });
       updateContext({ alternatives: picked });
       const legend = $("legend-alternatives");
       legend.replaceChildren();
+      if (picked.length) {
+        legend.append(el("p", { class: "dyn-modal-legend" }, el("strong", { text: "Modal dos trechos: " }),
+          picked.map((a) => `${a.id} ${core.modalsOf(a).join(" + ")}`).join("; ") + ". Cada trecho desenhado é do modal da sua alternativa."));
+      }
       if (!picked.length) legend.append(el("p", { text: ranked.some(core.hasSolution) ? "Nenhuma alternativa no mapa." : "Nenhuma alternativa com solução: nada a desenhar no mapa (veja o motivo na tabela)." }));
       else if (useCost) {
         const unit = metric === "cost_per_km" ? "/km·ano" : "/ano";
@@ -366,38 +371,46 @@
       }
     };
 
+    // Horizontal bars in HTML: the full label wraps, the value sits in its own column (never
+    // clipped, also for the longest bar), and every row carries its raw value for the tests.
     const drawChart = (ranked) => {
       const box = $("chart");
       box.replaceChildren();
+      const lcot = chartMetric === "lcot";
+      $("chart-title").textContent = lcot ? "LCOT por alternativa (moeda por t de CO₂ entregue)" : "Custo anual por alternativa";
       const rows = ranked.map((a) => ({ a, d: core.decompose(a, controls, run.values) })).filter((r) => r.d);
       if (!rows.length) {
         box.append(el("p", { class: "dyn-hint", text: "Gráfico indisponível: nenhuma alternativa tem solução (veja o motivo na tabela)." }));
         return;
       }
-      const cur = rows[0]?.a.level1.objective.currency;
-      const max = Math.max(1, ...rows.map((r) => (r.d.capex_annualized ?? r.d.network) + (r.d.opex ?? 0) + r.d.penalty));
-      const left = 120, width = 640, rowH = 34;
-      const chart = svg("svg", { viewBox: `0 0 ${width + 30} ${rows.length * rowH + 40}`, role: "img", class: "dyn-chart",
-        "aria-label": `Custo anual por alternativa, ordenado por ${values.sort_by === "cost_per_t" ? "custo por tonelada" : "objetivo"}: CAPEX anualizado, OPEX e penalidade.` });
-      rows.forEach(({ a, d }, i) => {
-        const y = 8 + i * rowH;
-        chart.append(svg("text", { x: 0, y: y + 16, class: "dyn-axis" }, `${a.id} · ${a.name}`.slice(0, 22)));
-        let x = left;
-        const parts = d.derived ? [d.capex_annualized, d.opex, d.penalty] : [d.network + d.legs, 0, d.penalty];
-        parts.forEach((v, k) => {
-          const w = ((width - left) * v) / max;
-          if (w > 0) {
-            const bar = svg("rect", { x, y, width: w, height: 22, fill: SERIES[k][2] });
-            bar.append(svg("title", {}, `${SERIES[k][1]}: ${money(v, cur)}/ano`));
-            chart.append(bar);
-          }
-          x += w;
-        });
-        chart.append(svg("text", { x: x + 4, y: y + 16, class: "dyn-axis" }, money(parts.reduce((s, v) => s + v, 0), cur)));
+      const cur = rows[0].a.level1.objective.currency;
+      const total = (d) => (d.capex_annualized ?? d.network) + (d.opex ?? 0) + d.penalty;
+      const raw = ({ a, d }) => (lcot ? core.lcotOf(a) : total(d));
+      const max = Math.max(1e-9, ...rows.map((r) => raw(r) ?? 0));
+      const list = el("div", { class: "dyn-bars", role: "list" });
+      rows.forEach((row) => {
+        const { a, d } = row;
+        const value = raw(row);
+        const label = `${a.id} · ${a.name} (${core.modalsOf(a).join(" + ")})`;
+        const track = el("div", { class: "dyn-bar-track" });
+        if (value !== null && lcot) {
+          track.append(el("span", { class: "dyn-seg", style: `width:${(100 * value) / max}%;background:${SERIES[0][2]}`, title: `LCOT: ${cur} ${number(value, 2)}/t entregue` }));
+        } else if (value !== null) {
+          const parts = d.derived ? [d.capex_annualized, d.opex, d.penalty] : [d.network + d.legs, 0, d.penalty];
+          parts.forEach((v, k) => {
+            if (v > 0) track.append(el("span", { class: "dyn-seg", style: `width:${(100 * v) / max}%;background:${SERIES[k][2]}`, title: `${SERIES[k][1]}: ${money(v, cur)}/ano` }));
+          });
+        }
+        const text = value === null ? "sem valor (nada entregue)" : lcot ? `${cur ?? ""} ${number(value, 2)}/t`.trim() : `${money(value, cur)}/ano`;
+        list.append(el("div", { class: "dyn-bar-row", role: "listitem", "data-alt": a.id, "data-raw": value === null ? "" : String(value) },
+          el("span", { class: "dyn-bar-label", text: label }), track, el("span", { class: "dyn-bar-value", text })));
       });
-      box.append(chart, el("div", { class: "dyn-keys" }, SERIES.map(([, label, color]) =>
+      const keys = lcot ? [[null, "LCOT = custo anualizado de transporte ÷ CO₂ entregue", SERIES[0][2]]] : SERIES;
+      box.append(list, el("div", { class: "dyn-keys" }, keys.map(([, label, color]) =>
         el("span", { class: "modelar-key" }, el("i", { style: `background:${color}` }), label))),
-      el("p", { class: "dyn-hint", text: `Valores em ${cur ?? "—"} por ano. A divisão CAPEX/OPEX deriva do objetivo e dos parâmetros PIPE-CRF e PIPE-OM efetivos; custos de caminhão e ferrovia entram como OPEX.` }));
+      el("p", { class: "dyn-hint", text: lcot
+        ? `LCOT em ${cur ?? "—"} por tonelada de CO₂ entregue (custo anualizado de transporte do sistema ÷ entrega anual). Parcial: itens não incluídos no custo ficam fora; não inclui captura. Alternativas com valores iguais no gráfico têm o mesmo valor bruto (conferido no teste de fumaça).`
+        : `Valores em ${cur ?? "—"} por ano. A divisão CAPEX/OPEX deriva do objetivo e dos parâmetros PIPE-CRF e PIPE-OM efetivos; custos de caminhão e ferrovia entram como OPEX.` }));
     };
 
     const level2 = (alt) => {
@@ -409,8 +422,8 @@
         el("p", {}, `Equilíbrio de massa: ${alt.balance && alt.balance.closed ? "fechado" : "NÃO fechado"}; entregue ${number(alt.level1.delivered_kt_per_year, 1)} kt/ano. Custo parcial (itens não incluídos ficam fora do total).`),
         Object.keys(ex).length ? el("p", { text: "Exposição territorial (km, triagem; não é validação): " + Object.entries(ex).map(([k, v]) => `${k} ${number(v, 1)}`).join("; ") }) : null,
         el("table", { class: "modelar-table" },
-          el("thead", {}, el("tr", {}, ["Fonte", "Oferta (kt/ano)", "Decisão", "Custo compartilhado", "Custo direto", "Total", `${o.currency}/t`].map((h) => el("th", { text: h })))),
-          el("tbody", {}, rows.map((r) => el("tr", {}, [r.source, number(r.supply_kt, 1), r.decision, money(r.shared_cost, o.currency), money(r.direct_cost, o.currency), money(r.total_cost, o.currency), number(r.cost_per_t, 1)].map((v) => el("td", { text: v })))))),
+          el("thead", {}, el("tr", {}, ["Fonte", "Oferta (kt/ano)", "Modal / decisão", "Custo compartilhado", "Custo direto", "Total", `${o.currency}/t`].map((h) => el("th", { text: h })))),
+          el("tbody", {}, rows.map((r) => el("tr", {}, [r.source, number(r.supply_kt, 1), r.decision === "excluded" ? "excluída" : core.modalLabel(r.decision), money(r.shared_cost, o.currency), money(r.direct_cost, o.currency), money(r.total_cost, o.currency), number(r.cost_per_t, 1)].map((v) => el("td", { text: v })))))),
         el("p", { class: "dyn-hint", text: `Mostrando ${rows.length} de ${l2sources.length} fontes (maior custo primeiro).` }));
     };
 
@@ -420,7 +433,7 @@
       ranked.forEach((alt) => {
         // One broken alternative never takes the others down: it becomes a readable row.
         try { drawRow(body, ranked, alt); } catch (error) {
-          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: 13, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
+          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: 14, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
         }
       });
     };
@@ -435,10 +448,11 @@
           body.append(el("tr", { class: "dyn-unsolved", "data-status": String(alt.status) },
             el("td", {}), el("td", {}, showBox),
             el("td", { text: `${alt.id} · ${alt.name || ""}` }),
+            el("td", { text: core.modalsOf(alt).join(" + ") }),
             el("td", { class: "dyn-status is-bad", text: info.label }),
-            ...Array.from({ length: 6 }, () => el("td", { text: "—" })),
+            ...Array.from({ length: 7 }, () => el("td", { text: "—" })),
             el("td", {}, sealBadges(alt)), el("td", { text: "—" })));
-          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 13 },
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 14 },
             el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. Motivo informado pelo motor: ${info.reason}` }),
             info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
           return;
@@ -453,22 +467,23 @@
         body.append(el("tr", { class: selected === alt.id ? "is-selected" : "" },
           el("td", {}, toggle), el("td", {}, showBox),
           el("td", { text: `${alt.id} · ${alt.name}` }),
+          el("td", { class: "dyn-modal", text: core.modalsOf(alt).join(" + ") }),
           el("td", { class: alt.status === "optimal" ? "dyn-status" : "dyn-status is-warn", text: core.STATUS_LABELS[alt.status] || alt.status }),
-          el("td", { text: money(o.total).trim() }),
-          el("td", { text: facts.currencyYear }),
-          el("td", { text: facts.kind }),
-          el("td", { text: number(alt.level1.cost_per_t, 1) }),
+          el("td", { class: "dyn-main-col", text: core.lcotOf(alt) === null ? "—" : `${o.currency ?? ""} ${number(core.lcotOf(alt), 2)}/t`.trim() }),
           el("td", { text: number(alt.level1.delivered_kt_per_year, 1) }),
-          el("td", { text: number(facts.trunkKm, 0) }),
-          el("td", { text: number(facts.branchKm, 0) }),
+          el("td", { class: "dyn-minor", text: money(o.total).trim() }),
+          el("td", { class: "dyn-minor", text: facts.currencyYear }),
+          el("td", { class: "dyn-minor", text: facts.kind }),
+          el("td", { class: "dyn-minor", text: number(facts.trunkKm, 0) }),
+          el("td", { class: "dyn-minor", text: number(facts.branchKm, 0) }),
           el("td", {}, sealBadges(alt)),
           el("td", {}, ood.length ? el("span", { class: "dyn-flag", title: ood.join("\n"), text: `fora do domínio (${ood.length})` }) : "—")));
         if (info) {
-          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 13 },
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 14 },
             el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. ${info.reason}` }),
             info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
         }
-        if (open) body.append(el("tr", {}, el("td", { colSpan: 13 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
+        if (open) body.append(el("tr", {}, el("td", { colSpan: 14 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
       }
     };
 
@@ -477,10 +492,10 @@
       const ranked = core.rank(result, values.sort_by);
       const firstSolved = ranked.find(core.hasSolution);
       if (!shown.size && firstSolved) shown.add(firstSolved.id);
-      $("notice").textContent = result.portal_notice || "Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.";
       const missing = core.notIncluded(result);
       const box = $("not-included");
       box.replaceChildren(...missing.map((w) => el("p", { class: "dyn-warn", text: w })));
+      if (result.portal_notice) box.append(el("p", { class: "dyn-hint", text: result.portal_notice }));
       const omitted = Object.entries(result.omitted_configurations || {});
       if (omitted.length) box.append(el("p", { class: "dyn-hint", text: "Configurações omitidas: " + omitted.map(([k, v]) => `${k} (${v})`).join("; ") }));
       // each part on its own: a failure in one never blanks the page, it says what failed
@@ -541,6 +556,18 @@
 
     const wire = () => {
       $("calc").addEventListener("click", calculate);
+      $("toggle-panel").addEventListener("click", () => {
+        const hide = !$("layout").classList.contains("is-panel-hidden");
+        $("layout").classList.toggle("is-panel-hidden", hide);
+        $("toggle-panel").setAttribute("aria-expanded", String(!hide));
+        $("toggle-panel").textContent = hide ? "Mostrar parâmetros" : "Ocultar parâmetros";
+        setTimeout(() => map.invalidateSize(), 0);
+      });
+      root.querySelectorAll('input[name="dyn-chart-metric"]').forEach((radio) => radio.addEventListener("change", () => {
+        if (!radio.checked) return;
+        chartMetric = radio.value;
+        if (run) drawChart(core.rank(run.result, values.sort_by));
+      }));
       $("reset").addEventListener("click", () => {
         values = core.defaultValues(controls);
         inputs.forEach((entry, id) => { entry.sync(); refreshBadge(controls.find((c) => c.id === id)); });
