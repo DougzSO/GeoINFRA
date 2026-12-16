@@ -391,10 +391,11 @@ def _assert_view_mounted(session: _Session, pilot: str, view: str) -> None:
         )
         assert page.locator(".modelar-status").inner_text().startswith("Aviso") is False
     else:  # the context layers draw before, and without, the engine
-        page.wait_for_function(
-            "document.querySelectorAll('.leaflet-container svg path').length > 0", timeout=60_000
+        page.wait_for_function(  # in the map pane: the attribution flag also has an svg path
+            "document.querySelectorAll('[data-dyn=context-layers] input').length >= 1"
+            " && document.querySelectorAll('.leaflet-map-pane svg path').length > 0",
+            timeout=60_000,
         )
-        assert page.locator("[data-dyn=context-layers] input").count() >= 1
     assert session.errors == [], (pilot, view, session.errors)
 
 
