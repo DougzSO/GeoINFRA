@@ -244,7 +244,7 @@ def _assert_cost_curve(session: _Session) -> None:
     total = sum(
         float(steps.nth(i).get_attribute("data-kt")) for i in range(steps.count())
     )
-    delivered = page.inner_text("[data-dyn=table] tbody tr.is-selected td:nth-child(7)")
+    delivered = page.inner_text("[data-dyn=table] tbody tr.is-selected td:nth-child(8)")
     assert abs(total - float(delivered.replace(".", "").replace(",", "."))) <= 0.051
     values = [
         float(steps.nth(i).get_attribute("data-value")) for i in range(steps.count())

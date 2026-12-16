@@ -327,8 +327,16 @@ parameters are shown as "não incluído", never as zero.
   from the BCB, stored with SHA-256 in `data/assumptions/cost-indices.json`); the original value always stays
   visible; the default target is USD of 2024, the last complete year. Brazil location factor 1.0, HIPÓTESE.
   These are US-index conversions of literature costs, not Brazilian project costs.
-- **Not included** (no traceable source): compression, conditioning, liquefaction, hub loading and unloading,
-  terminals, unloading and re-conditioning at the destination. Totals are therefore partial.
+- **Truck liquefaction** ([ADR-0038](decisions/ADR-0038-escopo-por-modal-e-liquefacao.md)): option on by
+  default, 5.3 EUR/t of 2009 (Zero Emissions Platform, 2011), a value of the **ship** chain in Europe applied
+  to the truck, labelled "transferência de contexto" (origin LITERATURA), with no scale effect. It is deflated
+  in euros by the euro area HICP (Eurostat) and converted with the ECB annual USD/EUR rate of the target year
+  (series and SHA-256 in `cost-indices.json`).
+- **Declared scope per mode** (`level1.scope`): pipeline lacks compression and conditioning; truck lacks
+  conditioning, hub loading and unloading and terminals (and liquefaction when the option is off); rail also
+  lacks liquefaction, unloading, re-conditioning and the branch at the destination. Items missing in one
+  compared mode and not in all are reported as "escopo não equivalente". Totals are therefore partial and
+  not equivalent between modes.
 - The earlier TTEA module (batch 9, [ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md)) stays intact; a test
   reproduces its results.
 
@@ -346,9 +354,11 @@ names no pilot ([ADR-0028](decisions/ADR-0028-alternativas-de-sistema-por-milp.m
 | e | truck only | road legs only (needs a road matrix) |
 
 A configuration whose mode is not enabled in the pilot is not generated; the reason is kept in
-`omitted_configurations`. ES has pipeline only, so d and e are omitted there. SP enables the road mode
+`omitted_configurations`. ES enables the road mode to UTGC Cacimbas (HIPÓTESE, ADR-0036). SP enables the road mode
 with the REFINERY (REPLAN) as a road destination (HIPÓTESE, [ADR-0035](decisions/ADR-0035-sp-modal-rodoviario-hipotese.md)),
-so d and e run; the truck cost excludes liquefaction and terminals. Rail is not enabled in SP (no rail
+so d and e run; the truck cost includes the liquefaction option above and excludes terminals. d reports a
+chosen modal only when every compared mode has a declared scope, and its relative MIP gap is capped at 1e-7
+(ADR-0038). Rail is not enabled in SP (no rail
 terminal with a source). With the parametrised costs, d sends every SP plant by truck (one modal); the results
 document says why and warns that the cost scopes differ.
 
@@ -534,6 +544,14 @@ correlations for estimating carbon dioxide density and viscosity*. Davis: Instit
 Studies, University of California, 2006. (Research Report UCD-ITS-RR-06-14). Disponível em:
 https://itspubs.ucdavis.edu/download_pdf.php?id=1047. Acesso em: 13 dez. 2026.
 
+EUROPEAN CENTRAL BANK. *Euro foreign exchange reference rates*: US dollar/euro, annual average (série
+EXR.A.USD.EUR.SP00.A). Frankfurt am Main: ECB, 2005-2024. Disponível em:
+https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A. Acesso em: 16 dez. 2026.
+
+EUROPEAN UNION. Eurostat. *HICP - annual data*: all-items, euro area (prc_hicp_aind). Luxembourg: Eurostat,
+2005-2024. Disponível em: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind.
+Acesso em: 16 dez. 2026.
+
 PUCRS. Instituto do Petróleo e dos Recursos Naturais. *Plataforma GIS CCUS Brasil*. Porto Alegre: IPR, 2024.
 
 PYODIDE. *Pyodide: Python for the browser*. Disponível em: https://pyodide.org/. Acesso em: 16 dez. 2026.
@@ -548,6 +566,10 @@ https://api.bls.gov/publicAPI/v1/timeseries/data/. Acesso em: 15 dez. 2026.
 
 VIRTANEN, P. *et al.* SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*,
 London, v. 17, n. 3, p. 261-272, 2020. DOI: 10.1038/s41592-019-0686-2.
+
+ZERO EMISSIONS PLATFORM. *The costs of CO2 transport*: post-demonstration CCS in the EU. Brussels: ZEP,
+2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em:
+13 dez. 2026.
 
 There is no ABNT source for the design of configuration c: the motivating study is internal and is not cited.
 

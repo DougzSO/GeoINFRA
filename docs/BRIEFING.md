@@ -31,10 +31,13 @@ de São Paulo até a REPLAN. O motor roda no navegador (portal Modelar) e no Pyt
 ## O que ainda não entrega
 
 - Não aprova rota, viabilidade, licença nem projeto de engenharia; as linhas são retas esquemáticas entre nós do grafo.
-- O custo é parcial: faltam compressão, condicionamento, liquefação, terminais e descarga no destino; o LCOT não inclui captura.
+- O custo é parcial e o escopo não é equivalente entre modais: no duto faltam compressão e condicionamento; no
+  caminhão faltam condicionamento, carga e descarga e terminais (a liquefação é um valor de navio europeu,
+  transferência de contexto). O LCOT não inclui captura.
 - Custos vêm da literatura internacional, convertidos por índices dos EUA; não são custos brasileiros validados.
 - A oferta por usina é estimativa; a maior tem 194,2 kt/ano. O destino não tem capacidade de recebimento documentada.
-- Só duto: rodoviário, ferroviário e hidroviário não estão habilitados por falta de terminais no contrato.
+- O caminhão é uma comparação por hipótese (REPLAN sem terminal de recebimento documentado); ferrovia e
+  hidrovia não estão habilitadas por falta de terminais no contrato.
 - A faixa de OSBRA e GASBOL exige acordo com o operador; aqui é só referência geográfica.
 
 ## Números principais

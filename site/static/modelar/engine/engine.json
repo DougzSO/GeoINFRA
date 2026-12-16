@@ -1,11 +1,11 @@
 {
   "cost_parameters": {
     "file": "cost-parameters.json",
-    "sha256": "3fa5f9fe5d416f7b94d11527c441bcf24647d0ba98d235c65dee06af3d56cb6d"
+    "sha256": "7055500cb0a40668ff371dbf5c9b3be80e90bc2dc023804ac82bd64a469d3f9a"
   },
   "wheel": "geoinfra_engine-0.1.0-py3-none-any.whl",
-  "bytes": 54756,
-  "sha256": "c7e3b8dc015fc97b2718d287bb6a0e5ce2ad043c684954cca5d0edddf0dc93b0",
+  "bytes": 57254,
+  "sha256": "3c7e448b4f21b58d421a46560566dce778d237f5409b8be19d80e248c4079940",
   "version": "0.1.0",
   "pilots": {
     "compiled": {

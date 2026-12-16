@@ -294,7 +294,7 @@ def test_harmonize_defaults_unknown_year_and_bad_currency():
     with pytest.raises(ValueError):
         costs.harmonize(1.0, "USD", 1999, INDICES)
     with pytest.raises(ValueError):
-        costs.harmonize(1.0, "EUR", 2005, INDICES)
+        costs.harmonize(1.0, "GBP", 2005, INDICES)
 
 
 def test_harmonized_result_keeps_both_bases():
@@ -410,3 +410,11 @@ def test_fetch_parsers():
     means, counts = mod.annual_mean(daily)
     assert means == {2005: 3.0} and counts == {2005: 2}
     assert mod.year_windows(2025) == [(2005, 2014), (2015, 2024), (2025, 2025)]
+
+
+def test_euro_source_is_deflated_by_hicp_and_converted_at_the_target_year():
+    got = costs.harmonize(5.3, "EUR", 2009, INDICES, 2024, "USD")
+    factor = INDICES.hicp_ea[2024] / INDICES.hicp_ea[2009]
+    assert got.value == pytest.approx(5.3 * factor * INDICES.usd_per_eur[2024])
+    with pytest.raises(ValueError):
+        costs.harmonize(1.0, "USD", 2024, INDICES, 2024, "EUR")

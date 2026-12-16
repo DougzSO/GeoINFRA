@@ -48,7 +48,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import yaml  # noqa: E402
 
-from geoinfra import engine  # noqa: E402
+from geoinfra import engine, netopt  # noqa: E402
 from geoinfra.costs.params import load_params  # noqa: E402
 from geoinfra.hashing import sha256_value  # noqa: E402
 
@@ -166,10 +166,131 @@ def run_pilot(pilot: str) -> dict[str, Any]:
         "contract": contract,
         "configs": configs,
         "options": options,
+        "liquefaction": liquefaction_runs(pilot, contract),
         "crf": crf,
         "om": om,
         "runs": runs,
     }
+
+
+# d and e are run with and without the truck liquefaction, in every pilot that has road
+# (ADR-0038). Same penalty for both pilots, so the two settings are comparable.
+LIQUEFACTION_OPTIONS = {
+    "multiple_optima_check": False,
+    "shortfall_penalty_per_kt": 1_000_000,
+}
+MODE_LABEL = {"pipeline": "duto", "road": "caminhão", "rail": "ferrovia"}
+
+
+def liquefaction_runs(pilot: str, contract: Mapping[str, Any]) -> list[dict[str, Any]]:
+    runs = []
+    for preset in presets_of(pilot, contract):
+        matrix_file = DATA / pilot / f"road_matrix_{preset}.json"
+        if not matrix_file.exists():
+            continue
+        graph = json.loads((DATA / pilot / f"graph_{preset}.json").read_text("utf-8"))
+        matrix = json.loads(matrix_file.read_text("utf-8"))
+        on, off = (
+            engine.run(
+                contract,
+                graph,
+                matrix,
+                {**LIQUEFACTION_OPTIONS, "include_liquefaction": flag},
+                ["d", "e"],
+            )
+            for flag in (True, False)
+        )
+        runs.append({"preset": preset, "on": on, "off": off})
+    return runs
+
+
+def decisions_of(alt: Mapping[str, Any]) -> dict[str, str]:
+    return {
+        s["source"]: s["decision"] for s in (alt.get("level2") or {}).get("sources", [])
+    }
+
+
+def changed_plants(on: Mapping[str, Any], off: Mapping[str, Any]) -> int:
+    """Plants whose decision (duto, caminhão, excluded) differs between two runs."""
+    a, b = decisions_of(on), decisions_of(off)
+    return sum(1 for s in a.keys() | b.keys() if a.get(s) != b.get(s))
+
+
+def scope_section(*results: Mapping[str, Any]) -> list[str]:
+    """Declared scope of each mode compared by the alternatives of the runs."""
+    modes: dict[str, Any] = {}
+    for alt in (a for r in results for a in r["alternatives"]):
+        modes.update(((alt.get("level1") or {}).get("scope") or {}).get("modes", {}))
+    lines = [
+        "",
+        "## Escopo do custo por modal",
+        "",
+        "| Modal | Inclui | Falta |",
+        "|---|---|---|",
+    ]
+    for mode in sorted(modes):
+        lines.append(
+            f"| {MODE_LABEL[mode]} | {', '.join(modes[mode]['included'])} | "
+            f"{', '.join(modes[mode]['missing'])} |"
+        )
+    unequal = netopt.scope_comparison(modes, modes)["not_equivalent"]
+    if unequal:
+        lines += ["", f"**Escopo não equivalente:** {'; '.join(unequal)}."]
+    lines += ["", "Nenhum modal inclui captura."]
+    return lines
+
+
+def liquefaction_section(runs: Sequence[Mapping[str, Any]]) -> list[str]:
+    if not runs:
+        return []
+    value = runs[0]["on"]["cost_basis"]["liquefaction"]
+    lines = [
+        "",
+        "## d e e com e sem liquefação no caminhão",
+        "",
+        f"Liquefação: {br(value['original']['value'], 1)} EUR/t de {value['original']['base_year']} "
+        "(Zero Emissions Platform, 2011, valor da cadeia de navio, Europa), convertida pelo IHPC da área "
+        f"do euro e pela taxa USD/EUR do BCE para {br(value['value_per_t'], 2)} "
+        f"{runs[0]['on']['cost_basis']['target']['currency']}/t de {runs[0]['on']['cost_basis']['target']['year']}. "
+        f"Origem LITERATURA, **{value['label']}**. Ligada por padrão. "
+        "Penalidade de déficit de 1.000.000 por kt (HIPÓTESE) nas duas opções.",
+        "",
+        "| Preset | Alt. | Liquefação | Status | Usinas por duto | Usinas por caminhão | Não atendidas | LCOT | Escopo não equivalente |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    changes = []
+    for run in runs:
+        off_alts = {a["id"]: a for a in run["off"]["alternatives"]}
+        for alt in run["on"]["alternatives"]:
+            other = off_alts[alt["id"]]
+            for label, a in (("com", alt), ("sem", other)):
+                level1 = a.get("level1") or {}
+                scope = level1.get("scope") or {}
+                solved = a["status"] in SOLVED and scope.get("declared")
+                counts = level1.get("decisions") or {}
+                lines.append(
+                    f"| {run['preset']} | {a['id']} | {label} | {a['status']} | "
+                    + (
+                        f"{counts.get('pipeline', 0)} | {counts.get('road', 0)} | "
+                        f"{counts.get('excluded', 0)} | {br(level1.get('cost_per_t'), 2)}"
+                        if solved
+                        else "— | — | — | —"
+                    )
+                    + f" | {'; '.join(scope.get('not_equivalent', [])) or 'um só modal comparado'} |"
+                )
+            if alt["status"] in SOLVED and other["status"] in SOLVED:
+                changes.append(
+                    f"| {run['preset']} | {alt['id']} | {changed_plants(alt, other)} |"
+                )
+    lines += [
+        "",
+        "Usinas que mudam de decisão (duto, caminhão ou não atendida) ao ligar ou desligar a liquefação:",
+        "",
+        "| Preset | Alt. | Usinas que mudam |",
+        "|---|---|---|",
+        *changes,
+    ]
+    return lines
 
 
 def modal_counts(alt: Mapping[str, Any]) -> str:
@@ -238,8 +359,9 @@ def modal_section(
             f"no preset {mine} o LCOT de d é {br(single[0]['lcot'], 2)} USD/t "
             f"(demais alternativas: {others}). Isto não mostra que o caminhão é melhor: o custo "
             "do caminhão é uma taxa linear por t-km de Stolaroff et al. (2021), CO₂ criogênico, "
-            "**sem liquefação e sem terminal**, e o da rede tem outros itens fora; as "
-            "abrangências diferem e nenhuma das duas inclui captura. O recebimento por caminhão "
+            "com a liquefação de um valor de navio europeu (transferência de contexto) e "
+            "**sem terminal**; o da rede não tem compressão; o escopo não é equivalente "
+            "e nenhuma das duas inclui captura. O recebimento por caminhão "
             "na REPLAN é HIPÓTESE (sem terminal documentado). Os km rodoviários vêm da "
             "matriz sobre as rodovias do IBGE rasterizadas, não de uma rede viária verificada.",
         ]
@@ -557,15 +679,6 @@ def supply_base(contract: Mapping[str, Any]) -> dict[str, Any]:
     return info
 
 
-def not_included(result: Mapping[str, Any]) -> list[str]:
-    found: list[str] = []
-    for alt in result["alternatives"]:
-        for w in alt.get("warnings", []):
-            if w.startswith("não incluído:") and w not in found:
-                found.append(w)
-    return found
-
-
 def results_markdown(
     data: Mapping[str, Any], rows: Sequence[Mapping[str, Any]], date: str, commit: str
 ) -> str:
@@ -670,11 +783,10 @@ def results_markdown(
             )
     if any(r["plants_by_modal"] for r in rows):
         lines += modal_section(rows, data["contract"])
-    missing = not_included(data["runs"][0]["result"])
-    lines += ["", "## O que o custo não inclui", ""]
-    lines += [f"- {m.removeprefix('não incluído: ')}" for m in missing] or [
-        "- (nenhum aviso registrado)"
-    ]
+    lines += scope_section(
+        data["runs"][0]["result"], *(r["on"] for r in data["liquefaction"][:1])
+    )
+    lines += liquefaction_section(data["liquefaction"])
     default = data["runs"][0]["preset"]
     lines += [
         "",
@@ -691,7 +803,7 @@ def results_markdown(
         "## Limites",
         "",
         "- Linhas retas esquemáticas entre nós do grafo; conexão vem só das arestas do grafo, nunca de proximidade.",
-        "- Custos de literatura convertidos por índices dos EUA (ADR-0023); não são custos brasileiros validados.",
+        "- Custos de literatura convertidos por índices dos EUA (ADR-0023) e, na liquefação, da área do euro (ADR-0038); não são custos brasileiros validados.",
         *(
             [f"- {notice}"]
             if (notice := data["runs"][0]["result"].get("portal_notice"))

@@ -335,3 +335,28 @@ def test_the_portal_default_penalty_is_declared_a_hypothesis_and_mirrored_in_js(
         make_pilot(),
     )
     assert {a["status"] for a in result["alternatives"]} == {"optimal"}
+
+
+def test_scope_is_declared_and_liquefaction_moves_between_lists() -> None:
+    on = netopt.mode_scope(True)
+    off = netopt.mode_scope(False)
+    assert "liquefação" in on["road"]["included"]
+    assert "liquefação" in off["road"]["missing"]
+    both = netopt.scope_comparison(on, ["pipeline", "road"])
+    assert both["declared"]
+    assert any(i.startswith("compressão") for i in both["not_equivalent"])
+    assert not any(i.startswith("condicionamento") for i in both["not_equivalent"])
+    assert not netopt.scope_comparison({"road": on["road"]}, ["pipeline", "road"])[
+        "declared"
+    ]
+
+
+def test_liquefaction_is_a_fixed_cost_per_tonne_of_the_truck_only() -> None:
+    on = netopt.params_from_costs()
+    off = netopt.params_from_costs(include_liquefaction=False)
+    per_t = on.cost_basis["liquefaction"]["value_per_t"]
+    assert on.legs["road"].handling_per_kt == pytest.approx(per_t * 1000)
+    assert off.legs["road"].handling_per_kt == 0
+    assert on.legs["rail"] == off.legs["rail"]
+    assert on.classes == off.classes
+    assert "LIQ-ZEP" in on.origins["road"] and "LIQ-ZEP" not in off.origins["road"]

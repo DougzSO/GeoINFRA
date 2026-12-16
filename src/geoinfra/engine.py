@@ -15,7 +15,14 @@ from geoinfra import netopt
 from geoinfra.pilot_reader import read_pilot
 
 # Options a caller may set; anything else is refused instead of ignored.
-COST_OPTIONS = ("k", "variant", "target_year", "target_currency", "cost_overrides")
+COST_OPTIONS = (
+    "k",
+    "variant",
+    "target_year",
+    "target_currency",
+    "cost_overrides",
+    "include_liquefaction",
+)
 MODEL_OPTIONS = (
     "supply_case",
     "supply_override_kt",

@@ -12,7 +12,7 @@
   "use strict";
 
   // Mirror of geoinfra.engine.COST_OPTIONS / MODEL_OPTIONS (tests/js/dynamic.test.cjs checks it against engine.py).
-  const COST_OPTIONS = ["k", "variant", "target_year", "target_currency", "cost_overrides"];
+  const COST_OPTIONS = ["k", "variant", "target_year", "target_currency", "cost_overrides", "include_liquefaction"];
   const MODEL_OPTIONS = [
     "supply_case", "supply_override_kt", "target_kt", "shortfall_penalty_per_kt",
     "reference_reduction", "allocation", "network_scope", "max_branch_km", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
@@ -74,7 +74,7 @@
 
   function overrideGroup(id) {
     if (id.startsWith("PIPE-")) return "Parâmetros de dutos (literatura e hipóteses)";
-    if (id.startsWith("TRUCK") || id.startsWith("RAIL")) return "Parâmetros de caminhão e ferrovia";
+    if (id.startsWith("TRUCK") || id.startsWith("RAIL") || id.startsWith("LIQ")) return "Parâmetros de caminhão e ferrovia";
     return "Outros parâmetros de custo";
   }
 
@@ -177,6 +177,13 @@
       id: "target_currency", label: "Moeda", group: "cost", cls: "fast", kind: "select",
       options: defaults.currencies || ["USD", "BRL"], default: "USD", unit: "moeda", origin: ENGINE_DEFAULT,
       target: { type: "option", key: "target_currency" },
+    });
+
+    add({
+      id: "include_liquefaction", label: "Caminhão: incluir liquefação (ZEP 2011, valor de navio, Europa, EUR 2009)",
+      group: "cost", cls: "fast", kind: "bool", default: true, unit: "—", origin: "LITERATURA",
+      target: { type: "option", key: "include_liquefaction" },
+      hint: "Transferência de contexto: o valor é da cadeia de navio na Europa e é aplicado ao caminhão, sem efeito de escala. Não inclui terminais.",
     });
 
     const notIncluded = [];
@@ -427,6 +434,38 @@
    * An alternative with no decisions (no solution) gets the modal its configuration declares. */
   const MODAL_LABELS = { pipeline: "duto", road: "rodoviário (caminhão)", truck: "rodoviário (caminhão)", rail: "ferroviário", waterway: "hidroviário" };
   const modalLabel = (mode) => MODAL_LABELS[mode] || String(mode);
+  /* Declared scope of an alternative (level1.scope, ADR-0038): what each compared mode's cost
+   * includes and lacks. A mixed alternative presents its chosen modal only when every compared
+   * mode has a declared scope. */
+  const SCOPE_NAMES = { pipeline: "duto", road: "caminhão", rail: "ferrovia" };
+  const scopeOf = (alt) => (alt && alt.level1 && alt.level1.scope) || null;
+  const scopeDeclared = (alt) => Boolean(scopeOf(alt) && scopeOf(alt).declared);
+  function scopeLines(alt) {
+    const scope = scopeOf(alt);
+    if (!scope) return [];
+    return scope.compared.map((m) => {
+      const s = scope.modes[m];
+      if (!s) return `${SCOPE_NAMES[m] || m}: escopo não declarado`;
+      return `${SCOPE_NAMES[m] || m}: inclui ${s.included.join(", ")}; falta ${s.missing.join(", ")}`;
+    });
+  }
+  /* Items missing in one mode and not in all of them, over every mode of the given alternatives
+   * (mirror of geoinfra.netopt.scope_comparison). Empty when only one modal is involved. */
+  function scopeMismatch(alts) {
+    const modes = {};
+    (alts || []).forEach((a) => Object.assign(modes, (scopeOf(a) || {}).modes || {}));
+    const names = Object.keys(modes).sort();
+    if (names.length < 2) return [];
+    const items = [...new Set(names.flatMap((m) => modes[m].missing))].sort();
+    return items
+      .filter((i) => names.some((m) => !modes[m].missing.includes(i)))
+      .map((i) => `${i} (falta em: ${names.filter((m) => modes[m].missing.includes(i)).map((m) => SCOPE_NAMES[m] || m).join(", ")})`);
+  }
+  const roadHasLiquefaction = (alt) => {
+    const road = scopeOf(alt) && scopeOf(alt).modes.road;
+    return Boolean(road && road.included.includes("liquefação"));
+  };
+
   function modalsOf(alt) {
     const decisions = alt && alt.level1 && alt.level1.decisions;
     const modes = decisions ? Object.keys(decisions).filter((k) => k !== "excluded" && decisions[k] > 0) : [];
@@ -460,7 +499,7 @@
   const number = (value, digits = 0) =>
     Number.isFinite(value) ? value.toLocaleString("pt-BR", { maximumFractionDigits: digits, minimumFractionDigits: digits }) : "—";
   function singleModalNote(alt, result) {
-    if (!alt || alt.id !== "d" || !hasSolution(alt)) return null;
+    if (!alt || alt.id !== "d" || !hasSolution(alt) || !scopeDeclared(alt)) return null;
     const summary = modalSummary(alt);
     if (summary.length !== 1) return null;
     const only = summary[0];
@@ -470,7 +509,7 @@
       .map((a) => `${a.id} ${number(lcotOf(a), 2)}`);
     return `d usou um só modal (${only.label}, ${only.plants} de ${only.plants} usinas atendidas). O MILP escolhe por usina o menor custo entre a rede compartilhada e o caminhão, e o caminhão saiu mais barato em todas: LCOT de d ${number(lcotOf(alt), 2)} ${o.currency}/t`
       + (others.length ? `; nas demais alternativas deste cálculo (${others.join("; ")})` : "")
-      + `. Isto não prova que o caminhão é melhor: o custo do caminhão exclui liquefação e terminal (Stolaroff et al., 2021) e o do duto exclui outros itens; as abrangências diferem.`;
+      + `. Isto não prova que o caminhão é melhor: ${roadHasLiquefaction(alt) ? "a liquefação do caminhão é transferência de contexto (ZEP, 2011, navio, Europa)" : "o custo do caminhão exclui a liquefação"}. Escopo não equivalente: ${scopeMismatch([alt]).join("; ")}.`;
   }
 
   /* Points of the LCOT x distance chart: one per served source, x = km of the leg (truck) or of the
@@ -638,7 +677,7 @@
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, configLabels, referenceIds, referenceLabel, DEFAULT_CONFIGS, canCalculate, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
-    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, lcotDistancePoints, supplyCurve, plantsByNode, metricValue, modeColor, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
+    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, scopeDeclared, scopeLines, scopeMismatch, roadHasLiquefaction, lcotDistancePoints, supplyCurve, plantsByNode, metricValue, modeColor, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

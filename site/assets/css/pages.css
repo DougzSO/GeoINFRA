@@ -1047,3 +1047,4 @@
 .modelar-table tbody tr.is-selected>td{background:#e3f4f7}
 .modelar-table tbody tr.is-focus>td{background:#fff0c2;font-weight:700}
 @media(max-width:700px){.dyn-bar-row{grid-template-columns:1fr}.dyn-layout{grid-template-columns:1fr}}
+.modelar-table td.dyn-scope{min-width:220px;font-size:11px;line-height:1.35}

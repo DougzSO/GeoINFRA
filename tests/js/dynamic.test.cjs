@@ -444,11 +444,18 @@ test("modal per source: summary counts, single-modal explanation and LCOT x dist
   assert.deepStrictEqual(summary.map((s) => [s.mode, s.plants, s.kt]), [["pipeline", 2, 150], ["road", 1, 20]]);
   assert.ok(Math.abs(summary[0].meanKm - (80 * 100 + 120 * 50) / 150) < 1e-9);
   assert.strictEqual(core.singleModalNote(mixed, { alternatives: [mixed] }), null); // two modals: nothing to explain
-  const onlyTruck = { id: "d", status: "optimal", level1: { objective: { total: 1, currency: "USD", base_year: 2024 }, decisions: { road: 2 }, cost_per_t: 6 },
+  const scope = { compared: ["pipeline", "road"], declared: true, modes: {
+    pipeline: { included: ["duto"], missing: ["compressão", "condicionamento"] },
+    road: { included: ["frete", "liquefação"], missing: ["condicionamento", "terminais"] } } };
+  const onlyTruck = { id: "d", status: "optimal", level1: { scope, objective: { total: 1, currency: "USD", base_year: 2024 }, decisions: { road: 2 }, cost_per_t: 6 },
     level2: { sources: [src("C", "road", 20, 10, { km: 150 }), src("D", "road", 30, 12, { km: 200 })] } };
   const b = { id: "b", status: "optimal", level1: { objective: { total: 1, currency: "USD", base_year: 2024 }, decisions: { pipeline: 2 }, cost_per_t: 90 }, level2: { sources: [] } };
   const note = core.singleModalNote(onlyTruck, { alternatives: [onlyTruck, b] });
-  assert.ok(/um só modal/.test(note) && /liquefação e terminal/.test(note) && /b 90/.test(note));
+  assert.ok(/um só modal/.test(note) && /transferência de contexto/.test(note) && /compressão \(falta em: duto\)/.test(note) && /b 90/.test(note));
+  // no chosen-modal result without both scopes declared
+  assert.strictEqual(core.singleModalNote({ ...onlyTruck, level1: { ...onlyTruck.level1, scope: { ...scope, declared: false } } }, { alternatives: [] }), null);
+  assert.deepStrictEqual(core.scopeMismatch([onlyTruck]), ["compressão (falta em: duto)", "terminais (falta em: caminhão)"]);
+  assert.strictEqual(core.scopeLines(onlyTruck).length, 2);
   assert.strictEqual(core.singleModalNote({ ...onlyTruck, id: "e" }, { alternatives: [] }), null);
   const points = core.lcotDistancePoints([mixed]);
   assert.deepStrictEqual(points.map((p) => [p.source, p.mode, p.km, p.lcot]), [["A", "pipeline", 80, 30], ["B", "pipeline", 120, 40], ["C", "road", 150, 10]]);

@@ -363,6 +363,7 @@
 
     // "duto: 12 usinas (340 kt/ano) + rodoviário (caminhão): 119 usinas (8.082 kt/ano)"
     const modalCounts = (alt) => {
+      if (alt.id === "d" && core.hasSolution(alt) && !core.scopeDeclared(alt)) return "escopo não declarado: modal escolhido não apresentado";
       const parts = core.modalSummary(alt).map((s) => `${s.label}: ${s.plants} usina${s.plants === 1 ? "" : "s"} (${number(s.kt, 0)} kt/ano)`);
       return parts.length ? parts.join(" + ") : core.modalsOf(alt).join(" + ");
     };
@@ -514,7 +515,7 @@
       const modes = [...new Set(points.map((p) => p.mode))];
       const counts = modes.map((m) => `${core.modalLabel(m)}: ${points.filter((p) => p.mode === m).length} pontos`);
       box.append(chart.node, modeKeys(modes),
-        el("p", { class: "dyn-hint", text: `Um ponto por usina atendida em cada alternativa mostrada (${counts.join("; ")}). Eixo x: km do trecho de caminhão ou distância média ponderada pelo fluxo no duto; eixo y: ${lcot ? "custo por t" : "custo anual alocado"} da usina. No caminhão o custo por t é linear na distância (taxa por t-km, sem liquefação nem terminal); no duto depende do fluxo agregado, não só da distância. Triagem, não validação.` }));
+        el("p", { class: "dyn-hint", text: `Um ponto por usina atendida em cada alternativa mostrada (${counts.join("; ")}). Eixo x: km do trecho de caminhão ou distância média ponderada pelo fluxo no duto; eixo y: ${lcot ? "custo por t" : "custo anual alocado"} da usina. No caminhão o custo por t é linear na distância (taxa por t-km, ${picked.some(core.roadHasLiquefaction) ? "mais a liquefação por t, transferência de contexto" : "sem liquefação"}; sem terminais); no duto depende do fluxo agregado, não só da distância. Triagem, não validação.` }));
     };
 
     // Transport cost curve of the selected alternative: steps by source, cheapest first.
@@ -602,13 +603,23 @@
         el("p", { class: "dyn-hint", text: `Mostrando ${rows.length} de ${l2sources.length} fontes (maior custo primeiro).` }));
     };
 
+    // What each compared mode's cost includes and lacks, and why two modes are not equivalent.
+    const scopeCell = (alt) => {
+      const unequal = core.scopeMismatch([alt]);
+      return el("td", { class: "dyn-scope" },
+        ...core.scopeLines(alt).map((line) => el("div", { text: line })),
+        unequal.length ? el("div", { class: "dyn-warn", text: `escopo não equivalente: ${unequal.join("; ")}` }) : null);
+    };
+
     const drawTable = (ranked) => {
+      const unequal = core.scopeMismatch(ranked);
+      $("scope-note").textContent = unequal.length ? `Comparação entre modais, escopo não equivalente: ${unequal.join("; ")}.` : "";
       const body = $("table").querySelector("tbody");
       body.replaceChildren();
       ranked.forEach((alt) => {
         // One broken alternative never takes the others down: it becomes a readable row.
         try { drawRow(body, ranked, alt); } catch (error) {
-          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: 14, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
+          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: 15, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
         }
       });
     };
@@ -624,10 +635,11 @@
             el("td", {}), el("td", {}, showBox),
             el("td", { text: `${alt.id} · ${alt.name || ""}` }),
             el("td", { text: core.modalsOf(alt).join(" + ") }),
+            scopeCell(alt),
             el("td", { class: "dyn-status is-bad", text: info.label }),
             ...Array.from({ length: 7 }, () => el("td", { text: "—" })),
             el("td", {}, sealBadges(alt)), el("td", { text: "—" })));
-          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 14 },
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 15 },
             el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. Motivo informado pelo motor: ${info.reason}` }),
             info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
           return;
@@ -644,6 +656,7 @@
           el("td", {}, toggle), el("td", {}, showBox),
           el("td", {}, choose),
           el("td", { class: "dyn-modal", text: modalCounts(alt) }),
+          scopeCell(alt),
           el("td", { class: alt.status === "optimal" ? "dyn-status" : "dyn-status is-warn", text: core.STATUS_LABELS[alt.status] || alt.status }),
           el("td", { class: "dyn-main-col", text: core.lcotOf(alt) === null ? "—" : `${o.currency ?? ""} ${number(core.lcotOf(alt), 2)}/t`.trim() }),
           el("td", { text: number(alt.level1.delivered_kt_per_year, 1) }),
@@ -658,11 +671,11 @@
         row.addEventListener("click", (event) => { if (!event?.target?.closest?.("input, .dyn-toggle")) select(ranked, alt.id); });
         body.append(row);
         if (info) {
-          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 14 },
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 15 },
             el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. ${info.reason}` }),
             info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
         }
-        if (open) body.append(el("tr", {}, el("td", { colSpan: 14 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
+        if (open) body.append(el("tr", {}, el("td", { colSpan: 15 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
       }
     };
 

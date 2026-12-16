@@ -52,6 +52,11 @@ custo para o construtor de rede (ADR-0034). Os corredores seguem o índice de re
 - Custo de literatura convertido por índices dos EUA; itens como compressão e terminais não entram.
 - Modal não definido. Só o duto é analisado; rodoviário, ferroviário e hidroviário não têm terminais no contrato.
 
+## Caminhão com e sem liquefação
+
+As alternativas d e e do ES, com a liquefação do caminhão ligada e desligada (ADR-0038), estão nos
+[resultados do ES](../results/es.md). Valem os mesmos limites de demonstração hipotética.
+
 ## Próximos passos
 
 1. Declarar o período da oferta junto à fonte, ou manter o piloto só como demonstração.

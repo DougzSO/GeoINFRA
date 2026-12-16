@@ -83,10 +83,22 @@ REFERENCE_ROUTE = "R0"
 # no default penalty: delivery stays an equality unless a caller passes one. The portal
 # mirrors this value.
 DEFAULT_SHORTFALL_PENALTY_PER_KT = 1_000_000.0
+# d chooses between modes, so its relative MIP gap is capped (ADR-0038): with a
+# shortfall penalty the objective is dominated by the penalty term, and a 1 % gap on it
+# let the solver stop with a modal mix that costs more than truck only.
+MIXED_MIP_REL_GAP = 1e-7
 SCHEMA = "netopt/1"
 TOL = 1e-6
 REFERENCE_ALERT = "exige acordo com o operador; não é direito de passagem"
 NOT_INCLUDED = "não incluído"
+CONTEXT_TRANSFER = "transferência de contexto"
+MODE_NAMES = {"pipeline": "duto", "road": "caminhão", "rail": "ferrovia"}
+ITEM_COMPRESSION = "compressão"
+ITEM_CONDITIONING = "condicionamento"
+ITEM_LIQUEFACTION = "liquefação"
+ITEM_HANDLING = "carga e descarga em hub"
+ITEM_TERMINALS = "terminais"
+ITEM_UNLOADING = "descarga, recondicionamento e ramal no destino"
 OUT_OF_DOMAIN = "fora do domínio da fonte"
 LIMITS = (
     "Alternativa de triagem exploratória: não é rota aprovada, viabilidade nem "
@@ -142,6 +154,10 @@ class NetoptParams:
     multiple_optima_check: bool = True
     origins: Mapping[str, Mapping[str, str]] = field(default_factory=dict)
     not_included: tuple[str, ...] = ()
+    # Declared scope of each mode (ADR-0038): {mode: {"included": [...],
+    # "missing": [...]}}. A mode without an entry has no declared scope.
+    scope: Mapping[str, Mapping[str, Sequence[str]]] = field(default_factory=dict)
+    include_liquefaction: bool = True  # truck only (ADR-0038)
     cost_basis: Mapping[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -199,6 +215,7 @@ def params_from_costs(
     target_year: int | None = None,
     target_currency: str = "USD",
     cost_overrides: Mapping[str, float] | None = None,
+    include_liquefaction: bool = True,
     **model_options: Any,
 ) -> NetoptParams:
     """Build parameters from ``geoinfra.costs`` on one harmonised basis.
@@ -235,8 +252,17 @@ def params_from_costs(
     )
     stol_year = int(params["STOL-BASE-YEAR"].require())
     stol_factor = factor(stol_year)
+    liq = params["LIQ-ZEP"]
+    liq_factor = harmonize(
+        1.0, str(liq.currency), liq.base_year, indices, year, target_currency
+    ).value
+    liq_per_kt = liq.require() * 1000.0 * liq_factor if include_liquefaction else 0.0
     legs = {
-        "road": Leg("road", params["TRUCK-RATE"].require() * 1000.0 * stol_factor),
+        "road": Leg(
+            "road",
+            params["TRUCK-RATE"].require() * 1000.0 * stol_factor,
+            liq_per_kt,
+        ),
         "rail": Leg(
             "rail",
             params["RAIL-RATE"].require() * 1000.0 * stol_factor,
@@ -253,16 +279,22 @@ def params_from_costs(
     ]
     origins = {
         "pipeline": {i: params[i].origin for i in pipe_ids},
-        "road": {i: params[i].origin for i in ("TRUCK-RATE", "STOL-BASE-YEAR")},
+        "road": {
+            i: params[i].origin
+            for i in (
+                "TRUCK-RATE",
+                "STOL-BASE-YEAR",
+                *(("LIQ-ZEP",) if include_liquefaction else ()),
+            )
+        },
         "rail": {
             i: params[i].origin
             for i in ("RAIL-RATE", "RAIL-HANDLING", "STOL-BASE-YEAR")
         },
     }
-    from geoinfra.costs.road_rail import RAIL, ROAD
-
+    scope = mode_scope(include_liquefaction)
     not_included = tuple(
-        dict.fromkeys((*pl.SPEC.not_included, *ROAD.not_included, *RAIL.not_included))
+        f"{MODE_NAMES[m]}: {', '.join(v['missing'])}" for m, v in scope.items()
     )
     basis = {
         "target": {"currency": target_currency, "year": year},
@@ -281,6 +313,18 @@ def params_from_costs(
             "original": {"currency": "USD", "base_year": stol_year},
             "factor_to_target": stol_factor,
         },
+        "liquefaction": {
+            "included_for_road": include_liquefaction,
+            "original": {
+                "value": liq.require(),
+                "unit": liq.unit,
+                "currency": liq.currency,
+                "base_year": liq.base_year,
+            },
+            "factor_to_target": liq_factor,
+            "value_per_t": liq.require() * liq_factor,
+            "label": CONTEXT_TRANSFER,
+        },
         "indices": {"last_complete_year": indices.last_complete_year},
     }
     return NetoptParams(
@@ -290,9 +334,65 @@ def params_from_costs(
         legs=legs,
         origins=origins,
         not_included=not_included,
+        scope=scope,
+        include_liquefaction=include_liquefaction,
         cost_basis=basis,
         **model_options,
     )
+
+
+def mode_scope(include_liquefaction: bool) -> dict[str, dict[str, list[str]]]:
+    """What each mode's cost includes and what its chain needs but the cost lacks."""
+    liq_in = [ITEM_LIQUEFACTION] if include_liquefaction else []
+    liq_out = [] if include_liquefaction else [ITEM_LIQUEFACTION]
+    return {
+        "pipeline": {
+            "included": ["duto (capital e O&M)"],
+            "missing": [ITEM_COMPRESSION, ITEM_CONDITIONING],
+        },
+        "road": {
+            "included": ["frete (retorno vazio embutido)", *liq_in],
+            "missing": [*liq_out, ITEM_CONDITIONING, ITEM_HANDLING, ITEM_TERMINALS],
+        },
+        "rail": {
+            "included": ["frete", "carregamento na origem"],
+            "missing": [
+                ITEM_LIQUEFACTION,
+                ITEM_CONDITIONING,
+                ITEM_UNLOADING,
+                ITEM_HANDLING,
+                ITEM_TERMINALS,
+            ],
+        },
+    }
+
+
+def scope_comparison(
+    scope: Mapping[str, Mapping[str, Sequence[str]]], modes: Iterable[str]
+) -> dict[str, Any]:
+    """Declared scopes of the compared modes and the items that make them unequal.
+
+    ``not_equivalent`` lists what is missing in one compared mode and not in all of
+    them. ``declared`` is False when any compared mode has no scope entry.
+    """
+    compared = sorted(set(modes))
+    missing = {m: set(scope[m]["missing"]) for m in compared if m in scope}
+    different: set[str] = set()
+    if len(missing) > 1:
+        different = set().union(*missing.values()) - set.intersection(*missing.values())
+    return {
+        "modes": {
+            m: {k: list(v) for k, v in scope[m].items()} for m in compared if m in scope
+        },
+        "compared": compared,
+        "declared": all(m in scope for m in compared),
+        "not_equivalent": [
+            f"{item} (falta em: "
+            + ", ".join(MODE_NAMES[m] for m in compared if item in missing[m])
+            + ")"
+            for item in sorted(different)
+        ],
+    }
 
 
 def load_pilot(path: Path) -> dict[str, Any]:
@@ -1550,11 +1650,12 @@ def _display_name(config: str, solution: _Solution, network: bool = False) -> st
 
 
 def _unsolved_level1(
-    reason: str, params: NetoptParams, solution: _Solution
+    reason: str, params: NetoptParams, solution: _Solution, modes: Iterable[str]
 ) -> dict[str, Any]:
     """Same keys as a solved ``level1``, every figure ``None`` (no key is dropped)."""
     return {
         "status_reason": reason,
+        "scope": scope_comparison(params.scope, modes),
         "objective": {
             "total": None,
             "transport_cost": None,
@@ -1601,6 +1702,15 @@ def _unsolved_balance() -> dict[str, Any]:
         "max_residual_kt": None,
         "failures": None,
     }
+
+
+def _compared_modes(model: _Model, config: str) -> set[str]:
+    """The modes a configuration chooses between, whatever it ended up choosing."""
+    if config == "e":
+        return {"road"}
+    if config == "d":
+        return {"pipeline", *(e.mode for e in model.entries)}
+    return {"pipeline"}
 
 
 def _assemble(
@@ -1672,7 +1782,9 @@ def _assemble(
         )
     if solution.outcome.x is None:
         reason = solution.reason or "sem solução"
-        result["level1"] = _unsolved_level1(reason, params, solution)
+        result["level1"] = _unsolved_level1(
+            reason, params, solution, _compared_modes(model, config)
+        )
         result["level2"] = {
             "sources": [
                 {
@@ -1897,9 +2009,18 @@ def _assemble(
         warnings.append(f"{NOT_INCLUDED}: " + "; ".join(params.not_included))
     if "road" in decisions_modes(solution):
         warnings.append(
-            "caminhão: liquefação e terminal não incluídos (Stolaroff et al., 2021, "
-            "CO₂ criogênico); o custo por t do caminhão não é comparável em "
-            "abrangência ao do duto"
+            (
+                "caminhão: inclui liquefação (ZEP, 2011, valor de navio, Europa, EUR "
+                f"2009; {CONTEXT_TRANSFER}); terminais não incluídos"
+                if params.include_liquefaction
+                else "caminhão: liquefação e terminais não incluídos"
+            )
+            + " (frete: Stolaroff et al., 2021, CO₂ criogênico)"
+        )
+    unequal = scope_comparison(params.scope, _compared_modes(model, config))
+    if unequal["not_equivalent"]:
+        warnings.append(
+            "escopo não equivalente: " + "; ".join(unequal["not_equivalent"])
         )
     territorial = _alert_totals(model, used_edges)
     if territorial.get("evaluated"):
@@ -1958,6 +2079,7 @@ def _assemble(
             for k, v in sorted(pipe_km_by_class.items())
         },
         "allocation": {"rule": rule_used, "requested": rule},
+        "scope": scope_comparison(params.scope, _compared_modes(model, config)),
         "territorial": territorial,
         "multiple_optima": solution.multiple_optima,
     }
@@ -2096,7 +2218,12 @@ def alternatives(
             solution = _network_solution(
                 config,
                 used,
-                params,
+                replace(
+                    params,
+                    mip_rel_gap=min(params.mip_rel_gap, MIXED_MIP_REL_GAP),
+                )
+                if config == "d"
+                else params,
                 trunk=config == "c",
                 with_legs=config == "d",
             )

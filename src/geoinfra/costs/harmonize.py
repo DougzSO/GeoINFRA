@@ -1,5 +1,8 @@
 """Monetary harmonization: CPI-U deflator and annual PTAX (ADR-0023).
 
+A euro source (ADR-0038) is deflated in euros by the euro area HICP and converted to
+USD with the ECB annual rate of the target year.
+
 Pivot: any amount is taken to USD of its own year (PTAX of that year when the
 source currency is BRL), deflated by CPI-U to the target year, and converted to
 the target currency with the PTAX of the target year. The original value always
@@ -9,13 +12,14 @@ travels next to the converted one.
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from geoinfra.costs.params import INDICES_PATH
 from geoinfra.costs.types import CostResult
 
 CURRENCIES = ("USD", "BRL")
+SOURCE_CURRENCIES = (*CURRENCIES, "EUR")
 
 
 @dataclass(frozen=True)
@@ -23,6 +27,8 @@ class Indices:
     cpi_u: dict[int, float]  # annual average, index
     ptax: dict[int, float]  # BRL per USD, annual mean of daily values
     last_complete_year: int
+    hicp_ea: dict[int, float] = field(default_factory=dict)  # annual average, index
+    usd_per_eur: dict[int, float] = field(default_factory=dict)  # annual mean
 
     @classmethod
     def load(cls, path: Path = INDICES_PATH) -> Indices:
@@ -35,6 +41,13 @@ class Indices:
                 int(k): float(v) for k, v in raw["ptax_annual_mean"]["values"].items()
             },
             last_complete_year=int(raw["last_complete_year"]),
+            **{
+                name: {int(k): float(v) for k, v in raw[key]["values"].items()}
+                for name, key in (
+                    ("hicp_ea", "hicp_ea_annual_avg"),
+                    ("usd_per_eur", "usd_per_eur_annual_mean"),
+                )
+            },
         )
 
 
@@ -68,16 +81,30 @@ def harmonize(
     target_year: int | None = None,
     target_currency: str = "BRL",
 ) -> Harmonized:
-    if currency not in CURRENCIES or target_currency not in CURRENCIES:
-        raise ValueError(f"Currencies must be in {CURRENCIES}.")
+    if currency not in SOURCE_CURRENCIES or target_currency not in CURRENCIES:
+        raise ValueError(
+            f"Source currency must be in {SOURCE_CURRENCIES}, target in {CURRENCIES}."
+        )
     if year is None:
         raise ValueError("Source base year is unknown; it cannot be harmonized.")
     target = indices.last_complete_year if target_year is None else target_year
-    usd = amount / _lookup(indices.ptax, year, "PTAX") if currency == "BRL" else amount
-    cpi_factor = _lookup(indices.cpi_u, target, "CPI-U") / _lookup(
-        indices.cpi_u, year, "CPI-U"
-    )
-    usd_target = usd * cpi_factor
+    if currency == "EUR":
+        # deflator of the source currency first; cpi_factor then holds the HICP factor
+        cpi_factor = _lookup(indices.hicp_ea, target, "HICP") / _lookup(
+            indices.hicp_ea, year, "HICP"
+        )
+        rate = _lookup(indices.usd_per_eur, target, "USD/EUR")
+        usd_target = amount * cpi_factor * rate
+    else:
+        usd = (
+            amount / _lookup(indices.ptax, year, "PTAX")
+            if currency == "BRL"
+            else amount
+        )
+        cpi_factor = _lookup(indices.cpi_u, target, "CPI-U") / _lookup(
+            indices.cpi_u, year, "CPI-U"
+        )
+        usd_target = usd * cpi_factor
     if target_currency == "USD":
         value, ptax = usd_target, None
     else:

@@ -647,7 +647,10 @@ def test_sp_truck_configurations_d_and_e_are_labelled_and_drawn_per_modal():
     assert set(alts) == {"d", "e"}
     for alt in alts.values():
         assert alt["status"] == "optimal" and alt["balance"]["closed"] is True
-        assert any("liquefação e terminal não incluídos" in w for w in alt["warnings"])
+        assert any(
+            "inclui liquefação" in w and "transferência de contexto" in w
+            for w in alt["warnings"]
+        )
         legs = [
             f
             for f in alt["geojson"]["features"]

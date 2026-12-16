@@ -36,11 +36,13 @@ O motor roda no navegador e no Python com o mesmo código. Nesta rodada, as conf
 - **c, tronco pela faixa com ramais** (ADR-0034): cada usina chega à faixa por um ramal, o tronco segue
   OSBRA/GASBOL com um nó a cada 10 km e uma ligação calculada leva ao destino.
 - **d, misto (duto ou caminhão por usina, por MILP) e e, só caminhão** (ADR-0035): a REPLAN é destino
-  rodoviário por HIPÓTESE (sem terminal de recebimento documentado). O custo do caminhão é de Stolaroff et
-  al. (2021), sem liquefação e sem terminal. No cenário W1-ibge as duas escolhem o caminhão para as 131
-  usinas (LCOT 46,69 USD/t): d mostra um só modal porque, com esses custos, o caminhão sai mais barato por
-  usina; não é prova de que o caminhão é melhor, porque as abrangências de custo diferem. A ferrovia não
-  está habilitada (sem terminal ferroviário com fonte).
+  rodoviário por HIPÓTESE (sem terminal de recebimento documentado). O frete é de Stolaroff et al. (2021).
+  A liquefação (ADR-0038) usa um valor da cadeia de navio na Europa (ZEP, 2011), é **transferência de
+  contexto** e vem ligada; terminais não entram. No cenário W1-ibge as duas escolhem o caminhão para as 131
+  usinas, com LCOT de 54,58 USD/t com a liquefação e 46,69 USD/t sem ela: nenhuma usina muda de modal. Isto
+  não prova que o caminhão é melhor, porque o escopo não é equivalente (o duto não tem compressão; o
+  caminhão não tem terminais nem carga e descarga). A ferrovia não está habilitada (sem terminal
+  ferroviário com fonte).
 
 Cenários espaciais (superfície de custo): W1-ibge (padrão), W2-ibge, W3-ibge, P-ana e a sensibilidade
 W2-ibge-sensitivity-r2. A penalidade de déficit é uma hipótese; ver limitações.
@@ -67,8 +69,8 @@ Figuras: [LCOT por alternativa](../results/figures/sp-lcot.svg),
 
 ## Limitações
 
-- **Custo parcial:** compressão, condicionamento, liquefação, hub, terminais e descarga no destino não
-  entram. O LCOT não inclui captura.
+- **Custo parcial e não equivalente entre modais:** no duto faltam compressão e condicionamento; no
+  caminhão faltam condicionamento, carga e descarga em hub e terminais. O LCOT não inclui captura.
 - **Custos de literatura** (McCollum e Ogden, 2006) convertidos por índices dos EUA para USD de 2024; não
   são custos brasileiros validados (ADR-0023). Selos: LITERATURA e HIPÓTESE.
 - **Linhas retas esquemáticas** entre nós do grafo; a conexão vem só das arestas do grafo, nunca de proximidade.

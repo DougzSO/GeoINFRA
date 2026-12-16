@@ -277,6 +277,18 @@
       "lower_bound": null,
       "upper_bound": null
     },
+    "LIQ-ZEP": {
+      "value": 5.3,
+      "unit": "EUR/t",
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "source_url": "https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/",
+      "base_year": 2009,
+      "currency": "EUR",
+      "note": "Transferência de contexto: liquefação da cadeia de navio (Tabela 1, 2,5 Mt/ano, Europa), aplicada ao caminhão. Sem efeito de escala.",
+      "lower_bound": null,
+      "upper_bound": null
+    },
     "STOL-BASE-YEAR": {
       "value": 2017,
       "unit": "ano",

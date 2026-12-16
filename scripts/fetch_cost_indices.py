@@ -1,4 +1,5 @@
-"""Fetch the CPI-U (BLS) and annual PTAX (BCB SGS) series used to harmonize costs.
+"""Fetch the CPI-U (BLS), PTAX (BCB), HICP (Eurostat) and USD/EUR (ECB) series used
+to harmonize costs.
 
 Output: ``data/assumptions/cost-indices.json`` (series + manifest with URL, access
 date, SHA-256 of every raw response and which source answered). Raw responses go
@@ -10,12 +11,20 @@ Sources, in order:
   (period M13): BLS flat file; alternative: BLS Public Data API v1.
 - PTAX (USD sell, BRL per USD), annual mean of daily values: BCB SGS series 1;
   alternative: BCB Olinda PTAX service (closing bulletin).
+- HICP, euro area, all items, annual average index (Eurostat ``prc_hicp_aind``).
+- USD per EUR, annual average of the ECB reference rate (series
+  ``EXR.A.USD.EUR.SP00.A``).
+
+``--eur-only`` adds the two euro series to the existing file and leaves CPI-U and
+PTAX exactly as they were recorded.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import sys
 from collections import defaultdict
@@ -39,6 +48,13 @@ OLINDA_URL = (
     "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"
 )
 MIN_DAYS_PER_YEAR = 240  # a complete year has ~250 business days
+HICP_URL = (
+    "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_aind"
+    "?format=JSON&geo=EA&coicop=CP00&unit=INX_A_AVG"
+)
+ECB_URL = (
+    "https://data-api.ecb.europa.eu/service/data/EXR/A.USD.EUR.SP00.A?format=csvdata"
+)
 
 
 def sha256(payload: bytes) -> str:
@@ -113,6 +129,20 @@ def parse_olinda(rows: list[dict[str, Any]]) -> list[tuple[date, float]]:
             )
         )
     return out
+
+
+def parse_eurostat(payload: dict[str, Any]) -> dict[int, float]:
+    """One-series JSON-stat: ``value`` is keyed by the position in ``time``."""
+    index = payload["dimension"]["time"]["category"]["index"]
+    values = payload["value"]
+    return {int(y): float(values[str(i)]) for y, i in index.items() if str(i) in values}
+
+
+def parse_ecb_csv(text: str) -> dict[int, float]:
+    rows = csv.DictReader(io.StringIO(text))
+    return {
+        int(r["TIME_PERIOD"]): float(r["OBS_VALUE"]) for r in rows if r["OBS_VALUE"]
+    }
 
 
 # ---- network ----------------------------------------------------------------
@@ -270,11 +300,67 @@ def fetch_ptax(
     return complete, manifest, {y: counts[y] for y in complete}
 
 
+def fetch_eur(last_year: int, accessed: str) -> dict[str, Any]:
+    """The two euro sections of the output document."""
+    sections: dict[str, Any] = {}
+    for key, url, name, parse, unit, series in (
+        (
+            "hicp_ea_annual_avg",
+            HICP_URL,
+            "eurostat_prc_hicp_aind_ea.json",
+            lambda b: parse_eurostat(json.loads(b)),
+            "index 2015=100, euro area (changing composition)",
+            "prc_hicp_aind, CP00, EA, INX_A_AVG",
+        ),
+        (
+            "usd_per_eur_annual_mean",
+            ECB_URL,
+            "ecb_exr_a_usd_eur.csv",
+            lambda b: parse_ecb_csv(b.decode("utf-8")),
+            "USD per EUR",
+            "EXR.A.USD.EUR.SP00.A",
+        ),
+    ):
+        payload = get(url)
+        values = {
+            y: v for y, v in parse(payload).items() if FIRST_YEAR <= y <= last_year
+        }
+        missing = [y for y in range(FIRST_YEAR, last_year + 1) if y not in values]
+        if missing:
+            raise ValueError(f"{key}: no value for {missing}")
+        sections[key] = {
+            "unit": unit,
+            "values": {str(y): round(v, 6) for y, v in sorted(values.items())},
+            "manifest": {
+                "url": url,
+                "files": [{"name": name, "sha256": save_raw(name, payload)}],
+                "series_id": series,
+                "accessed_on": accessed,
+            },
+        }
+    return sections
+
+
+def write(document: dict[str, Any]) -> None:
+    OUTPUT.write_text(
+        json.dumps(document, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--last-year", type=int, default=2025)
+    parser.add_argument("--eur-only", action="store_true")
     args = parser.parse_args()
     accessed = datetime.now(UTC).date().isoformat()
+    if args.eur_only:
+        document = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        document.update(fetch_eur(document["last_complete_year"], accessed))
+        write(document)
+        print(f"Added the euro series to {OUTPUT.relative_to(ROOT)}")
+        return 0
     cpi, cpi_manifest = fetch_cpi(args.last_year, accessed)
     ptax, ptax_manifest, days = fetch_ptax(args.last_year, accessed)
     common = [
@@ -305,9 +391,8 @@ def main() -> int:
             "manifest": ptax_manifest,
         },
     }
-    OUTPUT.write_text(
-        json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
+    document.update(fetch_eur(common[-1], accessed))
+    write(document)
     print(
         f"Wrote {OUTPUT.relative_to(ROOT)}; CPI via {cpi_manifest['source_used']}; "
         f"PTAX via {ptax_manifest['source_used']}"
