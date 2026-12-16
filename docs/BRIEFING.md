@@ -1,0 +1,61 @@
+# GeoINFRA: briefing para reunião
+
+Triagem exploratória de logística de CO₂. Os números abaixo vêm de [`docs/results/`](results/sp.md),
+gerados por script; não há número digitado à mão. Nada aqui é rota aprovada, viabilidade nem engenharia.
+
+## O que é
+
+Uma plataforma de pesquisa que reúne dados geoespaciais públicos e um motor de custos para comparar
+desenhos de transporte de CO₂ por duto. O primeiro caso é o CO₂ de fermentação das usinas de etanol
+de São Paulo até a REPLAN. O motor roda no navegador (portal Modelar) e no Python, com o mesmo código.
+
+## Como funciona, em 6 passos
+
+1. **Dados:** camadas públicas (conservação, terras indígenas, drenagem, estradas, relevo) e a base de usinas, com fonte e licença registradas.
+2. **Oferta:** CO₂ de cada usina estimado por cenário (baixo, central, alto), em classe C: estimativa, não medição.
+3. **Superfície de custo:** a grade de 500 m recebe resistência por camada; rotas de menor custo ligam usinas ao destino.
+4. **Grafo:** as rotas viram uma rede compacta de nós e trechos, com a faixa dos dutos OSBRA e GASBOL como referência.
+5. **Otimização:** o motor escolhe, por programação inteira mista, como cada usina chega ao destino (configurações a a e).
+6. **Resultado:** mapa, tabela e gráfico com o custo por tonelada entregue (LCOT), o selo de origem de cada parâmetro e o que o custo não inclui.
+
+## O que já entrega
+
+- Cinco cenários espaciais de São Paulo, com 131 usinas e oferta central de 8.422,4 kt/ano no cenário padrão.
+- Duas alternativas de sistema: rede compartilhada (b) e tronco pela faixa existente com ramais (c).
+- Cenário padrão (W1-ibge): o tronco pela faixa tem LCOT de 80,71 USD/t, contra 103,61 USD/t da rede compartilhada;
+  custo anual de 680 milhões contra 873 milhões de USD (base 2024); tronco de 937,5 km e ramais de 6.096,9 km.
+- Nos quatro cenários completos, o tronco pela faixa fica entre 79,45 e 82,00 USD/t.
+- Resultado reproduzível: duas execuções dão os mesmos valores.
+- Piloto do Espírito Santo como demonstração hipotética: LCOT de 41,91 USD/t, sem valor para decisão.
+
+## O que ainda não entrega
+
+- Não aprova rota, viabilidade, licença nem projeto de engenharia; as linhas são retas esquemáticas entre nós do grafo.
+- O custo é parcial: faltam compressão, condicionamento, liquefação, terminais e descarga no destino; o LCOT não inclui captura.
+- Custos vêm da literatura internacional, convertidos por índices dos EUA; não são custos brasileiros validados.
+- A oferta por usina é estimativa; a maior tem 194,2 kt/ano. O destino não tem capacidade de recebimento documentada.
+- Só duto: rodoviário, ferroviário e hidroviário não estão habilitados por falta de terminais no contrato.
+- A faixa de OSBRA e GASBOL exige acordo com o operador; aqui é só referência geográfica.
+
+## Números principais
+
+| Cenário W1-ibge | Entregue (kt/ano) | Tronco (km) | Ramal (km) | Custo anual (USD) | LCOT (USD/t) |
+|---|---|---|---|---|---|
+| b, rede compartilhada | 8.422,4 | 15,9 | 9.491,5 | 873 milhões | 103,61 |
+| c, tronco pela faixa | 8.422,4 | 937,5 | 6.096,9 | 680 milhões | 80,71 |
+
+Atenção: em W2-ibge, W3-ibge e P-ana a rede compartilhada deixa de atender 1.569,2; 1.345,0 e 1.309,0 kt/ano com a
+penalidade padrão; o LCOT dela nesses cenários não é comparável com o do tronco pela faixa.
+Dentro de c, o LCOT por usina vai de 3,48 a 164,94 USD/t (mediana 75,39).
+
+## Perguntas para a Petrobras
+
+1. Qual é a grandeza dos volumes do estudo preliminar (fermentação, total ou capturável) e o ano-base?
+2. Quais usinas entram e com que critério? O preset de 200 kt/ano e 100 km seleciona zero usinas na nossa base, porque a maior tem 194,2 kt/ano.
+3. A distância de 100 km é em linha reta ou por rota? Como foi medido o comprimento da coleta?
+4. Há acordo possível com o operador para usar a faixa de OSBRA e GASBOL, e em que condições?
+5. A REPLAN pode receber CO₂? Com que capacidade, pressão e especificação?
+6. Que parâmetros de custo brasileiros (compressão, condicionamento, terminais) podem ser compartilhados para substituir os de literatura?
+
+Detalhes: [estudo de São Paulo](case-studies/sp.md), [estudo do Espírito Santo](case-studies/es.md),
+[metodologia](METHODOLOGY.md).

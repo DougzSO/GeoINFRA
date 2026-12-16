@@ -1,146 +1,92 @@
 # GeoINFRA — Methodology and Data Provenance Handbook
 
-Central description of the methods in force. Detailed reports, decisions and
-registers stay where they are and are linked from here; when this file and a
-register disagree, the register holds the values. Last revision: 2026-12-14
-(SP-1A).
+Central description of the methods in force, read from the data to the interface. Detailed reports,
+decisions and registers stay where they are and are linked from here; when this file and a register
+disagree, the register holds the values. Last revision: 2026-12-16.
 
-Status words used below: **implemented** (code or data exists and was checked),
-**partial**, **planned** (described, not built), **proposed** (awaiting approval).
+**Companion documents.** Results with real values are generated, never typed:
+[`results/sp.md`](results/sp.md) and [`results/es.md`](results/es.md) (script
+`scripts/build_results_summary.py`). Case studies (Portuguese): [São Paulo](case-studies/sp.md),
+[Espírito Santo](case-studies/es.md). Meeting briefing (Portuguese): [BRIEFING.md](BRIEFING.md). A test
+checks that every number of those prose documents exists in `docs/results/`.
 
-## A. Purpose and scope
+Status words used below: **implemented** (code or data exists and was checked), **partial**,
+**planned** (described, not built), **proposed** (awaiting approval).
 
-GeoINFRA discovers geospatial infrastructure data and models multimodal
-logistics, starting with the transport of CO2 containing contaminants.
+## 1. Purpose, scope and pipeline
+
+GeoINFRA discovers geospatial infrastructure data and models multimodal logistics, starting with the
+transport of CO₂ containing contaminants.
 
 | Supports | Does not support |
 |---|---|
 | Finding and qualifying public data | Engineering design or route approval |
-| Exploratory comparison of hypothetical corridors | Environmental or legal compliance statements |
+| Exploratory comparison of hypothetical corridors and system alternatives | Environmental or legal compliance statements |
 | Screening of transport options with traceable parameters | Investment decisions or bankable costs |
 
-Levels of analysis, not to be mixed: **exploratory analysis** (current),
-**preliminary planning** (needs qualified supply, parameters and validated
-layers), **engineering** (out of scope).
+Levels of analysis, not to be mixed: **exploratory analysis** (current), **preliminary planning** (needs
+qualified supply, parameters and validated layers), **engineering** (out of scope). Pilots: **São Paulo
+(SP)**, the first applied case, and **Espírito Santo (ES)**, kept as the second
+([ADR-0014](decisions/ADR-0014-multi-pilot-architecture.md)).
 
-Pilots: **São Paulo (SP)** is the first applied case; **Espírito Santo (ES)** is
-preserved as the second ([ADR-0014](decisions/ADR-0014-multi-pilot-architecture.md)).
+The pipeline, in the order of this document:
 
-## B. Conceptual workflow
+| # | Stage | What it does | Main data | Status | ADR |
+|---|---|---|---|---|---|
+| 2 | Data | Discovers, preserves, validates and licenses sources | public services, IPR platform | implemented | 0005, 0022 |
+| 3 | Supply | Estimates CO₂ per source by scenario | ANP, IPR layers | implemented (SP), hypothesis (ES) | 0025 |
+| 4 | Cost surface | Grid of resistance from territorial layers | 14 SP layers, ES layers | implemented | 0016 |
+| 5 | Corridors | Least-cost routes and alternatives | cost surface | implemented | 0020 |
+| 6 | Graph | Compact network of nodes and edges per scenario | routes, reference pipelines | implemented | 0017, 0026, 0034 |
+| 7 | Costs | Cost per segment and mode, one monetary basis | `cost-parameters.json`, CPI-U, PTAX | implemented, partial costs | 0023, 0027 |
+| 8 | Optimisation | System alternatives a to e by MILP | graph, costs, pilot contract | implemented | 0024, 0028 |
+| 9 | Browser engine | Same Python package under Pyodide | wheel of 4 modules | implemented, ADR proposed | 0029, 0030 |
+| 10 | Interface | Parameters, Calcular, map, table, chart | pilot contract | implemented, ADR proposed | 0022, 0031–0033 |
 
-| # | Stage | Status | Where |
-|---|---|---|---|
-| 1 | Source discovery and acquisition | implemented | `scripts/fetch_*.py`, `scripts/snapshot_ipr_layers.py` |
-| 2 | Raw data preservation | implemented | `data/raw/`, SHA-256 manifests |
-| 3 | Validation and quality assessment | implemented per batch | `scripts/register_sp1a.py`, `src/geoinfra/geojson_qc.py` |
-| 4 | Spatial harmonisation and transformation | implemented per pilot | `scripts/build_*.py`, `src/geoinfra/grid.py` |
-| 5 | Spatial criteria and constraints | ES implemented; SP proposed | criteria matrices |
-| 6 | Network and corridor modelling | ES screening; SP exploratory only | `least_cost.py`, `exploratory.py`, `network_design.py` |
-| 7 | Transport cost modelling (TTEA) | partial, no Brazilian parameters | `src/geoinfra/ttea.py` |
-| 8 | Optimisation and scenario analysis | LP on synthetic data only; MILP planned | `src/geoinfra/lp.py` |
-| 9 | Immutable execution and provenance | implemented for ES routing | `src/geoinfra/execution.py` |
-| 10 | Visualisation and publication | implemented (static portal) | `site/` |
+A source moves through separate states: discovered → accessible → inspected → validated → integrated
+([catalogue standard](data/catalog-standard.md)). Public availability is not technical validation.
 
-A source moves through separate states: discovered → accessible → inspected →
-validated → integrated ([catalogue standard](data/catalog-standard.md)).
-Public availability is not technical validation.
+## 2. Data
 
-## C. Data architecture
+**Architecture.**
 
 | Category | Location | In Git | Public |
 |---|---|---|---|
 | Raw downloads | `data/raw/` | no | no |
 | Source catalogue | `site/data/catalog/sources.yaml` | yes | yes |
 | Parameters, criteria, evidence | `data/assumptions/` | yes | yes (repository) |
-| Small derived data and registers | `data/networks/`, `data/ttea/`, `data/lp/` | yes | yes (repository) |
+| Small derived data and registers | `data/networks/`, `data/ttea/`, `data/lp/`, `data/supply/` | yes | yes (repository) |
 | Large derived data (grids) | `data/processed/`, `data/interim/` | no | no |
 | Scenario drafts | `data/scenarios/` (`local/` ignored) | partly | no |
 | Execution snapshots and outputs | `data/runs/local/` | no | no |
 | Portal datasets | `site/static/data/` | yes | yes (portal) |
+| Generated results | `docs/results/` | yes | yes (repository) |
 | Protected material | `data/private/` | **never** | **never** |
-| Canonical roadmap | outside the repository | no | no |
 
-The repository is public: anything tracked is published. Raw data are never
-edited; repairs (for example invalid polygons) happen in memory.
+The repository is public: anything tracked is published. Raw data are never edited; repairs (for example
+invalid polygons) happen in memory. Every technical value needs source, unit, reference date and scope;
+SHA-256 manifests cover raw files and derived outputs.
 
-## D. Spatial methodology
+**Collection.** `scripts/fetch_*.py` and `scripts/snapshot_ipr_layers.py` download; `scripts/register_sp1a.py`
+and `src/geoinfra/geojson_qc.py` validate and register each layer (source, endpoint, date, terms, counts,
+hashes, limits). The SP-1A records are the
+[layer register](../data/networks/pilot_sp/sp1a/layer_register.csv),
+[raw manifest](../data/networks/pilot_sp/sp1a/raw_manifest.json) and
+[validation](../data/networks/pilot_sp/sp1a/validation.json); the
+[SP-1A report](research/pilot-sp-sp1a.md) has the results (grid of 1,224 × 1,839 cells, 992,426 inside the
+state; two builds gave identical array hashes). Indigenous lands: of 39 IBGE and 29 DataGEO features, 15
+are equivalent (IoU ≥ 0.90), 4 differ in boundary, 19 IBGE features lie outside SP, 1 is a border sliver
+and 10 exist only in DataGEO ([reconciliation](../data/networks/pilot_sp/sp1a/ti_reconciliation.csv)).
 
-Decisions are **per pilot**, not universal.
+**Reading rules specific to SP.** Fluvial influence vegetation is a land-cover indicator, not a
+floodplain, a confirmed marsh, a flood extent or an APP. Drainage: IBGE (detailed) detects crossings, ANA
+(coarser) gives Strahler order; they are not merged, and ANA reaches without order are flagged, never read
+as order zero. IBGE and DataGEO indigenous lands are kept apart and not added. The DataGEO layer named
+`SitiosArqueologicos` holds geological and palaeontological sites; archaeology is a gap. The landslide
+layer maps local risk areas, not regional susceptibility. Gaps: land use (MapBiomas refused access), mining,
+settlements, archaeology, buffer zones, APP, land tenure and easements.
 
-| Topic | ES (8E) | SP (SP-1A) |
-|---|---|---|
-| Source CRS | EPSG:4674 (some EPSG:31984) | EPSG:4674; elevation EPSG:4326 |
-| Processing CRS | EPSG:31984 (UTM 24S) | SIRGAS 2000 Lambert conformal conic, parallels −20.8/−24.2, centre −22.5, −48.6 |
-| Cell | 250 m (500 m sensitivity) | 500 m |
-| Domain | onshore ES | cell centre inside the state |
-| Polygon rule | cell centre; boundary cells added for groups A/B | cover fraction, 5×5 samples per cell |
-| Line rule | cells touched | cells touched |
-| Slope | 1″ elevation averaged to about 120 m | same, voids kept as missing |
-
-- **Why Lambert for SP:** the state spans two UTM zones; the conformal conic
-  keeps one metric system with a small scale error (value in `grid_manifest.json`).
-- **NoData is not zero.** Outside the domain: 255 (integers) or NaN. An empty
-  cell means "nothing mapped in that layer", not "absence on the ground".
-- **Connectivity** is never inferred from proximity
-  ([ADR-0005](decisions/ADR-0005-connectivity-rules.md)).
-- **Distances:** geodesic (GRS80) for reported lengths of source geometries;
-  projected metres inside the grid.
-- **Proxies:** existing lines, vegetation classes and mean slope are indicators.
-  They do not prove right-of-way, wetness or legal slope classes.
-- **Sensitivity** (weights, resolution, endpoints) is mandatory before any
-  preference statement ([VMBE](modeling/vmbe.md)).
-
-## E. Criteria methodology
-
-| Nature | Meaning | Allowed effect |
-|---|---|---|
-| Mandatory exclusion | Legal basis demonstrated | block |
-| Legal or procedural trigger | Consultation or authorisation needed | flag; no exclusion by itself |
-| Environmental or territorial constraint | Needs study, licensing or a specific solution | penalty, or block declared as a screening choice |
-| Resistance or cost factor | Comparative spatial influence | penalty or reducing factor |
-| Uncertain or missing information | Coverage or classification insufficient | warning; penalty only if also tested at zero |
-| Scenario hypothesis | Explicit assumption | varies by scenario |
-
-Each criterion records four separate statements: **why** it exists (law,
-standard, literature, hypothesis), **how** it is measured (layer, date, rule,
-limitation), **what** it does, and **how much** it weighs. Weights are always
-uncalibrated hypotheses. Proximity does not become prohibition; unknown does not
-become low risk. A source that could not be read supports nothing.
-
-| Matrix | Scope | Status |
-|---|---|---|
-| [`vmbe-criteria-matrix.csv`](../data/assumptions/vmbe-criteria-matrix.csv) 0.2 | ES | accepted ([ADR-0011](decisions/ADR-0011-vmbe.md)) |
-| [`vmbe-v0.1/`](../data/assumptions/vmbe-v0.1/) | ES, history | preserved |
-| [`pilot-sp/criteria-matrix.csv`](../data/assumptions/pilot-sp/criteria-matrix.csv) | SP | **proposed**, no weights |
-
-ES weights and exclusions are not transferred to SP.
-
-**Common rules for both pilots:** legal rule and modelling assumption are
-written separately; a block is a screening choice unless a prohibition is
-demonstrated; a legal distance applies only to the statuses the text names;
-missing data are unknown, never low risk; sensitive locations are not
-published. The ES matrix in this format is
-[`pilot-es/criteria-matrix.csv`](../data/assumptions/pilot-es/criteria-matrix.csv)
-([notes and errata](../data/assumptions/pilot-es/README.md)); it changes no 8E
-value or route. Still different: ES has accepted weights and computed
-corridors on a 250 m grid; SP is proposed, unweighted, on a 500 m grid.
-
-**Review status (2026-12-14):** primary sources and open legal questions are in
-the [source review](research/legal-review-2026-12-14.md); each row carries one
-review state. Acceptance criteria for the next step:
-[SP-1b](research/pilot-sp-sp1b-acceptance.md).
-
-**SP-1b closure (2026-12-14):** three drainage layers (IBGE, ANA, CPLA) are
-kept as sensitivity alternatives without merging; IBGE 2020 land cover (about
-1 km) and caves (counts only) are diagnostics, outside the cost function
-([closure](research/pilot-sp-sp1b-closure.md)).
-
-**SP-1b preparation (2026-12-14):** the ten exploratory rows and the four
-warnings were examined one at a time ([diagnostics](research/pilot-sp-sp1b-diagnostics.md)).
-A [weighting and sensitivity design](research/pilot-sp-sp1b-weighting-proposal.md)
-awaits approval. No weight, combined surface or route exists.
-
-## E.1 Data licences
+### Data licences and layer policy
 
 Consulted on 2026-12-14. Five separate things: public access, open-data policy,
 an express licence, attribution and use restrictions. **Access alone does not
@@ -202,7 +148,7 @@ usable internally and released for redistribution are recorded separately
 ([acquisition](research/pilot-sp-sp1b-acquisition.md)). A permissive page does
 not release a layer while another official document contradicts it.
 
-## Future Operational Platform — Data Release Gate
+### Future operational platform: data release gate
 
 GeoINFRA today is a **research and development environment**, not the future
 operational platform. That platform needs its own data release process.
@@ -222,7 +168,7 @@ operational platform. That platform needs its own data release process.
 7. No layer is publishable merely because it is in this repository or on the
    current portal.
 
-### Known residual exposure (decision of 2026-12-14)
+#### Known residual exposure (decision of 2026-12-14)
 
 The sanitised history is on `main` (`c28400b` at the time of writing) and the
 portal uses the sanitised data. Content from before the rewrite can still be
@@ -231,386 +177,374 @@ accepts this for the development framework; no further purge or history
 remediation is planned at this stage. **This acceptance is not a statement of
 public domain, a redistribution licence or a permission to use the data.**
 
-## F. Network and transport modelling
+## 3. Supply
 
-| Method | Answers | Status |
+Supply is the CO₂ each source could offer; it is always a scenario, never a measurement.
+
+**SP-1c** ([report](research/pilot-sp-sp1c.md); [ADR-0025](decisions/ADR-0025-base-de-oferta-como-parametro.md)).
+State theoretical CO₂ = observed ethanol volumes × mass per volume × 0.9553 (fermentation stoichiometry),
+anhydrous and hydrated separately. Potential supply applies a capture fraction (0.85, 0.95, 1.00) to the
+lowest, mean and highest year of 2021-2025 (ANP); availability and conditioning are unknown and not applied.
+Per plant, `Q_i = state total × h_i / Σh`, with `h_i` the authorised hydrated capacity; anhydrous capacity is
+not added (ANP Resolution 987/2025, art. 7). The July factor is a separate seasonal scenario (monthly mean,
+not a daily peak); cogeneration is excluded. Classes: A observed per installation, B derived from activity
+data, C scenario, D insufficient (empty, never zero). Limitation: the same utilisation is assumed for every
+plant, which was not observed. The base of supply is a parameter and SP-1c is the default; the "critérios
+Petrobras" selection preset (more than 200 kt/year and less than 100 km from the right of way) selects zero
+plants on SP-1c, because the largest plant is below the threshold. That is a result to display, not an error.
+The actual figures are in [`results/sp.md`](results/sp.md).
+
+**Supply of units without coordinates.** Eleven ANP producers have an estimate but no coordinates and stay
+outside the spatial network. Locations are class A (official, unambiguous), B (official address plus
+independent confirmation), C (secondary, diagnosis only) or D (not located); only A and B are candidates.
+Centroids, head-office points and positions inferred from a name are never accepted
+([record](research/pilot-sp-sp2-5-location.md),
+[ADR-0021](decisions/ADR-0021-sp2-5-classes-de-localizacao-e-governanca-de-parametros-editaveis.md)). The review of
+supply keeps four kinds of evidence apart (observed production, authorised capacity, class C estimate,
+hypothesis) and never moves supply between installations without evidence
+([record](research/pilot-sp-sp2-5-p5-supply.md)).
+
+**ES.** One supply node (O3) has a hypothesised offer; the others have none registered. The period of the
+offer is not stated in the source layers, so annualisation does not exist
+([case study](case-studies/es.md)).
+
+## 4. Cost surface (spatial methodology and criteria)
+
+Decisions are **per pilot**, not universal.
+
+| Topic | ES (8E) | SP (SP-1A) |
 |---|---|---|
-| Spatial routing (least cost, 8 neighbours) | Where could a line go between two points? | ES screening; SP exploratory experiments, partial |
-| Network construction (trunks and branches) | Which topology connects many sources? | SP exploratory heuristic, not exact ([data contract](modeling/network-topology.md)) |
-| Flow optimisation (LP) | How much flows on each arc of a given network? | [synthetic only](modeling/lp-transport.md), [ADR-0010](decisions/ADR-0010-lp-core-and-synthetic-validation.md) |
-| Investment optimisation (MILP) | What should be built? | planned |
-| TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; comparison across monetary bases allowed only after declared, editable deflator and exchange rate, original base always shown ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)); implemented for screening in `geoinfra.costs` ([ADR-0027](decisions/ADR-0027-motor-de-custos-por-modal.md)) |
-| Simulation | How does the system behave over time? | planned |
+| Source CRS | EPSG:4674 (some EPSG:31984) | EPSG:4674; elevation EPSG:4326 |
+| Processing CRS | EPSG:31984 (UTM 24S) | SIRGAS 2000 Lambert conformal conic, parallels −20.8/−24.2, centre −22.5, −48.6 |
+| Cell | 250 m (500 m sensitivity) | 500 m |
+| Domain | onshore ES | cell centre inside the state |
+| Polygon rule | cell centre; boundary cells added for groups A/B | cover fraction, 5×5 samples per cell |
+| Line rule | cells touched | cells touched |
+| Slope | 1″ elevation averaged to about 120 m | same, voids kept as missing |
 
-A shortest or cheapest path is **not** flow optimisation and **not** an
-investment decision.
+- **Why Lambert for SP:** the state spans two UTM zones; the conformal conic keeps one metric system with a
+  small scale error (value in `grid_manifest.json`).
+- **NoData is not zero.** Outside the domain: 255 (integers) or NaN. An empty cell means "nothing mapped in
+  that layer", not "absence on the ground".
+- **Connectivity** is never inferred from proximity ([ADR-0005](decisions/ADR-0005-connectivity-rules.md)).
+- **Distances:** geodesic (GRS80) for reported lengths of source geometries; projected metres in the grid.
+- **Proxies:** existing lines, vegetation classes and mean slope are indicators. They do not prove
+  right-of-way, wetness or legal slope classes.
 
-## G. Scenario and execution management
+**Criteria.** Each criterion records four separate statements: **why** it exists (law, standard,
+literature, hypothesis), **how** it is measured (layer, date, rule, limitation), **what** it does and
+**how much** it weighs.
 
-- **Parameter registry:** [`parameter-registry.json`](../data/assumptions/parameter-registry.json),
-  read by the engine ([specification](architecture/parametrizacao.md),
-  [ADR-0012](decisions/ADR-0012-parametrizacao-e-mapa-reativo.md)). Pilot values
-  are never shared implicitly.
-- **Scenarios:** incomplete ones stay `draft`
-  ([workflow](modeling/scenario-workflow.md),
-  [lifecycle](architecture/scenario-lifecycle.md)).
-- **Immutable execution (P1):** identity `pilot_id → scenario_id → run_id →
-  parameter snapshot → source snapshot → outputs`.
-  `python scripts/geoinfra_run.py run --scenario S_ref`, then `verify` and
-  `compare`. Only the ES pilot is runnable.
-- **Diagnostic scenarios:** `S_perm` is diagnostic only, never an operational
-  alternative ([ADR-0013](decisions/ADR-0013-s-perm-diagnostic-scenario.md)).
-- The static portal filters precomputed results; it does not recalculate. The dynamic
-  layer is described in the next section (implemented as screening, ADR-0028 to ADR-0031 PROPOSED).
-- **Parameter origin:** every parameter is `LITERATURA`, `HIPÓTESE`, `USUÁRIO` or `OBSERVADO`
-  ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)). Seal rule:
-  a result lists the origins of the parameters that entered it; `[LITERATURA]` appears if at
-  least one LITERATURA parameter entered, `[HIPÓTESE]` if at least one HIPÓTESE entered, and
-  the seals leave only when every parameter used is USUÁRIO or OBSERVADO. Absent parameters
-  are shown as "não incluído", never as zero.
+| Nature | Meaning | Allowed effect |
+|---|---|---|
+| Mandatory exclusion | Legal basis demonstrated | block |
+| Legal or procedural trigger | Consultation or authorisation needed | flag; no exclusion by itself |
+| Environmental or territorial constraint | Needs study, licensing or a specific solution | penalty, or block declared as a screening choice |
+| Resistance or cost factor | Comparative spatial influence | penalty or reducing factor |
+| Uncertain or missing information | Coverage or classification insufficient | warning; penalty only if also tested at zero |
+| Scenario hypothesis | Explicit assumption | varies by scenario |
 
-## Dynamic modelling
+Weights are uncalibrated hypotheses. Proximity does not become prohibition; unknown does not become low
+risk; a source that could not be read supports nothing. Legal rule and modelling assumption are written
+separately and a block is a screening choice unless a prohibition is demonstrated. Matrices:
+[`vmbe-criteria-matrix.csv`](../data/assumptions/vmbe-criteria-matrix.csv) 0.2 for ES (accepted,
+[ADR-0011](decisions/ADR-0011-vmbe.md)); [`pilot-sp/criteria-matrix.csv`](../data/assumptions/pilot-sp/criteria-matrix.csv)
+for SP (**proposed**, no weights; [reading notes](../data/assumptions/pilot-sp/README.md)); ES weights and
+exclusions are not transferred to SP. No SP row is a mandatory exclusion. Sources: the
+[legal review](research/legal-review-2026-12-14.md), [SP-1b acceptance](research/pilot-sp-sp1b-acceptance.md) and
+[closure](research/pilot-sp-sp1b-closure.md) (three drainage layers kept as sensitivity alternatives; land
+cover and caves are diagnostics outside the cost function).
 
-Decided on 2026-12-15 (ADR-0022 to ADR-0025 ACCEPTED by the project owner). Implemented the same day as
-steps M1 to M6 (subsections below); ADR-0028 to ADR-0031 are still PROPOSED.
+**Exploratory cost (SP-1b), in km-equivalents.** For a step of length `ℓ` in cell `c`:
+`cost = ℓ · (1 + Σ_j w_j · f_j(c)) + n_cross · p`, with `f_j` normalised factors weighted by sensitivity
+levels `w_j`, and `p` a charge per crossing event. There is no co-location term. Physical km and
+km-equivalents are kept apart: only physical km enter the cost in section 7
+([ADR-0026](decisions/ADR-0026-grafo-compacto-de-corredores.md)). Restrictions are classed as block, penalty
+or alert ([ADR-0016](decisions/ADR-0016-rede-compartilhada-restricoes.md)); sensitivity (weights, resolution,
+endpoints) is mandatory before any preference statement ([VMBE](modeling/vmbe.md)).
 
-1. **Two layers** ([ADR-0022](decisions/ADR-0022-modelar-dinamico-duas-camadas.md)). Heavy
-   layer: local batch Python producing precomputed spatial presets. Light layer: Pyodide in
-   a Web Worker running the same `src/geoinfra` package, with no second implementation.
-   Parameter classes: instant, fast (Calcular button), heavy (batch only, shown as presets).
-   Whatever can be static is precomputed; the rest runs on demand.
-2. **Money and origin** ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)).
-   Cross-base comparison after declared, editable deflator and exchange rate; original value
-   always visible; Brazil location factor 1.0, origin HIPÓTESE. Editing a value and clicking
-   Calcular turns that parameter into USUÁRIO; each result lists the origins that entered it.
-3. **Shared rights-of-way** ([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)).
-   OSBRA and GASBOL corridors are explicit alternatives; "cost reduction for shared
-   right-of-way" defaults to 0%, HIPÓTESE, editable; warning "exige acordo com o operador;
-   não é direito de passagem".
-4. **Supply basis** ([ADR-0025](decisions/ADR-0025-base-de-oferta-como-parametro.md)). Default
-   SP-1c. The "critérios Petrobras" preset (at least 200 kt/a, within 100 km of the
-   right-of-way) selects **zero** plants on SP-1c, whose largest plant has 194.2 kt/a; this
-   is a result to display, not an error.
-5. **Layer policy:** see E.1 (columns "situação para o portal" and "substituta liberada").
-6. **Parameter research is closed.** No new search; the 31 parameters stay as registered and
-   absent ones appear as "não incluído".
-7. Limits: literature costs are not Brazilian validated costs; no route approval, no
-   feasibility claim, no resistance-surface recalculation in the browser.
+## 5. Corridors
 
-### Pilot contract
+**Least cost.** Routes are least-cost paths on the 8-neighbour grid (Dijkstra, 1959) between a source and
+the destination, over the surface of section 4 (`src/geoinfra/least_cost.py`). A shortest path is **not**
+flow optimisation and **not** an investment decision.
 
-Each pilot has `data/pilots/<id>/pilot.yaml`, validated by `schemas/pilot.schema.json`:
-grid, sources, destinations, reference infrastructure, spatial presets, layers, modes and
-`criteria_presets`. Only pilots with `run_in_portal: true` are compiled to
-`site/static/modelar/engine/pilots/<id>.json` (`scripts/build_modelar_engine.py`); the ES pilot
-runs as a labelled screening demonstration ([ADR-0030](decisions/ADR-0030-es-no-portal-como-demonstracao.md)).
-The corridor graph is compact and exportable per spatial preset
-([ADR-0026](decisions/ADR-0026-grafo-compacto-de-corredores.md)): physical `km` and
-`km_eq` are stored apart. Harmonised money and the origin seal follow
-[ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md); the legal and layer
-policy follows [ADR-0022](decisions/ADR-0022-modelar-dinamico-duas-camadas.md).
+**SP, stage 2 (exploratory alternatives).** Several geometric corridors per supply node under named
+scenarios (W1-ibge, W2-ibge, W3-ibge, P-ana and a sensitivity). Each scenario is one graph with one
+parameter snapshot, drainage source, eligibility mask and cost function; the recorded SP-1b trees are
+references, never the search graph and never merged. Alternatives come from iterative penalisation or
+exclusion of the corridor of the paths already found, accepted only if distinct (limited overlap) and not
+much costlier than the reference; near-duplicates are counted and flagged. Controls were tested one at a time
+on a deterministic sample of 24 of the 131 supply nodes (stage 2.1): corridor radius moves diversity and extra
+cost; the other controls change little; values are hypotheses chosen by observed effect, not by lowest cost.
+Record: [pilot-sp-sp2.md](research/pilot-sp-sp2.md) sections 15 and 16 and
+[alternative-routes-stage.md](architecture/alternative-routes-stage.md)
+([ADR-0020](decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md)). The result is not a ranking, a
+preferred route or a feasibility statement.
 
-### Costs
+**ES (batch 8E).** Hypothetical resistance-index corridors between emitters and candidate fields (VMBE,
+matrix 0.1 → 0.2, sensitivity; [8E](research/pilot-es-lote8e.md), [method](modeling/vmbe.md)). No corridor
+pair met the 90%/90% stability indicator and no cost was applied to the corridors. CAR APP areas are
+self-declared and measured along corridors, outside the cost surface.
 
-`src/geoinfra/costs/` computes cost per segment and mode from
-`data/assumptions/cost-parameters.json` ([ADR-0027](decisions/ADR-0027-motor-de-custos-por-modal.md)).
-Each parameter has a unit, an origin (`LITERATURA`, `HIPÓTESE`, `USUÁRIO`, `OBSERVADO`) and an ABNT
-reference. Pipeline cost follows McCollum and Ogden (2006); the 2017 base year and cost factors of
-Stolaroff et al. (2021) enter as HIPÓTESE. Items without a source (compression, conditioning,
-terminals, hub loading and unloading) are "não incluído", never zero, so totals are partial.
-Flow outside 1,000 to 20,000 t/d is computed and flagged "fora do domínio da fonte". Conversion
-across bases uses the US CPI-U (BLS) and the annual mean PTAX (BCB), stored with SHA-256 in
-`data/assumptions/cost-indices.json`; the default target base is 2024, the last complete year.
-These are US-index conversions of literature costs, not Brazilian project costs.
+## 6. Network graph
 
-### Netopt
+The graph is the only input of the optimiser. Per spatial preset, `scripts/build_corridor_graph.py` writes
+`graph_<preset>.json` (`corridor-graph/1`, [ADR-0026](decisions/ADR-0026-grafo-compacto-de-corredores.md)) from
+`data/pilots/<id>/pilot.yaml`:
 
-`src/geoinfra/netopt.py` builds system alternatives a to e (independent routes, shared network,
-trunk on the existing right-of-way with branches, mixed, truck only) and chooses per source with a
-small MILP (HiGHS) ([ADR-0028](decisions/ADR-0028-alternativas-de-sistema-por-milp.md)).
-Capacity classes (K = 6 by default) price at the class upper bound, so the discretisation only
-overestimates. On the SP base of 131 sources the routes-only configuration solves in 0.17 s;
-the shared-network configuration did not solve within 60 s. The right-of-way configuration (c)
-uses the reference network of [ADR-0034](decisions/ADR-0034-rede-de-referencia-ramais-tronco-ligacao.md):
-a ramal from each plant to the right of way, a trunk along OSBRA/GASBOL with nodes every N km
-(default 10) and a computed link to the destination; on W1-ibge about 70 % of the reference-edge
-km are used by the trunk, and it solves in 5 to 13 s (b stays under 2 s). There is no ABNT source for
-this design: the motivating study is internal and is not cited. Right-of-way sharing uses the OSBRA and GASBOL
-corridors as explicit alternatives, with the cost reduction defaulting to 0 %
-([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)).
+- **Nodes:** route endpoints (sources, destinations), junctions where computed routes diverge or merge and
+  the points where a route enters or leaves a reference infrastructure. Each SP node is a 500 m cell
+  ([ADR-0017](decisions/ADR-0017-sp2-nos-por-celula-e-familia-de-redes.md)).
+- **Edges:** only from recorded routes; `km` is physical length, `km_eq` the cost-function value, stored apart.
+- **Exposures** use portal layers released for the portal only; indigenous exposure uses IBGE alone.
+- **Road matrix:** Dijkstra over mapped road cells; a rasterised line, not a verified road network.
+- **Reference network (configuration c, [ADR-0034](decisions/ADR-0034-rede-de-referencia-ramais-tronco-ligacao.md)):**
+  from the declared OSBRA and GASBOL, a minimum-km tree over the right-of-way cells from the cell closest to
+  the destination, a trunk node every `node_spacing_km` (10 by default), a computed final link and one branch
+  per source by a multi-source least-cost search from the trunk. Branches are used only from the plant to the
+  trunk. No connection is ever inferred from proximity.
 
-### Browser engine, dynamic view and selection presets
+Required flow per segment is the supply accumulated upstream; it is not a capacity.
 
-The same `src/geoinfra` package runs in the browser through Pyodide 314.0.8 in a module Web
-Worker ([ADR-0029](decisions/ADR-0029-motor-no-navegador-pyodide.md)): 7 of 7 reference cases agree
-with Python (maximum difference 5.4e-15), 0.35 s per run of configuration a on the SP base, about
-23.0 MB downloaded on the first visit (97 % Pyodide and SciPy). The `dynamic` view builds its
-parameter panel from the pilot contract
-([ADR-0031](decisions/ADR-0031-modelar-visao-dinamica.md)); results list the origin seals,
-"não incluído" and "fora do domínio" warnings and are screening alternatives, not routes.
-Selection presets ([ADR-0032](decisions/ADR-0032-presets-de-criterios-de-selecao.md)) filter the
-SP-1c supply table by supply and straight-line distance; the base of supply is a parameter
-([ADR-0025](decisions/ADR-0025-base-de-oferta-como-parametro.md)). The benchmark report is
-[pilot-sp-benchmark-petrobras.md](research/pilot-sp-benchmark-petrobras.md).
+## 7. Costs
 
-### Cost and index references
+`src/geoinfra/costs/` computes cost per segment and mode from `data/assumptions/cost-parameters.json`
+([ADR-0027](decisions/ADR-0027-motor-de-custos-por-modal.md)). Each parameter has a unit, an origin and an
+ABNT reference; origins are `LITERATURA`, `HIPÓTESE`, `USUÁRIO` or `OBSERVADO`. A result lists the origins of
+the parameters that entered it: `[LITERATURA]` if at least one LITERATURA parameter entered, `[HIPÓTESE]` if at
+least one HIPÓTESE entered; the seals leave only when every parameter is USUÁRIO or OBSERVADO. Absent
+parameters are shown as "não incluído", never as zero.
 
-- McCOLLUM, D.; OGDEN, J. *Techno-economic models for carbon dioxide compression, transport, and
-  storage & correlations for estimating carbon dioxide density and viscosity*. Davis: Institute of
-  Transportation Studies, University of California, 2006. (Research Report UCD-ITS-RR-06-14).
-  Disponível em: https://itspubs.ucdavis.edu/download_pdf.php?id=1047. Acesso em: 13 dez. 2026.
-- STOLAROFF, J. K. et al. Transport cost for carbon removal projects with biomass and CO2
-  storage. *Frontiers in Energy Research*, Lausanne, v. 9, art. 639943, 2021.
-  DOI: 10.3389/fenrg.2021.639943. Disponível em: https://doi.org/10.3389/fenrg.2021.639943.
-  Acesso em: 13 dez. 2026.
-- UNITED STATES. Bureau of Labor Statistics. *Consumer Price Index for All Urban Consumers
-  (CPI-U), U.S. city average, all items* (série CUUR0000SA0). Washington, DC: BLS, 2005-2024.
-  Disponível em: https://api.bls.gov/publicAPI/v1/timeseries/data/. Acesso em: 15 dez. 2026.
-- BRASIL. Banco Central do Brasil. *Taxa de câmbio, dólar americano (venda), PTAX, média anual
-  dos valores diários* (SGS, série 1). Brasília, DF: BCB, 2005-2024. Disponível em:
-  https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados. Acesso em: 15 dez. 2026.
+- **Pipeline** follows McCollum e Ogden (2006): capacity classes (K = 6 by default) price at the class upper
+  bound, so the discretisation only overestimates. Annualised cost per km of class `k`:
+  `c_k = CAPEX_k · (CRF + OM)`, with capital recovery factor CRF and operation and maintenance fraction OM
+  (both parameters). Flow outside 1,000 to 20,000 t/d is computed and flagged "fora do domínio da fonte".
+- **Truck and rail** use unit rates per kt·km plus handling; the 2017 base year and cost factors of Stolaroff
+  et al. (2021) enter as HIPÓTESE.
+- **Monetary basis** ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)): comparison across
+  bases only after a declared, editable deflator and exchange rate (US CPI-U from the BLS, annual mean PTAX
+  from the BCB, stored with SHA-256 in `data/assumptions/cost-indices.json`); the original value always stays
+  visible; the default target is USD of 2024, the last complete year. Brazil location factor 1.0, HIPÓTESE.
+  These are US-index conversions of literature costs, not Brazilian project costs.
+- **Not included** (no traceable source): compression, conditioning, liquefaction, hub loading and unloading,
+  terminals, unloading and re-conditioning at the destination. Totals are therefore partial.
+- The earlier TTEA module (batch 9, [ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md)) stays intact; a test
+  reproduces its results.
 
-## H. Pilot methodology
+## 8. Optimisation: alternatives a, b, c, d, e
 
-### H.1 São Paulo
+`src/geoinfra/netopt.py` takes the graph, the road matrix, the cost parameters and the pilot contract; it
+names no pilot ([ADR-0028](decisions/ADR-0028-alternativas-de-sistema-por-milp.md)).
 
-**Question:** how to move CO2 from interior sugar-cane mills to the REPLAN
-refinery through hypothetical collection lines and trunk pipelines.
+| Config. | Name | Idea |
+|---|---|---|
+| a | independent routes | shortest path per source, no sharing |
+| b | shared network | one network; sources join and share capacity classes |
+| c | trunk on the right of way with branches | branch from each plant to OSBRA/GASBOL, trunk along it, computed link to the destination (ADR-0034) |
+| d | mixed | network plus truck or rail legs to the destination or a hub (needs modes and a matrix) |
+| e | truck only | road legs only (needs a road matrix) |
+
+A configuration whose mode is not enabled in the pilot is not generated; the reason is kept in
+`omitted_configurations` (SP and ES have pipeline only, so d and e are omitted).
+
+**MILP** (`scipy.optimize.milp`, HiGHS, Huangfu e Hall, 2018). Binary `y[e,k]` chooses at most one class `k` per
+edge `e`; flow `f_e ≤ Σ_k cap_k · y[e,k]`; mass balance at every node; one decision per source (pipeline, truck
+or rail leg, or exclusion). Objective:
+
+`min Σ_e km_e · Σ_k c_k · y[e,k] · (1 − r · 1[e on the reference]) + Σ legs + π · U`
+
+where `r` is the reduction for a shared right of way (0 by default, HIPÓTESE, with the warning "exige acordo
+com o operador; não é direito de passagem", [ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)),
+`U` the supply not served and `π` the shortfall penalty per kt (a hypothesis; the page default is 1,000,000 per kt).
+Without the penalty, delivery is an equality and may be infeasible, which the page reports with a reason and a
+suggestion. Chains without branching are contracted to one decision, and flow arcs against the destination are
+pruned when the candidate network is a forest.
+
+**Outputs.** `level1` (cost by part, delivered, decisions, km by class, trunk and branch km, territorial
+exposure), `level2` (per source: decision, shared and direct cost, cost per tonne), GeoJSON of the used edges,
+`seal` (SHA-256 of parameters and graph, origins) and warnings. The shared cost is allocated by `flow_km`
+(tonne·km with perfect mixing) or `flow`. An independent check rebuilds the mass balance from the decisions and
+recomputes the cost; `balance.closed` is false if anything fails.
+
+**LCOT** (levelised cost of CO₂ transport) is the annualised transport cost of the system divided by the CO₂
+delivered: `LCOT = (network cost + direct legs) / (delivered kt · 1000)`, in currency per tonne. It excludes the
+shortfall penalty and the items not included, and it excludes capture, so it is not comparable between an
+alternative that delivers everything and one that does not. The CAPEX/OPEX split shown in the results is derived:
+`CAPEX_annualised = C_net · CRF / (CRF + OM)` and `OPEX = C_net · OM / (CRF + OM) + legs`.
+
+**Reproducibility.** For fixed inputs, two runs give the same values (checked by a test). The c configuration
+has co-optimal networks; two HiGHS builds may choose different ones within the gap, so the parity test compares
+status, delivered kt and objective, not edge by edge.
+
+## 9. Browser engine
+
+The same `src/geoinfra` package runs in the browser under Pyodide in a module Web Worker
+([ADR-0029](decisions/ADR-0029-motor-no-navegador-pyodide.md)), through the single entry point
+`geoinfra.engine.run_json`. The wheel is minimal and deterministic (no geospatial data); the page fetches the
+pilot contract, the graph and the matrix. Parity with native Python is tested on reference cases (relative
+tolerance 1e-9) in CI. Only pilots with `run_in_portal: true` are compiled to
+`site/static/modelar/engine/pilots/<id>.json` (`scripts/build_modelar_engine.py`). ES runs as a labelled
+demonstration with configuration a only ([ADR-0030](decisions/ADR-0030-es-no-portal-como-demonstracao.md)).
+Limitation: the first visit downloads the Pyodide runtime and SciPy; a failure to load is shown, not hidden.
+A browser smoke test (Playwright) opens every SP preset and ES and fails on page errors or unreadable rows.
+
+## 10. Interface
+
+The `dynamic` view ([ADR-0031](decisions/ADR-0031-modelar-visao-dinamica.md)) builds its parameter panel from
+the pilot contract (`data/pilots/<id>/pilot.yaml`, validated by `schemas/pilot.schema.json`). Parameter classes:
+instant (redisplay), fast and preset (need **Calcular**). An edited value becomes `USUÁRIO`. The page shows the
+LCOT as the main number in the table and chart (annual cost on a toggle), the modal of every alternative and
+segment, the analysed and non-enabled modes read from the contract, context layers
+([ADR-0033](decisions/ADR-0033-camadas-de-contexto-na-visao-dinamica.md)) and selection presets filtering the SP-1c table by
+supply and straight-line distance ([ADR-0032](decisions/ADR-0032-presets-de-criterios-de-selecao.md)); the presets do not
+change the calculation. Long texts sit in a collapsed block, "Sobre este caso de estudo". Results are screening
+alternatives; the lines are schematic straight segments, not routes. The static portal (ES inventory and
+corridors view) filters precomputed results and recalculates nothing.
+
+The ADRs of this chain are accepted by the project owner, except ADR-0029, ADR-0030 and ADR-0031, which stay
+proposed until the browser check is recorded in them.
+
+## 11. Pilots
+
+### 11.1 São Paulo
+
+**Question:** how to move CO₂ from interior sugar-cane mills to the REPLAN refinery through collection
+branches and a trunk along existing pipelines. Case study: [sp.md](case-studies/sp.md); values:
+[results/sp.md](results/sp.md).
 
 | Element | State |
 |---|---|
-| Sources | 161 biofuel units (IPR layers), plus 11 ANP producers without coordinates; supply estimated in SP-1c ([report](research/pilot-sp-sp1c.md)) |
+| Sources | IPR layers allocated by ANP capacity; 11 ANP producers without coordinates kept outside the network ([SP-1c](research/pilot-sp-sp1c.md)) |
 | Destination | REPLAN point; no receiving facility demonstrated |
-| OSBRA, GASBOL | geographic references only; no reuse or right-of-way |
-| Alternatives | union of independent paths against a shared network; OSBRA and GASBOL are geographic references only ([ADR-0016](decisions/ADR-0016-rede-compartilhada-restricoes.md)) |
-| Branches and trunks | exploratory shared network; nothing sized or validated |
+| OSBRA, GASBOL | geographic references; no reuse and no right of way proven ([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)) |
+| Alternatives | b and c by default (sections 6 to 8) |
 | Territorial layers | 14 layers downloaded and validated (SP-1A) |
-| Criteria matrix | proposed |
-| Base grid | 500 m, individual arrays; no approved weights |
+| Criteria matrix | proposed, no approved weights |
+| Grid | 500 m, individual arrays |
 
-SP-1A records:
+Earlier SP-2 work that the engine builds on: the mass balance (annual, monthly, July; low and high are the
+extremes of a five-year series, not an interval) and the network graph by cell
+([ADR-0017](decisions/ADR-0017-sp2-nos-por-celula-e-familia-de-redes.md)); the transport LP on each exported tree,
+checked with `scipy.optimize.linprog` (a development-only dependency), which reproduces the required flow and a
+transport work and is a sensitivity test, not a capacity
+([ADR-0018](decisions/ADR-0018-sp2-lp-em-grafo-comprimido-e-scipy-como-conferencia.md)); the register of the 31
+parameters the study lacks, none invented, with acquisition states and ten enquiry drafts not sent
+([ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md),
+[plan](research/pilot-sp-sp2-5-acquisition-plan.md)); the territorial and legal evidence in four categories, where a
+cartographic intersection is never converted into an impediment
+([record](research/pilot-sp-sp2-5-p4-territorial.md)). Details: [pilot-sp-sp2.md](research/pilot-sp-sp2.md).
 
-| Record | File |
-|---|---|
-| SP-1A report | [`pilot-sp-sp1a.md`](research/pilot-sp-sp1a.md) |
-| Criteria matrix and reading notes (proposed) | [`pilot-sp/`](../data/assumptions/pilot-sp/README.md) |
-| Source catalogue (one record per publisher) | [`sources.yaml`](../site/data/catalog/sources.yaml) |
-| Layer register (source, endpoint, date, terms, counts, hashes, limits) | [`layer_register.csv`](../data/networks/pilot_sp/sp1a/layer_register.csv) |
-| File-level hashes | [`raw_manifest.json`](../data/networks/pilot_sp/sp1a/raw_manifest.json) |
-| Geometry and integrity checks | [`validation.json`](../data/networks/pilot_sp/sp1a/validation.json) |
-| Indigenous land cross-check | [`ti_reconciliation.csv`](../data/networks/pilot_sp/sp1a/ti_reconciliation.csv) |
-| Grid definition, inputs, array hashes | [`grid_manifest.json`](../data/networks/pilot_sp/sp1a/grid_manifest.json) |
-| Coverage per array | [`grid_summary.csv`](../data/networks/pilot_sp/sp1a/grid_summary.csv) |
+### 11.2 Espírito Santo
 
-Results of SP-1A (2026-12-14):
-
-- Grid of 1,224 × 1,839 cells; 992,426 inside the state (about 248,100 km²).
-  Arrays are stored in `data/processed/pilot_sp/grid500/` (local, rebuild with
-  `python scripts/build_sp1a_grid.py`; check maps with `scripts/map_sp1a.py`).
-- Two complete builds gave identical array hashes, except the conservation unit
-  arrays that were corrected between them.
-- Indigenous lands: of 39 IBGE and 29 DataGEO features, 15 are equivalent
-  (IoU ≥ 0.90), 4 differ in boundary, 19 IBGE features lie outside SP, 1 is a
-  border sliver and 10 exist only in DataGEO (declared or delimited phases).
-
-Reading rules specific to SP:
-
-- **Fluvial influence vegetation** is a land-cover indicator. It is not a
-  floodplain, a confirmed marsh, a flood extent or an APP.
-- **Drainage:** IBGE (detailed) detects crossings; ANA (coarser) gives Strahler
-  order. They are not merged. ANA reaches without order are flagged in
-  `ana_order_missing`, never read as order zero.
-- **Indigenous lands:** IBGE and DataGEO are kept separately; counts are not
-  added.
-- **Sites layer:** the DataGEO layer named `SitiosArqueologicos` holds
-  geological and palaeontological sites. Archaeology is a gap.
-- **Landslide layer:** mapped local risk areas, not regional susceptibility.
-- **Licences:** see [E.1](#e1-data-licences); DataGEO-SP layers have none.
-- **Check maps:** visually inspected by the project owner (2026-12-14).
-- **Gaps:** land use (MapBiomas refused access), mining, settlements,
-  archaeology, buffer zones, APP, land tenure and easements.
-
-Exploratory cost (SP-1b, not approved), in km-equivalents: step length times one
-plus normalised factors weighted by sensitivity levels, plus a charge per
-crossing event. There is no co-location term. The shared network is a heuristic
-Steiner construction; its parameter for path length against built length is in
-the [network report](research/pilot-sp-sp1b-network.md). Restrictions are
-classed as block, penalty or alert
-([ADR-0016](decisions/ADR-0016-rede-compartilhada-restricoes.md)); no criterion
-is an adopted block. Drainage variants:
-[diagnostics](research/pilot-sp-sp1b-diagnostics.md).
-
-#### SP-1c — CO₂ supply
-
-State theoretical CO₂ = observed ethanol volumes × mass per volume × 0.9553
-(fermentation stoichiometry), anhydrous and hydrated separately. Potential supply
-applies a capture fraction (0.85, 0.95, 1.00) to the lowest, mean and highest
-year of 2021-2025; availability and conditioning are unknown and not applied.
-Per plant, `Q_i = state total × h_i / Σh`, with `h_i` the authorised hydrated
-capacity; anhydrous capacity is not added (ANP Resolution 987/2025, art. 7). The
-July factor is a separate seasonal scenario (monthly mean, not a daily peak). Cogeneration is excluded. Classes: A
-observed per installation, B derived from activity data, C scenario, D
-insufficient (empty, never zero). REPLAN is a reference destination without a
-documented CO₂ receiving capacity. See
-[pilot-sp-sp1c.md](research/pilot-sp-sp1c.md).
-
-#### SP-2 — balance, network graph and required flow
-
-Mass balance (annual, monthly, and July as kt/month and as mean t/d = kt × 1000 / 31,
-which is 1.87 times the annual mean daily rate) with the 11 facilities without
-coordinates kept as a separate parcel; low and high are the extremes of a five-year
-series, not an interval. Network graph: a node is the 500 m grid cell found with the
-SP-1b `Model.cell`; edges come only from the recorded SP-1b arrays (29 arrays, 23
-distinct edge sets, all non-historical ones trees), with physical length from the
-grid step and weighted km-equivalents kept out of the graph. `shared_ibge_P` is a
-working baseline, not a preferred network; the networks are not merged, and a
-corridor graph with cycles is possible only among networks of one scenario. Required
-flow per segment is the supply accumulated upstream; it is not a capacity. Route
-alternatives and the multimodal design:
-[pilot-sp-sp2.md](research/pilot-sp-sp2.md) sections 6 and 7;
-[ADR-0017](decisions/ADR-0017-sp2-nos-por-celula-e-familia-de-redes.md).
-
-SP-2.4 solves the transport problem on each exported tree with the project solver
-(`src/geoinfra/lp.py`, on the segment-compressed tree) and checks every case
-independently at edge level with `scipy.optimize.linprog`, a development-only
-dependency. Because each network is a tree, the LP chooses no route: it reproduces the
-required flow and a transport work (flow × km). A maximum-delivery test under
-hypothetical uniform per-segment limits, derived from the reference tree's own flow
-distribution, shows where delivery would be limited, which sources are exposed and
-that the optimum is usually not unique; it is a sensitivity test, not a capacity, a
-sizing or a ranking of networks. Results: [pilot-sp-sp2.md](research/pilot-sp-sp2.md)
-section 8;
-[ADR-0018](decisions/ADR-0018-sp2-lp-em-grafo-comprimido-e-scipy-como-conferencia.md).
-
-SP-2.5 records, in `data/supply/sp2/missing_parameters.csv`, the parameters the study
-still lacks (31 rows, none invented) and fixes the order of the later stages: fixed
-network and required flow (done), alternative routes, flow and capacity optimisation,
-multimodal expansion with transfer nodes of their own, and techno-economic evaluation.
-The aim is not a single route; see [pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 10
-and [ADR-0019](decisions/ADR-0019-sp2-5-registro-de-parametros-e-etapas.md). The priority-by-impact matrix is [pilot-sp-sp2-5-matrix.md](research/pilot-sp-sp2-5-matrix.md); the design of the alternative-routes stage is [alternative-routes-stage.md](architecture/alternative-routes-stage.md) ([ADR-0020](decisions/ADR-0020-arquitetura-da-etapa-de-rotas-alternativas.md)); the multimodal stage is not started.
-
-**Stage 2.1 validation (2026-12-15).** The generation controls of the alternative-route stage were
-tested one at a time on a deterministic sample of 24 of the 131 supply nodes, stratified by bearing,
-distance to REPLAN, supply and position in the reference tree. The corridor radius moves diversity
-and extra cost; penalty above 3 and the overlap limit change little; exclusion adds no corridor beyond
-penalisation and stays diagnostic. Values remain hypotheses chosen by observed effect, not by lowest
-cost, and nothing is calibrated. Evidence and limits: [pilot-sp-sp2.md](research/pilot-sp-sp2.md), section 16.
-
-SP-2.5 / P3 locates, where evidence allows, the 11 ANP producers that have a supply
-estimate but no coordinates. A position is class A (official, unambiguous), B (official
-address plus independent confirmation), C (secondary or incomplete, diagnosis only) or
-D (not located); only A and B are candidates for the spatial graph. Centroids,
-head-office points and positions inferred from a name are never accepted, the original
-coordinate is never moved to fit a network, and a candidate point that coincides with an
-already located unit is not attributed. Proximity to the recorded networks is a spatial
-distance, never a connection. The same decision records the governance of future
-user-editable parameters. Record: [pilot-sp-sp2-5-location.md](research/pilot-sp-sp2-5-location.md),
-[ADR-0021](decisions/ADR-0021-sp2-5-classes-de-localizacao-e-governanca-de-parametros-editaveis.md).
-
-SP-2.5 / P4 records territorial, environmental and legal evidence in four categories: proven
-legal prohibition, conservative planning distance, alert or condition, and information absent
-or not confirmed. Each statement carries the reading grade of its source (official text read,
-page or service read, or only a summary). A cartographic intersection is never converted into
-an impediment, no blocking rule or weight is created without a documented basis, and the
-public availability of a geographic service is not taken as a licence to redistribute. The
-record is not a legal opinion. Record: [pilot-sp-sp2-5-p4-territorial.md](research/pilot-sp-sp2-5-p4-territorial.md).
-
-SP-2.5 / P5 reviews the supply of the installations without altering it. Four kinds of evidence
-are kept apart: observed production (so far only by state), authorised capacity, a class C
-estimate and a hypothesis. A cadastral status, a judicial recovery or a change of owner is
-registered as a fact about a legal entity and is never used alone to infer that a plant
-closed or continues; supply is never moved from one installation to another without evidence;
-the capture factors are not changed and cogeneration stays outside the base case. What only
-the producers could provide is listed and an enquiry is drafted, not sent. Record:
-[pilot-sp-sp2-5-p5-supply.md](research/pilot-sp-sp2-5-p5-supply.md).
-
-SP-2.5 / acquisition register consolidates the 31 parameters in a table independent of the central
-register, which is not changed. Each parameter carries an acquisition state (`verified`,
-`candidate_not_verified`, `not_found`, `requires_request`) and a resolution (resolved, partial, absent,
-external response). None is `verified`. The requirements for generating alternatives, comparing them,
-selecting a route and optimising flows are kept apart, so a gap that only blocks selection or an
-operational conclusion does not block exploratory generation. SP2-P-008 records the P3 result (no
-class A or B location) and the 435.404 kt/yr stays outside the spatial network. Ten enquiry drafts are
-`NOT_SENT`. Record: [pilot-sp-sp2-5-acquisition-plan.md](research/pilot-sp-sp2-5-acquisition-plan.md).
-
-SP-2 / stage 2 (exploratory alternatives) generates several geometric corridors per supply node under
-named scenarios. Each scenario is one graph with one parameter snapshot, drainage source, eligibility
-mask and cost function; the recorded SP-1b trees are references, never the search graph and never merged.
-Alternatives come from iterative penalisation or exclusion of the corridor of the paths already found,
-accepted only if distinct (limited overlap) and not much costlier than the reference; near-duplicates
-are counted and flagged, not presented as separate solutions. Change of parameter, of drainage source and
-of method are recorded as different kinds of variation. The result is not a ranking, a preferred route or
-a feasibility statement: that needs SP2-P-008, 018 and 019. Record:
-[pilot-sp-sp2.md](research/pilot-sp-sp2.md) section 15 and
-[alternative-routes-stage.md](architecture/alternative-routes-stage.md).
-
-### H.2 Espírito Santo
+Case study: [es.md](case-studies/es.md); values: [results/es.md](results/es.md). Sources are emitters and candidate
+fields are destinations; all corridors are `HYPOTHETICAL`. `S_perm` is diagnostic only
+([ADR-0013](decisions/ADR-0013-s-perm-diagnostic-scenario.md)).
 
 | Batch | Content | Report |
 |---|---|---|
-| 8A | assets and pipeline topology; no confirmed CO2 connection | [network](research/pilot-es-network.md) |
+| 8A | assets and pipeline topology; no confirmed CO₂ connection | [network](research/pilot-es-network.md) |
 | 8B | connectivity classes, first hypothetical corridors | [8B](research/pilot-es-lote8b.md) |
 | 8C, 8D | restriction groups, classification reasons | [8C](research/pilot-es-lote8c.md), [8D](research/pilot-es-lote8d.md) |
-| 8E | VMBE, matrix 0.1 → 0.2, 66 corridors, sensitivity | [8E](research/pilot-es-lote8e.md), [8E-2](research/pilot-es-lote8e2.md), [method](modeling/vmbe.md) |
+| 8E | VMBE, matrix 0.1 → 0.2, sensitivity | [8E](research/pilot-es-lote8e.md), [8E-2](research/pilot-es-lote8e2.md) |
 | 9 | TTEA | [report](research/pilot-es-lote9.md) |
 | 10A, 10B | LP core; pilot LP blocked for lack of evidence | [10B](research/pilot-es-lote10b-evidencias.md) |
 
-Sources are emitters and candidate fields are destinations; all corridors are
-`HYPOTHETICAL`. No corridor pair met the 90%/90% stability indicator, and no
-cost was applied to them. CAR APP areas are self-declared and measured along
-corridors, outside the cost surface. `S_perm` is diagnostic only.
+## 12. Scenario and execution management
 
-## I. Reproducibility and limitations
+- **Parameter registry:** [`parameter-registry.json`](../data/assumptions/parameter-registry.json), read by the
+  engine ([specification](architecture/parametrizacao.md),
+  [ADR-0012](decisions/ADR-0012-parametrizacao-e-mapa-reativo.md)). Pilot values are never shared implicitly.
+- **Scenarios:** incomplete ones stay `draft` ([workflow](modeling/scenario-workflow.md),
+  [lifecycle](architecture/scenario-lifecycle.md)).
+- **Immutable execution (P1):** `pilot_id → scenario_id → run_id → parameter snapshot → source snapshot →
+  outputs`; `python scripts/geoinfra_run.py run --scenario S_ref`, then `verify` and `compare`. Only ES routing
+  is runnable this way; the Modelar engine is separate.
+- **Parameter research is closed:** the parameters stay as registered; absent ones appear as "não incluído".
+
+## 13. Reproducibility, traceability and limitations
 
 - **Versioning:** data versions (`sp-0.3`, `8E`), Git commits, ADRs.
-- **Hashes:** raw files, derived outputs and, for grids, array content.
-- **Provenance:** every technical value needs source, unit, reference date and
-  scope; no invented CAPEX, OPEX, fluid specification or asset property.
-- **Execution identifiers:** P1 `run_id` with sealed inputs.
-- **Uncertainty:** licences of several public layers are not verified;
-  reference dates are missing for some; scales range up to 1:250,000.
-- **Prohibited inferences:** proximity as connection; existing pipeline as CO2
-  readiness; gross emission as capturable supply; empty cell as free land;
-  public data as validated data.
-- **Disclosure:** no precise cave or heritage locations in public outputs;
-  protected material stays in `data/private/`. The published history was
-  rewritten; old pre-8D objects with ES cave and site positions can still be
-  served by GitHub (see the data release gate).
-
-### Traceability
+- **Hashes:** raw files, derived outputs, array content and, in every result, the SHA-256 of parameters and graph.
+- **Results:** `python scripts/build_results_summary.py` regenerates `docs/results/` and, when the private inputs
+  exist, `data/private/sp/briefing-petrobras.md` (never versioned). The test `tests/test_results_docs.py`
+  regenerates twice and compares with the committed files.
+- **Provenance:** every technical value needs source, unit, reference date and scope; no invented CAPEX, OPEX,
+  fluid specification or asset property.
+- **Uncertainty:** licences of several public layers are not verified; reference dates are missing for some;
+  scales reach 1:250,000; the costs are literature values in converted USD.
+- **Prohibited inferences:** proximity as connection; an existing pipeline as CO₂ readiness; gross emission as
+  capturable supply; an empty cell as free land; public data as validated data.
+- **Disclosure:** no precise cave or heritage locations in public outputs; protected material stays in
+  `data/private/`.
 
 | Method | Code | Inputs | Outputs | Tests |
 |---|---|---|---|---|
 | IPR snapshot | `scripts/snapshot_ipr_layers.py`, `arcgis_snapshot.py` | IPR services | `data/raw/ipr_ccus/` | `test_arcgis_snapshot.py` |
 | SP inventory | `scripts/build_sp0.py` | IPR, CNUC | `data/networks/pilot_sp/`, portal | `test_pilots.py` |
-| SP layers | `scripts/fetch_sp1a.py`, `register_sp1a.py` | public services | `data/raw/sp1a/`, registers | none (checked at run time) |
 | SP grid | `scripts/build_sp1a_grid.py`, `grid.py` | SP-1A, CNUC | `data/processed/pilot_sp/grid500/` | `test_grid.py`, `test_pilot_sp_matrix.py` |
-| ES corridors | `scripts/build_hypothetical_corridors.py`, `vmbe_v8e.py` | ES layers, `v8E/parameters.json` | `data/networks/pilot_es_hypothetical/` | `test_vmbe.py`, `test_screening.py` |
+| ES corridors | `scripts/build_hypothetical_corridors.py`, `vmbe_v8e.py` | ES layers | `data/networks/pilot_es_hypothetical/` | `test_vmbe.py`, `test_screening.py` |
+| Corridor graph | `scripts/build_corridor_graph.py`, `corridor_graph.py` | routes, `pilot.yaml` | `site/static/data/modelar/<id>/graph_*.json` | `test_corridor_graph.py` |
+| Costs | `src/geoinfra/costs/` | `cost-parameters.json`, indices | per-segment costs | `tests/costs/` |
+| Alternatives | `netopt.py`, `engine.py` | graph, matrix, contract | alternatives (`netopt/1`) | `test_netopt.py`, `test_engine_parity.py` |
+| Results | `scripts/build_results_summary.py` | engine, graphs | `docs/results/` | `test_results_docs.py` |
+| Browser check | `site/static/js/modelar-*.js` | page, engine | page | `tests/smoke/`, `tests/js/` |
 | Execution | `execution.py`, `geoinfra_run.py` | registry, sources | `data/runs/local/` | `test_execution.py` |
-| TTEA | `ttea.py`, `run_ttea.py` | `data/ttea/` | TTEA outputs | `test_ttea.py` |
-| LP | `lp.py`, `build_lp_scenarios.py` | synthetic and candidate sets | `data/lp/` | `test_lp.py`, `test_lp_scenarios.py` |
 
-`scripts/` paths are relative to the repository root; other modules are in
-`src/geoinfra/`.
+`scripts/` paths are relative to the repository root; other modules are in `src/geoinfra/`.
 
-## Document map and known overlaps
+## 14. References
+
+BRASIL. Decreto nº 8.777, de 11 de maio de 2016. Institui a Política de Dados Abertos do Poder Executivo
+federal. *Diário Oficial da União*, Brasília, DF, 12 maio 2016. Disponível em:
+https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm. Acesso em: 14 dez. 2026.
+
+BRASIL. Banco Central do Brasil. *Taxa de câmbio, dólar americano (venda), PTAX, média anual dos valores
+diários* (SGS, série 1). Brasília, DF: BCB, 2005-2024. Disponível em:
+https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados. Acesso em: 15 dez. 2026.
+
+DIJKSTRA, E. W. A note on two problems in connexion with graphs. *Numerische Mathematik*, Berlin, v. 1,
+n. 1, p. 269-271, 1959.
+
+FARR, T. G. *et al.* The Shuttle Radar Topography Mission. *Reviews of Geophysics*, Washington, DC, v. 45,
+n. 2, art. RG2004, 2007. DOI: 10.1029/2005RG000183.
+
+HUANGFU, Q.; HALL, J. A. J. Parallelizing the dual revised simplex method. *Mathematical Programming
+Computation*, Berlin, v. 10, n. 1, p. 119-142, 2018. DOI: 10.1007/s12532-017-0130-5.
+
+McCOLLUM, D.; OGDEN, J. *Techno-economic models for carbon dioxide compression, transport, and storage &
+correlations for estimating carbon dioxide density and viscosity*. Davis: Institute of Transportation
+Studies, University of California, 2006. (Research Report UCD-ITS-RR-06-14). Disponível em:
+https://itspubs.ucdavis.edu/download_pdf.php?id=1047. Acesso em: 13 dez. 2026.
+
+PUCRS. Instituto do Petróleo e dos Recursos Naturais. *Plataforma GIS CCUS Brasil*. Porto Alegre: IPR, 2024.
+
+PYODIDE. *Pyodide: Python for the browser*. Disponível em: https://pyodide.org/. Acesso em: 16 dez. 2026.
+
+STOLAROFF, J. K. *et al.* Transport cost for carbon removal projects with biomass and CO2 storage.
+*Frontiers in Energy Research*, Lausanne, v. 9, art. 639943, 2021. DOI: 10.3389/fenrg.2021.639943. Disponível
+em: https://doi.org/10.3389/fenrg.2021.639943. Acesso em: 13 dez. 2026.
+
+UNITED STATES. Bureau of Labor Statistics. *Consumer Price Index for All Urban Consumers (CPI-U), U.S. city
+average, all items* (série CUUR0000SA0). Washington, DC: BLS, 2005-2024. Disponível em:
+https://api.bls.gov/publicAPI/v1/timeseries/data/. Acesso em: 15 dez. 2026.
+
+VIRTANEN, P. *et al.* SciPy 1.0: fundamental algorithms for scientific computing in Python. *Nature Methods*,
+London, v. 17, n. 3, p. 261-272, 2020. DOI: 10.1038/s41592-019-0686-2.
+
+There is no ABNT source for the design of configuration c: the motivating study is internal and is not cited.
+
+## 15. Document map
 
 | Kind | Documents |
 |---|---|
 | Decisions | [`decisions/`](decisions/) (ADR-0006 is revised by ADR-0007) |
+| Results, case studies, briefing | [`results/`](results/sp.md), [`case-studies/`](case-studies/sp.md), [`BRIEFING.md`](BRIEFING.md) |
 | Data sources | [source register](data/source-register.md), [multimodal audit](data/multimodal-source-audit.md), [IPR](data/ipr-ccus-platform.md), [pending](data/pending-source-investigations.md), [licensing](governance/licensing.md) |
 | Contracts | [domain model](modeling/domain-model.md), [asset model](data/geospatial-asset-model.md), [asset scenarios](architecture/asset-centric-scenarios.md) |
 | Economics | [assumption register](economics/assumption-register.md) |
 | Legal and literature files | [`references/`](references/README.md) |
 | Historical, not the current plan | [research plan](research/research-plan.md), [early roadmap](research/roadmap-and-open-questions.md), [architecture overview](architecture/overview.md) |
 
-Overlaps to consolidate later (nothing was deleted):
-
-1. Source information lives in `sources.yaml` (catalogue), `source-register.md`
-   (2026-12-04 summary), `pilot_sp/sources.csv`, the SP-1A layer register and ES
-   `layers_inventory.csv` files. `sources.yaml` holds one record per publisher;
-   the SP-1A layer register is canonical for layer detail and its `source_id`
-   values are catalogue ids.
-2. `roadmap-and-open-questions.md` predates the external canonical roadmap;
-   current state is in [`STATUS.md`](../STATUS.md).
-3. ES layer inventories exist for both `baseline_8B/` and the current version.
+Source information lives in `sources.yaml` (one record per publisher), the SP-1A layer register (canonical for
+layer detail) and the ES `layers_inventory.csv` files; current project state is in [`STATUS.md`](../STATUS.md).

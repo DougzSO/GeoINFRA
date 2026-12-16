@@ -122,3 +122,13 @@ Para gasodutos, dados sobre material, espessura, soldas, inspeções e históric
 O Explorador representa camadas e cenários locais, mas não constrói uma rede topológica, valida conectividade, calcula rotas, determina disponibilidade ou estima custos. A qualidade e a atualização das fontes variam e ainda exigem auditoria individual. Cenários locais são rascunhos, não resultados analíticos.
 
 O desenvolvimento deve avançar por gates de evidência: inventário e metadados; avaliação de geometria, atributos e licença; baselines de fluido e ativos rastreáveis; regras de rede e casos de teste; método econômico com unidades e ano-base; e somente então cálculo e validação de alternativas. Dados brutos devem ser preservados, unidades e CRS declarados e premissas registradas. Decisões metodológicas relevantes devem ser documentadas e revisadas; uma tela ou camada visual não substitui validação dos dados ou do método.
+
+## 11. Documentos de referência e resultados
+
+A metodologia completa (dados, oferta, superfície de custo, corredores, grafo, custos, otimização, motor no navegador e interface) está em [METHODOLOGY.md](https://github.com/DougzSO/GeoINFRA/blob/main/docs/METHODOLOGY.md), em inglês. Os documentos abaixo, em português, são curtos e seus números são gerados pelo motor (`scripts/build_results_summary.py`), não escritos à mão.
+
+- [Estudo de caso de São Paulo](https://github.com/DougzSO/GeoINFRA/blob/main/docs/case-studies/sp.md) e [resultados gerados](https://github.com/DougzSO/GeoINFRA/blob/main/docs/results/sp.md).
+- [Estudo de caso do Espírito Santo](https://github.com/DougzSO/GeoINFRA/blob/main/docs/case-studies/es.md) e [resultados gerados](https://github.com/DougzSO/GeoINFRA/blob/main/docs/results/es.md).
+- [Briefing para reunião](https://github.com/DougzSO/GeoINFRA/blob/main/docs/BRIEFING.md).
+
+Os resultados indicam data, commit e hash dos parâmetros; o custo é de triagem e não inclui o que cada documento lista como "não incluído".
