@@ -4,8 +4,8 @@
     "sha256": "3fa5f9fe5d416f7b94d11527c441bcf24647d0ba98d235c65dee06af3d56cb6d"
   },
   "wheel": "geoinfra_engine-0.1.0-py3-none-any.whl",
-  "bytes": 54242,
-  "sha256": "12d712718224a29412911a5b374ccf223e95a988de7d7bb4a9c5cc4241b2b5db",
+  "bytes": 54756,
+  "sha256": "c7e3b8dc015fc97b2718d287bb6a0e5ce2ad043c684954cca5d0edddf0dc93b0",
   "version": "0.1.0",
   "pilots": {
     "compiled": {
@@ -16,8 +16,8 @@
       },
       "sp": {
         "file": "pilots/sp.json",
-        "bytes": 20498,
-        "sha256": "300026635d1753828c9d8d122fa5b8c19e5a783734d937f03cb41de057d4733f"
+        "bytes": 21296,
+        "sha256": "d4c50f31dcede61e10ce0be36e5e8925af4fec73a28643fc8050d17ac06a22ad"
       }
     },
     "blocked": {}

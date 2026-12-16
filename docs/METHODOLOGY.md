@@ -346,7 +346,11 @@ names no pilot ([ADR-0028](decisions/ADR-0028-alternativas-de-sistema-por-milp.m
 | e | truck only | road legs only (needs a road matrix) |
 
 A configuration whose mode is not enabled in the pilot is not generated; the reason is kept in
-`omitted_configurations` (SP and ES have pipeline only, so d and e are omitted).
+`omitted_configurations`. ES has pipeline only, so d and e are omitted there. SP enables the road mode
+with the REFINERY (REPLAN) as a road destination (HIPÓTESE, [ADR-0035](decisions/ADR-0035-sp-modal-rodoviario-hipotese.md)),
+so d and e run; the truck cost excludes liquefaction and terminals. Rail is not enabled in SP (no rail
+terminal with a source). With the parametrised costs, d sends every SP plant by truck (one modal); the results
+document says why and warns that the cost scopes differ.
 
 **MILP** (`scipy.optimize.milp`, HiGHS, Huangfu e Hall, 2018). Binary `y[e,k]` chooses at most one class `k` per
 edge `e`; flow `f_e ≤ Σ_k cap_k · y[e,k]`; mass balance at every node; one decision per source (pipeline, truck
@@ -418,7 +422,7 @@ branches and a trunk along existing pipelines. Case study: [sp.md](case-studies/
 | Sources | IPR layers allocated by ANP capacity; 11 ANP producers without coordinates kept outside the network ([SP-1c](research/pilot-sp-sp1c.md)) |
 | Destination | REPLAN point; no receiving facility demonstrated |
 | OSBRA, GASBOL | geographic references; no reuse and no right of way proven ([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)) |
-| Alternatives | b and c by default (sections 6 to 8) |
+| Alternatives | b, c, d and e by default in SP (sections 6 to 8) |
 | Territorial layers | 14 layers downloaded and validated (SP-1A) |
 | Criteria matrix | proposed, no approved weights |
 | Grid | 500 m, individual arrays |

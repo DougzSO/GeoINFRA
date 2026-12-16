@@ -6,7 +6,7 @@
  "unit": "km",
  "basis": "Dijkstra on 8-neighbour contact of cells that hold a mapped road segment (data/processed/pilot_sp/grid500/transport.npz:road); a rasterisation of mapped lines, not a verified road network",
  "off_road_access": "straight line between cell centres from the source to the nearest road cell of the destination's road component; counted in 'access_off_road_km_*' and in 'total_km'",
- "contract_note": "modes.road.enabled is False in pilot.yaml; this matrix does not enable the mode",
+ "contract_note": "modes.road.enabled is True in pilot.yaml; this matrix does not enable the mode",
  "hubs": [],
  "road_cells": 154475,
  "destinations": {

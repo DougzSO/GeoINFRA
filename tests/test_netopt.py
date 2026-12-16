@@ -595,8 +595,8 @@ def test_sp_base_preset_independent_routes_and_bounded_shared_network():
     )
     result = netopt.alternatives(graph, road, params, pilot, configs=("a", "b"))
     alts = by_id(result)
-    # the road matrix exists but the pilot does not enable the truck: no d, no e
-    assert set(result["omitted_configurations"]) == {"d", "e"}
+    # the pilot enables the truck (REPLAN as a road node, HIPÓTESE): d and e exist
+    assert result["omitted_configurations"] == {}
     a = alts["a"]
     assert a["status"] == "optimal" and a["balance"]["closed"] is True
     assert sum(r["decision"] == "pipeline" for r in a["level2"]["sources"]) == 131
@@ -608,6 +608,39 @@ def test_sp_base_preset_independent_routes_and_bounded_shared_network():
         assert cost(b) <= cost(a) * (1 + 1e-9)
     else:
         assert "não prova inviabilidade" in b["level1"]["status_reason"]
+
+
+def test_sp_truck_configurations_d_and_e_are_labelled_and_drawn_per_modal():
+    graph = load(MODELAR / "sp/graph_W1-ibge.json")
+    road = load(MODELAR / "sp/road_matrix_W1-ibge.json")
+    pilot = netopt.load_pilot(ROOT / "data/pilots/sp/pilot.yaml")
+    assert pilot["modes"]["road"]["enabled"] is True
+    assert pilot["modes"]["road"]["nodes"] == ["REPLAN"]
+    assert "HIPÓTESE" in pilot["modes"]["road"]["note"]
+    # rail stays off: no rail terminal with a source, and the reason is on the contract
+    assert pilot["modes"]["rail"]["enabled"] is False
+    assert "terminal" in pilot["modes"]["rail"]["note"]
+    params = netopt.params_from_costs(
+        time_limit_s=10.0, multiple_optima_check=False, shortfall_penalty_per_kt=1e6
+    )
+    result = netopt.alternatives(graph, road, params, pilot, configs=("d", "e"))
+    alts = by_id(result)
+    assert set(alts) == {"d", "e"}
+    for alt in alts.values():
+        assert alt["status"] == "optimal" and alt["balance"]["closed"] is True
+        assert any("liquefação e terminal não incluídos" in w for w in alt["warnings"])
+        legs = [
+            f
+            for f in alt["geojson"]["features"]
+            if f["properties"].get("mode") == "road"
+        ]
+        n_road = sum(r["decision"] == "road" for r in alt["level2"]["sources"])
+        assert len(legs) == n_road > 0
+        assert all("schematic" in f["properties"]["geometry_kind"] for f in legs)
+    # d may choose the network or the truck per plant; with these costs every plant
+    # goes by truck, so d and e agree (a result, not an assumption)
+    d, e = alts["d"], alts["e"]
+    assert cost(d) <= cost(e) * (1 + 1e-9)
 
 
 # --------------------------------------------------------------------------- #

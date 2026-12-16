@@ -1385,6 +1385,11 @@ def _truck_solution(model: _Model, params: NetoptParams) -> _Solution:
     return _choice_solution("e", model, params, options)
 
 
+def decisions_modes(solution: _Solution) -> set[str]:
+    """The modes some source was actually sent by."""
+    return {d["mode"] for d in solution.served.values()}
+
+
 # --------------------------------------------------------------------------- #
 # Attribution, balance and assembly
 # --------------------------------------------------------------------------- #
@@ -1807,6 +1812,8 @@ def _assemble(
                 direct_cost=direct,
                 total_cost=shared + direct,
             )
+            if config == "a":
+                row["km"] = decision["km"]
             if config != "a" and kt_km.get(s) is not None:
                 row["mean_haul_km"] = kt_km[s] / supply
         else:
@@ -1888,6 +1895,12 @@ def _assemble(
         )
     if params.not_included:
         warnings.append(f"{NOT_INCLUDED}: " + "; ".join(params.not_included))
+    if "road" in decisions_modes(solution):
+        warnings.append(
+            "caminhão: liquefação e terminal não incluídos (Stolaroff et al., 2021, "
+            "CO₂ criogênico); o custo por t do caminhão não é comparável em "
+            "abrangência ao do duto"
+        )
     territorial = _alert_totals(model, used_edges)
     if territorial.get("evaluated"):
         hot = {
@@ -1955,7 +1968,43 @@ def _assemble(
     }
     result["balance"] = balance
     result["geojson"] = _geojson(model, used_edges, edge_rows, geometry, nodes)
+    result["geojson"]["features"].extend(_leg_features(legs_rows, nodes))
     return result
+
+
+def _leg_features(
+    legs: Sequence[Mapping[str, Any]], nodes: Mapping[str, Mapping[str, Any]]
+) -> list[dict[str, Any]]:
+    """One schematic line per truck or rail leg, from the source to its destination.
+
+    The road matrix holds kilometres, not geometry: the line is a straight segment
+    between the two nodes and says so. It is not a road route.
+    """
+    features = []
+    for leg in legs:
+        a, b = nodes.get(leg["source"], {}), nodes.get(leg["to"], {})
+        if a.get("lon") is None or b.get("lon") is None:
+            continue
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "mode": leg["mode"],
+                    "source": leg["source"],
+                    "to": leg["to"],
+                    "km": leg["km"],
+                    "kt": leg["kt"],
+                    "cost": leg["cost"],
+                    "geometry_kind": "straight line source to destination "
+                    "(schematic; km come from the road matrix, not from this line)",
+                },
+                "geometry": {
+                    "type": "LineString",
+                    "coordinates": [[a["lon"], a["lat"]], [b["lon"], b["lat"]]],
+                },
+            }
+        )
+    return features
 
 
 def _geojson(

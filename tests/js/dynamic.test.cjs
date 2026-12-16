@@ -74,12 +74,12 @@ for (const id of pilots) {
   test(`${id}: the default request is the engine's default plus the pilot's default configurations`, () => {
     const { controls } = core.buildControls(contractOf(id), costParams);
     const request = core.toRunRequest(controls, core.defaultValues(controls));
-    // SP opens on the shared networks b and c (ADR-0028); ES only allows a (ADR-0030)
+    // SP opens on the shared networks b and c (ADR-0028) and the truck ones d and e (road mode enabled, HIPÓTESE); ES only allows a (ADR-0030)
     // the second MILP solve of the multiple-optima check stays off unless the user asks (ADR-0028)
     // SP: delivery by shortfall penalty (HIPÓTESE) so no preset leaves the equality infeasible;
     // ES keeps the engine's equality (only config a, results unchanged)
     assert.deepStrictEqual(request.params, {
-      configs: id === "sp" ? ["b", "c"] : ["a"],
+      configs: id === "sp" ? ["b", "c", "d", "e"] : ["a"],
       options: id === "sp"
         ? { multiple_optima_check: false, shortfall_penalty_per_kt: core.DEFAULT_SHORTFALL_PENALTY }
         : { multiple_optima_check: false },
@@ -417,3 +417,22 @@ test("modal and LCOT: the modal comes from the decisions, the LCOT from the engi
   assert.strictEqual(core.lcotOf(solved("a", { pipeline: 1 }, null)), null);
   assert.strictEqual(core.lcotOf({ id: "a", status: "infeasible", level1: { cost_per_t: 3 } }), null);
 });
+
+test("modal per source: summary counts, single-modal explanation and LCOT x distance points", () => {
+  const src = (source, decision, kt, perT, extra = {}) => ({ source, decision, supply_kt: kt, cost_per_t: perT, total_cost: perT * kt * 1000, ...extra });
+  const mixed = { id: "d", status: "optimal", level1: { objective: { total: 1, currency: "USD", base_year: 2024 }, decisions: { pipeline: 2, road: 1 }, cost_per_t: 5 },
+    level2: { sources: [src("A", "pipeline", 100, 30, { mean_haul_km: 80 }), src("B", "pipeline", 50, 40, { mean_haul_km: 120 }), src("C", "road", 20, 10, { km: 150 }), { source: "X", decision: "excluded", supply_kt: null }] } };
+  const summary = core.modalSummary(mixed);
+  assert.deepStrictEqual(summary.map((s) => [s.mode, s.plants, s.kt]), [["pipeline", 2, 150], ["road", 1, 20]]);
+  assert.ok(Math.abs(summary[0].meanKm - (80 * 100 + 120 * 50) / 150) < 1e-9);
+  assert.strictEqual(core.singleModalNote(mixed, { alternatives: [mixed] }), null); // two modals: nothing to explain
+  const onlyTruck = { id: "d", status: "optimal", level1: { objective: { total: 1, currency: "USD", base_year: 2024 }, decisions: { road: 2 }, cost_per_t: 6 },
+    level2: { sources: [src("C", "road", 20, 10, { km: 150 }), src("D", "road", 30, 12, { km: 200 })] } };
+  const b = { id: "b", status: "optimal", level1: { objective: { total: 1, currency: "USD", base_year: 2024 }, decisions: { pipeline: 2 }, cost_per_t: 90 }, level2: { sources: [] } };
+  const note = core.singleModalNote(onlyTruck, { alternatives: [onlyTruck, b] });
+  assert.ok(/um só modal/.test(note) && /liquefação e terminal/.test(note) && /b 90/.test(note));
+  assert.strictEqual(core.singleModalNote({ ...onlyTruck, id: "e" }, { alternatives: [] }), null);
+  const points = core.lcotDistancePoints([mixed]);
+  assert.deepStrictEqual(points.map((p) => [p.source, p.mode, p.km, p.lcot]), [["A", "pipeline", 80, 30], ["B", "pipeline", 120, 40], ["C", "road", 150, 10]]);
+});
+

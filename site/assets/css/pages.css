@@ -1034,4 +1034,6 @@
 .dyn-main-col{font-weight:700;color:var(--navy);white-space:nowrap}
 .dyn-minor{color:var(--muted);font-size:11px}
 .dyn-modal-legend{margin:0 0 4px}
+.dyn-scatter{width:100%;max-width:680px;height:auto;font-family:"DM Mono",monospace;fill:#34475b}
+.dyn-modal-summary{font-weight:600}
 @media(max-width:700px){.dyn-bar-row{grid-template-columns:1fr}.dyn-layout{grid-template-columns:1fr}}

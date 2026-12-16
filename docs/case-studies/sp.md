@@ -30,11 +30,17 @@ completos tem entre 4.337 e 5.273 nós; o cenário W1-ibge (padrão) tem 4.870 n
 
 ## Configurações rodadas
 
-O motor roda no navegador e no Python com o mesmo código. Nesta rodada, as configurações padrão:
+O motor roda no navegador e no Python com o mesmo código. Nesta rodada, as configurações padrão (b, c, d e e):
 
 - **b, rede compartilhada:** os ramais se juntam em uma árvore; o custo é repartido por fluxo × km.
 - **c, tronco pela faixa com ramais** (ADR-0034): cada usina chega à faixa por um ramal, o tronco segue
   OSBRA/GASBOL com um nó a cada 10 km e uma ligação calculada leva ao destino.
+- **d, misto (duto ou caminhão por usina, por MILP) e e, só caminhão** (ADR-0035): a REPLAN é destino
+  rodoviário por HIPÓTESE (sem terminal de recebimento documentado). O custo do caminhão é de Stolaroff et
+  al. (2021), sem liquefação e sem terminal. No cenário W1-ibge as duas escolhem o caminhão para as 131
+  usinas (LCOT 46,69 USD/t): d mostra um só modal porque, com esses custos, o caminhão sai mais barato por
+  usina; não é prova de que o caminhão é melhor, porque as abrangências de custo diferem. A ferrovia não
+  está habilitada (sem terminal ferroviário com fonte).
 
 Cenários espaciais (superfície de custo): W1-ibge (padrão), W2-ibge, W3-ibge, P-ana e a sensibilidade
 W2-ibge-sensitivity-r2. A penalidade de déficit é uma hipótese; ver limitações.

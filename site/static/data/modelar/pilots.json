@@ -99,14 +99,16 @@
           "note": "somente alternativas por duto (SP-2, etapa 2)"
         },
         "road": {
-          "enabled": false,
-          "nodes": [],
-          "note": "o piloto não fornece terminais rodoviários"
+          "enabled": true,
+          "nodes": [
+            "REPLAN"
+          ],
+          "note": "HIPÓTESE: a REPLAN recebe CO₂ por caminhão, sem terminal de recebimento documentado; custo de Stolaroff et al. (2021), sem liquefação e sem terminais"
         },
         "rail": {
           "enabled": false,
           "nodes": [],
-          "note": "o piloto não fornece terminais ferroviários"
+          "note": "não habilitada: o piloto não tem terminal ferroviário com fonte (as camadas de terminais do IPR não trazem atributo ferroviário)"
         },
         "waterway": {
           "enabled": false,

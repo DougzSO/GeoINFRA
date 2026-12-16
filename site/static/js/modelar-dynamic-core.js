@@ -20,7 +20,8 @@
   // Keys of the view state that the renderer reads (instant controls).
   const VIEW_KEYS = ["sort_by", "map_metric", "level2_rows"];
   // Configurations of geoinfra.netopt.CONFIGS. The defaults are the shared-network ones, b and c
-  // on the reference routes (ADR-0028); a stays available for comparison.
+  // on the reference routes (ADR-0028), plus the truck ones, d and e, when the pilot enables the
+  // road mode (they solve in seconds); a stays available for comparison.
   const CONFIG_NAMES = {
     a: "rotas independentes (comparação)",
     b: "rede compartilhada (rotas de referência)",
@@ -28,7 +29,7 @@
     d: "misto (rede, caminhão ou ferrovia), por MILP",
     e: "só caminhão",
   };
-  const DEFAULT_CONFIGS = ["b", "c"];
+  const DEFAULT_CONFIGS = ["b", "c", "d", "e"];
   // Candidate edges of the network configurations (geoinfra.netopt.SCOPES).
   const SCOPE_LABELS = {
     reference_routes: "só rotas de referência (R0): rápida, ótimo provado",
@@ -416,6 +417,60 @@
     if (alt && alt.id === "e") return [modalLabel("road")];
     return [modalLabel("pipeline")];
   }
+  /* Per modal of an alternative's sources (level 2): plants, kt/year, cost and kt-weighted mean km.
+   * Only sources the engine served; "excluded" is not a modal. */
+  function modalSummary(alt) {
+    const rows = ((alt && alt.level2 && alt.level2.sources) || []).filter((r) => r.decision && r.decision !== "excluded");
+    const by = new Map();
+    rows.forEach((r) => {
+      const km = Number.isFinite(r.km) ? r.km : Number.isFinite(r.mean_haul_km) ? r.mean_haul_km : null;
+      const e = by.get(r.decision) || { mode: r.decision, label: modalLabel(r.decision), plants: 0, kt: 0, cost: 0, ktKm: 0, ktWithKm: 0 };
+      e.plants += 1;
+      e.kt += r.supply_kt || 0;
+      e.cost += r.total_cost || 0;
+      if (km !== null && r.supply_kt) { e.ktKm += km * r.supply_kt; e.ktWithKm += r.supply_kt; }
+      by.set(r.decision, e);
+    });
+    return [...by.values()].map((e) => ({
+      mode: e.mode, label: e.label, plants: e.plants, kt: e.kt, cost: e.cost,
+      meanKm: e.ktWithKm ? e.ktKm / e.ktWithKm : null,
+      lcot: e.kt ? e.cost / (e.kt * 1000) : null,
+    }));
+  }
+
+  /* Why a mixed alternative (d) shows one modal only: said from the numbers of the same run, never
+   * assumed. Null when the alternative has two or more modals, or is not d. */
+  const number = (value, digits = 0) =>
+    Number.isFinite(value) ? value.toLocaleString("pt-BR", { maximumFractionDigits: digits, minimumFractionDigits: digits }) : "—";
+  function singleModalNote(alt, result) {
+    if (!alt || alt.id !== "d" || !hasSolution(alt)) return null;
+    const summary = modalSummary(alt);
+    if (summary.length !== 1) return null;
+    const only = summary[0];
+    const o = alt.level1.objective;
+    const others = ((result && result.alternatives) || [])
+      .filter((a) => ["b", "c", "e"].includes(a.id) && hasSolution(a) && a.level1.objective.currency === o.currency && a.level1.objective.base_year === o.base_year && lcotOf(a) !== null)
+      .map((a) => `${a.id} ${number(lcotOf(a), 2)}`);
+    return `d usou um só modal (${only.label}, ${only.plants} de ${only.plants} usinas atendidas). O MILP escolhe por usina o menor custo entre a rede compartilhada e o caminhão, e o caminhão saiu mais barato em todas: LCOT de d ${number(lcotOf(alt), 2)} ${o.currency}/t`
+      + (others.length ? `; nas demais alternativas deste cálculo (${others.join("; ")})` : "")
+      + `. Isto não prova que o caminhão é melhor: o custo do caminhão exclui liquefação e terminal (Stolaroff et al., 2021) e o do duto exclui outros itens; as abrangências diferem.`;
+  }
+
+  /* Points of the LCOT x distance chart: one per served source, x = km of the leg (truck) or of the
+   * mean haul (pipeline), y = engine cost per tonne. */
+  function lcotDistancePoints(alts) {
+    const points = [];
+    (alts || []).filter(hasSolution).forEach((alt) => {
+      ((alt.level2 && alt.level2.sources) || []).forEach((r) => {
+        if (!r.decision || r.decision === "excluded" || !Number.isFinite(r.cost_per_t)) return;
+        const km = Number.isFinite(r.km) ? r.km : Number.isFinite(r.mean_haul_km) ? r.mean_haul_km : null;
+        if (km === null) return;
+        points.push({ alt: alt.id, mode: r.decision, source: r.source, km, lcot: r.cost_per_t, kt: r.supply_kt });
+      });
+    });
+    return points;
+  }
+
   /* LCOT: annualised transport cost per tonne of CO2 delivered (engine "cost_per_t"). */
   const lcotOf = (alt) => (hasSolution(alt) && alt.level1 && Number.isFinite(alt.level1.cost_per_t) ? alt.level1.cost_per_t : null);
 
@@ -529,7 +584,7 @@
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
-    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
+    hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, lcotDistancePoints, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

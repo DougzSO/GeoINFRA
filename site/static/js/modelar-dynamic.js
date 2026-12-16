@@ -64,6 +64,7 @@
     let busy = false;
     let generation = 0;
     let selected = null;
+    let contractModes = {}; // modes block of the pilot contract (enabled or not, with the reason)
     let shown = new Set();
     const expanded = new Set();
     const compareSel = new Set();
@@ -325,6 +326,12 @@
     const sealBadges = (alt) =>
       el("span", { class: "dyn-seals" }, ((alt.seal && alt.seal.selo) || []).map((s) => el("span", { class: `dyn-origin is-${slug(s)}`, text: s })));
 
+    // "duto: 12 usinas (340 kt/ano) + rodoviário (caminhão): 119 usinas (8.082 kt/ano)"
+    const modalCounts = (alt) => {
+      const parts = core.modalSummary(alt).map((s) => `${s.label}: ${s.plants} usina${s.plants === 1 ? "" : "s"} (${number(s.kt, 0)} kt/ano)`);
+      return parts.length ? parts.join(" + ") : core.modalsOf(alt).join(" + ");
+    };
+
     const drawMap = (ranked) => {
       edgeLayer.clearLayers();
       const picked = ranked.filter((a) => shown.has(a.id) && core.hasSolution(a) && a.geojson);
@@ -341,11 +348,12 @@
           style: (f) => ({
             color: useCost ? scale.color(value(f)) : neutral[index % neutral.length],
             weight: f.properties.reference ? 2 : 3,
-            dashArray: f.properties.reference ? "6 4" : null,
+            dashArray: f.properties.mode === "road" ? "2 7" : f.properties.reference ? "6 4" : null,
+            lineCap: f.properties.mode === "road" ? "round" : "butt",
             opacity: 0.9,
           }),
           onEachFeature: (f, layer) => layer.bindTooltip(
-            `${alt.id} · modal: ${core.modalsOf(alt).join(" + ")} — ${number(f.properties.km, 1)} km, custo ${money(f.properties.cost, alt.level1.objective.currency)}/ano — ${f.properties.geometry_kind}`),
+            `${alt.id} · modal do trecho: ${core.modalLabel(f.properties.mode || "pipeline")}${f.properties.source ? ` (usina ${f.properties.source} → ${f.properties.to})` : ""} — ${number(f.properties.km, 1)} km, custo ${money(f.properties.cost, alt.level1.objective.currency)}/ano — ${f.properties.geometry_kind}`),
         }).addTo(edgeLayer);
       });
       updateContext({ alternatives: picked });
@@ -353,7 +361,7 @@
       legend.replaceChildren();
       if (picked.length) {
         legend.append(el("p", { class: "dyn-modal-legend" }, el("strong", { text: "Modal dos trechos: " }),
-          picked.map((a) => `${a.id} ${core.modalsOf(a).join(" + ")}`).join("; ") + ". Cada trecho desenhado é do modal da sua alternativa."));
+          picked.map((a) => `${a.id} ${modalCounts(a)}`).join("; ") + ". Linha cheia ou tracejada longa: duto; pontilhada: trecho de caminhão, reta esquemática da usina ao destino (os km vêm da matriz rodoviária, não da linha)."));
       }
       if (!picked.length) legend.append(el("p", { text: ranked.some(core.hasSolution) ? "Nenhuma alternativa no mapa." : "Nenhuma alternativa com solução: nada a desenhar no mapa (veja o motivo na tabela)." }));
       else if (useCost) {
@@ -413,12 +421,66 @@
         : `Valores em ${cur ?? "—"} por ano. A divisão CAPEX/OPEX deriva do objetivo e dos parâmetros PIPE-CRF e PIPE-OM efetivos; custos de caminhão e ferrovia entram como OPEX.` }));
     };
 
+    // LCOT x distance by modal: one point per served source (x: km of the truck leg or mean haul of the
+    // pipeline, y: engine cost per tonne). Truck points sit on a straight line (linear rate per t-km).
+    const MODE_COLORS = { pipeline: "#0b3a66", road: "#c0561b", rail: "#5b7f2b" };
+    const drawDistance = (ranked) => {
+      const box = $("chart-distance");
+      box.replaceChildren();
+      const picked = ranked.filter((a) => core.hasSolution(a));
+      const points = core.lcotDistancePoints(picked);
+      if (!points.length) {
+        box.append(el("p", { class: "dyn-hint", text: "Curva LCOT × distância indisponível: nenhuma usina atendida com distância conhecida." }));
+        return;
+      }
+      const cur = picked[0].level1.objective.currency;
+      const W = 640, H = 300, L = 58, B = 40, T = 12, R = 12;
+      const maxX = Math.max(...points.map((p) => p.km)) * 1.05;
+      const maxY = Math.max(...points.map((p) => p.lcot)) * 1.05;
+      const sx = (v) => L + ((W - L - R) * v) / maxX;
+      const sy = (v) => H - B - ((H - B - T) * v) / maxY;
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("class", "dyn-scatter");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", `LCOT em ${cur} por t contra a distância em km, por modal`);
+      const add = (tag, attrs, text) => {
+        const node = document.createElementNS(NS, tag);
+        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+        if (text !== undefined) node.textContent = text;
+        svg.append(node);
+        return node;
+      };
+      for (let i = 0; i <= 4; i += 1) {
+        const x = (maxX * i) / 4;
+        const y = (maxY * i) / 4;
+        add("line", { x1: sx(x), x2: sx(x), y1: T, y2: H - B, stroke: "#dde3ea" });
+        add("line", { x1: L, x2: W - R, y1: sy(y), y2: sy(y), stroke: "#dde3ea" });
+        add("text", { x: sx(x), y: H - B + 14, "text-anchor": "middle", "font-size": 10 }, number(x, 0));
+        add("text", { x: L - 6, y: sy(y) + 3, "text-anchor": "end", "font-size": 10 }, number(y, 0));
+      }
+      add("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11 }, "distância (km)");
+      add("text", { x: 12, y: (T + H - B) / 2, "text-anchor": "middle", "font-size": 11, transform: `rotate(-90 12 ${(T + H - B) / 2})` }, `${cur}/t`);
+      points.forEach((p) => {
+        const c = add("circle", { cx: sx(p.km), cy: sy(p.lcot), r: 3, fill: MODE_COLORS[p.mode] || "#8a96a3", "fill-opacity": 0.55, "data-mode": p.mode, "data-alt": p.alt });
+        c.append(Object.assign(document.createElementNS(NS, "title"), { textContent: `${p.alt} · usina ${p.source} · ${core.modalLabel(p.mode)} · ${number(p.km, 1)} km · ${cur} ${number(p.lcot, 2)}/t · ${number(p.kt, 1)} kt/ano` }));
+      });
+      const modes = [...new Set(points.map((p) => p.mode))];
+      const counts = modes.map((m) => `${core.modalLabel(m)}: ${points.filter((p) => p.mode === m).length} pontos`);
+      box.append(svg, el("div", { class: "dyn-keys" }, modes.map((m) =>
+        el("span", { class: "modelar-key" }, el("i", { style: `background:${MODE_COLORS[m] || "#8a96a3"}` }), core.modalLabel(m)))),
+      el("p", { class: "dyn-hint", text: `Um ponto por usina atendida em cada alternativa mostrada (${counts.join("; ")}). Eixo x: km do trecho de caminhão ou distância média ponderada pelo fluxo no duto; eixo y: custo por t da usina. No caminhão o custo é linear na distância (taxa por t-km, sem liquefação nem terminal); no duto depende do fluxo agregado, não só da distância. Triagem, não validação.` }));
+    };
+
     const level2 = (alt) => {
       const o = alt.level1.objective;
       const l2sources = (alt.level2 && alt.level2.sources) || [];
       const ex = (alt.level1.territorial && alt.level1.territorial.exposed_km) || {};
       const rows = core.sourcesOfLevel2(alt, values.level2_rows);
       return el("div", { class: "dyn-l2" },
+        el("p", { class: "dyn-modal-summary", text: `Modal por usina: ${modalCounts(alt)}.` }),
+        core.singleModalNote(alt, run.result) ? el("p", { class: "dyn-hint", text: core.singleModalNote(alt, run.result) }) : null,
         el("p", {}, `Equilíbrio de massa: ${alt.balance && alt.balance.closed ? "fechado" : "NÃO fechado"}; entregue ${number(alt.level1.delivered_kt_per_year, 1)} kt/ano. Custo parcial (itens não incluídos ficam fora do total).`),
         Object.keys(ex).length ? el("p", { text: "Exposição territorial (km, triagem; não é validação): " + Object.entries(ex).map(([k, v]) => `${k} ${number(v, 1)}`).join("; ") }) : null,
         el("table", { class: "modelar-table" },
@@ -467,7 +529,7 @@
         body.append(el("tr", { class: selected === alt.id ? "is-selected" : "" },
           el("td", {}, toggle), el("td", {}, showBox),
           el("td", { text: `${alt.id} · ${alt.name}` }),
-          el("td", { class: "dyn-modal", text: core.modalsOf(alt).join(" + ") }),
+          el("td", { class: "dyn-modal", text: modalCounts(alt) }),
           el("td", { class: alt.status === "optimal" ? "dyn-status" : "dyn-status is-warn", text: core.STATUS_LABELS[alt.status] || alt.status }),
           el("td", { class: "dyn-main-col", text: core.lcotOf(alt) === null ? "—" : `${o.currency ?? ""} ${number(core.lcotOf(alt), 2)}/t`.trim() }),
           el("td", { text: number(alt.level1.delivered_kt_per_year, 1) }),
@@ -504,6 +566,11 @@
       part("tabela", () => drawTable(ranked));
       part("mapa", () => drawMap(ranked));
       part("gráfico", () => drawChart(ranked));
+      part("curva LCOT × distância", () => drawDistance(ranked));
+      part("modais não habilitados", () => {
+        const off = Object.entries(contractModes).filter(([, m]) => m && m.enabled === false && m.note).map(([k, m]) => `${core.modalLabel(k)}: ${m.note}`);
+        if (off.length) box.append(el("p", { class: "dyn-hint", text: "Modais não habilitados neste piloto: " + off.join(" | ") }));
+      });
       if (failures.length) box.append(el("p", { class: "dyn-warn", role: "alert", text: `Parte do resultado não pôde ser exibida (${failures.join("; ")}). Os demais dados continuam disponíveis.` }));
       $("export").hidden = false;
     }
@@ -589,6 +656,7 @@
       ]);
       if (!live()) return;
       ({ controls, notIncluded } = core.buildControls(contract, costParams));
+      contractModes = contract.modes || {};
       presets = (contract.criteria_presets || []).map((p) => ({ ...p, rules: p.rules || {} }));
       criteriaTable = presets.length ? await load(`../../modelar/engine/criteria/${pilot.id}.json`).catch(() => null) : null;
       if (!live()) return;

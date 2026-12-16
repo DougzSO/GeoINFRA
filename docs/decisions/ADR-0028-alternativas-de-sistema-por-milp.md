@@ -158,8 +158,9 @@ faixa em `c`.
 - Compressão, condicionamento, carga e descarga em hub e terminais: "não incluído"; todo total é
   parcial.
 - Fontes são nós do grafo e podem servir de passagem; a conexão vem só das arestas do grafo.
-- A matriz rodoviária do SP existe, mas `modes.road.enabled` é falso: `d` e `e` não são geradas
-  para o SP. Rail não tem matriz em nenhum piloto.
+- A matriz rodoviária do SP existe. Até 15/12/2026 `modes.road.enabled` era falso no SP; desde o
+  ADR-0035 a REPLAN é destino rodoviário (HIPÓTESE) e `d` e `e` são geradas. Rail não tem matriz
+  em nenhum piloto e não está habilitada no SP.
 - O grafo do ES tem oferta só no nó O3 (394 kt/ano central); O1 e O2 ficam excluídos até haver
   oferta (`supply_override_kt`, origem `USUÁRIO`). Nada é estimado.
 - Alternativas de triagem: não são rota aprovada, viabilidade nem validação de engenharia.

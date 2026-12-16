@@ -1,6 +1,6 @@
 {
  "schema": "corridor-graph/1",
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "pilot": "sp",
  "preset": "P-ana",
  "route_kind": "cells",
@@ -9,20 +9,20 @@
   "data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src/route_cells.npz": "d5b846590585980aac5c4133660739783fd0bc6ab3852caa952190f6a6533e04",
   "data/supply/sp2/alternatives/alt-sp2-v3-ANA-131src/catalogue.csv": "90a0bd7d76effa75ccc9ee63379f28cefd99079581bdc21120dd36953568b2ea"
  },
- "pilot_yaml_sha256": "72d92ba1067264503e67d5f62003155039b772448d31dba704760ed98a86cf1a",
+ "pilot_yaml_sha256": "401e687d81107900c4fd8bb626df0bca47bf878183ed0faa34da7d7173bded93",
  "code_sha256": {
-  "scripts/build_corridor_graph.py": "0fdd55dc881ab2da0f65ef3c3514e628920bd75ddc7beeabe8dcf17eca68e97f",
+  "scripts/build_corridor_graph.py": "f21cb14821e8a5e9140c5fff0f1f873e67671efbc7fbf7752faf254768a2e14e",
   "src/geoinfra/corridor_graph.py": "f01f3c480297de191b3904d5036ae0c3e9e8e934026b1a8c8d2cbde1adf3c26b"
  },
  "outputs_sha256": {
   "graph_P-ana.json": "623c653a01e02d523c1d82a0496c5af6366c2729b74ccd69df9051f561e7b88e",
   "graph_P-ana.geojson": "19ab668dff884bfbe56d9cd11cc7549b4cb2725650650d13bdd2bf3905d52afe",
-  "road_matrix_P-ana.json": "980a414356e57a90bb9af187f1f1a410557d8167ccd6a1c1b0031c14ec4255ee"
+  "road_matrix_P-ana.json": "adaddc5198b851fc891d6ed3203ae0bfff3c03ce93ff1f0f527e60b20872c3b6"
  },
  "output_bytes": {
   "graph_P-ana.json": 3779575,
   "graph_P-ana.geojson": 1898764,
-  "road_matrix_P-ana.json": 26207
+  "road_matrix_P-ana.json": 26206
  },
  "counts": {
   "nodes": 5273,

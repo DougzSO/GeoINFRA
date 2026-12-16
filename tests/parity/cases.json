@@ -10,6 +10,7 @@
     {"id": "sp-W1-ibge-a-high-brl", "pilot": "sp", "preset": "W1-ibge", "configs": ["a"], "options": {"variant": "high", "target_currency": "BRL"}},
     {"id": "sp-W1-ibge-bc", "pilot": "sp", "preset": "W1-ibge", "configs": ["b", "c"], "summary_configs": ["c"], "options": {"mip_rel_gap": 1e-6, "time_limit_s": 300, "multiple_optima_check": false}},
     {"id": "sp-W1-ibge-bc-reduction", "pilot": "sp", "preset": "W1-ibge", "configs": ["b", "c"], "summary_configs": ["c"], "options": {"mip_rel_gap": 1e-6, "time_limit_s": 300, "reference_reduction": 0.3, "multiple_optima_check": false}},
+    {"id": "sp-W1-ibge-de", "pilot": "sp", "preset": "W1-ibge", "configs": ["d", "e"], "options": {"multiple_optima_check": false, "shortfall_penalty_per_kt": 1000000}},
     {"id": "sp-W1-ibge-b", "pilot": "sp", "preset": "W1-ibge", "configs": ["b"], "options": {"multiple_optima_check": false}},
     {"id": "sp-W1-ibge-c-branch100", "pilot": "sp", "preset": "W1-ibge", "configs": ["c"], "summary_configs": ["c"], "options": {"mip_rel_gap": 1e-6, "time_limit_s": 300, "max_branch_km": 100, "multiple_optima_check": false}},
     {"id": "sp-W2-ibge-bc", "pilot": "sp", "preset": "W2-ibge", "configs": ["b", "c"], "summary_configs": ["c"], "options": {"mip_rel_gap": 1e-6, "time_limit_s": 300}},

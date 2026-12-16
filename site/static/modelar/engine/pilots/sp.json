@@ -29,7 +29,7 @@
    "capacity": "ausente",
    "name": "Refinaria de Paulínia (REPLAN)",
    "node_id": "REPLAN",
-   "note": "Point of the refinery (IPR CCUS layer 11). Not a storage site and not a confirmed receiving terminal; no receiving capacity is registered.",
+   "note": "Point of the refinery (IPR CCUS layer 11). Not a storage site and not a confirmed receiving terminal; no receiving capacity is registered. Road destination (HIPÓTESE): receipt by truck at the refinery point, with no documented receiving terminal, unloading bay or regasification step; the truck kilometres end at the nearest cell of the mapped road network.",
    "role": "geographic reference destination"
   }
  ],
@@ -158,17 +158,19 @@
    "nodes": [
     "REPLAN"
    ],
-   "note": "Pipeline alternatives only (SP-2 stage 2)."
+   "note": "Pipeline alternatives (SP-2 stage 2)."
   },
   "rail": {
    "enabled": false,
    "nodes": [],
-   "note": "The pilot supplies no rail terminals."
+   "note": "Not enabled. The pilot has no rail terminal with a source: the IPR terminal layers (21, 37, 367) carry no rail attribute and none is registered under reference_infrastructure.terminals. The IBGE rail raster exists (sp1a.ibge_rail, 10,981 cells) but a route on it needs an origin and a destination rail terminal."
   },
   "road": {
-   "enabled": false,
-   "nodes": [],
-   "note": "The pilot supplies no road terminals."
+   "enabled": true,
+   "nodes": [
+    "REPLAN"
+   ],
+   "note": "HIPÓTESE: the refinery receives CO2 by truck; no receiving terminal is documented. Truck cost is Stolaroff et al. (2021), cryogenic CO2, a linear rate per t-km with liquefaction, conditioning, hub handling and terminals NOT included. Kilometres come from the road matrix (rasterised IBGE roads), not from a verified road network."
   },
   "waterway": {
    "enabled": false,

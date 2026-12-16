@@ -4,7 +4,7 @@
 > Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.
 
 Data de geração: 2026-12-16
-Commit do código: a26c99b (com alterações locais)
+Commit do código: 8083e77 (com alterações locais)
 Hash do contrato do piloto (`pilot.yaml`, JSON canônico): `2fdbf401ee5a1239`
 Configurações executadas: a · opções: `{"multiple_optima_check": false}`
 Parâmetros de custo: PIPE-CRF 0,1500 · PIPE-OM 0,0250 (a divisão CAPEX/OPEX deriva do custo da rede com estes dois valores; não é saída separada do motor)
@@ -35,6 +35,14 @@ Valores anuais em USD de 2024 (moeda e ano-base na tabela). LCOT = custo anualiz
 | Preset | Alt. | Fontes atendidas | LCOT mínimo | LCOT mediano | LCOT máximo |
 |---|---|---|---|---|---|
 | corridors-8E | a | 1 | 41,91 | 41,91 | 41,91 |
+
+## Modal por usina
+
+| Preset | Alt. | Usinas por modal | LCOT por modal (moeda/t) |
+|---|---|---|---|
+| corridors-8E | a | duto: 1 | duto 41,91 |
+
+**Ferrovia não habilitada** (sem terminal ferroviário com fonte no contrato do piloto). Nota do contrato: The pilot supplies no rail terminals.
 
 ## O que o custo não inclui
 

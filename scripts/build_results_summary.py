@@ -22,7 +22,7 @@ Two runs give the same files, except the volatile parts: the generation date, th
 and the solver wall-clock (``solve_s`` column and the final timing table). ``stable()``
 removes exactly those, and is what the tests compare.
 
-The default request is the one the page sends on load: SP runs configurations b and c with a
+The default request is the one the page sends on load: SP runs configurations b, c, d and e with a
 shortfall penalty of 1,000,000 per kt (DEFAULT_SHORTFALL_PENALTY of
 ``site/static/js/modelar-dynamic-core.js``); ES runs configuration a only (ADR-0030).
 Nothing is estimated here: a status other than optimal is written as such, without figures.
@@ -59,7 +59,7 @@ PRIVATE_SP = ROOT / "data" / "private" / "sp"
 # Default request of the page (``toRunRequest`` on the default values); see the module docstring.
 DEFAULT_REQUEST: dict[str, tuple[list[str], dict[str, Any]]] = {
     "sp": (
-        ["b", "c"],
+        ["b", "c", "d", "e"],
         {"multiple_optima_check": False, "shortfall_penalty_per_kt": 1_000_000},
     ),
     "es": (["a"], {"multiple_optima_check": False}),
@@ -87,6 +87,7 @@ CSV_COLUMNS = [
     "base_year",
     "cost_partial",
     "mip_gap",
+    "plants_by_modal",
     "seals",
     "params_sha256",
     "graph_sha256",
@@ -171,6 +172,87 @@ def run_pilot(pilot: str) -> dict[str, Any]:
     }
 
 
+def modal_counts(alt: Mapping[str, Any]) -> str:
+    """``mode:plants`` pairs of the served sources, e.g. ``pipeline:12|road:119``."""
+    found: dict[str, int] = {}
+    for s in (alt.get("level2") or {}).get("sources", []):
+        if s.get("decision") not in (None, "excluded"):
+            found[s["decision"]] = found.get(s["decision"], 0) + 1
+    return "|".join(f"{k}:{v}" for k, v in sorted(found.items()))
+
+
+def modal_section(
+    rows: Sequence[Mapping[str, Any]], contract: Mapping[str, Any]
+) -> list[str]:
+    """Modal per plant for every alternative, plus the reason when d keeps one modal only."""
+    label = {"pipeline": "duto", "road": "caminhão", "rail": "ferrovia"}
+    lines = [
+        "",
+        "## Modal por usina",
+        "",
+        "| Preset | Alt. | Usinas por modal | LCOT por modal (moeda/t) |",
+        "|---|---|---|---|",
+    ]
+    for r in rows:
+        if r["lcot"] is None:
+            continue
+        by: dict[str, list[float]] = {}
+        kt: dict[str, float] = {}
+        cost: dict[str, float] = {}
+        for s in (r["_alt"].get("level2") or {}).get("sources", []):
+            if s.get("decision") in (None, "excluded"):
+                continue
+            by.setdefault(s["decision"], []).append(s["cost_per_t"])
+            kt[s["decision"]] = kt.get(s["decision"], 0.0) + s["supply_kt"]
+            cost[s["decision"]] = cost.get(s["decision"], 0.0) + s["total_cost"]
+        plants = " + ".join(
+            f"{label.get(m, m)}: {len(v)}" for m, v in sorted(by.items())
+        )
+        lcots = " · ".join(
+            f"{label.get(m, m)} {br(cost[m] / (kt[m] * 1000), 2)}" for m in sorted(by)
+        )
+        lines.append(f"| {r['preset']} | {r['alternative']} | {plants} | {lcots} |")
+    single = [
+        r
+        for r in rows
+        if r["alternative"] == "d"
+        and r["lcot"] is not None
+        and "|" not in r["plants_by_modal"]
+    ]
+    if single:
+        mine = single[0]["preset"]
+        base = {
+            r["alternative"]: r
+            for r in rows
+            if r["preset"] == mine and r["lcot"] is not None
+        }
+        others = "; ".join(
+            f"{k} {br(base[k]['lcot'], 2)}" for k in ("b", "c", "e") if k in base
+        )
+        lines += [
+            "",
+            "**Por que d tem um só modal.** O MILP de d escolhe, por usina, o menor custo "
+            "entre a rede compartilhada e o caminhão até a REPLAN. Em "
+            f"{', '.join(sorted({r['preset'] for r in single}))} o caminhão saiu mais barato "
+            f"para todas as usinas atendidas (modal único: {label.get(single[0]['plants_by_modal'].split(':')[0], 'ver tabela')}); "
+            f"no preset {mine} o LCOT de d é {br(single[0]['lcot'], 2)} USD/t "
+            f"(demais alternativas: {others}). Isto não mostra que o caminhão é melhor: o custo "
+            "do caminhão é uma taxa linear por t-km de Stolaroff et al. (2021), CO₂ criogênico, "
+            "**sem liquefação e sem terminal**, e o da rede tem outros itens fora; as "
+            "abrangências diferem e nenhuma das duas inclui captura. O recebimento por caminhão "
+            "na REPLAN é HIPÓTESE (sem terminal documentado). Os km rodoviários vêm da "
+            "matriz sobre as rodovias do IBGE rasterizadas, não de uma rede viária verificada.",
+        ]
+    rail = (contract.get("modes") or {}).get("rail") or {}
+    if rail.get("enabled") is False and rail.get("note"):
+        lines += [
+            "",
+            "**Ferrovia não habilitada** (sem terminal ferroviário com fonte no contrato do piloto). "
+            "Nota do contrato: " + " ".join(str(rail["note"]).split()),
+        ]
+    return lines
+
+
 def rows_of(
     run: Mapping[str, Any], pilot: str, crf: float, om: float
 ) -> list[dict[str, Any]]:
@@ -207,6 +289,7 @@ def rows_of(
                 "base_year": objective.get("base_year", ""),
                 "cost_partial": bool(objective.get("partial")) if solved else "",
                 "mip_gap": (alt.get("solver") or {}).get("mip_gap"),
+                "plants_by_modal": modal_counts(alt) if solved else "",
                 "seals": "+".join((alt.get("seal") or {}).get("selo", [])),
                 "params_sha256": result["seal"]["params_sha256"],
                 "graph_sha256": result["seal"]["graph_sha256"],
@@ -242,6 +325,7 @@ def csv_text(rows: Sequence[Mapping[str, Any]]) -> str:
                 r["base_year"],
                 r["cost_partial"],
                 "" if r["mip_gap"] is None else f"{r['mip_gap']:.2e}",
+                r["plants_by_modal"],
                 r["seals"],
                 r["params_sha256"],
                 r["graph_sha256"],
@@ -584,6 +668,8 @@ def results_markdown(
                 f"| {r['preset']} | {r['alternative']} | {len(values)} | {br(values[0], 2)} | "
                 f"{br(statistics.median(values), 2)} | {br(values[-1], 2)} |"
             )
+    if any(r["plants_by_modal"] for r in rows):
+        lines += modal_section(rows, data["contract"])
     missing = not_included(data["runs"][0]["result"])
     lines += ["", "## O que o custo não inclui", ""]
     lines += [f"- {m.removeprefix('não incluído: ')}" for m in missing] or [
