@@ -11,7 +11,7 @@ Data: 15/12/2026. Situação: **ACCEPTED** (decisão do responsável do projeto,
 3. **Registro de resultado:** com a base SP-1c a maior usina tem **194,2 kt/a** (cenário
    central); o preset seleciona **zero usinas**. Isso é **resultado a mostrar, não erro**:
    a interface exibe "0 usinas selecionadas" com a explicação.
-4. Os valores da Petrobras (3,8 e 2,7 Mt/a por tronco) sugerem outra base (emissão bruta,
+4. Os valores de oferta por tronco do estudo externo (internos, não versionados) sugerem outra base (emissão bruta,
    etanol anidro e hidratado somados, ou cogeração). A base usada pela Petrobras segue
    **não confirmada**; consulta `NOT_SENT`.
 

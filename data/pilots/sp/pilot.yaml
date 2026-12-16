@@ -164,11 +164,15 @@ spatial_presets:
 criteria_presets:
   - name: petrobras-criteria
     description: >-
-      At least 200 kt/a and within 100 km of the right of way. Selects zero
-      plants on SP-1c (largest plant 194.2 kt/a); a result to display, not an error (ADR-0025).
+      More than 200 kt/a and less than 100 km (straight line) from the GASBOL or
+      OSBRA right of way, destination REPLAN. Selects zero plants on SP-1c
+      (largest plant 194.2 kt/a central); a result to display, not an error
+      (ADR-0025). Thresholds are editable in the portal.
     rules:
       min_supply_kt_per_year: 200
       max_distance_to_right_of_way_km: 100
+      trunks: [GASBOL, OSBRA]
+      destinations: [REPLAN]
     origin: HIPÓTESE
   - name: all-sp1c-sources
     description: All SP-1c sources in the supply table, no filter.

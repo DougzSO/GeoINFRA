@@ -229,3 +229,19 @@ function sortKeys(value) {
   if (value && typeof value === "object") return Object.fromEntries(Object.keys(value).sort().map((k) => [k, sortKeys(value[k])]));
   return value;
 }
+
+test("criteria presets: the Petrobras preset selects zero on SP-1c and mirrors the Python rule", () => {
+  const table = JSON.parse(read("site/static/modelar/engine/criteria/sp.json"));
+  const preset = contractOf("sp").criteria_presets.find((p) => p.name === "petrobras-criteria");
+  assert.deepStrictEqual(preset.rules.trunks, ["GASBOL", "OSBRA"]);
+  const none = core.selectByCriteria(table.rows, preset.rules, "central");
+  assert.strictEqual(none.selected.length, 0);
+  assert.ok(core.selectByCriteria(table.rows, preset.rules, "high").selected.length > 0);
+  const relaxed = core.selectByCriteria(table.rows, { ...preset.rules, min_supply_kt_per_year: 150 }, "central");
+  assert.ok(relaxed.selected.length > 0 && relaxed.lineKm > 0);
+  // Strict comparison and a missing distance is never zero.
+  const rows = [{ facility_id: "a", supply_central_kt: 200, dist_gasbol_km: 10 }, { facility_id: "b", supply_central_kt: 201, dist_gasbol_km: null }];
+  const out = core.selectByCriteria(rows, { min_supply_kt_per_year: 200, max_distance_to_right_of_way_km: 100, trunks: ["GASBOL"] }, "central");
+  assert.strictEqual(out.selected.length, 0);
+  assert.strictEqual(out.withoutDistance, 1);
+});

@@ -2,12 +2,19 @@
  "candidate_hubs": [],
  "criteria_presets": [
   {
-   "description": "At least 200 kt/a and within 100 km of the right of way. Selects zero plants on SP-1c (largest plant 194.2 kt/a); a result to display, not an error (ADR-0025).",
+   "description": "More than 200 kt/a and less than 100 km (straight line) from the GASBOL or OSBRA right of way, destination REPLAN. Selects zero plants on SP-1c (largest plant 194.2 kt/a central); a result to display, not an error (ADR-0025). Thresholds are editable in the portal.",
    "name": "petrobras-criteria",
    "origin": "HIPÓTESE",
    "rules": {
+    "destinations": [
+     "REPLAN"
+    ],
     "max_distance_to_right_of_way_km": 100,
-    "min_supply_kt_per_year": 200
+    "min_supply_kt_per_year": 200,
+    "trunks": [
+     "GASBOL",
+     "OSBRA"
+    ]
    }
   },
   {

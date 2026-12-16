@@ -1,0 +1,1443 @@
+{
+ "pilot_id": "sp",
+ "basis": "SP-1c (data/supply/sp1c/sp2_supply.csv), scenarios of class C",
+ "supply_unit": "kt CO2/year",
+ "distance_unit": "km, straight line to the mapped trunk (plants.csv, SP-1b); no connectivity implied",
+ "sources": [
+  "data/supply/sp1c/sp2_supply.csv",
+  "data/supply/sp1c/facilities.csv",
+  "data/networks/pilot_sp/plants.csv"
+ ],
+ "rows": [
+  {
+   "facility_id": "SP-ANP-07969961000239",
+   "name": "",
+   "supply_low_kt": 27.219,
+   "supply_central_kt": 32.372,
+   "supply_high_kt": 36.897,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-08070508007261",
+   "name": "",
+   "supply_low_kt": 29.26,
+   "supply_central_kt": 34.8,
+   "supply_high_kt": 39.665,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-08070508012001",
+   "name": "",
+   "supply_low_kt": 21.775,
+   "supply_central_kt": 25.898,
+   "supply_high_kt": 29.518,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-34656444000100",
+   "name": "",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-45483450000110",
+   "name": "",
+   "supply_low_kt": 36.065,
+   "supply_central_kt": 42.893,
+   "supply_high_kt": 48.889,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-45968162000156",
+   "name": "",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-47080619000974",
+   "name": "",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-53811006050200",
+   "name": "",
+   "supply_low_kt": 26.538,
+   "supply_central_kt": 31.563,
+   "supply_high_kt": 35.975,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-53906384000172",
+   "name": "",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-56723257000207",
+   "name": "",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-ANP-60960471000173",
+   "name": "",
+   "supply_low_kt": 34.704,
+   "supply_central_kt": 41.274,
+   "supply_high_kt": 47.044,
+   "dist_osbra_km": null,
+   "dist_gasbol_km": null,
+   "dist_destination_km": null
+  },
+  {
+   "facility_id": "SP-IPR4-100",
+   "name": "Barra Grande",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 155.1,
+   "dist_gasbol_km": 85.5,
+   "dist_destination_km": 165.7
+  },
+  {
+   "facility_id": "SP-IPR4-102",
+   "name": "Batatais",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 36.5,
+   "dist_gasbol_km": 146.7,
+   "dist_destination_km": 224.0
+  },
+  {
+   "facility_id": "SP-IPR4-103",
+   "name": "Batatais - Unidade Lins",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 174.5,
+   "dist_gasbol_km": 10.7,
+   "dist_destination_km": 276.6
+  },
+  {
+   "facility_id": "SP-IPR4-104",
+   "name": "Bazan",
+   "supply_low_kt": 61.242,
+   "supply_central_kt": 72.837,
+   "supply_high_kt": 83.019,
+   "dist_osbra_km": 11.8,
+   "dist_gasbol_km": 105.6,
+   "dist_destination_km": 211.7
+  },
+  {
+   "facility_id": "SP-IPR4-105",
+   "name": "Bela Vista",
+   "supply_low_kt": 55.798,
+   "supply_central_kt": 66.363,
+   "supply_high_kt": 75.639,
+   "dist_osbra_km": 19.0,
+   "dist_gasbol_km": 110.4,
+   "dist_destination_km": 220.3
+  },
+  {
+   "facility_id": "SP-IPR4-112",
+   "name": "BIOSEV - UNIDADE COLOMBIA",
+   "supply_low_kt": 37.426,
+   "supply_central_kt": 44.512,
+   "supply_high_kt": 50.734,
+   "dist_osbra_km": 79.1,
+   "dist_gasbol_km": 175.1,
+   "dist_destination_km": 315.6
+  },
+  {
+   "facility_id": "SP-IPR4-116",
+   "name": "BIOSEV - Unidade MB",
+   "supply_low_kt": 47.633,
+   "supply_central_kt": 56.651,
+   "supply_high_kt": 64.57,
+   "dist_osbra_km": 28.4,
+   "dist_gasbol_km": 124.8,
+   "dist_destination_km": 241.5
+  },
+  {
+   "facility_id": "SP-IPR4-120",
+   "name": "BIOSEV - Unidade Santa Elisa",
+   "supply_low_kt": 78.254,
+   "supply_central_kt": 93.07,
+   "supply_high_kt": 106.079,
+   "dist_osbra_km": 19.1,
+   "dist_gasbol_km": 92.4,
+   "dist_destination_km": 203.4
+  },
+  {
+   "facility_id": "SP-IPR4-121",
+   "name": "BIOSEV - Unidade Vale do Rosário",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 7.3,
+   "dist_gasbol_km": 147.5,
+   "dist_destination_km": 250.1
+  },
+  {
+   "facility_id": "SP-IPR4-125",
+   "name": "Branco Peres",
+   "supply_low_kt": 25.858,
+   "supply_central_kt": 30.753,
+   "supply_high_kt": 35.052,
+   "dist_osbra_km": 325.0,
+   "dist_gasbol_km": 25.4,
+   "dist_destination_km": 423.4
+  },
+  {
+   "facility_id": "SP-IPR4-128",
+   "name": "Buriti",
+   "supply_low_kt": 163.312,
+   "supply_central_kt": 194.232,
+   "supply_high_kt": 221.383,
+   "dist_osbra_km": 20.7,
+   "dist_gasbol_km": 199.0,
+   "dist_destination_km": 282.9
+  },
+  {
+   "facility_id": "SP-IPR4-135",
+   "name": "Caeté - Unidade Paulicéia",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 401.1,
+   "dist_gasbol_km": 33.3,
+   "dist_destination_km": 504.1
+  },
+  {
+   "facility_id": "SP-IPR4-136",
+   "name": "Cafealcool",
+   "supply_low_kt": 32.254,
+   "supply_central_kt": 38.361,
+   "supply_high_kt": 43.723,
+   "dist_osbra_km": 187.0,
+   "dist_gasbol_km": 9.7,
+   "dist_destination_km": 275.1
+  },
+  {
+   "facility_id": "SP-IPR4-142",
+   "name": "Carolo (N.Sra. Aparecida - BC Pontal)",
+   "supply_low_kt": 25.858,
+   "supply_central_kt": 30.753,
+   "supply_high_kt": 35.052,
+   "dist_osbra_km": 9.2,
+   "dist_gasbol_km": 105.3,
+   "dist_destination_km": 209.6
+  },
+  {
+   "facility_id": "SP-IPR4-150",
+   "name": "Cereale",
+   "supply_low_kt": 4.083,
+   "supply_central_kt": 4.856,
+   "supply_high_kt": 5.535,
+   "dist_osbra_km": 111.2,
+   "dist_gasbol_km": 46.7,
+   "dist_destination_km": 136.5
+  },
+  {
+   "facility_id": "SP-IPR4-153",
+   "name": "Cevasa",
+   "supply_low_kt": 61.242,
+   "supply_central_kt": 72.837,
+   "supply_high_kt": 83.019,
+   "dist_osbra_km": 50.6,
+   "dist_gasbol_km": 151.6,
+   "dist_destination_km": 220.9
+  },
+  {
+   "facility_id": "SP-IPR4-157",
+   "name": "Clealco - Unidade Queiroz",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 247.8,
+   "dist_gasbol_km": 35.1,
+   "dist_destination_km": 332.3
+  },
+  {
+   "facility_id": "SP-IPR4-160",
+   "name": "Cocal",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 328.9,
+   "dist_gasbol_km": 125.1,
+   "dist_destination_km": 375.4
+  },
+  {
+   "facility_id": "SP-IPR4-161",
+   "name": "Cocal - Unidade Narandiba",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 399.5,
+   "dist_gasbol_km": 150.2,
+   "dist_destination_km": 448.6
+  },
+  {
+   "facility_id": "SP-IPR4-162",
+   "name": "COFCO BRASIL S.A.",
+   "supply_low_kt": 83.017,
+   "supply_central_kt": 98.735,
+   "supply_high_kt": 112.537,
+   "dist_osbra_km": 237.7,
+   "dist_gasbol_km": 105.5,
+   "dist_destination_km": 404.4
+  },
+  {
+   "facility_id": "SP-IPR4-163",
+   "name": "COFCO BRASIL S.A.",
+   "supply_low_kt": 95.265,
+   "supply_central_kt": 113.302,
+   "supply_high_kt": 129.14,
+   "dist_osbra_km": 210.3,
+   "dist_gasbol_km": 101.5,
+   "dist_destination_km": 375.2
+  },
+  {
+   "facility_id": "SP-IPR4-164",
+   "name": "COFCO BRASIL S.A.",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 111.4,
+   "dist_gasbol_km": 77.8,
+   "dist_destination_km": 261.5
+  },
+  {
+   "facility_id": "SP-IPR4-165",
+   "name": "COFCO BRASIL S.A.",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 147.3,
+   "dist_gasbol_km": 67.7,
+   "dist_destination_km": 288.2
+  },
+  {
+   "facility_id": "SP-IPR4-166",
+   "name": "Colombo",
+   "supply_low_kt": 95.265,
+   "supply_central_kt": 113.302,
+   "supply_high_kt": 129.14,
+   "dist_osbra_km": 96.3,
+   "dist_gasbol_km": 64.7,
+   "dist_destination_km": 242.1
+  },
+  {
+   "facility_id": "SP-IPR4-167",
+   "name": "Colombo (Unidade Palestina)",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 180.7,
+   "dist_gasbol_km": 151.5,
+   "dist_destination_km": 378.4
+  },
+  {
+   "facility_id": "SP-IPR4-168",
+   "name": "Colorado",
+   "supply_low_kt": 119.082,
+   "supply_central_kt": 141.628,
+   "supply_high_kt": 161.425,
+   "dist_osbra_km": 33.1,
+   "dist_gasbol_km": 179.5,
+   "dist_destination_km": 291.4
+  },
+  {
+   "facility_id": "SP-IPR4-170",
+   "name": "Comanche-Tatuí",
+   "supply_low_kt": 8.166,
+   "supply_central_kt": 9.712,
+   "supply_high_kt": 11.069,
+   "dist_osbra_km": 102.0,
+   "dist_gasbol_km": 93.7,
+   "dist_destination_km": 100.3
+  },
+  {
+   "facility_id": "SP-IPR4-179",
+   "name": "Coplasa",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 206.0,
+   "dist_gasbol_km": 60.0,
+   "dist_destination_km": 342.9
+  },
+  {
+   "facility_id": "SP-IPR4-189",
+   "name": "Da Mata",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 304.9,
+   "dist_gasbol_km": 26.2,
+   "dist_destination_km": 424.8
+  },
+  {
+   "facility_id": "SP-IPR4-190",
+   "name": "Da Pedra",
+   "supply_low_kt": 95.265,
+   "supply_central_kt": 113.302,
+   "supply_high_kt": 129.14,
+   "dist_osbra_km": 22.8,
+   "dist_gasbol_km": 100.2,
+   "dist_destination_km": 178.7
+  },
+  {
+   "facility_id": "SP-IPR4-195",
+   "name": "Della Coletta",
+   "supply_low_kt": 27.899,
+   "supply_central_kt": 33.181,
+   "supply_high_kt": 37.82,
+   "dist_osbra_km": 122.5,
+   "dist_gasbol_km": 22.6,
+   "dist_destination_km": 177.4
+  },
+  {
+   "facility_id": "SP-IPR4-200",
+   "name": "DESTILARIA IPANEMA LTDA",
+   "supply_low_kt": 6.805,
+   "supply_central_kt": 8.093,
+   "supply_high_kt": 9.224,
+   "dist_osbra_km": 217.0,
+   "dist_gasbol_km": 24.7,
+   "dist_destination_km": 334.5
+  },
+  {
+   "facility_id": "SP-IPR4-202",
+   "name": "Diana",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 206.8,
+   "dist_gasbol_km": 17.4,
+   "dist_destination_km": 319.3
+  },
+  {
+   "facility_id": "SP-IPR4-206",
+   "name": "Engenho Meneghetti",
+   "supply_low_kt": 12.248,
+   "supply_central_kt": 14.567,
+   "supply_high_kt": 16.604,
+   "dist_osbra_km": 79.0,
+   "dist_gasbol_km": 29.2,
+   "dist_destination_km": 108.1
+  },
+  {
+   "facility_id": "SP-IPR4-207",
+   "name": "Ester",
+   "supply_low_kt": 30.621,
+   "supply_central_kt": 36.419,
+   "supply_high_kt": 41.509,
+   "dist_osbra_km": 8.3,
+   "dist_gasbol_km": 4.0,
+   "dist_destination_km": 10.3
+  },
+  {
+   "facility_id": "SP-IPR4-208",
+   "name": "ETH - Conquista do Pontal",
+   "supply_low_kt": 95.265,
+   "supply_central_kt": 113.302,
+   "supply_high_kt": 129.14,
+   "dist_osbra_km": 452.8,
+   "dist_gasbol_km": 161.0,
+   "dist_destination_km": 510.6
+  },
+  {
+   "facility_id": "SP-IPR4-213",
+   "name": "Ferrari / São Marino",
+   "supply_low_kt": 54.437,
+   "supply_central_kt": 64.744,
+   "supply_high_kt": 73.794,
+   "dist_osbra_km": 8.8,
+   "dist_gasbol_km": 58.9,
+   "dist_destination_km": 100.4
+  },
+  {
+   "facility_id": "SP-IPR4-215",
+   "name": "Figueira - Alcoazul",
+   "supply_low_kt": 47.633,
+   "supply_central_kt": 56.651,
+   "supply_high_kt": 64.57,
+   "dist_osbra_km": 273.7,
+   "dist_gasbol_km": 31.1,
+   "dist_destination_km": 395.8
+  },
+  {
+   "facility_id": "SP-IPR4-216",
+   "name": "Figueira - Generalco",
+   "supply_low_kt": 38.787,
+   "supply_central_kt": 46.13,
+   "supply_high_kt": 52.579,
+   "dist_osbra_km": 255.4,
+   "dist_gasbol_km": 88.8,
+   "dist_destination_km": 411.2
+  },
+  {
+   "facility_id": "SP-IPR4-225",
+   "name": "Guaíra",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 33.8,
+   "dist_gasbol_km": 164.2,
+   "dist_destination_km": 278.6
+  },
+  {
+   "facility_id": "SP-IPR4-226",
+   "name": "Guarani - Unidade Cruz Alta",
+   "supply_low_kt": 32.662,
+   "supply_central_kt": 38.846,
+   "supply_high_kt": 44.277,
+   "dist_osbra_km": 122.3,
+   "dist_gasbol_km": 118.4,
+   "dist_destination_km": 303.9
+  },
+  {
+   "facility_id": "SP-IPR4-227",
+   "name": "Guarani - Unidade Mandu Guaíra",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 51.3,
+   "dist_gasbol_km": 153.3,
+   "dist_destination_km": 281.0
+  },
+  {
+   "facility_id": "SP-IPR4-228",
+   "name": "Guarani - Unidade Tanabi",
+   "supply_low_kt": 48.994,
+   "supply_central_kt": 58.27,
+   "supply_high_kt": 66.415,
+   "dist_osbra_km": 168.3,
+   "dist_gasbol_km": 125.1,
+   "dist_destination_km": 350.7
+  },
+  {
+   "facility_id": "SP-IPR4-229",
+   "name": "Guariroba",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 197.9,
+   "dist_gasbol_km": 157.0,
+   "dist_destination_km": 396.4
+  },
+  {
+   "facility_id": "SP-IPR4-230",
+   "name": "Iacanga",
+   "supply_low_kt": 64.644,
+   "supply_central_kt": 76.884,
+   "supply_high_kt": 87.631,
+   "dist_osbra_km": 131.5,
+   "dist_gasbol_km": 2.1,
+   "dist_destination_km": 218.0
+  },
+  {
+   "facility_id": "SP-IPR4-233",
+   "name": "Ibéria",
+   "supply_low_kt": 32.662,
+   "supply_central_kt": 38.846,
+   "supply_high_kt": 44.277,
+   "dist_osbra_km": 286.6,
+   "dist_gasbol_km": 81.9,
+   "dist_destination_km": 349.0
+  },
+  {
+   "facility_id": "SP-IPR4-239",
+   "name": "Interlagos",
+   "supply_low_kt": 98.668,
+   "supply_central_kt": 117.349,
+   "supply_high_kt": 133.752,
+   "dist_osbra_km": 345.5,
+   "dist_gasbol_km": 63.1,
+   "dist_destination_km": 489.2
+  },
+  {
+   "facility_id": "SP-IPR4-240",
+   "name": "Ipê",
+   "supply_low_kt": 136.093,
+   "supply_central_kt": 161.86,
+   "supply_high_kt": 184.486,
+   "dist_osbra_km": 369.4,
+   "dist_gasbol_km": 11.0,
+   "dist_destination_km": 478.8
+  },
+  {
+   "facility_id": "SP-IPR4-241",
+   "name": "Ipiranga",
+   "supply_low_kt": 30.621,
+   "supply_central_kt": 36.419,
+   "supply_high_kt": 41.509,
+   "dist_osbra_km": 27.4,
+   "dist_gasbol_km": 31.6,
+   "dist_destination_km": 117.2
+  },
+  {
+   "facility_id": "SP-IPR4-242",
+   "name": "Ipiranga II - Santo Alexandre",
+   "supply_low_kt": 47.633,
+   "supply_central_kt": 56.651,
+   "supply_high_kt": 64.57,
+   "dist_osbra_km": 47.3,
+   "dist_gasbol_km": 113.1,
+   "dist_destination_km": 153.4
+  },
+  {
+   "facility_id": "SP-IPR4-244",
+   "name": "Iracema",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 36.2,
+   "dist_gasbol_km": 4.4,
+   "dist_destination_km": 42.4
+  },
+  {
+   "facility_id": "SP-IPR4-245",
+   "name": "Irmãos Malosso",
+   "supply_low_kt": 27.219,
+   "supply_central_kt": 32.372,
+   "supply_high_kt": 36.897,
+   "dist_osbra_km": 106.1,
+   "dist_gasbol_km": 19.7,
+   "dist_destination_km": 212.1
+  },
+  {
+   "facility_id": "SP-IPR4-247",
+   "name": "Itajobi",
+   "supply_low_kt": 36.745,
+   "supply_central_kt": 43.702,
+   "supply_high_kt": 49.811,
+   "dist_osbra_km": 127.4,
+   "dist_gasbol_km": 65.4,
+   "dist_destination_km": 266.8
+  },
+  {
+   "facility_id": "SP-IPR4-259",
+   "name": "José Granelli",
+   "supply_low_kt": 6.805,
+   "supply_central_kt": 8.093,
+   "supply_high_kt": 9.224,
+   "dist_osbra_km": 50.4,
+   "dist_gasbol_km": 13.1,
+   "dist_destination_km": 62.7
+  },
+  {
+   "facility_id": "SP-IPR4-267",
+   "name": "Londra",
+   "supply_low_kt": 27.899,
+   "supply_central_kt": 33.181,
+   "supply_high_kt": 37.82,
+   "dist_osbra_km": 205.5,
+   "dist_gasbol_km": 180.8,
+   "dist_destination_km": 203.6
+  },
+  {
+   "facility_id": "SP-IPR4-268",
+   "name": "Lopes da Silva",
+   "supply_low_kt": 13.609,
+   "supply_central_kt": 16.186,
+   "supply_high_kt": 18.449,
+   "dist_osbra_km": 13.4,
+   "dist_gasbol_km": 83.6,
+   "dist_destination_km": 192.8
+  },
+  {
+   "facility_id": "SP-IPR4-276",
+   "name": "Moema",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 154.0,
+   "dist_gasbol_km": 157.9,
+   "dist_destination_km": 358.9
+  },
+  {
+   "facility_id": "SP-IPR4-279",
+   "name": "Monterey",
+   "supply_low_kt": 44.23,
+   "supply_central_kt": 52.605,
+   "supply_high_kt": 59.958,
+   "dist_osbra_km": 190.0,
+   "dist_gasbol_km": 42.8,
+   "dist_destination_km": 316.3
+  },
+  {
+   "facility_id": "SP-IPR4-281",
+   "name": "Moreno",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 13.3,
+   "dist_gasbol_km": 63.4,
+   "dist_destination_km": 152.3
+  },
+  {
+   "facility_id": "SP-IPR4-282",
+   "name": "Nardini",
+   "supply_low_kt": 71.449,
+   "supply_central_kt": 84.977,
+   "supply_high_kt": 96.855,
+   "dist_osbra_km": 77.1,
+   "dist_gasbol_km": 71.8,
+   "dist_destination_km": 231.2
+  },
+  {
+   "facility_id": "SP-IPR4-283",
+   "name": "Nova Era",
+   "supply_low_kt": 5.784,
+   "supply_central_kt": 6.879,
+   "supply_high_kt": 7.841,
+   "dist_osbra_km": 65.3,
+   "dist_gasbol_km": 1.9,
+   "dist_destination_km": 128.6
+  },
+  {
+   "facility_id": "SP-IPR4-286",
+   "name": "Nova Moreno",
+   "supply_low_kt": 61.242,
+   "supply_central_kt": 72.837,
+   "supply_high_kt": 83.019,
+   "dist_osbra_km": 185.5,
+   "dist_gasbol_km": 91.8,
+   "dist_destination_km": 344.6
+  },
+  {
+   "facility_id": "SP-IPR4-290",
+   "name": "Onda Verde (Usina Vale)",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 132.0,
+   "dist_gasbol_km": 124.9,
+   "dist_destination_km": 317.1
+  },
+  {
+   "facility_id": "SP-IPR4-291",
+   "name": "Ouroeste",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 269.6,
+   "dist_gasbol_km": 154.0,
+   "dist_destination_km": 459.1
+  },
+  {
+   "facility_id": "SP-IPR4-298",
+   "name": "Pederneiras",
+   "supply_low_kt": 8.166,
+   "supply_central_kt": 9.712,
+   "supply_high_kt": 11.069,
+   "dist_osbra_km": 73.6,
+   "dist_gasbol_km": 51.2,
+   "dist_destination_km": 71.7
+  },
+  {
+   "facility_id": "SP-IPR4-305",
+   "name": "Pioneiros",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 315.1,
+   "dist_gasbol_km": 54.2,
+   "dist_destination_km": 452.5
+  },
+  {
+   "facility_id": "SP-IPR4-306",
+   "name": "Pitangueiras",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 37.3,
+   "dist_gasbol_km": 94.3,
+   "dist_destination_km": 218.5
+  },
+  {
+   "facility_id": "SP-IPR4-310",
+   "name": "Pyles",
+   "supply_low_kt": 11.568,
+   "supply_central_kt": 13.758,
+   "supply_high_kt": 15.681,
+   "dist_osbra_km": 287.0,
+   "dist_gasbol_km": 124.2,
+   "dist_destination_km": 315.4
+  },
+  {
+   "facility_id": "SP-IPR4-311",
+   "name": "Quatá",
+   "supply_low_kt": 69.408,
+   "supply_central_kt": 82.549,
+   "supply_high_kt": 94.088,
+   "dist_osbra_km": 306.3,
+   "dist_gasbol_km": 97.9,
+   "dist_destination_km": 363.8
+  },
+  {
+   "facility_id": "SP-IPR4-312",
+   "name": "RAIZEN - Barra",
+   "supply_low_kt": 149.703,
+   "supply_central_kt": 178.046,
+   "supply_high_kt": 202.935,
+   "dist_osbra_km": 128.3,
+   "dist_gasbol_km": 64.9,
+   "dist_destination_km": 145.3
+  },
+  {
+   "facility_id": "SP-IPR4-313",
+   "name": "RAIZEN - Benálcool",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 297.3,
+   "dist_gasbol_km": 8.1,
+   "dist_destination_km": 409.6
+  },
+  {
+   "facility_id": "SP-IPR4-314",
+   "name": "RAIZEN - Bonfim",
+   "supply_low_kt": 137.454,
+   "supply_central_kt": 163.479,
+   "supply_high_kt": 186.331,
+   "dist_osbra_km": 45.5,
+   "dist_gasbol_km": 54.3,
+   "dist_destination_km": 186.9
+  },
+  {
+   "facility_id": "SP-IPR4-316",
+   "name": "RAIZEN - Costa Pinto",
+   "supply_low_kt": 96.354,
+   "supply_central_kt": 114.597,
+   "supply_high_kt": 130.616,
+   "dist_osbra_km": 53.0,
+   "dist_gasbol_km": 20.4,
+   "dist_destination_km": 56.0
+  },
+  {
+   "facility_id": "SP-IPR4-317",
+   "name": "RAIZEN - Destivale",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 265.7,
+   "dist_gasbol_km": 34.8,
+   "dist_destination_km": 389.6
+  },
+  {
+   "facility_id": "SP-IPR4-318",
+   "name": "RAIZEN - Diamante",
+   "supply_low_kt": 37.426,
+   "supply_central_kt": 44.512,
+   "supply_high_kt": 50.734,
+   "dist_osbra_km": 139.4,
+   "dist_gasbol_km": 56.5,
+   "dist_destination_km": 163.8
+  },
+  {
+   "facility_id": "SP-IPR4-319",
+   "name": "RAIZEN - Gasa",
+   "supply_low_kt": 97.987,
+   "supply_central_kt": 116.539,
+   "supply_high_kt": 132.83,
+   "dist_osbra_km": 346.0,
+   "dist_gasbol_km": 37.7,
+   "dist_destination_km": 477.3
+  },
+  {
+   "facility_id": "SP-IPR4-320",
+   "name": "RAIZEN - Ibaté",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 58.6,
+   "dist_gasbol_km": 1.0,
+   "dist_destination_km": 118.4
+  },
+  {
+   "facility_id": "SP-IPR4-321",
+   "name": "RAIZEN - Ipaussu",
+   "supply_low_kt": 27.219,
+   "supply_central_kt": 32.372,
+   "supply_high_kt": 36.897,
+   "dist_osbra_km": 253.6,
+   "dist_gasbol_km": 149.8,
+   "dist_destination_km": 254.2
+  },
+  {
+   "facility_id": "SP-IPR4-323",
+   "name": "RAIZEN - Junqueira",
+   "supply_low_kt": 66.005,
+   "supply_central_kt": 78.502,
+   "supply_high_kt": 89.476,
+   "dist_osbra_km": 9.1,
+   "dist_gasbol_km": 219.9,
+   "dist_destination_km": 310.8
+  },
+  {
+   "facility_id": "SP-IPR4-324",
+   "name": "RAIZEN - Maracaí",
+   "supply_low_kt": 43.21,
+   "supply_central_kt": 51.391,
+   "supply_high_kt": 58.574,
+   "dist_osbra_km": 321.3,
+   "dist_gasbol_km": 130.4,
+   "dist_destination_km": 360.7
+  },
+  {
+   "facility_id": "SP-IPR4-325",
+   "name": "RAIZEN - Mundial",
+   "supply_low_kt": 24.497,
+   "supply_central_kt": 29.135,
+   "supply_high_kt": 33.207,
+   "dist_osbra_km": 343.0,
+   "dist_gasbol_km": 4.0,
+   "dist_destination_km": 453.1
+  },
+  {
+   "facility_id": "SP-IPR4-326",
+   "name": "RAIZEN - Paraguaçú",
+   "supply_low_kt": 32.662,
+   "supply_central_kt": 38.846,
+   "supply_high_kt": 44.277,
+   "dist_osbra_km": 301.0,
+   "dist_gasbol_km": 113.7,
+   "dist_destination_km": 345.1
+  },
+  {
+   "facility_id": "SP-IPR4-327",
+   "name": "RAIZEN - Rafard",
+   "supply_low_kt": 27.219,
+   "supply_central_kt": 32.372,
+   "supply_high_kt": 36.897,
+   "dist_osbra_km": 51.3,
+   "dist_gasbol_km": 41.5,
+   "dist_destination_km": 49.4
+  },
+  {
+   "facility_id": "SP-IPR4-328",
+   "name": "RAIZEN - Santa Helena",
+   "supply_low_kt": 25.177,
+   "supply_central_kt": 29.944,
+   "supply_high_kt": 34.13,
+   "dist_osbra_km": 55.3,
+   "dist_gasbol_km": 28.0,
+   "dist_destination_km": 53.4
+  },
+  {
+   "facility_id": "SP-IPR4-330",
+   "name": "RAIZEN - TARUMÃ",
+   "supply_low_kt": 70.768,
+   "supply_central_kt": 84.167,
+   "supply_high_kt": 95.933,
+   "dist_osbra_km": 323.4,
+   "dist_gasbol_km": 149.1,
+   "dist_destination_km": 349.5
+  },
+  {
+   "facility_id": "SP-IPR4-331",
+   "name": "RAIZEN - Univalem",
+   "supply_low_kt": 48.994,
+   "supply_central_kt": 58.27,
+   "supply_high_kt": 66.415,
+   "dist_osbra_km": 316.2,
+   "dist_gasbol_km": 6.3,
+   "dist_destination_km": 422.5
+  },
+  {
+   "facility_id": "SP-IPR4-332",
+   "name": "Raizen Energia - Paraíso",
+   "supply_low_kt": 42.529,
+   "supply_central_kt": 50.581,
+   "supply_high_kt": 57.652,
+   "dist_osbra_km": 81.9,
+   "dist_gasbol_km": 33.4,
+   "dist_destination_km": 107.1
+  },
+  {
+   "facility_id": "SP-IPR4-333",
+   "name": "Raizen Energia - Santa Candida",
+   "supply_low_kt": 51.035,
+   "supply_central_kt": 60.698,
+   "supply_high_kt": 69.182,
+   "dist_osbra_km": 108.8,
+   "dist_gasbol_km": 24.1,
+   "dist_destination_km": 153.7
+  },
+  {
+   "facility_id": "SP-IPR4-340",
+   "name": "Rio Pardo",
+   "supply_low_kt": 37.426,
+   "supply_central_kt": 44.512,
+   "supply_high_kt": 50.734,
+   "dist_osbra_km": 189.3,
+   "dist_gasbol_km": 120.6,
+   "dist_destination_km": 191.2
+  },
+  {
+   "facility_id": "SP-IPR4-341",
+   "name": "Rio Vermelho",
+   "supply_low_kt": 33.343,
+   "supply_central_kt": 39.656,
+   "supply_high_kt": 45.199,
+   "dist_osbra_km": 358.8,
+   "dist_gasbol_km": 24.6,
+   "dist_destination_km": 461.9
+  },
+  {
+   "facility_id": "SP-IPR4-342",
+   "name": "Rosa S/A",
+   "supply_low_kt": 8.166,
+   "supply_central_kt": 9.712,
+   "supply_high_kt": 11.069,
+   "dist_osbra_km": 75.7,
+   "dist_gasbol_km": 69.1,
+   "dist_destination_km": 74.0
+  },
+  {
+   "facility_id": "SP-IPR4-344",
+   "name": "Santa Adélia",
+   "supply_low_kt": 47.633,
+   "supply_central_kt": 56.651,
+   "supply_high_kt": 64.57,
+   "dist_osbra_km": 28.4,
+   "dist_gasbol_km": 71.9,
+   "dist_destination_km": 192.3
+  },
+  {
+   "facility_id": "SP-IPR4-345",
+   "name": "Santa Albertina",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 293.0,
+   "dist_gasbol_km": 135.9,
+   "dist_destination_km": 471.7
+  },
+  {
+   "facility_id": "SP-IPR4-348",
+   "name": "Santa Cruz",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 55.7,
+   "dist_gasbol_km": 23.9,
+   "dist_destination_km": 144.5
+  },
+  {
+   "facility_id": "SP-IPR4-349",
+   "name": "Santa Fé",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 97.7,
+   "dist_gasbol_km": 4.1,
+   "dist_destination_km": 181.7
+  },
+  {
+   "facility_id": "SP-IPR4-353",
+   "name": "Santa Isabel",
+   "supply_low_kt": 47.633,
+   "supply_central_kt": 56.651,
+   "supply_high_kt": 64.57,
+   "dist_osbra_km": 138.9,
+   "dist_gasbol_km": 29.7,
+   "dist_destination_km": 251.9
+  },
+  {
+   "facility_id": "SP-IPR4-355",
+   "name": "Santa Lúcia",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 13.5,
+   "dist_gasbol_km": 23.7,
+   "dist_destination_km": 51.1
+  },
+  {
+   "facility_id": "SP-IPR4-359",
+   "name": "Santa Maria - Cerquilho",
+   "supply_low_kt": 39.467,
+   "supply_central_kt": 46.939,
+   "supply_high_kt": 53.501,
+   "dist_osbra_km": 82.7,
+   "dist_gasbol_km": 67.8,
+   "dist_destination_km": 80.8
+  },
+  {
+   "facility_id": "SP-IPR4-360",
+   "name": "Santa Maria - Manduri",
+   "supply_low_kt": 12.929,
+   "supply_central_kt": 15.377,
+   "supply_high_kt": 17.526,
+   "dist_osbra_km": 219.1,
+   "dist_gasbol_km": 137.5,
+   "dist_destination_km": 219.2
+  },
+  {
+   "facility_id": "SP-IPR4-361",
+   "name": "Santa Rita",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 12.6,
+   "dist_gasbol_km": 48.5,
+   "dist_destination_km": 122.8
+  },
+  {
+   "facility_id": "SP-IPR4-373",
+   "name": "Santo Antonio - AB",
+   "supply_low_kt": 48.313,
+   "supply_central_kt": 57.46,
+   "supply_high_kt": 65.493,
+   "dist_osbra_km": 7.4,
+   "dist_gasbol_km": 94.2,
+   "dist_destination_km": 197.0
+  },
+  {
+   "facility_id": "SP-IPR4-375",
+   "name": "São Domingos",
+   "supply_low_kt": 34.023,
+   "supply_central_kt": 40.465,
+   "supply_high_kt": 46.122,
+   "dist_osbra_km": 115.7,
+   "dist_gasbol_km": 78.6,
+   "dist_destination_km": 264.7
+  },
+  {
+   "facility_id": "SP-IPR4-376",
+   "name": "São Francisco (Barrinha)",
+   "supply_low_kt": 27.219,
+   "supply_central_kt": 32.372,
+   "supply_high_kt": 36.897,
+   "dist_osbra_km": 21.8,
+   "dist_gasbol_km": 84.5,
+   "dist_destination_km": 199.4
+  },
+  {
+   "facility_id": "SP-IPR4-379",
+   "name": "São João de Araras",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 12.6,
+   "dist_gasbol_km": 20.1,
+   "dist_destination_km": 39.9
+  },
+  {
+   "facility_id": "SP-IPR4-380",
+   "name": "São Joaquim",
+   "supply_low_kt": 37.426,
+   "supply_central_kt": 44.512,
+   "supply_high_kt": 50.734,
+   "dist_osbra_km": 307.3,
+   "dist_gasbol_km": 151.5,
+   "dist_destination_km": 322.0
+  },
+  {
+   "facility_id": "SP-IPR4-383",
+   "name": "São José Cia Energ.",
+   "supply_low_kt": 37.426,
+   "supply_central_kt": 44.512,
+   "supply_high_kt": 50.734,
+   "dist_osbra_km": 62.4,
+   "dist_gasbol_km": 130.9,
+   "dist_destination_km": 270.2
+  },
+  {
+   "facility_id": "SP-IPR4-384",
+   "name": "São José da Estiva",
+   "supply_low_kt": 77.573,
+   "supply_central_kt": 92.26,
+   "supply_high_kt": 105.157,
+   "dist_osbra_km": 135.9,
+   "dist_gasbol_km": 33.1,
+   "dist_destination_km": 251.5
+  },
+  {
+   "facility_id": "SP-IPR4-385",
+   "name": "São José ZL",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 152.9,
+   "dist_gasbol_km": 70.7,
+   "dist_destination_km": 170.0
+  },
+  {
+   "facility_id": "SP-IPR4-387",
+   "name": "São Luiz - Ourinhos",
+   "supply_low_kt": 74.851,
+   "supply_central_kt": 89.023,
+   "supply_high_kt": 101.467,
+   "dist_osbra_km": 264.6,
+   "dist_gasbol_km": 137.5,
+   "dist_destination_km": 270.0
+  },
+  {
+   "facility_id": "SP-IPR4-388",
+   "name": "São Manoel",
+   "supply_low_kt": 81.656,
+   "supply_central_kt": 97.116,
+   "supply_high_kt": 110.692,
+   "dist_osbra_km": 136.3,
+   "dist_gasbol_km": 85.8,
+   "dist_destination_km": 143.5
+  },
+  {
+   "facility_id": "SP-IPR4-389",
+   "name": "São Martinho",
+   "supply_low_kt": 149.022,
+   "supply_central_kt": 177.237,
+   "supply_high_kt": 202.012,
+   "dist_osbra_km": 25.0,
+   "dist_gasbol_km": 69.2,
+   "dist_destination_km": 186.2
+  },
+  {
+   "facility_id": "SP-IPR4-409",
+   "name": "UMOE Bioenergy",
+   "supply_low_kt": 88.461,
+   "supply_central_kt": 105.209,
+   "supply_high_kt": 119.916,
+   "dist_osbra_km": 431.5,
+   "dist_gasbol_km": 166.7,
+   "dist_destination_km": 481.4
+  },
+  {
+   "facility_id": "SP-IPR4-412",
+   "name": "Unialco",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 299.8,
+   "dist_gasbol_km": 16.1,
+   "dist_destination_km": 401.2
+  },
+  {
+   "facility_id": "SP-IPR4-414",
+   "name": "Unidade Tietê",
+   "supply_low_kt": 51.035,
+   "supply_central_kt": 60.698,
+   "supply_high_kt": 69.182,
+   "dist_osbra_km": 84.6,
+   "dist_gasbol_km": 85.2,
+   "dist_destination_km": 247.4
+  },
+  {
+   "facility_id": "SP-IPR4-418",
+   "name": "Usina Madhu(Equipav)",
+   "supply_low_kt": 108.875,
+   "supply_central_kt": 129.488,
+   "supply_high_kt": 147.589,
+   "dist_osbra_km": 205.6,
+   "dist_gasbol_km": 4.8,
+   "dist_destination_km": 303.0
+  },
+  {
+   "facility_id": "SP-IPR4-420",
+   "name": "Usina Santa Isabel S/A - Fartura",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 176.5,
+   "dist_gasbol_km": 53.3,
+   "dist_destination_km": 308.6
+  },
+  {
+   "facility_id": "SP-IPR4-421",
+   "name": "Usina Zanin",
+   "supply_low_kt": 42.189,
+   "supply_central_kt": 50.177,
+   "supply_high_kt": 57.191,
+   "dist_osbra_km": 70.9,
+   "dist_gasbol_km": 9.3,
+   "dist_destination_km": 143.9
+  },
+  {
+   "facility_id": "SP-IPR4-424",
+   "name": "Vale do Paraná S/A Álcool e Açúcar",
+   "supply_low_kt": 72.81,
+   "supply_central_kt": 86.595,
+   "supply_high_kt": 98.7,
+   "dist_osbra_km": 324.4,
+   "dist_gasbol_km": 85.5,
+   "dist_destination_km": 478.5
+  },
+  {
+   "facility_id": "SP-IPR4-431",
+   "name": "Vertente",
+   "supply_low_kt": 59.881,
+   "supply_central_kt": 71.218,
+   "supply_high_kt": 81.174,
+   "dist_osbra_km": 113.4,
+   "dist_gasbol_km": 151.7,
+   "dist_destination_km": 321.0
+  },
+  {
+   "facility_id": "SP-IPR4-433",
+   "name": "Viralcool",
+   "supply_low_kt": 42.529,
+   "supply_central_kt": 50.581,
+   "supply_high_kt": 57.652,
+   "dist_osbra_km": 36.1,
+   "dist_gasbol_km": 106.9,
+   "dist_destination_km": 228.7
+  },
+  {
+   "facility_id": "SP-IPR4-434",
+   "name": "Viralcool / Castilho",
+   "supply_low_kt": 68.047,
+   "supply_central_kt": 80.93,
+   "supply_high_kt": 92.243,
+   "dist_osbra_km": 381.6,
+   "dist_gasbol_km": 6.5,
+   "dist_destination_km": 493.1
+  },
+  {
+   "facility_id": "SP-IPR4-439",
+   "name": "Vista Alegre",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 130.9,
+   "dist_gasbol_km": 115.9,
+   "dist_destination_km": 129.0
+  },
+  {
+   "facility_id": "SP-IPR4-65",
+   "name": "Abengoa - São João Bv",
+   "supply_low_kt": 53.076,
+   "supply_central_kt": 63.125,
+   "supply_high_kt": 71.95,
+   "dist_osbra_km": 48.0,
+   "dist_gasbol_km": 88.9,
+   "dist_destination_km": 91.7
+  },
+  {
+   "facility_id": "SP-IPR4-66",
+   "name": "Abengoa - São Luiz",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 12.7,
+   "dist_gasbol_km": 60.1,
+   "dist_destination_km": 94.9
+  },
+  {
+   "facility_id": "SP-IPR4-74",
+   "name": "Água Bonita",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 325.7,
+   "dist_gasbol_km": 146.7,
+   "dist_destination_km": 354.7
+  },
+  {
+   "facility_id": "SP-IPR4-75",
+   "name": "Alcoeste",
+   "supply_low_kt": 54.437,
+   "supply_central_kt": 64.744,
+   "supply_high_kt": 73.794,
+   "dist_osbra_km": 255.0,
+   "dist_gasbol_km": 126.2,
+   "dist_destination_km": 431.2
+  },
+  {
+   "facility_id": "SP-IPR4-80",
+   "name": "Alta Floresta (Alto Alegre)",
+   "supply_low_kt": 23.816,
+   "supply_central_kt": 28.326,
+   "supply_high_kt": 32.285,
+   "dist_osbra_km": 354.4,
+   "dist_gasbol_km": 72.1,
+   "dist_destination_km": 434.3
+  },
+  {
+   "facility_id": "SP-IPR4-81",
+   "name": "Alta Mogiana",
+   "supply_low_kt": 115.679,
+   "supply_central_kt": 137.581,
+   "supply_high_kt": 156.813,
+   "dist_osbra_km": 0.8,
+   "dist_gasbol_km": 165.1,
+   "dist_destination_km": 260.2
+  },
+  {
+   "facility_id": "SP-IPR4-90",
+   "name": "Andrade",
+   "supply_low_kt": 85.058,
+   "supply_central_kt": 101.163,
+   "supply_high_kt": 115.304,
+   "dist_osbra_km": 39.3,
+   "dist_gasbol_km": 99.2,
+   "dist_destination_km": 224.5
+  },
+  {
+   "facility_id": "SP-IPR4-94",
+   "name": "Atena Tecnologias - Fazendo Bartira",
+   "supply_low_kt": 40.828,
+   "supply_central_kt": 48.558,
+   "supply_high_kt": 55.346,
+   "dist_osbra_km": 339.1,
+   "dist_gasbol_km": 96.7,
+   "dist_destination_km": 404.6
+  },
+  {
+   "facility_id": "SP-IPR4-95",
+   "name": "Avaré",
+   "supply_low_kt": 20.414,
+   "supply_central_kt": 24.279,
+   "supply_high_kt": 27.673,
+   "dist_osbra_km": 189.3,
+   "dist_gasbol_km": 120.6,
+   "dist_destination_km": 191.2
+  },
+  {
+   "facility_id": "SP-IPR4-97",
+   "name": "Baldin Bioenergia",
+   "supply_low_kt": 31.301,
+   "supply_central_kt": 37.228,
+   "supply_high_kt": 42.432,
+   "dist_osbra_km": 5.6,
+   "dist_gasbol_km": 40.1,
+   "dist_destination_km": 85.2
+  }
+ ]
+}

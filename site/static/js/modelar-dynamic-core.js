@@ -363,11 +363,51 @@
     };
   }
 
+  /* Source-selection criteria (ADR-0025/0032). Mirror of geoinfra.criteria.select_sources:
+   * strict comparisons, an absent rule is off, a missing distance excludes the row (never zero).
+   * It filters a published table; it computes no route, cost or feasibility. */
+  function selectByCriteria(rows, rules, supplyCase) {
+    const key = `supply_${supplyCase || "central"}_kt`;
+    const trunks = rules.trunks || [];
+    const minKt = rules.min_supply_kt_per_year ?? null;
+    const maxRow = rules.max_distance_to_right_of_way_km ?? null;
+    const maxDest = rules.max_distance_to_destination_km ?? null;
+    const selected = [];
+    const nearest = {};
+    let withoutDistance = 0;
+    let lineKm = 0;
+    rows.forEach((row) => {
+      const supply = row[key];
+      if (supply === null || supply === undefined) { withoutDistance += 1; return; }
+      if (minKt !== null && !(supply > minKt)) return;
+      let best = null;
+      if (maxRow !== null) {
+        trunks.forEach((trunk) => {
+          const d = row[`dist_${trunk.toLowerCase()}_km`];
+          if (d !== null && d !== undefined && (best === null || d < best[0])) best = [d, trunk];
+        });
+        if (best === null) { withoutDistance += 1; return; }
+        if (!(best[0] < maxRow)) return;
+      }
+      if (maxDest !== null) {
+        const d = row.dist_destination_km;
+        if (d === null || d === undefined) { withoutDistance += 1; return; }
+        if (!(d < maxDest)) return;
+      }
+      selected.push(row);
+      if (best) { nearest[row.facility_id] = best[1]; lineKm += best[0]; }
+    });
+    return {
+      selected, considered: rows.length, withoutDistance, nearest,
+      totalKt: selected.reduce((s, r) => s + r[key], 0), lineKm,
+    };
+  }
+
   const api = {
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2,
-    toCsv, toExportJson, compareRuns,
+    toCsv, toExportJson, compareRuns, selectByCriteria,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ModelarDynamicCore = api;

@@ -167,7 +167,17 @@
         "properties": {
           "name": {"type": "string", "minLength": 1},
           "description": {"type": "string"},
-          "rules": {"type": "object"},
+          "rules": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "min_supply_kt_per_year": {"type": "number", "minimum": 0},
+              "max_distance_to_right_of_way_km": {"type": "number", "minimum": 0},
+              "max_distance_to_destination_km": {"type": "number", "minimum": 0},
+              "trunks": {"type": "array", "items": {"type": "string"}},
+              "destinations": {"type": "array", "items": {"type": "string"}}
+            }
+          },
           "origin": {"enum": ["LITERATURA", "HIPÓTESE", "USUÁRIO", "OBSERVADO"]}
         }
       }

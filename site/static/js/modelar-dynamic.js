@@ -160,6 +160,80 @@
       return row;
     };
 
+    /* ---------- source-selection criteria (preset + editable thresholds) ---------- */
+    // Filters the published SP-1c table by supply and straight-line distance. It does not feed
+    // the engine: the run below still uses every source of the chosen graph.
+    let presets = [];
+    let criteriaTable = null;
+    const CUSTOM = "Personalizado";
+    const criteriaBlock = () => {
+      const state = { name: presets[0].name, rules: { ...presets[0].rules }, supplyCase: "central" };
+      const result = el("p", { class: "dyn-hint", role: "status", "aria-live": "polite" });
+      const names = el("p", { class: "dyn-hint" });
+      const nodes = {};
+      const refresh = () => {
+        const r = state.rules;
+        const out = core.selectByCriteria(criteriaTable.rows, r, state.supplyCase);
+        const sum = number(out.totalKt, 1);
+        result.textContent = out.selected.length
+          ? `${out.selected.length} usinas selecionadas de ${out.considered} · soma ${sum} kt CO₂/ano (cenário ${state.supplyCase}, classe C, não é fluxo) · ${number(out.lineKm, 0)} km em linha reta até o tronco mais próximo.`
+          : `0 usinas selecionadas de ${out.considered}. Resultado a mostrar, não erro: nenhuma fonte da base SP-1c atende aos critérios no cenário ${state.supplyCase}. Ajuste os limiares ou o cenário.`;
+        if (out.withoutDistance) result.textContent += ` ${out.withoutDistance} fontes sem valor ou sem distância foram excluídas, não tratadas como zero.`;
+        names.textContent = out.selected.slice(0, 12).map((s) => s.name).join(" · ") + (out.selected.length > 12 ? " …" : "");
+      };
+      const edited = () => { state.name = CUSTOM; nodes.preset.value = CUSTOM; refresh(); };
+      const fill = () => {
+        const r = state.rules;
+        nodes.min.value = r.min_supply_kt_per_year ?? "";
+        nodes.max.value = r.max_distance_to_right_of_way_km ?? "";
+        nodes.dest.value = r.max_distance_to_destination_km ?? "";
+        ["GASBOL", "OSBRA"].forEach((trunk) => { nodes[trunk].checked = (r.trunks || []).includes(trunk); });
+      };
+      const num = (node, key) => () => {
+        if (node.value === "") delete state.rules[key]; else state.rules[key] = Number(node.value);
+        edited();
+      };
+      nodes.preset = el("select", {}, [...presets.map((p) => p.name), CUSTOM].map((n) => el("option", { value: n, text: n })));
+      nodes.preset.addEventListener("change", () => {
+        const chosen = presets.find((p) => p.name === nodes.preset.value);
+        if (!chosen) return;
+        state.name = chosen.name;
+        state.rules = { ...chosen.rules };
+        fill();
+        refresh();
+      });
+      nodes.min = el("input", { type: "number", min: 0, step: 10, placeholder: "sem mínimo" });
+      nodes.max = el("input", { type: "number", min: 0, step: 10, placeholder: "sem limite" });
+      nodes.dest = el("input", { type: "number", min: 0, step: 10, placeholder: "sem limite" });
+      nodes.min.addEventListener("input", num(nodes.min, "min_supply_kt_per_year"));
+      nodes.max.addEventListener("input", num(nodes.max, "max_distance_to_right_of_way_km"));
+      nodes.dest.addEventListener("input", num(nodes.dest, "max_distance_to_destination_km"));
+      const trunkBoxes = ["GASBOL", "OSBRA"].map((trunk) => {
+        nodes[trunk] = el("input", { type: "checkbox" });
+        nodes[trunk].addEventListener("change", () => {
+          state.rules.trunks = ["GASBOL", "OSBRA"].filter((x) => nodes[x].checked);
+          edited();
+        });
+        return el("label", {}, nodes[trunk], ` ${trunk}`);
+      });
+      const caseSelect = el("select", {}, ["low", "central", "high"].map((c) => el("option", { value: c, text: c })));
+      caseSelect.value = "central";
+      caseSelect.addEventListener("change", () => { state.supplyCase = caseSelect.value; refresh(); });
+      const row = (label, ...children) => el("div", { class: "dyn-field" }, el("label", { text: label }), ...children);
+      fill();
+      refresh();
+      return el("details", { class: "dyn-group", open: true },
+        el("summary", { text: "Critérios de seleção de fontes (preset)" }),
+        el("p", { class: "dyn-hint", text: "Filtra a tabela SP-1c por oferta (kt CO₂/ano) e distância em linha reta (km) até o tronco. Critérios estritos (mais de / menos de). Não altera o cálculo abaixo, não prova conexão nem viabilidade. Origem do preset Petrobras: HIPÓTESE (ADR-0025)." }),
+        row("Preset", nodes.preset),
+        row("Cenário de oferta", caseSelect),
+        row("Oferta acima de (kt/ano)", nodes.min),
+        row("A menos de (km) do tronco", nodes.max),
+        row("Troncos", ...trunkBoxes),
+        row("A menos de (km) da REPLAN", nodes.dest),
+        result, names);
+    };
+
     const buildPanel = () => {
       const panel = $("panel");
       const order = [];
@@ -175,7 +249,7 @@
         el("ul", {}, notIncluded.map((m) => el("li", {}, el("strong", { text: m.id }), ` — ${m.note || m.unit}`))));
       panel.replaceChildren(
         el("p", { class: "dyn-hint", text: "Classes: instantâneo recalcula a exibição; rápido e preset exigem Calcular. Campo editado passa a origem USUÁRIO." }),
-        ...blocks, missing);
+        ...(criteriaTable && presets.length ? [criteriaBlock()] : []), ...blocks, missing);
     };
 
     const request = () => core.toRunRequest(controls, values);
@@ -422,6 +496,9 @@
       ]);
       if (!live()) return;
       ({ controls, notIncluded } = core.buildControls(contract, costParams));
+      presets = (contract.criteria_presets || []).map((p) => ({ ...p, rules: p.rules || {} }));
+      criteriaTable = presets.length ? await load(`../../modelar/engine/criteria/${pilot.id}.json`).catch(() => null) : null;
+      if (!live()) return;
       values = saved && saved.dynamic ? { ...core.defaultValues(controls), ...saved.values } : core.defaultValues(controls);
       buildPanel();
       wire();
