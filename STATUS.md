@@ -26,7 +26,8 @@ mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 | 10B-2 — busca de segunda fonte | concluída | Nenhuma fonte quantitativa adicional qualificada |
 | 10B — LP do piloto ES | `[BLOCKED]` | Falta segunda fonte com oferta fundamentada e decisão de alocação relevante |
 | Padronização da página ES (15/12/2026) | `[DONE]` no portal local | Área explicativa de sete seções acima do mapa, comum a SP e ES; sem alteração de dados, pesos ou resultados; aprovação cartográfica do usuário não concedida |
-| M0 — decisões de base da trilha Modelar dinâmico (15/12/2026) | `[DONE]` | ADR-0022 a ADR-0025 ACCEPTED; METHODOLOGY E.1, F, G e seção "Dynamic modelling"; pesquisa de parâmetros encerrada (31 parâmetros). Sem código. M0.1 e M1 seguem `[NEXT]` |
+| M0 — decisões de base da trilha Modelar dinâmico (15/12/2026) | `[DONE]` | ADR-0022 a ADR-0025 ACCEPTED; METHODOLOGY E.1, F, G e seção "Dynamic modelling"; pesquisa de parâmetros encerrada (31 parâmetros). Sem código. |
+| M0.1 a M6 — trilha Modelar dinâmico (15/12/2026) | `[DONE]`, ADR-0028 a ADR-0031 `PROPOSED`, sem validação visual do responsável | Ver a seção "Trilha Modelar dinâmico M0.1 a M6". ADR-0026, 0027 e 0032 ACCEPTED |
 
 ## Lote 7A
 
@@ -443,6 +444,40 @@ para rotear até o mar.
 - Mapas: 48 SVG verificados de forma estrutural (0 sinalizados); a revisão visual segue pendente (sem navegador local).
 - 527 testes passam (14 novos); Ruff check limpo. Detalhes: `docs/research/pilot-sp-sp2.md`, seção 16.
 
+
+## Trilha Modelar dinâmico M0.1 a M6 (15/12/2026)
+
+Decisões de base: ADR-0022 (duas camadas), ADR-0023 (moeda e selo de origem), ADR-0024
+(faixas OSBRA e GASBOL) e ADR-0025 (base de oferta). Detalhe em METHODOLOGY ("Pilot contract",
+"Costs", "Netopt", "Dynamic modelling").
+
+| Etapa | Commit | Entrega | Evidência |
+|---|---|---|---|
+| M0.1 | `473d267` | etapa 2 e 2.1 de alternativas; contrato de piloto | só código, testes e manifestos; dados CPLA fora |
+| M1 | `149acd0`, `7aa9e86` | grafo compacto de corredores (SP: 5 grafos de 0,35 a 2,3 MB; ES 8E) | ADR-0026; `P-cpla` ausente por licença |
+| M2 | `aefbbbb` | pacote `geoinfra.costs`; CPI-U (BLS) e PTAX (BCB) com SHA-256 | ADR-0027; base alvo 2024 |
+| M3 | `d0c9199` | `netopt.py`, alternativas a a e por MILP | ADR-0028; 31 testes; base de 131 fontes: a em 0,17 s, b sem solução em 60 s, c não gerada |
+| M4 | `f8bfbb0`, `e547119` | motor no navegador (Pyodide 314.0.8, wheel de 49 kB); ES como demonstração rotulada | ADR-0029 e ADR-0030; paridade 7/7 (erro máximo 5,4e-15); configuração a em 0,35 s; ≈ 23,0 MB na primeira visita (97 % Pyodide e SciPy); carga fria ≈ 10 s |
+| M5 | `59ce447` | visão `dynamic` do SP: painel, Calcular, execuções salvas (IndexedDB), CSV e JSON | ADR-0031; correção do worker (module worker) |
+| M6 | `eef535e` | presets de critérios e preset Petrobras; relatório `pilot-sp-benchmark-petrobras.md` | ADR-0032; preset seleciona 0 usinas na base SP-1c (central) |
+
+**"Não incluído" (nunca zero):** compressão e condicionamento do CO₂, terminais, carga e
+descarga em hub, descarga, recondicionamento e ramal no destino. O total de custo é parcial.
+**"Fora do domínio":** vazão fora de 1.000 a 20.000 t/d da fonte (McCollum e Ogden) é calculada
+e sinalizada, sem bloquear. A faixa de 100 a 500 km das figuras é só informação.
+
+**Pendências:**
+- ADR-0028 a ADR-0031 seguem `PROPOSED`; falta a validação visual do responsável no navegador.
+- Configuração b (rede compartilhada) não cabe em 2 s; configuração c depende de `edge.reference` no grafo.
+- Parâmetros de custo em HIPÓTESE (fator de localização 1,0, ano-base 2017 de Stolaroff e outros);
+  nenhum custo brasileiro validado.
+- Base da Petrobras segue não confirmada (consulta `NOT_SENT`); valores externos ficam em `data/private/`.
+- CI "Quality checks" do commit `59ce447` falhou por hash de fim de linha do `cost-parameters.json`
+  (CRLF no Windows, LF no repositório); corrigido em `build_modelar_engine.py` e no teste.
+- 11 instalações sem coordenadas (4,9 % da oferta) seguem fora do mapa.
+
+**Verificações:** pytest 719 passaram e 1 foi ignorado (sem `highspy`); testes JS 25 passam;
+Ruff check limpo nos arquivos novos; build do Hugo concluído.
 
 ## Verificações (14/12/2026)
 

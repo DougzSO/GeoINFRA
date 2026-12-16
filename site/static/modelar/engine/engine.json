@@ -1,7 +1,7 @@
 {
   "cost_parameters": {
     "file": "cost-parameters.json",
-    "sha256": "a548f88ecc8716928971bab56493ed0179ef3e12921f2e8483a170e3d09d49c4"
+    "sha256": "3fa5f9fe5d416f7b94d11527c441bcf24647d0ba98d235c65dee06af3d56cb6d"
   },
   "wheel": "geoinfra_engine-0.1.0-py3-none-any.whl",
   "bytes": 49561,

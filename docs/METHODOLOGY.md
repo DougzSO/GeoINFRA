@@ -239,7 +239,7 @@ public domain, a redistribution licence or a permission to use the data.**
 | Network construction (trunks and branches) | Which topology connects many sources? | SP exploratory heuristic, not exact ([data contract](modeling/network-topology.md)) |
 | Flow optimisation (LP) | How much flows on each arc of a given network? | [synthetic only](modeling/lp-transport.md), [ADR-0010](decisions/ADR-0010-lp-core-and-synthetic-validation.md) |
 | Investment optimisation (MILP) | What should be built? | planned |
-| TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; comparison across monetary bases allowed only after declared, editable deflator and exchange rate, original base always shown ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)); not yet implemented |
+| TTEA | What does each mode cost per tonne? | partial ([ADR-0009](decisions/ADR-0009-ttea-basis-and-boundary.md), [report](research/pilot-es-lote9.md)); no barge; comparison across monetary bases allowed only after declared, editable deflator and exchange rate, original base always shown ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)); implemented for screening in `geoinfra.costs` ([ADR-0027](decisions/ADR-0027-motor-de-custos-por-modal.md)) |
 | Simulation | How does the system behave over time? | planned |
 
 A shortest or cheapest path is **not** flow optimisation and **not** an
@@ -261,7 +261,7 @@ investment decision.
 - **Diagnostic scenarios:** `S_perm` is diagnostic only, never an operational
   alternative ([ADR-0013](decisions/ADR-0013-s-perm-diagnostic-scenario.md)).
 - The static portal filters precomputed results; it does not recalculate. The dynamic
-  layer is specified in the next section and is not implemented yet.
+  layer is described in the next section (implemented as screening, ADR-0028 to ADR-0031 PROPOSED).
 - **Parameter origin:** every parameter is `LITERATURA`, `HIPÓTESE`, `USUÁRIO` or `OBSERVADO`
   ([ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md)). Seal rule:
   a result lists the origins of the parameters that entered it; `[LITERATURA]` appears if at
@@ -271,7 +271,8 @@ investment decision.
 
 ## Dynamic modelling
 
-Decided on 2026-12-15 (all ACCEPTED by the project owner); no code exists yet.
+Decided on 2026-12-15 (ADR-0022 to ADR-0025 ACCEPTED by the project owner). Implemented the same day as
+steps M1 to M6 (subsections below); ADR-0028 to ADR-0031 are still PROPOSED.
 
 1. **Two layers** ([ADR-0022](decisions/ADR-0022-modelar-dinamico-duas-camadas.md)). Heavy
    layer: local batch Python producing precomputed spatial presets. Light layer: Pyodide in
@@ -295,6 +296,75 @@ Decided on 2026-12-15 (all ACCEPTED by the project owner); no code exists yet.
    absent ones appear as "não incluído".
 7. Limits: literature costs are not Brazilian validated costs; no route approval, no
    feasibility claim, no resistance-surface recalculation in the browser.
+
+### Pilot contract
+
+Each pilot has `data/pilots/<id>/pilot.yaml`, validated by `schemas/pilot.schema.json`:
+grid, sources, destinations, reference infrastructure, spatial presets, layers, modes and
+`criteria_presets`. Only pilots with `run_in_portal: true` are compiled to
+`site/static/modelar/engine/pilots/<id>.json` (`scripts/build_modelar_engine.py`); the ES pilot
+runs as a labelled screening demonstration ([ADR-0030](decisions/ADR-0030-es-no-portal-como-demonstracao.md)).
+The corridor graph is compact and exportable per spatial preset
+([ADR-0026](decisions/ADR-0026-grafo-compacto-de-corredores.md)): physical `km` and
+`km_eq` are stored apart. Harmonised money and the origin seal follow
+[ADR-0023](decisions/ADR-0023-harmonizacao-monetaria-e-rotulo-de-origem.md); the legal and layer
+policy follows [ADR-0022](decisions/ADR-0022-modelar-dinamico-duas-camadas.md).
+
+### Costs
+
+`src/geoinfra/costs/` computes cost per segment and mode from
+`data/assumptions/cost-parameters.json` ([ADR-0027](decisions/ADR-0027-motor-de-custos-por-modal.md)).
+Each parameter has a unit, an origin (`LITERATURA`, `HIPÓTESE`, `USUÁRIO`, `OBSERVADO`) and an ABNT
+reference. Pipeline cost follows McCollum and Ogden (2006); the 2017 base year and cost factors of
+Stolaroff et al. (2021) enter as HIPÓTESE. Items without a source (compression, conditioning,
+terminals, hub loading and unloading) are "não incluído", never zero, so totals are partial.
+Flow outside 1,000 to 20,000 t/d is computed and flagged "fora do domínio da fonte". Conversion
+across bases uses the US CPI-U (BLS) and the annual mean PTAX (BCB), stored with SHA-256 in
+`data/assumptions/cost-indices.json`; the default target base is 2024, the last complete year.
+These are US-index conversions of literature costs, not Brazilian project costs.
+
+### Netopt
+
+`src/geoinfra/netopt.py` builds system alternatives a to e (independent routes, shared network,
+trunk on the existing right-of-way with branches, mixed, truck only) and chooses per source with a
+small MILP (HiGHS) ([ADR-0028](decisions/ADR-0028-alternativas-de-sistema-por-milp.md)).
+Capacity classes (K = 6 by default) price at the class upper bound, so the discretisation only
+overestimates. On the SP base of 131 sources the routes-only configuration solves in 0.17 s;
+the shared-network configuration did not solve within 60 s and the right-of-way trunk
+configuration needs `edge.reference` in the graph. Right-of-way sharing uses the OSBRA and GASBOL
+corridors as explicit alternatives, with the cost reduction defaulting to 0 %
+([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)).
+
+### Browser engine, dynamic view and selection presets
+
+The same `src/geoinfra` package runs in the browser through Pyodide 314.0.8 in a module Web
+Worker ([ADR-0029](decisions/ADR-0029-motor-no-navegador-pyodide.md)): 7 of 7 reference cases agree
+with Python (maximum difference 5.4e-15), 0.35 s per run of configuration a on the SP base, about
+23.0 MB downloaded on the first visit (97 % Pyodide and SciPy). The `dynamic` view builds its
+parameter panel from the pilot contract
+([ADR-0031](decisions/ADR-0031-modelar-visao-dinamica.md)); results list the origin seals,
+"não incluído" and "fora do domínio" warnings and are screening alternatives, not routes.
+Selection presets ([ADR-0032](decisions/ADR-0032-presets-de-criterios-de-selecao.md)) filter the
+SP-1c supply table by supply and straight-line distance; the base of supply is a parameter
+([ADR-0025](decisions/ADR-0025-base-de-oferta-como-parametro.md)). The benchmark report is
+[pilot-sp-benchmark-petrobras.md](research/pilot-sp-benchmark-petrobras.md).
+
+### Cost and index references
+
+- McCOLLUM, D.; OGDEN, J. *Techno-economic models for carbon dioxide compression, transport, and
+  storage & correlations for estimating carbon dioxide density and viscosity*. Davis: Institute of
+  Transportation Studies, University of California, 2006. (Research Report UCD-ITS-RR-06-14).
+  Disponível em: https://itspubs.ucdavis.edu/download_pdf.php?id=1047. Acesso em: 13 dez. 2026.
+- STOLAROFF, J. K. et al. Transport cost for carbon removal projects with biomass and CO2
+  storage. *Frontiers in Energy Research*, Lausanne, v. 9, art. 639943, 2021.
+  DOI: 10.3389/fenrg.2021.639943. Disponível em: https://doi.org/10.3389/fenrg.2021.639943.
+  Acesso em: 13 dez. 2026.
+- UNITED STATES. Bureau of Labor Statistics. *Consumer Price Index for All Urban Consumers
+  (CPI-U), U.S. city average, all items* (série CUUR0000SA0). Washington, DC: BLS, 2005-2024.
+  Disponível em: https://api.bls.gov/publicAPI/v1/timeseries/data/. Acesso em: 15 dez. 2026.
+- BRASIL. Banco Central do Brasil. *Taxa de câmbio, dólar americano (venda), PTAX, média anual
+  dos valores diários* (SGS, série 1). Brasília, DF: BCB, 2005-2024. Disponível em:
+  https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados. Acesso em: 15 dez. 2026.
 
 ## H. Pilot methodology
 

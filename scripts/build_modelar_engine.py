@@ -119,7 +119,8 @@ def build(out: Path) -> Path:
             archive.writestr(info, data)
     # Same bytes as the wheel's copy: the page builds its parameter panel from it.
     costs = out / "cost-parameters.json"
-    costs.write_bytes(DATA["cost-parameters.json"].read_bytes())
+    # LF always: the repository stores LF, so the hash is the same on every OS.
+    costs.write_bytes(DATA["cost-parameters.json"].read_bytes().replace(b"\r\n", b"\n"))
     manifest = {
         "cost_parameters": {
             "file": costs.name,

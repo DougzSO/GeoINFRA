@@ -64,11 +64,12 @@ def test_every_script_exists_and_the_shell_is_last() -> None:
 def test_cost_parameters_served_to_the_page_are_the_source_file() -> None:
     source = ROOT / "data/assumptions/cost-parameters.json"
     served = ENGINE / "cost-parameters.json"
-    assert served.read_bytes() == source.read_bytes()
+    expected = source.read_bytes().replace(b"\r\n", b"\n")  # repository stores LF
+    assert served.read_bytes().replace(b"\r\n", b"\n") == expected
     manifest = json.loads((ENGINE / "engine.json").read_text(encoding="utf-8"))
     assert (
         manifest["cost_parameters"]["sha256"]
-        == hashlib.sha256(source.read_bytes()).hexdigest()
+        == hashlib.sha256(expected).hexdigest()
     )
 
 
