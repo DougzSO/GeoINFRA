@@ -1,0 +1,16 @@
+{
+  "schema": "grid-manifest/1",
+  "note": "Window of the 8E resistance grid (bounds of the IPR layer 21 ES polygon in EPSG:31984, origin at the upper-left bound, not snapped) that holds the onshore mainland: the east edge is cut after the largest land mass plus two cells. Cells have the same indices as data/interim/pilot_es/classes_250.npz in the kept columns; islands east of the window are outside the portal graph.",
+  "grid": {
+    "crs": "EPSG:31984",
+    "cell": 250.0,
+    "x0": 200230.16175031092,
+    "y0": 8021111.787294639,
+    "cols": 920,
+    "rows": 1513
+  },
+  "full_grid": {
+    "cols": 5457,
+    "rows": 1513
+  }
+}

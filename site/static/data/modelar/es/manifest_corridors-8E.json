@@ -1,36 +1,39 @@
 {
  "schema": "corridor-graph/1",
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "pilot": "es",
  "preset": "corridors-8E",
- "route_kind": "geometry",
+ "route_kind": "cells",
  "status": "exploratory screening graph; not a route, feasibility or engineering result",
  "inputs_sha256": {
-  "data/networks/pilot_es_hypothetical/v8E/corridors.geojson": "9f9c92898109bea6cfee2b3a4a30aea3ef6c63eee51cc78cdf3a94ab75ea398f"
+  "data/networks/pilot_es_hypothetical/v8E/cells/route_cells.npz": "19c68767359a3f21ef24070d2e6a928ea8d9dfd4e6ce0f92e3bcdd3414c97d73",
+  "data/networks/pilot_es_hypothetical/v8E/cells/catalogue.csv": "1531f8b70d174c54286232cb2dd006b28348a38c9717cfc51ec7fa8c1d02c367"
  },
- "pilot_yaml_sha256": "dfc383f21224c4b7371304481d9338bda0daa4c3a0117346ddc17737742531db",
+ "pilot_yaml_sha256": "3512be7e4d321ba1735f1f0339cc27d6c018f3b3ba6d9024c785e6581e68455e",
  "code_sha256": {
-  "scripts/build_corridor_graph.py": "93bd241491891e6bb1ccaf1200f941adecf649b52c211d4274385064f2c6d661",
-  "src/geoinfra/corridor_graph.py": "1fe7910c44a181415ac4d53f641a29a402a116df7edb74be0d7555396c0aff82"
+  "scripts/build_corridor_graph.py": "e870847cd02083b075dc436155192879713484266707d652b2cd323df5e220f7",
+  "src/geoinfra/corridor_graph.py": "f01f3c480297de191b3904d5036ae0c3e9e8e934026b1a8c8d2cbde1adf3c26b"
  },
  "outputs_sha256": {
-  "graph_corridors-8E.json": "6d1c9202f90fa05e9ab269ccd5d025c811c2e87c511db453edfe027bcad19d0d",
-  "graph_corridors-8E.geojson": "2e7ed1341d2e9c459a9be5190a7df31206fd07a60f09a8b684907dc2116b79a8",
-  "road_matrix_corridors-8E.json": "5e5c5805db973291312b5d163ef80f212c924ce3d61db1291cc827db7cf586b1"
+  "graph_corridors-8E.json": "20a8cb7d7b12681603f926eb4b5aa2f822f7fb670e6db7818d970b4d1f61872d",
+  "graph_corridors-8E.geojson": "06bdf0e3c1078daa861124203381e036943fe2dad9cb29e819d5a8546d631cfd",
+  "road_matrix_corridors-8E.json": "cc3b27cf6f08337be1cfde5795fc4369a7433bb60f739343e87347588f56a87e"
  },
  "output_bytes": {
-  "graph_corridors-8E.json": 73470,
-  "graph_corridors-8E.geojson": 88813,
-  "road_matrix_corridors-8E.json": 242
+  "graph_corridors-8E.json": 586511,
+  "graph_corridors-8E.geojson": 386931,
+  "road_matrix_corridors-8E.json": 1383
  },
  "counts": {
-  "nodes": 220,
-  "edges": 357,
+  "nodes": 1623,
+  "edges": 1941,
   "routes": 66,
   "nodes_by_kind": {
    "destination": 2,
-   "junction": 215,
-   "source": 3
+   "junction": 1372,
+   "reference_entry": 164,
+   "source": 3,
+   "trunk_mark": 82
   }
  },
  "coverage": {
@@ -41,20 +44,38 @@
    "D1",
    "D2"
   ],
-  "expected_sources": null,
+  "expected_sources": 3,
   "supply_table_ids": 5
  },
  "reference_check": {
   "weight": "km",
   "pairs": 6,
-  "max_relative_deviation": 0.00084,
+  "max_relative_deviation": 0.000861,
   "tolerance": 0.01
  },
  "simplification_tolerance_m": 100.0,
- "exposure_policy": "none: no portal raster layers for this pilot; edges carry no exposures",
+ "exposure_policy": {
+  "adapter": "scripts/corridor_surface_resistance.py",
+  "surface_scenario": "S_ref",
+  "exposure_layers": [
+   "indigenous_ibge"
+  ],
+  "not_used": [
+   "state units of IEMA and the GeoBases-ES layers (possible restriction, no substitute): not drawn as exposure",
+   "conservation exclusion classes mix CNUC and IEMA: not published as an exposure"
+  ],
+  "reference_cells_made_traversable": {
+   "ES-GAS-8A": 335
+  },
+  "reference_cells_off_land": {
+   "ES-GAS-8A": 185
+  },
+  "exposure_basis": "step length x mean cover of both cells (cover share 0..1)",
+  "cost_unit": "km-equivalent of a resistance index; not a monetary or physical length"
+ },
  "road_matrix": {
-  "enabled": false,
-  "reason": "no road raster declared for this pilot (or routes without grid cells); truck mode disabled, nothing estimated"
+  "enabled": true,
+  "reason": null
  },
  "isolated_nodes": []
 }

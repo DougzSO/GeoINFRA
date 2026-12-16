@@ -657,6 +657,9 @@
       if (!live()) return;
       ({ controls, notIncluded } = core.buildControls(contract, costParams));
       contractModes = contract.modes || {};
+      // Fixed notice of the pilot (portal_engine.notice): shown before and after any run.
+      const fixedNotice = contract.portal_engine && contract.portal_engine.notice;
+      if (fixedNotice && $("notice")) { $("notice").textContent = String(fixedNotice).replace(/\s+/g, " ").trim(); $("notice").hidden = false; }
       presets = (contract.criteria_presets || []).map((p) => ({ ...p, rules: p.rules || {} }));
       criteriaTable = presets.length ? await load(`../../modelar/engine/criteria/${pilot.id}.json`).catch(() => null) : null;
       if (!live()) return;

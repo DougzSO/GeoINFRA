@@ -2,7 +2,46 @@
  "schema": "corridor-graph/1",
  "pilot": "es",
  "preset": "corridors-8E",
- "enabled": false,
- "reason": "no road raster declared for this pilot (or routes without grid cells); truck mode disabled, nothing estimated",
- "entries": []
+ "enabled": true,
+ "unit": "km",
+ "basis": "Dijkstra on 8-neighbour contact of cells that hold a mapped road segment (data/processed/pilot_es/grid250/transport.npz:road); a rasterisation of mapped lines, not a verified road network",
+ "off_road_access": "straight line between cell centres from the source to the nearest road cell of the destination's road component; counted in 'access_off_road_km_*' and in 'total_km'",
+ "contract_note": "modes.road.enabled is True in pilot.yaml; this matrix does not enable the mode",
+ "hubs": [],
+ "road_cells": 71641,
+ "destinations_without_single_cell": [
+  "D1"
+ ],
+ "destinations": {
+  "D2": {
+   "access_off_road_km": 0.25,
+   "road_component_cells": 71467
+  }
+ },
+ "entries": [
+  {
+   "source": "O1",
+   "destination": "D2",
+   "road_km": 174.209,
+   "access_off_road_km_source": 1.118,
+   "access_off_road_km_destination": 0.25,
+   "total_km": 175.577
+  },
+  {
+   "source": "O2",
+   "destination": "D2",
+   "road_km": 120.339,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.25,
+   "total_km": 121.089
+  },
+  {
+   "source": "O3",
+   "destination": "D2",
+   "road_km": 294.253,
+   "access_off_road_km_source": 0.5,
+   "access_off_road_km_destination": 0.25,
+   "total_km": 295.003
+  }
+ ]
 }

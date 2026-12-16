@@ -15,6 +15,7 @@
     {"id": "sp-W1-ibge-c-branch100", "pilot": "sp", "preset": "W1-ibge", "configs": ["c"], "summary_configs": ["c"], "options": {"mip_rel_gap": 1e-6, "time_limit_s": 300, "max_branch_km": 100, "multiple_optima_check": false}},
     {"id": "sp-W2-ibge-bc", "pilot": "sp", "preset": "W2-ibge", "configs": ["b", "c"], "summary_configs": ["c"], "options": {"mip_rel_gap": 1e-6, "time_limit_s": 300}},
     {"id": "es-8E-a", "pilot": "es", "preset": "corridors-8E", "configs": ["a"], "options": {}},
-    {"id": "es-8E-ab", "pilot": "es", "preset": "corridors-8E", "configs": ["a", "b"], "options": {}, "harness_only": true}
+    {"id": "es-8E-ab", "pilot": "es", "preset": "corridors-8E", "configs": ["a", "b"], "options": {}, "harness_only": true},
+    {"id": "es-8E-abcde", "pilot": "es", "preset": "corridors-8E", "configs": ["a", "b", "c", "d", "e"], "summary_configs": ["c"], "options": {"multiple_optima_check": false}}
   ]
 }

@@ -44,7 +44,17 @@
           "required": ["file", "array"],
           "additionalProperties": false,
           "description": "Raster of cells that hold a mapped road (value 1). Without it the truck mode stays disabled.",
-          "properties": {"file": {"type": "string", "minLength": 1}, "array": {"type": "string", "minLength": 1}}
+          "properties": {
+            "file": {"type": "string", "minLength": 1},
+            "array": {"type": "string", "minLength": 1},
+            "source": {
+              "type": "object",
+              "required": ["raw_folder", "wfs_layer", "extent"],
+              "additionalProperties": false,
+              "description": "Where the road layer comes from (fetch_pilot_road_layer.py): local raw folder, IBGE WFS layer and the GeoJSON whose bounding rectangle cuts it.",
+              "properties": {"raw_folder": {"type": "string", "minLength": 1}, "wfs_layer": {"type": "string", "minLength": 1}, "extent": {"type": "string", "minLength": 1}}
+            }
+          }
         }
       }
     },
@@ -53,6 +63,7 @@
       "required": ["table", "supply_columns", "class_column"],
       "additionalProperties": false,
       "properties": {
+        "origin": {"enum": ["LITERATURA", "HIPÓTESE", "USUÁRIO", "OBSERVADO"], "description": "Origin of the supply values, shown in the parameter panel and in the seal of a run."},
         "table": {"type": "string", "minLength": 1},
         "id_column": {"type": "string"},
         "supply_columns": {
@@ -125,7 +136,8 @@
           "description": "How the graph builder lays the reference network on the declared pipelines (ADR-0034). Omitted: 10 km, no limit.",
           "properties": {
             "node_spacing_km": {"type": "number", "exclusiveMinimum": 0, "description": "A trunk node every N km along the right of way."},
-            "max_branch_km": {"type": ["number", "null"], "minimum": 0, "description": "Longest branch from a source to the right of way the portal offers; null: no limit."}
+            "max_branch_km": {"type": ["number", "null"], "minimum": 0, "description": "Longest branch from a source to the right of way the portal offers; null: no limit."},
+            "destination": {"type": "string", "description": "Destination the trunk link reaches when the routes name several; default: the destination of the first route."}
           }
         }
       }
@@ -151,6 +163,7 @@
           "code_files": {"type": "array", "items": {"type": "string"}},
           "sources_count": {"type": "integer", "minimum": 0},
           "base": {"type": "boolean", "description": "The preset the portal opens with."},
+          "surface_scenario": {"type": "string", "description": "Scenario of the surface adapter that gives the step weights of the reference network."},
           "portal_graph": {"type": "boolean", "description": "False: no corridor graph is built for the portal."},
           "portal_graph_reason": {"type": "string"},
           "routes": {
@@ -212,6 +225,11 @@
       "description": "Presentation of the pilot in the portal; never read by the engine (ADR-0033).",
       "additionalProperties": false,
       "properties": {
+        "context_build": {
+          "type": "array",
+          "description": "How scripts/build_context_layers.py makes the context files from local tables and snapshots (reference geography only).",
+          "items": {"type": "object", "required": ["file", "kind", "table", "id_field", "properties", "source"], "additionalProperties": true}
+        },
         "context_layers": {
           "type": "array",
           "description": "Reference layers of the dynamic map, drawn below the alternatives in draw_order. Files are relative to site/static/data/modelar/.",
@@ -244,6 +262,20 @@
           "name": {"type": "string"},
           "source": {"type": "string"},
           "table": {"type": "string"},
+          "select": {
+            "type": "object",
+            "required": ["column", "equals"],
+            "additionalProperties": false,
+            "description": "Rows of table that belong to this infrastructure.",
+            "properties": {"column": {"type": "string"}, "equals": {"type": "string"}}
+          },
+          "geometry": {
+            "type": "object",
+            "required": ["snapshot"],
+            "additionalProperties": false,
+            "description": "Local snapshot folder whose features (matched by the FID at the end of asset_id) give the line geometry.",
+            "properties": {"snapshot": {"type": "string", "minLength": 1}}
+          },
           "note": {"type": "string"}
         }
       }

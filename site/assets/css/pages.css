@@ -946,6 +946,9 @@
 .modelar-pilot-info{border:1px solid var(--line);border-top:0;background:var(--white);padding:12px 16px;margin-bottom:14px;font-size:13px}
 .modelar-pilot-info h2{margin:0 0 6px;font-size:18px}
 .modelar-pilot-info p{margin:4px 0}
+.modelar-view-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.modelar-view-tabs button{font:inherit;font-size:12px;padding:6px 12px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+.modelar-view-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .modelar-indicators{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .modelar-indicators div{border:1px solid var(--line);background:var(--white);padding:8px 12px;font-size:11px;color:var(--muted);max-width:200px}
 .modelar-indicators strong{display:block;font-size:18px;color:var(--ink)}

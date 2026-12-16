@@ -124,7 +124,7 @@
       "description": "Corredores terrestres hipotéticos entre emissores e campos candidatos, com triagem de restrições.",
       "status": "PRELIMINAR · CORREDORES HIPOTÉTICOS",
       "priority": 2,
-      "view": "corridors",
+      "view": "dynamic",
       "data_version": "8E",
       "bounds": null,
       "crs": "EPSG:4674",
@@ -147,14 +147,16 @@
         "corridors",
         "screening",
         "scenario_filters",
-        "routing_runs"
+        "routing_runs",
+        "dynamic",
+        "engine"
       ],
       "parameters": "data/networks/pilot_es_hypothetical/v8E/parameters.json",
       "scenarios_source": "meta.json do conjunto publicado",
       "runs": {
         "published": [],
         "reference": null,
-        "note": "Resultados publicados: versão 8E. Execuções imutáveis ficam no computador local e não são publicadas."
+        "note": "Alternativas de triagem calculadas no navegador pelo motor (ADR-0029, ADR-0030, ADR-0036), em demonstração hipotética; nenhuma rota aprovada. A visão de corredores 8E segue disponível na aba ao lado."
       },
       "validation": "Triagem científica; sem validação de campo, engenharia, licenciamento ou custo.",
       "protected_content": "Posições de sítios arqueológicos e cavidades não são publicadas.",
@@ -168,7 +170,8 @@
         "implemented": [
           "66 corredores hipotéticos: 3 origens × 2 destinos × 11 cenários de pesos, calculados por menor caminho sobre grade de 250 m (sensibilidade a 500 m).",
           "Triagem de condicionantes por corredor (unidades de conservação, terras indígenas, quilombolas, APP do CAR, travessias, vegetação, declividade) e teste de estabilidade com 200 sorteios dos pesos.",
-          "Mapa, tabela comparativa, detalhe por corredor e camadas de contexto."
+          "Mapa, tabela comparativa, detalhe por corredor e camadas de contexto.",
+          "Visão dinâmica (mesma do SP): configurações a a e do motor no navegador sobre o grafo dos corredores 8E; ramais até a faixa dos gasodutos declarados no inventário 8A (configuração c) e caminhão até a UTGC Cacimbas pelo raster rodoviário do IBGE (configurações d e e). Aviso fixo de demonstração hipotética (ADR-0030, ADR-0036)."
         ],
         "limitations": [
           "Os pesos de resistência são hipóteses exploratórias, não calibradas; mudar os valores muda o caminho.",
@@ -179,7 +182,8 @@
         "adjustable": [
           "Origem: O1, O2 ou O3. Destino: D1 ou D2. Cenário: um dos 11 conjuntos de pesos já calculados. Condicionante: filtra por motivo de triagem.",
           "Camadas do mapa: ligar ou desligar contexto (unidades de conservação e territórios, rios, APP, uso do solo, declividade, frequência de uso nos testes, traçados da 8D).",
-          "Todos são filtros e camadas de visualização sobre resultados já publicados; nenhum recalcula corredores."
+          "Todos são filtros e camadas de visualização sobre resultados já publicados; nenhum recalcula corredores.",
+          "Visão dinâmica: cenário de oferta, variante e parâmetros de custo de duto e caminhão, configurações de rede e camadas de contexto (emissores, campos, dutos, portos e terminais). Só O3 tem oferta (HIPÓTESE); O1, O2 e C1 ficam excluídos e visíveis."
         ],
         "protected": [
           "Pesos de resistência por classe e por cenário (no cenário de referência, de 0,5 a 20 por classe de uso e relevo) e grupos de bloqueio A e B: fixos em parameters.json da versão 8E, hipotéticos e não editáveis na página, para que a comparação entre cenários continue reprodutível.",
@@ -188,7 +192,8 @@
         ],
         "status": [
           "Calculado: caminhos de menor resistência por cenário. Hipótese: pesos e classes de bloqueio. Sensibilidade: 11 cenários e 200 sorteios de pesos (0,5× a 2×).",
-          "Diagnóstico: triagem de condicionantes por corredor. Não validado: sem engenharia, custo, licenciamento ou validação de campo."
+          "Diagnóstico: triagem de condicionantes por corredor. Não validado: sem engenharia, custo, licenciamento ou validação de campo.",
+          "Oferta de O3 e uso dos gasodutos 8A como faixa são HIPÓTESES de triagem; o resultado das configurações a a e é demonstração, não rota, custo de ativo real nem viabilidade."
         ],
         "next": [
           "Definir o modal antes de aplicar parâmetros legais que dependem dele (por exemplo, o entorno de 5 km para dutos).",
@@ -246,12 +251,14 @@
             "D2",
             "D-MUCURI"
           ],
-          "note": "somente corredores hipotéticos; o modal real ainda não foi definido"
+          "note": "corredores hipotéticos de índice de resistência (8E); D-MUCURI não tem rota na 8E"
         },
         "road": {
-          "enabled": false,
-          "nodes": [],
-          "note": "o piloto não fornece terminais rodoviários"
+          "enabled": true,
+          "nodes": [
+            "D2"
+          ],
+          "note": "HIPÓTESE: a UTGC Cacimbas (D2) recebe CO₂ por caminhão, sem terminal de recebimento documentado; custo de Stolaroff et al. (2021), sem liquefação e sem terminais. D1 termina em células diferentes em cada cenário e não tem destino rodoviário único"
         },
         "rail": {
           "enabled": false,
@@ -264,7 +271,18 @@
           "note": "o piloto não fornece terminais hidroviários"
         }
       },
-      "case_document": "docs/research/pilot-es-network.md"
+      "case_document": "docs/research/pilot-es-network.md",
+      "view_tabs": [
+        {
+          "view": "dynamic",
+          "label": "Alternativas de rede (visão dinâmica)"
+        },
+        {
+          "view": "corridors",
+          "label": "Corredores hipotéticos 8E (triagem de condicionantes)"
+        }
+      ],
+      "indicators_view": "corridors"
     }
   ],
   "explainer_sections": [

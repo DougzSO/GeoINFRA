@@ -91,7 +91,7 @@
     add({
       id: "supply_case", label: "Cenário de oferta", group: "scenario", cls: "fast", kind: "select",
       options: ["low", "central", "high"], default: "central", unit: "cenário anual (kt CO₂/ano)",
-      origin: ENGINE_DEFAULT, target: { type: "option", key: "supply_case" },
+      origin: (contract && contract.sources && contract.sources.origin) || ENGINE_DEFAULT, target: { type: "option", key: "supply_case" },
     });
     add({
       id: "variant", label: "Variante de custo de duto (baixo, central, alto)", group: "scenario", cls: "fast",

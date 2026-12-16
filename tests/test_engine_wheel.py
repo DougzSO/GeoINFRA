@@ -90,7 +90,7 @@ def test_engine_runs_a_small_sp_preset_and_refuses_unknown_options(
         engine.run_json(pilot, graph, matrix, '{"capex": 1}', '["a"]')
 
 
-def test_es_in_portal_is_limited_to_configuration_a_and_labelled(
+def test_es_in_portal_runs_a_to_e_with_a_fixed_notice(
     tmp_path: Path,
 ) -> None:
     import json
@@ -103,8 +103,13 @@ def test_es_in_portal_is_limited_to_configuration_a_and_labelled(
     graph = (base / "graph_corridors-8E.json").read_text(encoding="utf-8")
     matrix = (base / "road_matrix_corridors-8E.json").read_text(encoding="utf-8")
     result = json.loads(engine.run_json(pilot, graph, matrix, None, None))
-    assert [a["id"] for a in result["alternatives"]] == ["a"]  # default = allowed
+    # ADR-0036: the reference network and the road matrix are declared, so a to e run
+    assert [a["id"] for a in result["alternatives"]] == ["a", "b", "c", "d", "e"]
+    assert {a["status"] for a in result["alternatives"]} <= {
+        "optimal",
+        "feasible_not_proven",
+    }
     assert result["portal_notice"].startswith("HYPOTHETICAL")
     assert result["warnings"][0] == result["portal_notice"]
     with pytest.raises(netopt.NetoptError, match="not allowed"):
-        engine.run_json(pilot, graph, matrix, None, '["a", "b"]')
+        engine.run_json(pilot, graph, matrix, None, '["a", "z"]')

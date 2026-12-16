@@ -22,7 +22,7 @@ reutilizável em outra região, sem alterar dados.
 
 Camadas de restrição do ES (IEMA, IPHAN, ICMBio/CECAV, ANM, INCRA, SGB, ANA, IJSN; via GeoBases-ES ou
 serviços oficiais), CAR, relevo SRTM e a plataforma GIS CCUS Brasil (PUCRS). O grafo do preset
-corridors-8E tem 220 nós e 357 arestas. As licenças de várias camadas não foram verificadas.
+corridors-8E tem 1.623 nós e 1.941 arestas. As licenças de várias camadas não foram verificadas.
 
 ## Configurações rodadas
 

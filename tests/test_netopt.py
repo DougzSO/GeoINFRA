@@ -550,13 +550,32 @@ def test_es_graph_runs_without_pilot_specific_code():
     result = netopt.alternatives(graph, road, params, pilot, configs=("a", "b"))
     alts = by_id(result)
     assert set(alts) == {"a", "b"}
-    assert set(result["omitted_configurations"]) == {"c", "d", "e"}
+    assert not result["omitted_configurations"]
     for alt in alts.values():
         assert alt["status"] in ("optimal", "feasible_not_proven")
         assert alt["balance"]["closed"] is True
         assert alt["seal"]["origins"]["model:SUPPLY-OVERRIDE"] == "USUÁRIO"
     assert cost(alts["b"]) <= cost(alts["a"]) * (1 + 1e-9)
     assert any("D-MUCURI" in w for w in result["warnings"])
+
+
+def test_es_runs_a_to_e_with_truck_to_d2_and_the_reference_network():
+    """ADR-0036: same engine, same contract fields; only what the ES contract allows."""
+    graph = load(MODELAR / "es/graph_corridors-8E.json")
+    road = load(MODELAR / "es/road_matrix_corridors-8E.json")
+    pilot = netopt.load_pilot(ROOT / "data/pilots/es/pilot.yaml")
+    assert road["enabled"] is True
+    assert set(road["destinations"]) == {"D2"}
+    assert road["destinations_without_single_cell"] == ["D1"]
+    result = netopt.alternatives(graph, road, netopt.params_from_costs(**EXACT), pilot)
+    alts = by_id(result)
+    assert set(alts) == {"a", "b", "c", "d", "e"}
+    assert not result["omitted_configurations"]
+    for alt in alts.values():
+        assert alt["status"] in ("optimal", "feasible_not_proven")
+        assert alt["balance"]["closed"] is True
+    # one source with a value: the shared network adds nothing to the independent route
+    assert cost(alts["b"]) == pytest.approx(cost(alts["a"]))
 
 
 def test_es_sources_without_supply_are_excluded_not_estimated():

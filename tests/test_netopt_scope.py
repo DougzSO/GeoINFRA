@@ -127,13 +127,22 @@ def test_max_branch_km_leaves_out_far_sources_with_a_reason() -> None:
         make_params(max_branch_km=-1.0)
 
 
-def test_es_graph_has_no_reference_network_so_c_is_not_generated() -> None:
+def test_es_graph_has_a_reference_network_along_the_declared_gas_lines() -> None:
+    """ADR-0036: ramais to the 8A gas lines, trunk along them, anchored at D2."""
     graph = json.loads(
         (ROOT / "site/static/data/modelar/es/graph_corridors-8E.json").read_text(
             "utf-8"
         )
     )
-    assert "reference_network" not in graph
+    block = graph["reference_network"]
+    assert [t["reference"] for t in block["trunks"]] == ["ES-GAS-8A"]
+    assert block["trunks"][0]["anchor"] == "D2"
+    assert block["trunks"][0]["unreached_cells"] == 0
+    assert {b["source"] for b in block["branches"]} == {"O1", "O2", "O3"}
+    assert block["unreached_sources"] == []
+    assert any(e.get("reference") for e in graph["edges"])
+    # the km-equivalent is not reported: 11 scenarios have 11 different surfaces
+    assert all(e["km_eq"] is None for e in graph["edges"])
 
 
 def _portal_run(preset: str, **options):

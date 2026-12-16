@@ -130,24 +130,29 @@ def read_cell_routes(pilot: dict, preset: dict):
         raise SystemExit("routes.kind 'cells' needs grid.surface.adapter in pilot.yaml")
     base = ROOT / preset["outputs_path"]
     catalogue = {r["route_id"]: r for r in read_csv(base / spec["catalogue"])}
+    key_fields = spec.get("key_fields") or ["scenario", "source", "alternative"]
+    several = "destination" in key_fields  # the key names the destination of each route
     nodes = pilot["modes"]["pipeline"]["nodes"]
-    if len(nodes) != 1:
+    if not several and len(nodes) != 1:
         raise SystemExit(
             "cell routes need exactly one pipeline destination in modes.pipeline"
         )
-    destination = nodes[0]
+    destination = None if several else nodes[0]
     routes = []
     with np.load(base / spec["file"]) as stored:
         for key in stored.files:
-            scenario, source, alt = key.split(spec.get("separator", "__"))
+            parts = key.split(spec.get("separator", "__"))
+            named = dict(zip(key_fields, parts, strict=True))
+            source, alt = named["source"], named["alternative"]
+            target = named.get("destination", destination)
             cells = stored[key].astype(np.int64)
             km, cost, attrs = surface.route_steps(cells)
-            row = catalogue.get(f"{scenario}|{source}|{alt}")
+            row = catalogue.get("|".join(parts))
             routes.append(
                 cg.Route(
-                    route_id=f"{source}|{alt}",
+                    route_id=f"{source}|{target}|{alt}" if several else f"{source}|{alt}",
                     source_id=source,
-                    destination_id=destination,
+                    destination_id=target,
                     alternative=alt,
                     vertices=[int(c) for c in cells],
                     step_km=km,
@@ -156,6 +161,9 @@ def read_cell_routes(pilot: dict, preset: dict):
                     reference_cost=number(row["cost_km_eq"]) if row else None,
                 )
             )
+    ends: dict[str, set[int]] = {}
+    for r in routes:
+        ends.setdefault(r.destination_id, set()).add(r.vertices[-1])
     return (
         grid,
         routes,
@@ -167,9 +175,15 @@ def read_cell_routes(pilot: dict, preset: dict):
             "cell_coords": {
                 r.vertices[0]: divmod(r.vertices[0], grid.cols) for r in routes
             },
+            # a destination whose routes end in several cells has no single road cell
             "destination_cell": {
-                destination: next(divmod(r.vertices[-1], grid.cols) for r in routes)
+                d: divmod(next(iter(v)), grid.cols)
+                for d, v in ends.items()
+                if len(v) == 1
             },
+            "destinations_with_several_end_cells": sorted(
+                d for d, v in ends.items() if len(v) > 1
+            ),
             "source_cell": {
                 r.source_id: divmod(r.vertices[0], grid.cols) for r in routes
             },
@@ -259,13 +273,16 @@ def reference_paths(pilot: dict, surface, ctx, routes, reference, spacing_km=Non
     )
     cols = surface.cols
     shape = surface.model.shape
-    destination_cell = int(routes[0].vertices[-1])
+    chosen = next(
+        (r for r in routes if r.destination_id == config.get("destination")), routes[0]
+    )
+    destination_cell = int(chosen.vertices[-1])
     extra: list[cg.Route] = []
     marks: set[int] = set()
     anchors: dict[str, int] = {}
     cells_of: dict[str, set[int]] = {}
     unreached_cells: dict[str, int] = {}
-    destination_id = routes[0].destination_id
+    destination_id = chosen.destination_id
     link_cells: set[int] = set()
 
     def make(role, route_id, source_id, target_id, alternative, path):
@@ -643,6 +660,9 @@ def road_matrix(pilot: dict, preset_name: str, routes, ctx, grid) -> dict:
         "contract_note": f"modes.road.enabled is {pilot['modes']['road']['enabled']} in pilot.yaml; this matrix does not enable the mode",
         "hubs": [h["node_id"] for h in pilot.get("candidate_hubs", [])],
         "road_cells": result["cells_road"],
+        "destinations_without_single_cell": ctx.get(
+            "destinations_with_several_end_cells", []
+        ),
         "destinations": result["destinations"],
         "entries": result["entries"],
     }

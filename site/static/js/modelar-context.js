@@ -55,7 +55,7 @@
   const fadeReasons = (spec, props, state, excluded) => {
     const id = props[spec.id_field];
     const reasons = [];
-    if (!hasValue(props[resolve(spec.style.radius.field, state.supplyCase)])) reasons.push("sem estimativa de oferta (classe D)");
+    if (!hasValue(props[resolve(spec.style.radius.field, state.supplyCase)])) reasons.push(props.evidence_class === "D" ? "sem estimativa de oferta (classe D)" : "sem estimativa de oferta");
     else if (state.selectedIds && !state.selectedIds.has(id)) reasons.push("fora dos critérios de seleção");
     if (excluded.has(id)) reasons.push("excluída pelo cálculo da alternativa mostrada");
     return reasons;

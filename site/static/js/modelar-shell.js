@@ -14,6 +14,7 @@
   let pilots = [];
   let sections = [];
   let current = null;
+  let currentView = null; // name of the mounted view; the pilot may offer others (view_tabs)
   let view = null;
 
   const element = (tag, text) => {
@@ -118,25 +119,44 @@
     info.replaceChildren(element("h2", `Piloto ${pilot.name}`), about(pilot, clone(`[data-pilot-notes="${pilot.id}"]`)));
   };
 
-  const show = (pilot) => {
+  // A pilot may offer more than one view of the same data (view_tabs in pilots.json).
+  const tabs = (pilot, name) => {
+    if ((pilot.view_tabs?.length ?? 0) < 2) return [];
+    const bar = element("div");
+    bar.className = "modelar-view-tabs";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Visão do piloto");
+    bar.append(...pilot.view_tabs.map((tab) => {
+      const button = element("button", tab.label);
+      button.type = "button";
+      button.dataset.view = tab.view;
+      button.setAttribute("aria-pressed", String(tab.view === name));
+      button.addEventListener("click", () => tab.view !== currentView && show(pilot, tab.view));
+      return button;
+    }));
+    return [bar];
+  };
+
+  const show = (pilot, name = pilot.view) => {
     if (view) {
-      saved[current.id] = view.state();
+      saved[`${current.id}:${currentView}`] = view.state();
       view.destroy();
       view = null;
     }
     current = pilot;
+    currentView = name;
     chooser.value = pilot.id;
     root.dataset.pilot = pilot.id;
     stage.replaceChildren();
     const context = loader.select(pilot);
     describe(pilot);
-    const factory = window.GeoInfraViews?.[pilot.view];
+    const factory = window.GeoInfraViews?.[name];
     if (!ready(pilot) || !factory) {
       stage.append(element("p", `Piloto em preparação: ainda não há dados publicados de ${pilot.name}.`));
       return;
     }
-    stage.append(...clone(`[data-pilot-intro="${pilot.id}"]`), ...indicators(pilot), ...clone(`[data-view="${pilot.view}"]`), ...modesBlock(pilot));
-    view = factory(stage, context, saved[pilot.id]);
+    stage.append(...tabs(pilot, name), ...clone(`[data-pilot-intro="${pilot.id}"]`), ...((pilot.indicators_view ?? pilot.view) === name ? indicators(pilot) : []), ...clone(`[data-view="${name}"]`), ...modesBlock(pilot));
+    view = factory(stage, context, saved[`${pilot.id}:${name}`]);
   };
 
   const start = async () => {
@@ -159,8 +179,10 @@
       loading.textContent = `Piloto desconhecido: “${id}”. Escolha um piloto na lista.`;
       chooser.selectedIndex = -1;
     } else {
-      if (params.has("pilot") ? [...params.keys()].length > 1 : legacy) saved[pilot.id] = params;
-      show(pilot);
+      // Parameters of a shared link belong to the corridors view when the pilot offers it.
+      const linked = pilot.view_tabs?.some((tab) => tab.view === "corridors") ? "corridors" : pilot.view;
+      if (params.has("pilot") ? [...params.keys()].length > 1 : legacy) saved[`${pilot.id}:${linked}`] = params;
+      show(pilot, legacy || [...params.keys()].length > 1 ? linked : pilot.view);
     }
 
     chooser.addEventListener("change", () => {

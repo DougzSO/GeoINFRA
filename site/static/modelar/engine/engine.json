@@ -11,8 +11,8 @@
     "compiled": {
       "es": {
         "file": "pilots/es.json",
-        "bytes": 4904,
-        "sha256": "a27eb3adc25243a6d88e3948949d05e8a435d7ed65d36f5510e7ac017970b20a"
+        "bytes": 15442,
+        "sha256": "12ab4a31973620f955d90505f36b7cf9932aaf550580f55f9902103f77c0c339"
       },
       "sp": {
         "file": "pilots/sp.json",

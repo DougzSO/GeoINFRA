@@ -5,26 +5,38 @@ name: Espírito Santo
 status: HYPOTHETICAL · corridors 8E · LP blocked
 run_in_portal: true
 run_in_portal_reason: >-
-  ADR-0030: only the browser screening engine (independent routes, configuration
-  "a") runs for ES, as a labelled demonstration. LP execution stays BLOCKED
+  ADR-0030 and ADR-0036: only the browser screening engine (configurations a to e)
+  runs for ES, as a labelled demonstration. LP execution stays BLOCKED
   (ADR-0010; data/lp/es_candidate/manifest.json).
 portal_engine:
-  allowed_configs: [a]
+  allowed_configs: [a, b, c, d, e]
   notice: >-
     HYPOTHETICAL DEMONSTRATION. ES has one supply node with a hypothesised offer
-    (O3) and hypothetical resistance-index corridors: the result is neither a route,
-    a cost estimate for a real asset, nor a feasibility claim (ADR-0010, ADR-0030).
+    (O3, class HIPÓTESE) and hypothetical resistance-index corridors: the result is
+    neither a route, a cost estimate for a real asset, nor a feasibility claim
+    (ADR-0010, ADR-0030, ADR-0036). Truck and the reference network use declared
+    hypotheses (UTGC Cacimbas as entry point; gas lines of the 8A inventory as right
+    of way, reuse for CO2 not presumed).
 notes: >-
   Corridors are hypothetical resistance-index paths, not costs, routes or
   feasibility. Offers are hypotheses; none is an observed emission.
 
 grid:
-  manifest: ausente
+  manifest: data/networks/pilot_es_hypothetical/grid_manifest.json
   crs: EPSG:31984
   cell_m: 250
   note: >-
     From data/networks/pilot_es_hypothetical/parameters.json (sensitivity at 500 m).
-    No grid manifest file exists for ES.
+    Grid manifest written from the cells of the 8E resistance surface.
+  surface:
+    adapter: scripts/corridor_surface_resistance.py
+  road_raster:
+    file: data/processed/pilot_es/grid250/transport.npz
+    array: road
+    source:
+      raw_folder: data/raw/pilot_es/ibge_road
+      wfs_layer: "CCAR:BC250_2023_Trecho_Rodoviario_L"
+      extent: site/static/data/modelar/pilot-es/state.geojson
 
 sources:
   table: data/lp/es_candidate/sources.csv
@@ -35,7 +47,11 @@ sources:
     high: captured_kt_per_unstated_period_high
   class_column: offer_class
   unit: kt CO2 per unstated period
-  note: Period is not stated in the source layers; annualisation is none.
+  origin: HIPÓTESE
+  note: >-
+    Period is not stated in the source layers; annualisation is none. Only O3 has a
+    value (hypothesis from the 10B-1 candidate scenarios, ClimateTrace 2023 layer value
+    times a capture range); O1, O2 and C1 have no value and stay excluded and visible.
 
 destinations:
   - node_id: D1
@@ -60,30 +76,43 @@ candidate_hubs: []
 
 reference_infrastructure:
   pipelines:
-    - id: ES-8E-corridors
-      name: Hypothetical corridors, version 8E
-      source: data/networks/pilot_es_hypothetical/v8E
-      table: data/networks/pilot_es_hypothetical/v8E/corridors.csv
-      note: Hypothetical; not an existing pipeline.
+    - id: ES-GAS-8A
+      name: Gas lines declared in the 8A inventory (ES)
+      source: IPR CCUS layer 367 (declared gas lines, 8A inventory)
+      table: data/networks/pilot_es/edges.csv
+      select: {column: service, equals: gas}
+      geometry: {snapshot: data/raw/ipr_ccus/2026-12-13/layer_0367}
+      note: >-
+        Existing gas lines mapped by the source, mostly gathering lines (Escoamento);
+        right of way not proven and CO2 reuse not presumed. Geographic reference only,
+        used as a right of way for the reference network (configuration c).
   roads: []
   rail: []
   terminals: []
+  network:
+    node_spacing_km: 10
+    max_branch_km: null
+    destination: D2
 
 spatial_presets:
   - name: corridors-8E
+    base: true
     outputs_path: data/networks/pilot_es_hypothetical/v8E
     manifest: data/networks/pilot_es_hypothetical/v8E/manifest.json
     layers_used: [cnuc_2025_08, ibge_ti]
+    surface_scenario: S_ref
+    sources_count: 3
     routes:
-      kind: geometry
-      file: data/networks/pilot_es_hypothetical/v8E/corridors.geojson
-      coordinate_crs: "EPSG:4674"
-      id_property: corridor_id
-      source_property: origin_id
-      destination_property: destination_id
-      alternative_property: scenario
-      reference_cost_property: length_km
-    note: Heavy outputs of the 8E batch; layers as listed in layers_inventory.csv.
+      kind: cells
+      file: cells/route_cells.npz
+      catalogue: cells/catalogue.csv
+      separator: "__"
+      key_fields: [source, destination, alternative]
+      coordinate_crs: "EPSG:31984"
+    note: >-
+      Heavy outputs of the 8E batch, re-routed on the grid cells with the same 8E engine
+      (scripts/corridor_surface_resistance.py --export-routes); each resistance index is
+      checked against corridors.csv. Ramais and link use the S_ref surface.
 
 criteria_presets: []
 
@@ -96,7 +125,131 @@ layers:
   - {layer_id: sgb_direct, name: SGB direct, portal_status: possível restrição, substitute: nenhuma registrada}
 
 modes:
-  pipeline: {enabled: true, nodes: [D1, D2, D-MUCURI], note: Hypothetical corridors only.}
-  road: {enabled: false, nodes: [], note: The pilot supplies no road terminals.}
+  pipeline: {enabled: true, nodes: [D1, D2, D-MUCURI], note: Hypothetical corridors only; D-MUCURI has no route in 8E.}
+  road:
+    enabled: true
+    nodes: [D2]
+    note: >-
+      HIPÓTESE: the gas processing unit at Cacimbas receives CO2 by truck; no receiving
+      terminal is documented. D1 (lowest-resistance onshore field) ends in a different
+      cell in each scenario, so it has no single road destination and is left out;
+      D-MUCURI has no point. Kilometres come from the road matrix (rasterised IBGE
+      roads), not from a verified road network.
   rail: {enabled: false, nodes: [], note: The pilot supplies no rail terminals.}
   waterway: {enabled: false, nodes: [], note: The pilot supplies no waterway terminals.}
+
+portal:
+  # Context layers of the dynamic map (ADR-0033); built by scripts/build_context_layers.py
+  # from the local 8A inventory and IPR snapshots (reference geography only).
+  context_build:
+    - {file: es/context_pipelines.geojson, kind: lines, table: data/networks/pilot_es/assets.csv, where: {role: [gas_pipeline, oil_pipeline]}, snapshots: [data/raw/ipr_ccus/2026-12-13/layer_0367, data/raw/ipr_ccus/2026-12-13/layer_0366], layer_by_snapshot: {data/raw/ipr_ccus/2026-12-13/layer_0367: 367, data/raw/ipr_ccus/2026-12-13/layer_0366: 366}, clip: pilot-es/state.geojson, simplify_deg: 0.0003, id_field: asset_id, properties: {name: name, role: role, classification: subtype, lifecycle: lifecycle}, source: "PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 366 e 367 (consulta de 13/12/2026)"}
+    - {file: es/context_fields.geojson, kind: areas, table: data/networks/pilot_es/assets.csv, where: {role: [storage_candidate], environment: [T]}, snapshots: [data/raw/ipr_ccus/2026-12-13/layer_0520_geometry], layer_by_snapshot: {data/raw/ipr_ccus/2026-12-13/layer_0520_geometry: 520}, id_field: asset_id, properties: {name: name, fluid: subtype}, source: "PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 520 (campos terrestres da bacia do Espírito Santo; consulta de 13/12/2026)"}
+    - {file: es/context_ports.geojson, kind: points, table: data/networks/pilot_es/assets.csv, where: {role: [port]}, id_field: asset_id, properties: {name: name, type: subtype, municipality: municipality}, source: "PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 319 (consulta de 13/12/2026)"}
+    - {file: es/context_terminals.geojson, kind: points, table: data/networks/pilot_es/assets.csv, where: {role: [oil_gas_terminal, processing_or_delivery, rail_terminal]}, id_field: asset_id, properties: {name: name, role: role, type: subtype, municipality: municipality}, source: "PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 33, 37 e 365 (consulta de 13/12/2026)"}
+    - {file: es/context_emitters.geojson, kind: points, table: data/networks/pilot_es/assets.csv, where: {role: [emitter]}, id_field: emitter_id, properties: {name: name, subsector: subtype, municipality: municipality}, join: {key: asset_id, evidence_class: HIPÓTESE, evidence_class_missing: ausente}, node_map: es/context_emitter-nodes.json, source: "PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 2 a 5 e 1375 (localização); oferta de data/lp/es_candidate/sources.csv"}
+  context_layers:
+    - id: ctx_state
+      type: outline
+      file: pilot-es/state.geojson
+      label: Limite do estado do Espírito Santo
+      legend: Limite do estado do Espírito Santo
+      visible: true
+      draw_order: 1
+      style: {color: "#071a2b", weight: 1.5}
+      attribution: IBGE, limite estadual (pilot-es/state.geojson).
+    - id: ctx_fields
+      type: areas
+      file: es/context_fields.geojson
+      label: Campos terrestres de óleo e gás (referência)
+      legend: Campos terrestres de óleo e gás da bacia do Espírito Santo (referência; não é armazenamento validado)
+      visible: false
+      draw_order: 2
+      style: {color: "#2a6f97", weight: 1, fill_opacity: 0.25}
+      popup_fields:
+        - {field: name, label: Campo}
+        - {field: fluid, label: Fluido principal}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 520 (consulta de 13/12/2026)
+    - id: ctx_pipelines
+      type: lines
+      file: es/context_pipelines.geojson
+      label: Dutos declarados (gás e óleo, referência geográfica)
+      legend: Linha contínua, duto declarado na fonte; sem presunção de faixa disponível ou reuso para CO₂
+      visible: true
+      draw_order: 3
+      style:
+        weight: 1.5
+        color_by:
+          field: role
+          values:
+            gas_pipeline: ["#e07b00", "Gasoduto declarado (inventário 8A)"]
+            oil_pipeline: ["#0097a7", "Oleoduto declarado (inventário 8A)"]
+      popup_fields:
+        - {field: name, label: Nome}
+        - {field: classification, label: Classificação}
+        - {field: lifecycle, label: Situação declarada}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 366 e 367 (consulta de 13/12/2026)
+    - id: ctx_ports
+      type: points
+      file: es/context_ports.geojson
+      label: Portos (contexto)
+      legend: Portos (contexto)
+      visible: false
+      draw_order: 4
+      style: {color: "#1b4965", weight: 1, fill_opacity: 0.6}
+      label_field: name
+      popup_fields:
+        - {field: name, label: Nome}
+        - {field: type, label: Tipo}
+        - {field: municipality, label: Município}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 319 (consulta de 13/12/2026)
+    - id: ctx_terminals
+      type: points
+      file: es/context_terminals.geojson
+      label: Terminais e polos de processamento (contexto)
+      legend: Terminais de petróleo e gás, polos de processamento e terminais ferroviários (contexto)
+      visible: true
+      draw_order: 5
+      style:
+        color: "#b3261e"
+        weight: 1
+        fill_opacity: 0.6
+        radius_by: {field: role, values: {processing_or_delivery: 6}, default: 4}
+      label_field: name
+      popup_fields:
+        - {field: name, label: Nome}
+        - {field: type, label: Tipo}
+        - {field: municipality, label: Município}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 33, 37 e 365 (consulta de 13/12/2026)
+    - id: ctx_emitters
+      type: points
+      file: es/context_emitters.geojson
+      label: Emissores (área ∝ oferta hipotética)
+      legend: Emissores (área ∝ oferta hipotética, classe HIPÓTESE); esmaecido sem valor de oferta ou excluído pelo cálculo
+      visible: true
+      draw_order: 6
+      id_field: emitter_id
+      node_map: es/context_emitter-nodes.json
+      style:
+        color: "#e0a800"
+        weight: 1
+        fill_opacity: 0.7
+        radius: {field: "supply_{case}_kt", base: 3, per_sqrt: 0.3333}
+      label_field: name
+      highlight_top: {count: 5, rank_by: "supply_{case}_kt"}
+      popup_fields:
+        - {field: name, label: Unidade}
+        - {field: subsector, label: Tipo}
+        - {field: municipality, label: Município}
+        - {field: "supply_{case}_kt", label: "Oferta hipotética, cenário {case} (classe HIPÓTESE; período não declarado)", unit: "kt CO₂ por período não declarado"}
+        - {field: evidence_class, label: Classe}
+        - {field: offer_note, label: Natureza da oferta}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil (localização); oferta hipotética de data/lp/es_candidate/sources.csv
+    - id: ctx_destination
+      type: markers
+      label: UTGC Cacimbas (destino rodoviário e ponto de entrada hipotético)
+      legend: UTGC Cacimbas, ponto de entrada hipotético (D2); sem capacidade de recebimento documentada
+      visible: true
+      draw_order: 7
+      items:
+        - {lat: -19.45999, lon: -39.75949, text: D2, tooltip: "Cacimbas (D2) · Polo de processamento, ponto de referência hipotético; não representa recebimento, compressão, armazenamento ou injeção de CO₂."}
+      attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camada 33

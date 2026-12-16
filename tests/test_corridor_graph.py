@@ -124,14 +124,20 @@ def test_es_graph_built_by_the_same_script(tmp_path: Path) -> None:
     builder = _builder()
     builder.build("es", "corridors-8E", tmp_path)
     manifest, graph = _check_outputs(tmp_path, "es", "corridors-8E")
-    assert manifest["route_kind"] == "geometry"
+    assert manifest["route_kind"] == "cells"
     assert manifest["coverage"]["sources_in_graph"] == 3
+    # ADR-0036: surfaces differ per scenario, so no step carries a km-equivalent
     assert all(e["km_eq"] is None for e in graph["edges"])
-    assert all("exposed_km" not in e for e in graph["edges"])
+    edges_with_routes = [e for e in graph["edges"] if e["routes"]]
+    assert all("exposed_km" in e for e in edges_with_routes)
+    assert {t["reference"] for t in graph["reference_network"]["trunks"]} == {
+        "ES-GAS-8A"
+    }
     road = json.loads(
         (tmp_path / "es/road_matrix_corridors-8E.json").read_text("utf-8")
     )
-    assert road["enabled"] is False and road["entries"] == []
+    assert road["enabled"] is True and road["entries"]
+    assert road["destinations_without_single_cell"] == ["D1"]
 
 
 def test_builder_has_no_pilot_specific_code() -> None:

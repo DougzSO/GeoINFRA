@@ -134,9 +134,43 @@ def test_plant_node_map_covers_every_plant_with_an_estimate() -> None:
     assert with_estimate <= set(nodes)
 
 
-def test_es_declares_no_context_layers() -> None:
+def test_es_context_layers_exist_and_stay_in_its_folders() -> None:
+    """ES declares its own layers (no SP file), each file is present and labelled."""
     es = yaml.safe_load((ROOT / "data/pilots/es/pilot.yaml").read_text("utf-8"))
-    assert "portal" not in es
+    layers = es["portal"]["context_layers"]
+    assert {layer["id"] for layer in layers} >= {
+        "ctx_state",
+        "ctx_emitters",
+        "ctx_pipelines",
+        "ctx_fields",
+        "ctx_ports",
+        "ctx_terminals",
+    }
+    for layer in layers:
+        for key in ("file", "node_map"):
+            if key in layer:
+                assert not layer[key].startswith("pilot-sp"), layer["id"]
+                assert (DATA / layer[key]).exists(), layer[key]
+        assert layer["attribution"]
+
+
+def test_es_emitters_without_supply_stay_visible_and_unmapped() -> None:
+    """Sources without a value are drawn (faded) and never receive a zero."""
+    emitters = json.loads((DATA / "es/context_emitters.geojson").read_text("utf-8"))[
+        "features"
+    ]
+    nodes = json.loads((DATA / "es/context_emitter-nodes.json").read_text("utf-8"))
+    by_source = {
+        f["properties"]["source_id"]: f["properties"]
+        for f in emitters
+        if f["properties"].get("source_id")
+    }
+    assert set(by_source) == {"O1", "O2", "O3", "C1", "C2"}
+    assert by_source["O3"]["supply_central_kt"] == 394.0
+    assert by_source["O3"]["evidence_class"] == "HIPÓTESE"
+    for name in ("O1", "O2", "C1", "C2"):
+        assert by_source[name]["supply_central_kt"] is None
+    assert sorted(nodes.values()) == ["C1", "C2", "O1", "O2", "O3"]
 
 
 def test_compiled_contract_carries_the_layers() -> None:

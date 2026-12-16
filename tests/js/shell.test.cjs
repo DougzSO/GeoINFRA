@@ -118,9 +118,19 @@ test("switching to ES shows the ES text only and destroys the SP view", async ()
   const { stage, chooser, views, info } = await boot();
   chooser.value = "es";
   await chooser.listeners.change();
-  const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-es", "div", "view-corridors", "section"]);
+  // ES opens on the dynamic view (ADR-0036) under a bar of two tabs; the corridors view
+  // (and its summary cards) is one click away and replaces the dynamic one.
+  let markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
+  assert.deepStrictEqual(markers, ["div", "intro-es", "view-dynamic", "section"]);
   assert.deepStrictEqual(views, ["destroy-dynamic"]);
+  assert.strictEqual(stage.find((n) => n.tag === "div" && n.children.length === 8).length, 0);
+  const tabs = stage.find((n) => n.tag === "button");
+  assert.deepStrictEqual(tabs.map((b) => b.dataset.view), ["dynamic", "corridors"]);
+  assert.deepStrictEqual(tabs.map((b) => b.attrs["aria-pressed"]), ["true", "false"]);
+  tabs[1].listeners.click();
+  markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
+  assert.deepStrictEqual(markers, ["div", "intro-es", "div", "view-corridors", "section"]);
+  assert.deepStrictEqual(views, ["destroy-dynamic", "destroy-dynamic"]);
   const cards = stage.find((n) => n.tag === "div" && n.children.length === 8);
   assert.strictEqual(cards.length, 1);
   assert.match(cards[0].textContent, /66 de 66/);

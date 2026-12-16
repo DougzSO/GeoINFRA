@@ -5,6 +5,9 @@ Data: 15/12/2026. Situação: **PROPOSED** (liberação autorizada pelo respons�
 **apenas** quanto à execução do motor de triagem do [ADR-0029](ADR-0029-motor-no-navegador-pyodide.md)
 no portal. A execução do LP do ES continua `[BLOCKED]`.
 
+> **Nota (16/12/2026):** o [ADR-0036](ADR-0036-es-na-visao-dinamica.md) supera este quanto a
+> "só a configuração a": o ES roda a–e na visão dinâmica. O aviso fixo permanece.
+
 ## Decisão
 
 1. `data/pilots/es/pilot.yaml`: `run_in_portal: true`. O build compila `pilots/es.json`.

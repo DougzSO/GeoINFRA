@@ -1,7 +1,7 @@
 """Browser smoke test of the Modelar page (Playwright + Chromium).
 
 Loads the built portal, waits for the Pyodide engine and checks that every SP spatial preset and
-the ES pilot end with a result row or a readable status, and with no page error. It exists
+the ES pilot (dynamic view and corridors tab) end with a result row or a readable status, and with no page error. It exists
 because the page once stayed on "Calculando" forever (the first worker message was dropped) and
 nothing in the unit tests could see it.
 
@@ -186,7 +186,9 @@ def _assert_legible(session: _Session, where: str) -> None:
                 (where, shown, [b["alt"] for b in group], [b["raw"] for b in group])
             )
             for r in raws[1:]:
-                assert abs(r - raws[0]) <= 1e-9 * max(1.0, abs(raws[0])), (
+                # same text means the same value to the displayed precision (2 decimals: gap < 0.005);
+                # a real near tie (ES: b and d/e differ by 0.004 USD/t) may share the label
+                assert abs(r - raws[0]) < 0.005, (
                     f"{where}: bars show {shown!r} but the raw values differ: {group}"
                 )
     rows = page.eval_on_selector_all(
@@ -299,7 +301,10 @@ def test_infeasible_equality_is_a_readable_row_with_reason_and_suggestion(
     field.fill("1000000")  # leave the shared page as it was found
 
 
-def test_es_pilot_loads_without_page_error(site: str, browser_page: _Session) -> None:
+def test_es_pilot_runs_the_dynamic_view_and_keeps_the_corridors_tab(
+    site: str, browser_page: _Session
+) -> None:
+    """ADR-0036: ES opens on the dynamic view with a fixed notice; corridors stay one click away."""
     # a second page of the same browser (one Playwright loop per process)
     session = _Session(
         browser_page.page.context.browser.new_page(
@@ -311,25 +316,34 @@ def test_es_pilot_loads_without_page_error(site: str, browser_page: _Session) ->
     session.page.wait_for_function(
         "document.querySelector('[data-pilot]')?.dataset.pilot === 'es'", timeout=60_000
     )
-    session.page.wait_for_timeout(4000)
-    content = session.page.inner_text("main")
-    assert "ES" in content or "Espírito" in content
-    assert (
-        session.page.locator("table tbody tr").count() >= 1
-        or session.page.locator(".leaflet-container").count() >= 1
-    )
+    state = session.wait_until_settled()
+    page = session.page
+    assert state.startswith("Resultado de"), state
+    _assert_readable(session, "es dynamic")
+    # the fixed notice is on the page, and it is the pilot's own text
+    notice = page.inner_text("[data-dyn=notice]")
+    assert "HYPOTHETICAL DEMONSTRATION" in notice and "ADR-0036" in notice, notice
+    # a to e come from the same engine; the unpriced and excluded sources stay visible
+    ids = " ".join(r["text"][:4] for r in session.rows())
+    assert "c" in ids and "e" in ids, ids
+    layers = page.inner_text("[data-dyn=context-layers]")
+    for name in ("Emissores", "Dutos declarados", "Portos", "Terminais", "Campos"):
+        assert name in layers, (name, layers)
+    modes = page.inner_text(".modelar-modes")
+    assert "Rodoviário" in modes and "UTGC Cacimbas" in modes, modes
+    tabs = page.locator(".modelar-view-tabs button")
+    assert tabs.count() == 2
+    assert session.errors == [], session.errors
+    # the corridors view of 8E, as published, is the second tab
+    tabs.nth(1).click()
+    page.wait_for_timeout(4000)
+    content = page.inner_text("main")
+    assert "Espírito" in content
+    assert page.locator(".leaflet-container").count() >= 1
     assert not any(bad in content for bad in BAD_TEXT[:2]), content[:300]
     assert session.errors == [], session.errors
-    page = session.page
-    # same pattern as SP: one warning line, long texts in the collapsed block, modal everywhere
     assert page.eval_on_selector(".modelar-about", "d => d.open") is False
     assert page.locator(".modelar-warning-line").count() == 1
-    assert (
-        page.eval_on_selector(".modelar-map", "m => m.getBoundingClientRect().height")
-        >= 0.75 * 900
-    )
-    modes = page.inner_text(".modelar-modes")
-    assert "Modais analisados" in modes and "Modais não habilitados" in modes, modes
     assert "Modal" in page.inner_text(".modelar-table thead")
     body = page.inner_text(".modelar-table tbody")
     assert not any(bad in body for bad in BAD_TEXT), body[:300]

@@ -4,7 +4,7 @@
 > Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.
 
 Data de geração: 2026-12-16
-Commit do código: 8083e77 (com alterações locais)
+Commit do código: b21ff37 (com alterações locais)
 Hash do contrato do piloto (`pilot.yaml`, JSON canônico): `bb1075b051b418b1`
 Configurações executadas: b, c, d, e · opções: `{"multiple_optima_check": false, "shortfall_penalty_per_kt": 1000000}`
 Parâmetros de custo: PIPE-CRF 0,1500 · PIPE-OM 0,0250 (a divisão CAPEX/OPEX deriva do custo da rede com estes dois valores; não é saída separada do motor)
@@ -134,22 +134,22 @@ Valores anuais em USD de 2024 (moeda e ano-base na tabela). LCOT = custo anualiz
 | Preset | Alt. | Solução (s) | Folga MIP |
 |---|---|---|---|
 | W1-ibge | b | 0,09 | 0,0e+00 |
-| W1-ibge | c | 5,99 | 7,8e-05 |
-| W1-ibge | d | 1,07 | 0,0e+00 |
+| W1-ibge | c | 6,72 | 7,8e-05 |
+| W1-ibge | d | 0,99 | 0,0e+00 |
 | W1-ibge | e | 0,01 | 0,0e+00 |
-| W2-ibge | b | 1,04 | 1,9e-03 |
-| W2-ibge | c | 4,94 | 7,2e-05 |
-| W2-ibge | d | 0,11 | 8,8e-04 |
+| W2-ibge | b | 0,90 | 1,9e-03 |
+| W2-ibge | c | 5,01 | 7,2e-05 |
+| W2-ibge | d | 0,10 | 8,8e-04 |
 | W2-ibge | e | 0,00 | 0,0e+00 |
 | W3-ibge | b | 0,82 | 1,5e-03 |
-| W3-ibge | c | 5,24 | 2,4e-05 |
-| W3-ibge | d | 0,94 | 0,0e+00 |
+| W3-ibge | c | 4,85 | 2,4e-05 |
+| W3-ibge | d | 0,85 | 0,0e+00 |
 | W3-ibge | e | 0,00 | 0,0e+00 |
-| P-ana | b | 1,07 | 3,9e-04 |
+| P-ana | b | 0,98 | 3,9e-04 |
 | P-ana | c | 5,92 | 3,6e-05 |
-| P-ana | d | 0,53 | 0,0e+00 |
+| P-ana | d | 0,54 | 0,0e+00 |
 | P-ana | e | 0,01 | 0,0e+00 |
 | W2-ibge-sensitivity-r2 | b | 0,03 | 0,0e+00 |
-| W2-ibge-sensitivity-r2 | c | 2,31 | 2,1e-03 |
-| W2-ibge-sensitivity-r2 | d | 0,03 | 0,0e+00 |
+| W2-ibge-sensitivity-r2 | c | 2,22 | 2,1e-03 |
+| W2-ibge-sensitivity-r2 | d | 0,02 | 0,0e+00 |
 | W2-ibge-sensitivity-r2 | e | 0,01 | 0,0e+00 |

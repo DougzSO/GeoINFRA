@@ -43,10 +43,10 @@ def test_referenced_inputs_exist(path: Path) -> None:
 
 
 def test_es_runs_in_portal_only_as_a_labelled_screening_demo() -> None:
-    """ADR-0030: configuration a only, with a notice; LP stays blocked (ADR-0010)."""
+    """ADR-0030/0036: a to e with a fixed notice; LP stays blocked (ADR-0010)."""
     es = _load(ROOT / "data/pilots/es/pilot.yaml")
     assert es["run_in_portal"] is True
-    assert es["portal_engine"]["allowed_configs"] == ["a"]
+    assert es["portal_engine"]["allowed_configs"] == ["a", "b", "c", "d", "e"]
     assert "HYPOTHETICAL" in es["portal_engine"]["notice"]
     assert "BLOCKED" in es["run_in_portal_reason"]
 
@@ -88,6 +88,26 @@ def test_no_hardcoded_pilot_in_new_engine_code() -> None:
         str(p.relative_to(ROOT))
         for p in (ROOT / "src/geoinfra").rglob("*.py")
         if pattern.search(p.read_text(encoding="utf-8"))
+    ]
+    assert hits == []
+
+
+def test_generic_pilot_scripts_hold_no_pilot_constants() -> None:
+    """ADR-0036: ES joined the dynamic view through the contract, not through code."""
+    pattern = re.compile(
+        r"""==\s*["'](es|sp)["']|["'](es|sp)["']\s*:|replan|cacimbas|espirito""",
+        re.IGNORECASE,
+    )
+    names = (
+        "build_corridor_graph.py",
+        "build_road_raster.py",
+        "fetch_pilot_road_layer.py",
+        "build_context_layers.py",
+    )
+    hits = [
+        n
+        for n in names
+        if pattern.search((ROOT / "scripts" / n).read_text(encoding="utf-8"))
     ]
     assert hits == []
 

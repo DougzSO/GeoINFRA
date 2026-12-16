@@ -74,15 +74,13 @@ for (const id of pilots) {
   test(`${id}: the default request is the engine's default plus the pilot's default configurations`, () => {
     const { controls } = core.buildControls(contractOf(id), costParams);
     const request = core.toRunRequest(controls, core.defaultValues(controls));
-    // SP opens on the shared networks b and c (ADR-0028) and the truck ones d and e (road mode enabled, HIPÓTESE); ES only allows a (ADR-0030)
-    // the second MILP solve of the multiple-optima check stays off unless the user asks (ADR-0028)
-    // SP: delivery by shortfall penalty (HIPÓTESE) so no preset leaves the equality infeasible;
-    // ES keeps the engine's equality (only config a, results unchanged)
+    // Both pilots open on the shared networks b and c (ADR-0028) and the truck ones d and e
+    // (road mode enabled, HIPÓTESE); ES allows a to e since ADR-0036 (it allowed only a in ADR-0030).
+    // The second MILP solve of the multiple-optima check stays off unless the user asks (ADR-0028);
+    // delivery by shortfall penalty (HIPÓTESE) so no preset leaves the equality infeasible.
     assert.deepStrictEqual(request.params, {
-      configs: id === "sp" ? ["b", "c", "d", "e"] : ["a"],
-      options: id === "sp"
-        ? { multiple_optima_check: false, shortfall_penalty_per_kt: core.DEFAULT_SHORTFALL_PENALTY }
-        : { multiple_optima_check: false },
+      configs: ["b", "c", "d", "e"],
+      options: { multiple_optima_check: false, shortfall_penalty_per_kt: core.DEFAULT_SHORTFALL_PENALTY },
     });
     assert.ok(request.preset);
   });
@@ -94,7 +92,7 @@ test("SP default preset is the base graph; ES offers its single portal graph", (
   assert.ok(!sp.options.includes("P-cpla")); // no portal graph (ADR-0022)
   const es = core.buildControls(contractOf("es"), costParams).controls;
   assert.strictEqual(es.find((c) => c.id === "preset").default, "corridors-8E");
-  assert.deepStrictEqual(es.find((c) => c.id === "configs").options, ["a"]); // ADR-0030
+  assert.deepStrictEqual(es.find((c) => c.id === "configs").options, ["a", "b", "c", "d", "e"]); // ADR-0036
 });
 
 test("editing a field makes its origin USUÁRIO and puts only that key in the request", () => {
@@ -210,6 +208,9 @@ test("saved runs live in their own database, never in the scenario builder's", (
 });
 
 // ---- ES stays as published (values pinned from commit 7ce2da0; re-pinned 2026-12-16) ----
+// 2026-12-16 (ADR-0036): ES opens on the dynamic view. The pin ignores the fields that changed on
+// purpose (view, view_tabs, indicators_view, modules, runs, explainer, modes, case_document); the
+// corridors data fields, the corridors template, intro, notes and modelar.js stay pinned.
 // 2026-12-16 (readable page): ES data is unchanged. Presentation changed on purpose: the long
 // warning moved verbatim into the collapsed "Sobre este caso de estudo" block (notes template),
 // the intro became one line, the side panel is a <details>. The registry pin below ignores the two
@@ -217,10 +218,13 @@ test("saved runs live in their own database, never in the scenario builder's", (
 // tests/test_pilots.py.
 test("ES: registry entry, corridors view and texts are identical to the published ones", () => {
   const es = registry.pilots.find((p) => p.id === "es");
-  const { modes, case_document, ...data } = es;
-  assert.ok(modes && case_document);
+  const { modes, case_document, view, view_tabs, indicators_view, modules, runs, explainer, ...data } = es;
+  assert.ok(modes && case_document && explainer && runs);
+  assert.deepStrictEqual(view_tabs.map((t) => t.view), ["dynamic", "corridors"]);
+  assert.strictEqual(indicators_view, "corridors");
+  assert.ok(modules.includes("corridors") && modules.includes("routing_runs"));
   const canonical = JSON.stringify(sortKeys(data));
-  assert.strictEqual(sha(canonical), "bd5a8c8eca6d9c36fe4105b69a383db84e9ce25df056fd68c88c554c1000f320");
+  assert.strictEqual(sha(canonical), "459ed5560dffd1581aaccb1b53a341330d6549ce70543b7592c766cddda1eb95");
   const html = readLF("site/layouts/shortcodes/modelar.html");
   const block = (open) => html.match(new RegExp(`<template ${open}>[\\s\\S]*?</template>`))[0];
   assert.strictEqual(sha(block('data-view="corridors"')), "f19c2add189235aab47cc703b2e0b0c1bb3e2d9c5043917d95314914cb2200b1");
@@ -229,7 +233,7 @@ test("ES: registry entry, corridors view and texts are identical to the publishe
   // the warning text itself, word for word, still reaches the page (inside the about block)
   assert.match(block('data-pilot-notes="es"'), /Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização\. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental<\/strong>\. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho\. Esta triagem não é parecer jurídico\./);
   assert.strictEqual(sha(readLF("site/static/js/modelar.js")), "da9e799ead0bd66ecaff0531a275d2b0a12678eb661771d7d76fac34b539aa5d");
-  assert.strictEqual(es.view, "corridors");
+  assert.strictEqual(view, "dynamic"); // ADR-0036; the corridors view is the second tab
 });
 
 test("the dynamic template reuses no id or data-layer of the corridors template", () => {

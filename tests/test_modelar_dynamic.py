@@ -34,10 +34,13 @@ def test_registry_is_valid_and_views_have_templates() -> None:
         assert f'<template data-view="{pilot["view"]}">' in template, pilot["id"]
 
 
-def test_sp_runs_the_dynamic_view_and_es_keeps_corridors() -> None:
+def test_both_pilots_run_the_dynamic_view_and_es_keeps_corridors_as_a_tab() -> None:
     by_id = {p["id"]: p for p in _registry()["pilots"]}
     assert by_id["sp"]["view"] == "dynamic"
-    assert by_id["es"]["view"] == "corridors"
+    assert by_id["es"]["view"] == "dynamic"
+    assert [t["view"] for t in by_id["es"]["view_tabs"]] == ["dynamic", "corridors"]
+    assert by_id["es"]["indicators_view"] == "corridors"
+    assert "view_tabs" not in by_id["sp"]
     assert by_id["es"]["data_version"] == "8E"
     assert by_id["es"]["data"]["base"] == "pilot-es-8e-app/"
 
