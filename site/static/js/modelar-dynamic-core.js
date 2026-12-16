@@ -25,11 +25,27 @@
   const CONFIG_NAMES = {
     a: "rotas independentes (comparação)",
     b: "rede compartilhada (rotas de referência)",
-    c: "ramais até a faixa + tronco pela faixa de referência (OSBRA/GASBOL)",
+    c: "ramais até a faixa + tronco pela faixa de referência ({reference})",
     d: "misto (rede, caminhão ou ferrovia), por MILP",
     e: "só caminhão",
   };
   const DEFAULT_CONFIGS = ["b", "c", "d", "e"];
+
+  /* Name of the pilot's reference infrastructure, from its contract (pilot.yaml:
+   * reference_infrastructure.pipelines[].id). No pilot is named in this file. */
+  function referenceIds(contract) {
+    const pipelines = (contract && contract.reference_infrastructure && contract.reference_infrastructure.pipelines) || [];
+    return pipelines.map((p) => p.id).filter(Boolean);
+  }
+  function referenceLabel(contract) {
+    const ids = referenceIds(contract);
+    return ids.length ? ids.join("/") : "infraestrutura de referência do piloto";
+  }
+  // CONFIG_NAMES with the reference infrastructure of this pilot filled in.
+  function configLabels(contract) {
+    const label = referenceLabel(contract);
+    return Object.fromEntries(Object.entries(CONFIG_NAMES).map(([key, text]) => [key, text.replace("{reference}", label)]));
+  }
   // Candidate edges of the network configurations (geoinfra.netopt.SCOPES).
   const SCOPE_LABELS = {
     reference_routes: "só rotas de referência (R0): rápida, ótimo provado",
@@ -83,7 +99,7 @@
     const allowed = (contract && contract.portal_engine && contract.portal_engine.allowed_configs) || Object.keys(CONFIG_NAMES);
     add({
       id: "configs", label: "Configurações de rede", group: "scenario", cls: "preset",
-      kind: "configs", options: allowed.filter((a) => CONFIG_NAMES[a]), labels: CONFIG_NAMES,
+      kind: "configs", options: allowed.filter((a) => CONFIG_NAMES[a]), labels: configLabels(contract),
       default: defaultConfigs(allowed),
       unit: "—", origin: ENGINE_DEFAULT, target: { type: "configs" },
       hint: "b e c resolvem em menos de 2 s nas rotas de referência; a (rotas independentes) serve de comparação.",
@@ -107,7 +123,7 @@
       id: "shortfall_penalty_per_kt", label: "Penalidade de déficit", group: "model", cls: "fast", kind: "number",
       min: 0, default: allowed.some((a) => a === "b" || a === "c") ? DEFAULT_SHORTFALL_PENALTY : null, unit: "moeda do cálculo por kt", origin: "HIPÓTESE",
       alwaysSend: true, target: { type: "option", key: "shortfall_penalty_per_kt" },
-      hint: "Valor padrão = HIPÓTESE de triagem (cerca de 10 vezes o custo médio por kt do SP-1c, sem fonte): "
+      hint: "Valor padrão = HIPÓTESE de triagem, sem fonte (grande o bastante para que atender uma fonte seja sempre preferível): "
         + "permite entregar menos que a oferta quando a rede não comporta tudo, em vez de ficar inviável. "
         + "Vazio: entrega obrigatória (igualdade); pode sair inviável.",
     });
@@ -581,7 +597,7 @@
   }
 
   const api = {
-    COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
+    COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, configLabels, referenceIds, referenceLabel, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
     hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, lcotDistancePoints, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,

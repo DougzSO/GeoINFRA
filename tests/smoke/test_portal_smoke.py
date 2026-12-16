@@ -92,7 +92,7 @@ def site() -> Iterator[str]:
 
 
 class _Session:
-    def __init__(self, page) -> None:
+    def __init__(self, page, ignore: tuple[str, ...] = ()) -> None:
         self.page = page
         self.errors: list[str] = []
         page.on("pageerror", lambda e: self.errors.append(f"pageerror: {e}"))
@@ -103,6 +103,7 @@ class _Session:
                 if m.type == "error"
                 and "tile" not in m.text.lower()
                 and "favicon" not in m.text
+                and not any(i in m.text for i in ignore)
                 else None
             ),
         )
@@ -347,6 +348,123 @@ def test_es_pilot_runs_the_dynamic_view_and_keeps_the_corridors_tab(
     assert "Modal" in page.inner_text(".modelar-table thead")
     body = page.inner_text(".modelar-table tbody")
     assert not any(bad in body for bad in BAD_TEXT), body[:300]
+    page.close()
+
+
+# ---- the map and the tabs work whatever the engine does (resilience) ----
+SP_ONLY = ("OSBRA", "GASBOL")  # infrastructure of SP, read from sp/pilot.yaml
+ES_ONLY = ("ES-GAS-8A", "UTGC", "Cacimbas")  # infrastructure of ES, read from es/pilot.yaml
+
+
+def _new_session(browser_page: _Session, ignore: tuple[str, ...] = ()) -> _Session:
+    session = _Session(
+        browser_page.page.context.browser.new_page(
+            viewport={"width": 1300, "height": 900}
+        ),
+        ignore,
+    )
+    return session
+
+
+def _assert_view_mounted(session: _Session, pilot: str, view: str) -> None:
+    """One live map with a size and a view, the right pilot, and the view's own controls filled."""
+    page = session.page
+    page.wait_for_function(
+        f"document.getElementById('modelar').dataset.pilot === '{pilot}'", timeout=60_000
+    )
+    # exactly one Leaflet map: the previous view's map was removed, not hidden
+    page.wait_for_function(
+        "document.querySelectorAll('.leaflet-container').length === 1", timeout=30_000
+    )
+    box = page.eval_on_selector(
+        ".leaflet-container", "m => { const r = m.getBoundingClientRect(); return [r.width, r.height]; }"
+    )
+    assert box[0] > 200 and box[1] > 200, (pilot, view, box)
+    page.wait_for_function(
+        "document.querySelectorAll('.leaflet-tile-pane .leaflet-layer').length >= 1", timeout=30_000
+    )
+    if view == "corridors":  # the 8E selectors are filled on mount (Todos + the options)
+        page.wait_for_function(
+            "[...document.querySelectorAll('[data-filter]')].length === 4"
+            " && [...document.querySelectorAll('[data-filter]')].every(s => s.options.length > 1)",
+            timeout=60_000,
+        )
+        assert page.locator(".modelar-status").inner_text().startswith("Aviso") is False
+    else:  # the context layers draw before, and without, the engine
+        page.wait_for_function(
+            "document.querySelectorAll('.leaflet-container svg path').length > 0", timeout=60_000
+        )
+        assert page.locator("[data-dyn=context-layers] input").count() >= 1
+    assert session.errors == [], (pilot, view, session.errors)
+
+
+def _assert_no_foreign_names(session: _Session, pilot: str) -> None:
+    text = session.page.eval_on_selector("#modelar", "n => n.textContent")
+    foreign = ES_ONLY if pilot == "sp" else SP_ONLY
+    for name in foreign:
+        assert name not in text, f"{pilot} page names {name!r}, infrastructure of the other pilot"
+
+
+def test_map_and_tabs_survive_reload_tab_switches_and_pilot_switches(
+    site: str, browser_page: _Session
+) -> None:
+    """Cold load, F5, dynamic <-> 8E three times, SP -> ES -> SP: always one working map, no page error."""
+    session = _new_session(browser_page)
+    page = session.page
+    session.open(site + "modelar/?pilot=es")
+    _assert_view_mounted(session, "es", "dynamic")
+    _assert_no_foreign_names(session, "es")
+    page.reload()  # F5
+    _assert_view_mounted(session, "es", "dynamic")
+    tabs = page.locator(".modelar-view-tabs button")
+    for turn in range(3):
+        tabs.nth(1).click()
+        _assert_view_mounted(session, "es", "corridors")
+        assert tabs.nth(1).get_attribute("aria-pressed") == "true", turn
+        tabs.nth(0).click()
+        _assert_view_mounted(session, "es", "dynamic")
+        assert tabs.nth(0).get_attribute("aria-pressed") == "true", turn
+    for target in ("sp", "es", "sp"):
+        page.select_option("#modelar-pilot-select", target)
+        _assert_view_mounted(session, target, "dynamic")
+        _assert_no_foreign_names(session, target)
+    # 8E again after the pilot switches: its filters fill and its map is alone on the page
+    page.select_option("#modelar-pilot-select", "es")
+    _assert_view_mounted(session, "es", "dynamic")
+    page.locator(".modelar-view-tabs button").nth(1).click()
+    _assert_view_mounted(session, "es", "corridors")
+    page.close()
+
+
+def test_a_failing_engine_json_leaves_the_map_and_the_layers_working(
+    site: str, browser_page: _Session
+) -> None:
+    """engine.json answers 503: the page warns, keeps the map, layers and tabs, and never breaks."""
+    session = _new_session(browser_page, ignore=("503", "engine.json"))
+    page = session.page
+    calls: list[str] = []
+
+    def block(route) -> None:
+        calls.append(route.request.url)
+        route.fulfill(status=503, body="unavailable")
+
+    page.route("**/engine.json*", block)
+    session.open(site + "modelar/?pilot=es")
+    page.wait_for_function(
+        "document.querySelector('[data-dyn=state]')?.dataset.kind === 'warn'",
+        timeout=ENGINE_WAIT_MS,
+    )
+    state = page.inner_text("[data-dyn=state]")
+    assert state.startswith("Aviso") and "engine.json" in state and "3 tentativas" in state, state
+    assert len(calls) == 3, calls  # three tries, then a readable message
+    _assert_view_mounted(session, "es", "dynamic")
+    # the tabs and the pilot selector still work with the engine down
+    page.locator(".modelar-view-tabs button").nth(1).click()
+    _assert_view_mounted(session, "es", "corridors")
+    page.locator(".modelar-view-tabs button").nth(0).click()
+    _assert_view_mounted(session, "es", "dynamic")
+    page.select_option("#modelar-pilot-select", "sp")
+    _assert_view_mounted(session, "sp", "dynamic")
     page.close()
 
 

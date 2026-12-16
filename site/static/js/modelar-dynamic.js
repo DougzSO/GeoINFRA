@@ -70,10 +70,22 @@
     const compareSel = new Set();
     let chartMetric = "lcot"; // "lcot" (money per tonne delivered) or "annual" (money per year)
 
+    // The map exists, has a view and its tiles before the contract or the engine are asked for
+    // anything: a failure further on never leaves it grey. Pilot bounds first; without them the
+    // state outline refines a country-wide fallback.
+    const BRAZIL = [[-33.8, -73.9], [5.3, -34.7]];
+    const abort = new AbortController(); // pending engine call of this mount
     const map = L.map($("map"), { preferCanvas: true });
     L.tileLayer(OSM, { maxZoom: 16, opacity: 0.55, attribution: ATTRIBUTION }).addTo(map);
     L.control.scale({ imperial: false, maxWidth: 160 }).addTo(map);
-    if (pilot.bounds) map.fitBounds(pilot.bounds);
+    map.fitBounds(pilot.bounds || BRAZIL);
+    if (!pilot.bounds && pilot.data?.shared) {
+      load(`${pilot.data.shared}state.geojson`)
+        .then((outline) => { if (live() && !map._dynFitted) map.fitBounds(L.geoJSON(outline).getBounds(), { padding: [8, 8], animate: false }); })
+        .catch(() => {}); // the fallback view stays
+    }
+    // A map shown after being hidden (tab, collapsed panel) is measured again.
+    const stopWatching = window.GeoInfraMap.observe(map, $("map"), () => alive);
     // The alternatives have a pane of their own, above every context layer, and an SVG renderer so
     // that a context layer drawn below stays clickable where no alternative passes.
     map.createPane("alternatives").style.zIndex = 420;
@@ -87,7 +99,8 @@
     };
 
     const setState = (text, kind = "") => {
-      const node = $("state");
+      const node = alive ? $("state") : null;
+      if (!node) return; // unmounted: nothing to write to
       node.textContent = text;
       node.dataset.kind = kind;
     };
@@ -178,6 +191,8 @@
     // the engine: the run below still uses every source of the chosen graph.
     let presets = [];
     let criteriaTable = null;
+    let trunkIds = []; // reference pipelines of the pilot contract (pilot.yaml)
+    let destinationName = "o destino";
     const CUSTOM = "Personalizado";
     const criteriaBlock = () => {
       // Opens on "all SP-1c sources"; the Petrobras preset stays in the list (it selects zero plants).
@@ -203,7 +218,7 @@
         nodes.min.value = r.min_supply_kt_per_year ?? "";
         nodes.max.value = r.max_distance_to_right_of_way_km ?? "";
         nodes.dest.value = r.max_distance_to_destination_km ?? "";
-        ["GASBOL", "OSBRA"].forEach((trunk) => { nodes[trunk].checked = (r.trunks || []).includes(trunk); });
+        trunkIds.forEach((trunk) => { nodes[trunk].checked = (r.trunks || []).includes(trunk); });
       };
       const num = (node, key) => () => {
         if (node.value === "") delete state.rules[key]; else state.rules[key] = Number(node.value);
@@ -225,10 +240,10 @@
       nodes.min.addEventListener("input", num(nodes.min, "min_supply_kt_per_year"));
       nodes.max.addEventListener("input", num(nodes.max, "max_distance_to_right_of_way_km"));
       nodes.dest.addEventListener("input", num(nodes.dest, "max_distance_to_destination_km"));
-      const trunkBoxes = ["GASBOL", "OSBRA"].map((trunk) => {
+      const trunkBoxes = trunkIds.map((trunk) => {
         nodes[trunk] = el("input", { type: "checkbox" });
         nodes[trunk].addEventListener("change", () => {
-          state.rules.trunks = ["GASBOL", "OSBRA"].filter((x) => nodes[x].checked);
+          state.rules.trunks = trunkIds.filter((x) => nodes[x].checked);
           edited();
         });
         return el("label", {}, nodes[trunk], ` ${trunk}`);
@@ -247,7 +262,7 @@
         row("Oferta acima de (kt/ano)", nodes.min),
         row("A menos de (km) do tronco", nodes.max),
         row("Troncos", ...trunkBoxes),
-        row("A menos de (km) da REPLAN", nodes.dest),
+        row(`A menos de (km) de ${destinationName}`, nodes.dest),
         result, names);
     };
 
@@ -299,7 +314,7 @@
       setState(window.ModelarEngineWarm ? "Calculando…" : "Calculando; a primeira execução carrega o motor Pyodide (pode levar um minuto)…", "busy");
       try {
         const started = performance.now();
-        const answer = await window.ModelarEngine.run(pilot.id, req.preset, req.params);
+        const answer = await window.ModelarEngine.run(pilot.id, req.preset, req.params, undefined, abort.signal);
         if (!live() || mine !== generation) return;
         const cold = !window.ModelarEngineWarm;
         window.ModelarEngineWarm = true;
@@ -313,12 +328,17 @@
         renderResults();
         updateStale();
       } catch (error) {
-        if (error instanceof StaleSelection || !live()) return;
-        setState(`Falha no cálculo: ${error.message}`, "error");
+        if (error instanceof StaleSelection || error.name === "AbortError" || !live()) return;
+        // The engine is one part of the page: its failure is a warning, the map and layers stay.
+        setState(`Aviso: o motor de cálculo não respondeu (${error.message}). O mapa e as camadas de contexto continuam disponíveis; use Calcular para tentar de novo.`, "warn");
       } finally {
         busy = false;
-        $("calc").disabled = false;
-        $("results").removeAttribute("aria-busy");
+        if (alive) {
+          const calc = $("calc");
+          if (calc) calc.disabled = false;
+          const results = $("results");
+          if (results) results.removeAttribute("aria-busy");
+        }
       }
     };
 
@@ -374,7 +394,7 @@
       }
       const layer = L.featureGroup(edgeLayer.getLayers());
       if (layer.getLayers().length && !map._dynFitted) {
-        map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+        map.fitBounds(layer.getBounds(), { padding: [20, 20], animate: false }); // no zoom animation: a view unmounted mid-animation would fail
         map._dynFitted = true;
       }
     };
@@ -657,21 +677,23 @@
       if (!live()) return;
       ({ controls, notIncluded } = core.buildControls(contract, costParams));
       contractModes = contract.modes || {};
+      trunkIds = core.referenceIds(contract);
+      destinationName = contract.destinations?.[0]?.node_id ?? destinationName;
       // Fixed notice of the pilot (portal_engine.notice): shown before and after any run.
       const fixedNotice = contract.portal_engine && contract.portal_engine.notice;
       if (fixedNotice && $("notice")) { $("notice").textContent = String(fixedNotice).replace(/\s+/g, " ").trim(); $("notice").hidden = false; }
       presets = (contract.criteria_presets || []).map((p) => ({ ...p, rules: p.rules || {} }));
-      criteriaTable = presets.length ? await load(`../../modelar/engine/criteria/${pilot.id}.json`).catch(() => null) : null;
-      if (!live()) return;
       const contextSpecs = (contract.portal && contract.portal.context_layers) || [];
       if (contextSpecs.length) {
         contextMap = window.ModelarContext.create({
           map, specs: contextSpecs, load, live,
           controlEl: $("context-layers"), legendEl: $("legend-context"),
-          onError: (error) => { if (!(error instanceof StaleSelection) && live()) setState(`Camada de contexto não carregada (${error.message}).`, "error"); },
+          onError: (error) => { if (!(error instanceof StaleSelection) && live()) setState(`Aviso: uma camada de contexto não carregou (${error.message}). As demais continuam no mapa.`, "warn"); },
         });
         contextMap.update(contextState);
       }
+      criteriaTable = presets.length ? await load(`../../modelar/engine/criteria/${pilot.id}.json`).catch(() => null) : null;
+      if (!live()) return;
       values = saved && saved.dynamic ? { ...core.defaultValues(controls), ...saved.values } : core.defaultValues(controls);
       buildPanel();
       wire();
@@ -681,7 +703,7 @@
     };
     start().catch((error) => {
       if (error instanceof StaleSelection) return;
-      setState(`Piloto sem contrato executável no portal (${error.message}).`, "error");
+      setState(`Aviso: o contrato do piloto não carregou (${error.message}). O mapa continua disponível; recarregue a página para tentar de novo.`, "warn");
     });
 
     return {
@@ -689,8 +711,10 @@
       destroy: () => {
         alive = false;
         generation += 1;
+        abort.abort(); // drops the pending engine call; its late answer is ignored
+        stopWatching();
         if (contextMap) contextMap.destroy();
-        map.remove();
+        window.GeoInfraMap.dispose(map);
       },
     };
   };

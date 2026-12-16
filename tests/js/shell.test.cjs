@@ -82,6 +82,7 @@ const boot = async () => {
       location: { search: "" },
       history: { replaceState() {} },
       GeoInfraPilots: { createLoader: () => ({ select: () => ({}) }) },
+      GeoInfraFetch: require("../../site/static/js/fetch-retry.js"),
       GeoInfraViews: {
         dynamic: () => ({ state: () => ({}), destroy: () => views.push("destroy-dynamic") }),
         corridors: () => ({ state: () => ({}), destroy: () => views.push("destroy-corridors") }),

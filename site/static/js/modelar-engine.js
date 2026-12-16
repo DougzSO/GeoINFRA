@@ -34,18 +34,26 @@
     return url;
   }
 
-  function call(message, workerUrl) {
+  // `signal` (AbortSignal): a view that is unmounted aborts its pending call. The slot is dropped
+  // here, so a late answer is ignored; the worker itself cannot interrupt a solve in progress.
+  function call(message, workerUrl, signal) {
     const w = start(workerUrl || versioned("modelar-engine-worker.js"));
     const id = ++counter;
     return new Promise((resolve, reject) => {
+      if (signal && signal.aborted) { reject(new DOMException("aborted", "AbortError")); return; }
       pending.set(id, { resolve, reject });
+      if (signal) {
+        signal.addEventListener("abort", () => {
+          if (pending.delete(id)) reject(new DOMException("aborted", "AbortError"));
+        }, { once: true });
+      }
       w.postMessage({ id, ...message });
     });
   }
 
   root.ModelarEngine = {
-    init: (workerUrl) => call({ type: "init" }, workerUrl),
-    run: (pilotId, preset, params, workerUrl) =>
-      call({ type: "run", pilot_id: pilotId, preset, params: params || {} }, workerUrl),
+    init: (workerUrl, signal) => call({ type: "init" }, workerUrl, signal),
+    run: (pilotId, preset, params, workerUrl, signal) =>
+      call({ type: "run", pilot_id: pilotId, preset, params: params || {} }, workerUrl, signal),
   };
 })(window);

@@ -989,6 +989,7 @@
 .dyn-bar button:disabled{opacity:.5;cursor:wait}
 [data-dyn="state"][data-kind="stale"]{color:#9a4a00;font-weight:700}
 [data-dyn="state"][data-kind="error"]{color:#b3261e;font-weight:700}
+[data-dyn="state"][data-kind="warn"]{color:#9a4a00;font-weight:700}
 .dyn-results{transition:opacity .15s}
 .dyn-results.is-stale{opacity:.4;filter:grayscale(.6)}
 .dyn-map{height:max(75vh,520px)}

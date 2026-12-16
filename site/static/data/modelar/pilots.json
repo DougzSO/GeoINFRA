@@ -126,7 +126,16 @@
       "priority": 2,
       "view": "dynamic",
       "data_version": "8E",
-      "bounds": null,
+      "bounds": [
+        [
+          -21.4,
+          -41.9
+        ],
+        [
+          -17.8,
+          -39.6
+        ]
+      ],
       "crs": "EPSG:4674",
       "id_prefix": "HYP-ES-",
       "data": {

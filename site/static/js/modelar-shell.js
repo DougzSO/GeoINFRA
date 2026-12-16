@@ -5,6 +5,7 @@
   if (!root || !window.L) return;
 
   const loader = window.GeoInfraPilots.createLoader((url) => fetch(url), root.dataset.root);
+  const retry = window.GeoInfraFetch;
   const chooser = root.querySelector("#modelar-pilot-select");
   const badge = root.querySelector(".modelar-pilot-status");
   const info = root.querySelector(".modelar-pilot-info");
@@ -137,12 +138,18 @@
     return [bar];
   };
 
+  // Unmounts the mounted view: its map, listeners and pending engine call go away. A view that
+  // fails to unmount never blocks the next one.
+  const unmount = () => {
+    if (!view) return;
+    const old = view;
+    view = null;
+    try { saved[`${current.id}:${currentView}`] = old.state(); } catch (error) { console.warn("view state not saved:", error); }
+    try { old.destroy(); } catch (error) { console.warn("view not unmounted cleanly:", error); }
+  };
+
   const show = (pilot, name = pilot.view) => {
-    if (view) {
-      saved[`${current.id}:${currentView}`] = view.state();
-      view.destroy();
-      view = null;
-    }
+    unmount();
     current = pilot;
     currentView = name;
     chooser.value = pilot.id;
@@ -156,11 +163,17 @@
       return;
     }
     stage.append(...tabs(pilot, name), ...clone(`[data-pilot-intro="${pilot.id}"]`), ...((pilot.indicators_view ?? pilot.view) === name ? indicators(pilot) : []), ...clone(`[data-view="${name}"]`), ...modesBlock(pilot));
-    view = factory(stage, context, saved[`${pilot.id}:${name}`]);
+    try {
+      view = factory(stage, context, saved[`${pilot.id}:${name}`]);
+    } catch (error) {
+      // the selector and the tabs keep working; the failure is a readable warning
+      view = null;
+      stage.append(element("p", `Aviso: a visão “${name}” não pôde ser montada (${error.message}). Troque de piloto ou de aba para tentar de novo.`));
+    }
   };
 
   const start = async () => {
-    const response = await fetch(`${root.dataset.root}pilots.json`);
+    const response = await retry.fetchRetry((url) => fetch(url), `${root.dataset.root}pilots.json`);
     if (!response.ok) throw new Error(`pilots.json: HTTP ${response.status}`);
     const registry = await response.json();
     sections = registry.explainer_sections ?? [];

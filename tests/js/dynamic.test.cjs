@@ -216,6 +216,10 @@ test("saved runs live in their own database, never in the scenario builder's", (
 // the intro became one line, the side panel is a <details>. The registry pin below ignores the two
 // presentation fields added that day (modes, case_document); modes is checked against pilot.yaml in
 // tests/test_pilots.py.
+// 2026-12-16 (map always works): the registry pin changed only by `bounds` (the ES state outline,
+// rounded outwards, so the dynamic map has a view without the engine); modelar.js changed on purpose
+// (view and filters exist on mount, safe state(), unmount, ADI line looked up in the notes block);
+// the corridors data, template, intro and notes pins are untouched.
 test("ES: registry entry, corridors view and texts are identical to the published ones", () => {
   const es = registry.pilots.find((p) => p.id === "es");
   const { modes, case_document, view, view_tabs, indicators_view, modules, runs, explainer, ...data } = es;
@@ -224,7 +228,7 @@ test("ES: registry entry, corridors view and texts are identical to the publishe
   assert.strictEqual(indicators_view, "corridors");
   assert.ok(modules.includes("corridors") && modules.includes("routing_runs"));
   const canonical = JSON.stringify(sortKeys(data));
-  assert.strictEqual(sha(canonical), "459ed5560dffd1581aaccb1b53a341330d6549ce70543b7592c766cddda1eb95");
+  assert.strictEqual(sha(canonical), "7b23d7a89ce0d7e2adcc799d9b0f2c2d272728393dce22087f52df533f55b3c7");
   const html = readLF("site/layouts/shortcodes/modelar.html");
   const block = (open) => html.match(new RegExp(`<template ${open}>[\\s\\S]*?</template>`))[0];
   assert.strictEqual(sha(block('data-view="corridors"')), "f19c2add189235aab47cc703b2e0b0c1bb3e2d9c5043917d95314914cb2200b1");
@@ -232,7 +236,7 @@ test("ES: registry entry, corridors view and texts are identical to the publishe
   assert.strictEqual(sha(block('data-pilot-notes="es"')), "0bbbf4f9734e3e257a29692da871848299976fa41e6942234d41a078e06d850c");
   // the warning text itself, word for word, still reaches the page (inside the about block)
   assert.match(block('data-pilot-notes="es"'), /Nenhum está construído, autorizado, em operação ou demonstrado como viável, e não há traçado de engenharia, custo nem otimização\. “Requer avaliação específica” indica que há pontos a examinar; <strong>não significa impedimento legal nem inviabilidade ambiental<\/strong>\. Nenhum traçado é localização preferencial: os pesos não são calibrados e mudar seus valores muda o caminho\. Esta triagem não é parecer jurídico\./);
-  assert.strictEqual(sha(readLF("site/static/js/modelar.js")), "da9e799ead0bd66ecaff0531a275d2b0a12678eb661771d7d76fac34b539aa5d");
+  assert.strictEqual(sha(readLF("site/static/js/modelar.js")), "2136b734f35fc4c652fcd893ed9fa30eac804c74e6de15505ea1565e1d658db7");
   assert.strictEqual(view, "dynamic"); // ADR-0036; the corridors view is the second tab
 });
 

@@ -3,12 +3,15 @@
 (() => {
   class StaleSelection extends Error {}
 
-  const createLoader = (fetchImpl, root) => {
+  // fetch-retry.js: 3 tries with growing waits; window.GeoInfraFetch in the page, require in Node.
+  const retry = typeof module !== "undefined" ? require("./fetch-retry.js") : window.GeoInfraFetch;
+
+  const createLoader = (fetchImpl, root, options = {}) => {
     const cache = new Map();
     let generation = 0;
 
     const request = async (url) => {
-      const response = await fetchImpl(url);
+      const response = await retry.fetchRetry(fetchImpl, url, options);
       if (!response.ok) throw new Error(`${url.split("/").pop()}: HTTP ${response.status}`);
       return response.json();
     };

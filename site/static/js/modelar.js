@@ -49,6 +49,11 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   L.control.scale({ imperial: false, maxWidth: 160 }).addTo(map);
+  // The map has a view and tiles from the first moment, before any study data arrives.
+  map.fitBounds(pilot.bounds || [[-33.8, -73.9], [5.3, -34.7]]);
+  const stopWatching = window.GeoInfraMap.observe(map, root.querySelector(".modelar-map"), () => alive);
+  // Filters exist (with "Todos") on mount; the options of the study are added when its data arrive.
+  root.querySelectorAll("[data-filter]").forEach((select_) => select_.append(new Option("Todos", "")));
   // Draw order: rasters, polygons, rivers, originals, corridors.
   [["rasters", 350], ["areas", 360], ["water", 370], ["originals", 410], ["corridors", 420]].forEach(
     ([name, zIndex]) => {
@@ -294,7 +299,13 @@
         overlays[name] = Promise.resolve(L.imageOverlay(`${context.root}${shared}${name}.png`, meta.bounds, { pane: "rasters", opacity: 0.8 }));
       }
     }
-    const layer = await overlays[name];
+    let layer;
+    try {
+      layer = await overlays[name];
+    } catch (error) {
+      delete overlays[name]; // a failed layer is asked for again on the next toggle
+      throw error;
+    }
     if (!live()) return;
     const current = root.querySelector(`[data-layer="${name}"]`).checked;
     if (on && current) layer.addTo(map);
@@ -309,15 +320,16 @@
     if (!live()) return;
     meta = loadedMeta;
     corridors = data.features;
-    root.querySelector(".modelar-adi").replaceChildren(
+    // The ADI line is in the pilot notes (outside the stage), not in this view's template.
+    (root.closest("#modelar") ?? document).querySelector(".modelar-adi")?.replaceChildren(
       `ADI 7913 (STF), consulta de ${meta.adi_7913.consulted.split("-").reverse().join("/")}: ${meta.adi_7913.status} `,
       Object.assign(element("a", "Página oficial do processo"), { href: meta.adi_7913.url })
     );
     const outline = L.geoJSON(state, { pane: "areas", style: { color: "#071a2b", weight: 1.5, fill: false }, interactive: false }).addTo(map);
-    map.fitBounds(outline.getBounds(), { padding: [8, 8] });
+    map.fitBounds(outline.getBounds(), { padding: [8, 8], animate: false });
     // `saved` holds what this pilot last showed, or the shareable link parameters.
     const view = saved?.get("view")?.split(",").map(Number);
-    if (view?.length === 3 && view.every(Number.isFinite)) map.setView([view[0], view[1]], view[2]);
+    if (view?.length === 3 && view.every(Number.isFinite)) map.setView([view[0], view[1]], view[2], { animate: false });
     meta.points.forEach((point) => {
       const origin = point.kind === "origin";
       L.marker([point.lat, point.lon], {
@@ -335,7 +347,7 @@
     };
     root.querySelectorAll("[data-filter]").forEach((select_) => {
       const name = select_.dataset.filter;
-      select_.append(new Option("Todos", ""), ...choices[name].map(([id, text]) => new Option(text, id)));
+      select_.append(...choices[name].map(([id, text]) => new Option(text, id)));
       const wanted = params.get(name) ?? (name === "scenario" ? meta.reference_scenario : "");
       select_.value = choices[name].some(([id]) => id === wanted) ? wanted : "";
       filters[name] = select_.value;
@@ -358,23 +370,26 @@
 
   const fail = (error) => {
     if (error instanceof window.GeoInfraPilots.StaleSelection || !live()) return;
-    status.textContent = `Não foi possível carregar os dados do estudo (${error.message}).`;
+    if (status) status.textContent = `Aviso: os dados do estudo não carregaram (${error.message}). O mapa continua disponível; recarregue a página para tentar de novo.`;
   };
   start().catch(fail);
 
   const state = () => {
-    if (!meta) return saved;
+    if (!meta || !alive) return saved;
     const params = new URLSearchParams();
     Object.entries(filters).forEach(([name, value]) => params.set(name, value));
     if (selected) params.set("corridor", key(selected.properties));
     params.set("layers", [...root.querySelectorAll("[data-layer]:checked")].map((input) => input.dataset.layer).join(","));
-    const center = map.getCenter();
-    params.set("view", `${center.lat},${center.lng},${map.getZoom()}`);
+    try {
+      const center = map.getCenter();
+      params.set("view", `${center.lat},${center.lng},${map.getZoom()}`);
+    } catch { /* the map has no view yet: the link simply carries none */ }
     return params;
   };
   const destroy = () => {
     alive = false;
-    map.remove();
+    stopWatching();
+    window.GeoInfraMap.dispose(map);
   };
   return { state, destroy };
 };

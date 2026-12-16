@@ -3,7 +3,8 @@
  * Messages in:  { id, type: "init" } | { id, type: "run", pilot_id, preset, params }
  * Messages out: { id, ok: true, ...} | { id, ok: false, error }
  */
-import "./modelar-engine-core.js?v=20261215-12"; // sets self.ModelarEngineCore; bump with baseof.html
+import "./fetch-retry.js?v=20261216-4"; // sets self.GeoInfraFetch; bump with baseof.html
+import "./modelar-engine-core.js?v=20261216-4"; // sets self.ModelarEngineCore; bump with baseof.html
 
 const here = new URL(".", self.location.href); // .../js/
 const engineBase = new URL("../modelar/engine/", here);
@@ -15,8 +16,11 @@ function urlFor(path) {
     : new URL(path, engineBase);
 }
 
+// engine.json, the wheel, the graphs and the matrices: 3 tries, growing waits, readable failure.
+const fetchRetry = (path) => self.GeoInfraFetch.fetchRetry((url) => fetch(url), urlFor(path));
+
 async function fetchOk(path) {
-  const response = await fetch(urlFor(path));
+  const response = await fetchRetry(path);
   if (!response.ok) throw new Error(path + ": HTTP " + response.status);
   return response;
 }
@@ -37,7 +41,7 @@ const engine = core.createEngine({
   text: async (path) => (await fetchOk(path)).text(),
   bytes: async (path) => new Uint8Array(await (await fetchOk(path)).arrayBuffer()),
   optionalText: async (path) => {
-    const response = await fetch(urlFor(path));
+    const response = await fetchRetry(path);
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(path + ": HTTP " + response.status);
     return response.text();
