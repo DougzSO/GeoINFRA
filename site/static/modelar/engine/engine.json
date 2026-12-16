@@ -11,13 +11,13 @@
     "compiled": {
       "es": {
         "file": "pilots/es.json",
-        "bytes": 15442,
-        "sha256": "12ab4a31973620f955d90505f36b7cf9932aaf550580f55f9902103f77c0c339"
+        "bytes": 15437,
+        "sha256": "b42903815502b9a4be0808c538b3e8a2a59bb1225d2b3013a31835e927973ca6"
       },
       "sp": {
         "file": "pilots/sp.json",
-        "bytes": 21296,
-        "sha256": "d4c50f31dcede61e10ce0be36e5e8925af4fec73a28643fc8050d17ac06a22ad"
+        "bytes": 21165,
+        "sha256": "5cab4b3a8872bd3851481b2d8a1d6cb37b4c97bd34e37ed36d225821025128b4"
       }
     },
     "blocked": {}

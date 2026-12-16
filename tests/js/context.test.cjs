@@ -14,7 +14,7 @@ const row = (id, central, extra = {}) => ({ plant_id: id, name: id, supply_centr
 const state = (extra = {}) => ({ supplyCase: "central", selectedIds: null, trunks: [], alternatives: [], ...extra });
 
 test("the compiled contract has the layers and the page script is loaded", () => {
-  assert.ok(specs.length >= 9);
+  assert.ok(specs.length >= 8);
   const base = fs.readFileSync(path.join(ROOT, "site/layouts/_default/baseof.html"), "utf8");
   assert.ok(base.indexOf("modelar-context.js") !== -1 && base.indexOf("modelar-context.js") < base.indexOf("modelar-dynamic.js"));
 });
@@ -95,4 +95,32 @@ test("the alternatives pane sits above every context pane", () => {
   const above = Number(source.match(/createPane\("alternatives"\)\.style\.zIndex = (\d+)/)[1]);
   const highest = Math.max(...specs.map((s) => 300 + s.draw_order * 4));
   assert.ok(above > highest);
+});
+
+test("link segments: no trunk marked, none; each solid plant goes once to the nearest marked trunk", () => {
+  const at = { lat: -22, lon: -47 };
+  const rows = [
+    row("A", 100, { ...at, dist_osbra_km: 10, dist_gasbol_km: 40 }), // nearest: OSBRA
+    row("B", 50, { ...at, dist_osbra_km: 60, dist_gasbol_km: 20 }), // nearest: GASBOL
+    row("C", null, at), // no estimate: faded, no link
+    row("D", 80, { ...at, dist_osbra_km: 5, dist_gasbol_km: null }), // only OSBRA has a distance
+  ];
+  const ends = { A: { OSBRA: [-47.1, -22.1], GASBOL: [-48, -21] }, B: { OSBRA: [-47.2, -22.2], GASBOL: [-48.1, -21.1] }, C: { OSBRA: [0, 0], GASBOL: [0, 0] }, D: { OSBRA: [-47.3, -22.3] } };
+  const seg = (trunks, extra = {}) => ctx.tieSegments(plants, rows, state({ trunks, ...extra }), new Set(), ends).map((s) => `${s.id}>${s.trunk}`);
+  assert.deepStrictEqual(seg([]), []);
+  assert.deepStrictEqual(seg(["GASBOL"]), ["A>GASBOL", "B>GASBOL"]); // D has no GASBOL distance: no link, never zero
+  assert.deepStrictEqual(seg(["OSBRA"]), ["A>OSBRA", "B>OSBRA", "D>OSBRA"]);
+  assert.deepStrictEqual(seg(["GASBOL", "OSBRA"]), ["A>OSBRA", "B>GASBOL", "D>OSBRA"]); // both trunks appear
+  assert.deepStrictEqual(seg(["OSBRA", "GASBOL"]), seg(["GASBOL", "OSBRA"])); // the order of marking is irrelevant
+  assert.deepStrictEqual(seg(["OSBRA"], { selectedIds: new Set(["A"]) }), ["A>OSBRA"]); // criteria fade the others
+  assert.deepStrictEqual(ctx.tieSegments(plants, rows, state({ trunks: ["OSBRA"] }), new Set(["A"]), ends).map((s) => s.id), ["B", "D"]); // excluded by the run
+  const [first] = ctx.tieSegments(plants, rows, state({ trunks: ["OSBRA"] }), new Set(), ends);
+  assert.deepStrictEqual([first.from, first.to], [[-22, -47], [-22.1, -47.1]]); // [lat, lon], the end point flipped from [lon, lat]
+});
+
+test("the contract has no ties layer: the links are a block of their own", () => {
+  assert.ok(!specs.some((s) => s.type === "ties" || s.id === "ctx_ties"));
+  const links = contract.portal.trunk_links;
+  assert.strictEqual(links.follows, "ctx_plants");
+  assert.ok(!Object.keys(links).includes("visible"));
 });

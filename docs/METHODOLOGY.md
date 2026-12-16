@@ -406,6 +406,19 @@ change the calculation. Long texts sit in a collapsed block, "Sobre este caso de
 alternatives; the lines are schematic straight segments, not routes. The static portal (ES inventory and
 corridors view) filters precomputed results and recalculates nothing.
 
+Initial state and links ([ADR-0037](decisions/ADR-0037-ligacoes-aos-troncos-e-carga-sem-calculo.md)):
+
+- **Nothing is calculated on load**, in every pilot. All network configurations (a to e) start unmarked, the page
+  says "Marque uma ou mais configurações e clique em Calcular." and **Calcular** stays disabled until one is
+  marked. "Restaurar padrão" goes back to that state and calculates nothing.
+- **Links to the trunks** come only from the "Troncos" selection of the criteria. No trunk marked, no link. With
+  one trunk marked, each plant drawn solid (estimate present, inside the criteria, not excluded by the run on
+  display) is linked to that trunk; with both marked, each plant is linked once, to the nearer of the two by
+  straight-line distance, so both trunks can appear. A link is a straight segment to the nearest mapped point of
+  the trunk (SP-1b): it is not a route, a branch or a connection, and no connectivity is inferred from it. There is
+  no "schematic ties" layer in the contract or in the layer list; the links are the `portal.trunk_links` block.
+- The pipeline traces (OSBRA, GASBOL) are their own context layer (`ctx_corridors`), independent of the selection.
+
 The ADRs of this chain are accepted by the project owner, except ADR-0029, ADR-0030 and ADR-0031, which stay
 proposed until the browser check is recorded in them.
 
@@ -422,7 +435,7 @@ branches and a trunk along existing pipelines. Case study: [sp.md](case-studies/
 | Sources | IPR layers allocated by ANP capacity; 11 ANP producers without coordinates kept outside the network ([SP-1c](research/pilot-sp-sp1c.md)) |
 | Destination | REPLAN point; no receiving facility demonstrated |
 | OSBRA, GASBOL | geographic references; no reuse and no right of way proven ([ADR-0024](decisions/ADR-0024-faixas-osbra-gasbol-corredores-alternativos.md)) |
-| Alternatives | b, c, d and e by default in SP (sections 6 to 8) |
+| Alternatives | b, c, d and e are the usual ones in SP (sections 6 to 8); none is marked when the page opens |
 | Territorial layers | 14 layers downloaded and validated (SP-1A) |
 | Criteria matrix | proposed, no approved weights |
 | Grid | 500 m, individual arrays |

@@ -486,7 +486,7 @@
   "terminals": []
  },
  "run_in_portal": true,
- "run_in_portal_reason": "ADR-0030: only the browser screening engine (independent routes, configuration \"a\") runs for ES, as a labelled demonstration. LP execution stays BLOCKED (ADR-0010; data/lp/es_candidate/manifest.json).",
+ "run_in_portal_reason": "ADR-0030 and ADR-0036: only the browser screening engine (configurations a to e) runs for ES, as a labelled demonstration. LP execution stays BLOCKED (ADR-0010; data/lp/es_candidate/manifest.json).",
  "sources": {
   "class_column": "offer_class",
   "id_column": "source_id",

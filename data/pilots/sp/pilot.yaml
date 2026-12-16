@@ -305,16 +305,6 @@ portal:
         - {field: name, label: Nome}
         - {field: type, label: Tipo}
       attribution: PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 11, 21, 37 e 367 (consulta de 13/12/2026)
-    - id: ctx_ties
-      type: ties
-      file: pilot-sp-0/ties.json
-      label: Ligações esquemáticas em reta até o duto (não são traçado)
-      legend: Tracejada curta, reta esquemática da usina ao duto mais próximo; sem valor de traçado ou conexão
-      visible: true
-      draw_order: 6
-      follows: ctx_plants
-      style: {color: "#6a1b9a", weight: 2.5, dash: "6 5"}  # color is the legend swatch; each line takes the colour of its duct
-      attribution: GeoINFRA, straight line to the nearest mapped point of the trunk (SP-1b); no connectivity implied.
     - id: ctx_plants
       type: points
       file: pilot-sp-0/plants.geojson
@@ -360,3 +350,14 @@ portal:
         - {lat: -22.0337, lon: -47.3791, text: "Tronco OSBRA: 333,6 km em SP (medido)"}
         - {lat: -21.699, lon: -49.4847, text: "Tronco GASBOL: 545,9 km em SP (medido)"}
       attribution: GeoINFRA, length measured inside the state on the mapped trunk (SP-1b)
+  # Schematic straight links from the plants to the trunks marked in the "Troncos" selection of the
+  # criteria. Not a layer of the list: no trunk marked, no link. A link is a straight line to the
+  # nearest mapped point of the trunk (SP-1b); it is not a route, a branch or a connection.
+  trunk_links:
+    id: ctx_trunk_links
+    file: pilot-sp-0/ties.json
+    follows: ctx_plants
+    legend: Ligações esquemáticas em reta da usina ao tronco marcado mais próximo (não são traçado nem conexão)
+    draw_order: 6
+    style: {weight: 2.5, dash: "6 5"}  # each line takes the colour of its trunk (ctx_corridors)
+    attribution: GeoINFRA, straight line to the nearest mapped point of the trunk (SP-1b); no connectivity implied.

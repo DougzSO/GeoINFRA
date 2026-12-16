@@ -30,7 +30,7 @@ completos tem entre 4.337 e 5.273 nós; o cenário W1-ibge (padrão) tem 4.870 n
 
 ## Configurações rodadas
 
-O motor roda no navegador e no Python com o mesmo código. Nesta rodada, as configurações padrão (b, c, d e e):
+O motor roda no navegador e no Python com o mesmo código. Nesta rodada, as configurações b, c, d e e (nenhuma vem marcada ao abrir a página: o usuário marca e clica em Calcular):
 
 - **b, rede compartilhada:** os ramais se juntam em uma árvore; o custo é repartido por fluxo × km.
 - **c, tronco pela faixa com ramais** (ADR-0034): cada usina chega à faixa por um ramal, o tronco segue
@@ -72,6 +72,9 @@ Figuras: [LCOT por alternativa](../results/figures/sp-lcot.svg),
 - **Custos de literatura** (McCollum e Ogden, 2006) convertidos por índices dos EUA para USD de 2024; não
   são custos brasileiros validados (ADR-0023). Selos: LITERATURA e HIPÓTESE.
 - **Linhas retas esquemáticas** entre nós do grafo; a conexão vem só das arestas do grafo, nunca de proximidade.
+- **Ligações aos troncos** (mapa): só aparecem para os troncos marcados em "Troncos" nos critérios; sem tronco
+  marcado, não há ligação. Cada usina vai ao tronco marcado mais próximo em linha reta (ADR-0037); não é traçado,
+  ramal nem conexão. Os traçados de OSBRA e GASBOL são uma camada de contexto à parte.
 - **Faixa:** usar OSBRA/GASBOL exige acordo com o operador; a redução de custo por faixa compartilhada é 0%,
   hipótese editável.
 - Estabilidade: o ótimo de c tem redes co-ótimas; a execução repetida dá o mesmo valor, mas outro solver

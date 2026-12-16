@@ -1,4 +1,8 @@
-"""SP portal.context_layers reproduce what the inventory view drew (ADR-0033)."""
+"""SP portal.context_layers reproduce what the inventory view drew (ADR-0033).
+
+The inventory "ties" layer is not a context layer any more: the links to the trunks are
+the ``portal.trunk_links`` block, drawn only from the "Troncos" selection.
+"""
 
 import json
 import re
@@ -18,7 +22,6 @@ LAYERS = {layer["id"]: layer for layer in SP["portal"]["context_layers"]}
 EXTRAS = {"ctx_state", "ctx_destination", "ctx_trunk_labels"}
 TYPE_OF = {
     "plants": "points",
-    "ties": "ties",
     "corridors": "lines",
     "rings": "rings",
     "facilities": "points",
@@ -27,7 +30,7 @@ TYPE_OF = {
 
 
 def _inventory_ids() -> list[str]:
-    return [layer["id"] for layer in META["layers"]]
+    return [layer["id"] for layer in META["layers"] if layer["id"] != "ties"]
 
 
 def test_every_inventory_layer_is_a_context_layer() -> None:
@@ -37,7 +40,11 @@ def test_every_inventory_layer_is_a_context_layer() -> None:
     assert set(LAYERS) == {f"ctx_{i}" for i in _inventory_ids()} | EXTRAS
 
 
-@pytest.mark.parametrize("inventory", META["layers"], ids=lambda layer: layer["id"])
+@pytest.mark.parametrize(
+    "inventory",
+    [layer for layer in META["layers"] if layer["id"] != "ties"],
+    ids=lambda layer: layer["id"],
+)
 def test_context_layer_keeps_the_inventory_choices(inventory: dict) -> None:
     layer = LAYERS[f"ctx_{inventory['id']}"]
     assert layer["type"] == TYPE_OF[inventory["id"]]
@@ -45,9 +52,7 @@ def test_context_layer_keeps_the_inventory_choices(inventory: dict) -> None:
     assert layer["visible"] is inventory["on"]
     if "file" in inventory:
         assert layer["file"] == f"pilot-sp-0/{inventory['file']}"
-    if "color" in inventory and inventory["id"] != "ties":
-        assert layer["style"]["color"] == inventory["color"]
-    if inventory["id"] == "ties":
+    if "color" in inventory:
         assert layer["style"]["color"] == inventory["color"]
     if "styles" in inventory:
         assert layer["style"]["color_by"]["field"] == inventory["style_key"]
@@ -95,7 +100,7 @@ def test_every_context_layer_points_to_an_existing_file() -> None:
         for key in ("file", "node_map"):
             if key in layer:
                 assert (DATA / layer[key]).is_file(), (layer["id"], layer[key])
-        if layer["type"] in {"outline", "areas", "lines", "points", "ties"}:
+        if layer["type"] in {"outline", "areas", "lines", "points"}:
             assert "file" in layer
 
 
@@ -178,3 +183,21 @@ def test_compiled_contract_carries_the_layers() -> None:
         (ROOT / "site/static/modelar/engine/pilots/sp.json").read_text("utf-8")
     )
     assert compiled["portal"] == SP["portal"]
+
+
+def test_there_is_no_ties_layer_and_the_links_are_a_block_of_their_own() -> None:
+    assert not [i for i, layer in LAYERS.items() if layer["type"] == "ties"]
+    assert "ctx_ties" not in LAYERS
+    links = SP["portal"]["trunk_links"]
+    assert links["follows"] in LAYERS and LAYERS[links["follows"]]["type"] == "points"
+    assert (DATA / links["file"]).is_file()
+    assert "visible" not in links  # no toggle: the links follow the Troncos selection
+    assert links["draw_order"] not in {layer["draw_order"] for layer in LAYERS.values()}
+    assert links["id"] not in LAYERS
+    ends = json.loads((DATA / links["file"]).read_text("utf-8"))
+    plants = json.loads((DATA / "pilot-sp-0/plants.geojson").read_text("utf-8"))[
+        "features"
+    ]
+    assert set(ends) == {f["properties"]["plant_id"] for f in plants}
+    # the legend of the links never calls them a route or a connection
+    assert "não são traçado" in links["legend"]

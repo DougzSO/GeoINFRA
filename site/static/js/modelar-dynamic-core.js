@@ -29,7 +29,9 @@
     d: "misto (rede, caminhão ou ferrovia), por MILP",
     e: "só caminhão",
   };
-  const DEFAULT_CONFIGS = ["b", "c", "d", "e"];
+  // No configuration is marked on load (nothing is calculated until the user marks one and clicks
+  // Calcular), whatever the pilot: the page never decides which networks to run.
+  const DEFAULT_CONFIGS = [];
 
   /* Name of the pilot's reference infrastructure, from its contract (pilot.yaml:
    * reference_infrastructure.pipelines[].id). No pilot is named in this file. */
@@ -65,10 +67,9 @@
     view: "Exibição",
   };
 
-  // The shared-network defaults, limited to what the pilot allows (ES: only a, ADR-0030).
-  function defaultConfigs(allowed) {
-    const chosen = DEFAULT_CONFIGS.filter((a) => allowed.includes(a));
-    return chosen.length ? chosen : allowed.filter((a) => CONFIG_NAMES[a]).slice(0, 1);
+  // A run needs at least one marked configuration: Calcular is disabled otherwise.
+  function canCalculate(values) {
+    return Array.isArray(values && values.configs) && values.configs.length > 0;
   }
 
   function overrideGroup(id) {
@@ -100,9 +101,9 @@
     add({
       id: "configs", label: "Configurações de rede", group: "scenario", cls: "preset",
       kind: "configs", options: allowed.filter((a) => CONFIG_NAMES[a]), labels: configLabels(contract),
-      default: defaultConfigs(allowed),
+      default: [...DEFAULT_CONFIGS],
       unit: "—", origin: ENGINE_DEFAULT, target: { type: "configs" },
-      hint: "b e c resolvem em menos de 2 s nas rotas de referência; a (rotas independentes) serve de comparação.",
+      hint: "Nenhuma vem marcada: marque uma ou mais e clique em Calcular. b e c resolvem em menos de 2 s nas rotas de referência; a (rotas independentes) serve de comparação.",
     });
     add({
       id: "supply_case", label: "Cenário de oferta", group: "scenario", cls: "fast", kind: "select",
@@ -597,7 +598,7 @@
   }
 
   const api = {
-    COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, configLabels, referenceIds, referenceLabel, DEFAULT_CONFIGS, GROUPS, USER, ENGINE_DEFAULT,
+    COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, configLabels, referenceIds, referenceLabel, DEFAULT_CONFIGS, canCalculate, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
     isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
     hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, lcotDistancePoints, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,

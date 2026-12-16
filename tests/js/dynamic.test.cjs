@@ -71,10 +71,20 @@ for (const id of pilots) {
     assert.deepStrictEqual([...overrides, ...notIncluded.map((n) => n.id)].sort(), Object.keys(costParams.parameters).sort());
   });
 
-  test(`${id}: the default request is the engine's default plus the pilot's default configurations`, () => {
+  test(`${id}: no configuration is marked by default, so Calcular stays disabled until one is`, () => {
     const { controls } = core.buildControls(contractOf(id), costParams);
-    const request = core.toRunRequest(controls, core.defaultValues(controls));
-    // Both pilots open on the shared networks b and c (ADR-0028) and the truck ones d and e
+    const values = core.defaultValues(controls);
+    assert.deepStrictEqual(values.configs, []);
+    assert.strictEqual(core.canCalculate(values), false);
+    assert.strictEqual(core.canCalculate({ ...values, configs: ["b"] }), true);
+    assert.strictEqual(core.canCalculate({}), false);
+    assert.strictEqual(core.originOf(controls.find((c) => c.id === "configs"), []), "PADRÃO DO MOTOR"); // empty is the default, not an edit
+  });
+
+  test(`${id}: marking configurations puts exactly them in the request, in the panel order`, () => {
+    const { controls } = core.buildControls(contractOf(id), costParams);
+    const request = core.toRunRequest(controls, { ...core.defaultValues(controls), configs: ["b", "c", "d", "e"] });
+    // Both pilots allow the shared networks b and c (ADR-0028) and the truck ones d and e
     // (road mode enabled, HIPÓTESE); ES allows a to e since ADR-0036 (it allowed only a in ADR-0030).
     // The second MILP solve of the multiple-optima check stays off unless the user asks (ADR-0028);
     // delivery by shortfall penalty (HIPÓTESE) so no preset leaves the equality infeasible.
@@ -280,7 +290,7 @@ test("the network scope control feeds an engine option and defaults to the fast 
   assert.ok(core.MODEL_OPTIONS.includes(scope.target.key));
   const values = { ...core.defaultValues(controls), network_scope: "all_routes" };
   assert.strictEqual(core.toRunRequest(controls, values).params.options.network_scope, "all_routes");
-  assert.strictEqual(core.defaultValues(controls).configs.includes("a"), false); // a stays selectable
+  assert.deepStrictEqual(core.defaultValues(controls).configs, []); // none marked; a stays selectable
   assert.ok(controls.find((c) => c.id === "configs").options.includes("a"));
 });
 

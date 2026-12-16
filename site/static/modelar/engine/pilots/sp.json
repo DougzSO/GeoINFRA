@@ -350,22 +350,6 @@
     "visible": true
    },
    {
-    "attribution": "GeoINFRA, straight line to the nearest mapped point of the trunk (SP-1b); no connectivity implied.",
-    "draw_order": 6,
-    "file": "pilot-sp-0/ties.json",
-    "follows": "ctx_plants",
-    "id": "ctx_ties",
-    "label": "Ligações esquemáticas em reta até o duto (não são traçado)",
-    "legend": "Tracejada curta, reta esquemática da usina ao duto mais próximo; sem valor de traçado ou conexão",
-    "style": {
-     "color": "#6a1b9a",
-     "dash": "6 5",
-     "weight": 2.5
-    },
-    "type": "ties",
-    "visible": true
-   },
-   {
     "attribution": "PUCRS/IPR, Plataforma GIS CCUS Brasil, camadas 4 e 7 (localização); ANP (capacidade e produção). Supply is a scenario estimate.",
     "draw_order": 7,
     "file": "pilot-sp-0/plants.geojson",
@@ -468,7 +452,19 @@
     "type": "labels",
     "visible": true
    }
-  ]
+  ],
+  "trunk_links": {
+   "attribution": "GeoINFRA, straight line to the nearest mapped point of the trunk (SP-1b); no connectivity implied.",
+   "draw_order": 6,
+   "file": "pilot-sp-0/ties.json",
+   "follows": "ctx_plants",
+   "id": "ctx_trunk_links",
+   "legend": "Ligações esquemáticas em reta da usina ao tronco marcado mais próximo (não são traçado nem conexão)",
+   "style": {
+    "dash": "6 5",
+    "weight": 2.5
+   }
+  }
  },
  "reference_infrastructure": {
   "network": {

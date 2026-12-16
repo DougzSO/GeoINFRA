@@ -230,6 +230,7 @@
           "description": "How scripts/build_context_layers.py makes the context files from local tables and snapshots (reference geography only).",
           "items": {"type": "object", "required": ["file", "kind", "table", "id_field", "properties", "source"], "additionalProperties": true}
         },
+        "trunk_links": {"$ref": "#/$defs/trunkLinks"},
         "context_layers": {
           "type": "array",
           "description": "Reference layers of the dynamic map, drawn below the alternatives in draw_order. Files are relative to site/static/data/modelar/.",
@@ -291,13 +292,28 @@
         "default": {}
       }
     },
+    "trunkLinks": {
+      "type": "object",
+      "description": "Schematic straight links from the plants to the trunks marked in the criteria. Not a context layer: it has no toggle, and no marked trunk means no link. Never a route, a branch or a connection.",
+      "required": ["id", "file", "follows", "legend", "draw_order", "attribution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^ctx_[a-z0-9_]+$"},
+        "file": {"type": "string", "description": "plant id -> trunk -> [lon, lat] of the nearest mapped point; relative to site/static/data/modelar/."},
+        "follows": {"type": "string", "description": "id of the plants layer the links start from."},
+        "legend": {"type": "string", "minLength": 1},
+        "draw_order": {"type": "integer", "minimum": 0, "maximum": 99},
+        "attribution": {"type": "string", "minLength": 1},
+        "style": {"type": "object", "properties": {"weight": {"type": "number"}, "dash": {"type": "string"}}, "additionalProperties": false}
+      }
+    },
     "contextLayer": {
       "type": "object",
       "required": ["id", "type", "label", "legend", "visible", "draw_order", "attribution"],
       "additionalProperties": false,
       "properties": {
         "id": {"type": "string", "pattern": "^ctx_[a-z0-9_]+$", "description": "The ctx_ prefix keeps ids apart from the corridors view layers."},
-        "type": {"enum": ["outline", "areas", "lines", "points", "ties", "rings", "markers", "labels"]},
+        "type": {"enum": ["outline", "areas", "lines", "points", "rings", "markers", "labels"]},
         "file": {"type": "string", "description": "GeoJSON or JSON, relative to site/static/data/modelar/."},
         "label": {"type": "string", "minLength": 1, "description": "Name in the layer control."},
         "legend": {"type": "string", "minLength": 1},
@@ -377,10 +393,9 @@
         }
       },
       "allOf": [
-        {"if": {"properties": {"type": {"enum": ["outline", "areas", "lines", "points", "ties"]}}}, "then": {"required": ["file"]}},
+        {"if": {"properties": {"type": {"enum": ["outline", "areas", "lines", "points"]}}}, "then": {"required": ["file"]}},
         {"if": {"properties": {"type": {"const": "rings"}}}, "then": {"required": ["center", "radii_km"]}},
-        {"if": {"properties": {"type": {"enum": ["markers", "labels"]}}}, "then": {"required": ["items"]}},
-        {"if": {"properties": {"type": {"const": "ties"}}}, "then": {"required": ["follows"]}}
+        {"if": {"properties": {"type": {"enum": ["markers", "labels"]}}}, "then": {"required": ["items"]}}
       ]
     },
     "mode": {

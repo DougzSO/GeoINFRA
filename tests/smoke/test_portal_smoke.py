@@ -134,6 +134,25 @@ class _Session:
         )
 
 
+NO_CONFIG_TEXT = "Marque uma ou mais configurações e clique em Calcular."
+DEFAULT_RUN = ("b", "c", "d", "e")  # the configurations the tests mark before Calcular
+
+
+def _mark_and_calculate(
+    session: _Session, letters: tuple[str, ...] = DEFAULT_RUN
+) -> str:
+    """Marks exactly ``letters`` (nothing is marked on load), clicks Calcular, waits for the result."""
+    page = session.page
+    boxes = page.locator("[data-dyn=panel] input[data-letter]")
+    for i in range(boxes.count()):
+        box = boxes.nth(i)
+        want = box.get_attribute("data-letter") in letters
+        if box.is_checked() != want:
+            box.set_checked(want)
+    page.click("[data-dyn=calc]")
+    return session.wait_until_settled()
+
+
 @pytest.fixture(scope="module")
 def browser_page(site: str) -> Iterator[_Session]:
     from playwright.sync_api import sync_playwright
@@ -230,14 +249,42 @@ def _assert_readable(session: _Session, where: str) -> None:
     _assert_legible(session, where)
 
 
-def test_default_load_shows_results_and_survives_f5(browser_page: _Session) -> None:
+def test_fresh_load_calculates_nothing_and_asks_for_a_configuration(
+    browser_page: _Session,
+) -> None:
+    """Every pilot opens with no configuration marked, no engine call and Calcular disabled."""
+    page = browser_page.page
     state = browser_page.wait_until_settled()
-    _assert_readable(browser_page, "first load")
+    assert state == NO_CONFIG_TEXT, state
+    assert page.is_disabled("[data-dyn=calc]")
+    boxes = page.locator("[data-dyn=panel] input[data-letter]")
+    assert boxes.count() >= 2
+    assert [boxes.nth(i).is_checked() for i in range(boxes.count())] == [
+        False
+    ] * boxes.count()
+    assert browser_page.rows() == []  # no result row: the engine did not run
+    assert page.locator("[data-dyn=chart] .dyn-bar-row").count() == 0
+    # marking one enables Calcular; unmarking it disables it again and nothing was calculated
+    boxes.nth(0).check()
+    assert page.is_enabled("[data-dyn=calc]")
+    boxes.nth(0).uncheck()
+    assert page.is_disabled("[data-dyn=calc]")
+    assert page.inner_text("[data-dyn=state]") == NO_CONFIG_TEXT
+    assert browser_page.errors == []
+    page.reload()  # F5: still nothing calculated
+    assert browser_page.wait_until_settled() == NO_CONFIG_TEXT
+    assert page.is_disabled("[data-dyn=calc]")
+
+
+def test_default_load_shows_results_and_survives_f5(browser_page: _Session) -> None:
+    state = _mark_and_calculate(browser_page)
+    _assert_readable(browser_page, "first run")
     assert state.startswith("Resultado de"), state
     ids = [r["text"][:3] for r in browser_page.rows()]
     assert any(i.strip("▸▾ ").startswith(("b", "c")) for i in ids), ids
-    browser_page.page.reload()  # F5: the first run must not be lost
-    browser_page.wait_until_settled()
+    browser_page.page.reload()  # F5: nothing is restored, the page asks for a configuration again
+    assert browser_page.wait_until_settled() == NO_CONFIG_TEXT
+    _mark_and_calculate(browser_page)
     _assert_readable(browser_page, "after F5")
     # criteria preset: all SP-1c sources, Petrobras still listed
     preset = browser_page.page.locator(
@@ -273,8 +320,7 @@ def test_every_sp_preset_ends_in_a_result_or_a_readable_status(
 ) -> None:
     page = browser_page.page
     page.select_option(f"[data-dyn=panel] select:has(option[value='{preset}'])", preset)
-    page.click("[data-dyn=calc]")
-    browser_page.wait_until_settled()
+    _mark_and_calculate(browser_page)
     _assert_readable(browser_page, preset)
 
 
@@ -290,8 +336,7 @@ def test_infeasible_equality_is_a_readable_row_with_reason_and_suggestion(
         ".dyn-field:has(.dyn-label:text('Penalidade de déficit')) input"
     )
     field.fill("")
-    page.click("[data-dyn=calc]")
-    browser_page.wait_until_settled()
+    _mark_and_calculate(browser_page)
     rows = browser_page.rows()
     bad = [r for r in rows if r["cls"] == "dyn-unsolved"]
     assert bad, rows
@@ -317,7 +362,12 @@ def test_es_pilot_runs_the_dynamic_view_and_keeps_the_corridors_tab(
     session.page.wait_for_function(
         "document.querySelector('[data-pilot]')?.dataset.pilot === 'es'", timeout=60_000
     )
-    state = session.wait_until_settled()
+    assert (
+        session.wait_until_settled() == NO_CONFIG_TEXT
+    )  # ES too opens without a calculation
+    assert session.page.is_disabled("[data-dyn=calc]")
+    assert session.rows() == []
+    state = _mark_and_calculate(session, ("a", "b", "c", "d", "e"))
     page = session.page
     assert state.startswith("Resultado de"), state
     _assert_readable(session, "es dynamic")
@@ -353,7 +403,11 @@ def test_es_pilot_runs_the_dynamic_view_and_keeps_the_corridors_tab(
 
 # ---- the map and the tabs work whatever the engine does (resilience) ----
 SP_ONLY = ("OSBRA", "GASBOL")  # infrastructure of SP, read from sp/pilot.yaml
-ES_ONLY = ("ES-GAS-8A", "UTGC", "Cacimbas")  # infrastructure of ES, read from es/pilot.yaml
+ES_ONLY = (
+    "ES-GAS-8A",
+    "UTGC",
+    "Cacimbas",
+)  # infrastructure of ES, read from es/pilot.yaml
 
 
 def _new_session(browser_page: _Session, ignore: tuple[str, ...] = ()) -> _Session:
@@ -370,20 +424,25 @@ def _assert_view_mounted(session: _Session, pilot: str, view: str) -> None:
     """One live map with a size and a view, the right pilot, and the view's own controls filled."""
     page = session.page
     page.wait_for_function(
-        f"document.getElementById('modelar').dataset.pilot === '{pilot}'", timeout=60_000
+        f"document.getElementById('modelar').dataset.pilot === '{pilot}'",
+        timeout=60_000,
     )
     # exactly one Leaflet map: the previous view's map was removed, not hidden
     page.wait_for_function(
         "document.querySelectorAll('.leaflet-container').length === 1", timeout=30_000
     )
     box = page.eval_on_selector(
-        ".leaflet-container", "m => { const r = m.getBoundingClientRect(); return [r.width, r.height]; }"
+        ".leaflet-container",
+        "m => { const r = m.getBoundingClientRect(); return [r.width, r.height]; }",
     )
     assert box[0] > 200 and box[1] > 200, (pilot, view, box)
     page.wait_for_function(
-        "document.querySelectorAll('.leaflet-tile-pane .leaflet-layer').length >= 1", timeout=30_000
+        "document.querySelectorAll('.leaflet-tile-pane .leaflet-layer').length >= 1",
+        timeout=30_000,
     )
-    if view == "corridors":  # the 8E selectors are filled on mount (Todos + the options)
+    if (
+        view == "corridors"
+    ):  # the 8E selectors are filled on mount (Todos + the options)
         page.wait_for_function(
             "[...document.querySelectorAll('[data-filter]')].length === 4"
             " && [...document.querySelectorAll('[data-filter]')].every(s => s.options.length > 1)",
@@ -403,7 +462,9 @@ def _assert_no_foreign_names(session: _Session, pilot: str) -> None:
     text = session.page.eval_on_selector("#modelar", "n => n.textContent")
     foreign = ES_ONLY if pilot == "sp" else SP_ONLY
     for name in foreign:
-        assert name not in text, f"{pilot} page names {name!r}, infrastructure of the other pilot"
+        assert name not in text, (
+            f"{pilot} page names {name!r}, infrastructure of the other pilot"
+        )
 
 
 def test_map_and_tabs_survive_reload_tab_switches_and_pilot_switches(
@@ -451,12 +512,18 @@ def test_a_failing_engine_json_leaves_the_map_and_the_layers_working(
 
     page.route("**/engine.json*", block)
     session.open(site + "modelar/?pilot=es")
+    _assert_view_mounted(session, "es", "dynamic")
+    assert calls == []  # the load alone never asks the engine
+    page.locator("[data-dyn=panel] input[data-letter]").first.check()
+    page.click("[data-dyn=calc]")
     page.wait_for_function(
         "document.querySelector('[data-dyn=state]')?.dataset.kind === 'warn'",
         timeout=ENGINE_WAIT_MS,
     )
     state = page.inner_text("[data-dyn=state]")
-    assert state.startswith("Aviso") and "engine.json" in state and "3 tentativas" in state, state
+    assert (
+        state.startswith("Aviso") and "engine.json" in state and "3 tentativas" in state
+    ), state
     assert len(calls) == 3, calls  # three tries, then a readable message
     _assert_view_mounted(session, "es", "dynamic")
     # the tabs and the pilot selector still work with the engine down

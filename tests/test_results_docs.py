@@ -140,7 +140,10 @@ def test_default_request_matches_the_page() -> None:
     configs = re.search(r"DEFAULT_CONFIGS = \[(.*?)\]", js).group(1)
     penalty = re.search(r"DEFAULT_SHORTFALL_PENALTY = (\d+)", js).group(1)
     sp_configs, sp_options = build.DEFAULT_REQUEST["sp"]
-    assert [c.strip(' "') for c in configs.split(",")] == sp_configs
+    # The page marks nothing on load (ADR-0037); the reference run of docs/results
+    # is b to e, the usual set.
+    assert configs.strip() == ""
+    assert sp_configs == ["b", "c", "d", "e"]
     assert sp_options["shortfall_penalty_per_kt"] == int(penalty)
 
 

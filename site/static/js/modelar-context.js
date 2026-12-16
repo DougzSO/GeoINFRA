@@ -1,7 +1,8 @@
 // Context layers of the Modelar "dynamic" map. Everything here is driven by the pilot contract
 // (portal.context_layers in data/pilots/<id>/pilot.yaml, ADR-0033): no pilot is named in this file.
 // The layers are reference geography drawn below the alternatives. They compute no route, cost or
-// connection; a schematic tie is a straight line, never a trace.
+// connection; a schematic link is a straight line, never a trace. The links to the trunks are not a
+// layer of the list: they follow the "Troncos" selection of the criteria (portal.trunk_links).
 (function (root) {
   const resolve = (text, supplyCase) => String(text).replace(/\{case\}/g, supplyCase);
 
@@ -72,7 +73,7 @@
       .slice(0, top.count);
   };
 
-  // The nearest trunk of the criteria (or of all mapped trunks): straight-line distance only.
+  // The nearest of the given trunks: straight-line distance only.
   const nearestTrunk = (props, trunks) => {
     let best = null;
     trunks.forEach((trunk) => {
@@ -88,12 +89,29 @@
       .filter((props) => hasValue(props[resolve(spec.sum_of.field, state.supplyCase)]) && props[spec.sum_of.distance_field] <= km)
       .reduce((total, props) => total + props[resolve(spec.sum_of.field, state.supplyCase)], 0);
 
+  // Schematic links of the plants to the marked trunks. No trunk marked, no link. Each plant that
+  // is drawn solid (not faded) goes to the nearest marked trunk, by straight-line distance; with
+  // both trunks marked a plant is linked to one of them, so both can appear. `ends` maps
+  // plant id -> trunk -> [lon, lat] of the nearest mapped point of the trunk (SP-1b).
+  const tieSegments = (spec, rows, state, excluded, ends) => {
+    const trunks = state.trunks || [];
+    if (!trunks.length) return [];
+    return rows
+      .filter((props) => !fadeReasons(spec, props, state, excluded).length)
+      .map((props) => {
+        const trunk = nearestTrunk(props, trunks);
+        const end = trunk && ends && ends[props.__id] && ends[props.__id][trunk];
+        return end ? { id: props.__id, trunk, from: [props.lat, props.lon], to: [end[1], end[0]] } : null;
+      })
+      .filter(Boolean);
+  };
+
   const ordered = (specs) => [...specs].sort((a, b) => a.draw_order - b.draw_order);
 
-  const api = { resolve, pick, radiusOf, formatValue, popupRows, popupContent, excludedIds, fadeReasons, highlighted, nearestTrunk, ringSum, ordered };
+  const api = { resolve, pick, radiusOf, formatValue, popupRows, popupContent, excludedIds, fadeReasons, highlighted, nearestTrunk, ringSum, tieSegments, ordered };
 
   /* ---------- Leaflet part (browser only) ---------- */
-  api.create = ({ map, specs, load, live, controlEl, legendEl, onError }) => {
+  api.create = ({ map, specs, links, load, live, controlEl, legendEl, onError }) => {
     const L = root.L;
     const element = (tag, text, className) => {
       const node = document.createElement(tag);
@@ -103,6 +121,9 @@
     };
     const layers = ordered(specs);
     const state = { supplyCase: "central", selectedIds: null, trunks: [], alternatives: [] };
+    let linkCount = 0; // links drawn at the moment
+    let linkEnds = null; // plant -> trunk -> end point, loaded the first time a trunk is marked
+    let linkLoad = null;
     const groups = new Map();
     const loaded = new Map(); // id -> { data, nodeMap }
     const pending = new Map();
@@ -113,8 +134,12 @@
       map.createPane(spec.id).style.zIndex = 300 + spec.draw_order * 4;
       groups.set(spec.id, L.layerGroup());
     });
+    const linkGroup = L.layerGroup();
+    if (links) {
+      map.createPane(links.id).style.zIndex = 300 + links.draw_order * 4;
+      linkGroup.addTo(map);
+    }
     const svgOf = (spec) => L.svg({ pane: spec.id });
-    const trunkColours = () => layers.find((spec) => spec.style?.color_by)?.style.color_by.values ?? {};
 
     const popupOf = (spec, props, extra = []) => {
       const box = element("div", undefined, "modelar-popup");
@@ -169,7 +194,7 @@
     };
 
     // Layers that follow the selection are redrawn on every update; the others once.
-    const dynamic = (spec) => ["rings", "ties"].includes(spec.type) || Boolean(spec.id_field);
+    const dynamic = (spec) => spec.type === "rings" || Boolean(spec.id_field);
 
     const plantsOf = (spec) => {
       const entry = loaded.get(spec.id);
@@ -193,22 +218,6 @@
             .setLatLng([spec.center.lat - km / 111, spec.center.lon])
             .setContent(resolve(spec.label_template, state.supplyCase).replace("{km}", km).replace("{sum_mt}", formatValue(sum / 1000)))
             .addTo(group);
-        });
-        return;
-      }
-      if (spec.type === "ties") {
-        const source = specOf(spec.follows);
-        const rows = plantsOf(source);
-        const excluded = excludedIds(state.alternatives, loaded.get(source.id)?.nodeMap);
-        const colours = trunkColours();
-        const trunks = state.trunks.length ? state.trunks : Object.keys(colours);
-        highlighted(source, rows, state, excluded).forEach((props) => {
-          const trunk = nearestTrunk(props, trunks);
-          const end = trunk && entry.data[props.__id]?.[trunk];
-          if (!end) return;
-          L.polyline([[props.lat, props.lon], [end[1], end[0]]], {
-            pane: spec.id, renderer: svgOf(spec), color: colours[trunk]?.[0] ?? spec.style.color, weight: spec.style.weight, dashArray: spec.style.dash, interactive: false
-          }).addTo(group);
         });
         return;
       }
@@ -243,8 +252,8 @@
     const ensure = (spec) => {
       if (!pending.has(spec.id)) {
         pending.set(spec.id, (async () => {
-          // A tie or a ring reads the plants it follows: those load first.
-          const needs = spec.follows ?? spec.sum_of?.layer;
+          // A ring reads the plants it sums: those load first.
+          const needs = spec.sum_of?.layer;
           if (needs) await ensure(specOf(needs));
           const data = spec.file ? await load(spec.file) : null;
           const nodeMap = spec.node_map ? await load(spec.node_map) : null;
@@ -254,6 +263,36 @@
         })().catch((error) => { pending.delete(spec.id); onError(error); }));
       }
       return pending.get(spec.id);
+    };
+
+    const trunkColours = () => layers.find((spec) => spec.style?.color_by)?.style.color_by.values ?? {};
+
+    // Draws the links of the current selection (all of it from state: nothing is kept between calls).
+    const drawLinks = () => {
+      linkGroup.clearLayers();
+      linkCount = 0;
+      const source = links && specOf(links.follows);
+      const plants = source && loaded.get(source.id);
+      if (plants && linkEnds && state.trunks.length) {
+        const colours = trunkColours();
+        const excluded = excludedIds(state.alternatives, plants.nodeMap);
+        tieSegments(source, plantsOf(source), state, excluded, linkEnds).forEach((seg) => {
+          L.polyline([seg.from, seg.to], {
+            pane: links.id, renderer: L.svg({ pane: links.id }), color: colours[seg.trunk]?.[0] ?? "#6a1b9a",
+            weight: links.style.weight, dashArray: links.style.dash, interactive: false
+          }).addTo(linkGroup);
+          linkCount += 1;
+        });
+      }
+      drawLegend();
+    };
+    // Loads what the links need the first time a trunk is marked; marking none loads nothing.
+    const renderLinks = () => {
+      if (!links || !state.trunks.length) { drawLinks(); return Promise.resolve(); }
+      linkLoad ??= Promise.all([ensure(specOf(links.follows)), load(links.file)])
+        .then(([, ends]) => { linkEnds = ends; })
+        .catch((error) => { linkLoad = null; onError(error); });
+      return linkLoad.then(() => { if (live()) drawLinks(); });
     };
 
     const drawLegend = () => {
@@ -271,6 +310,7 @@
           legendEl.append(element("span", spec.legend, "modelar-key"));
         } else legendEl.append(swatch(spec.style?.color ?? "#071a2b", spec.legend));
       });
+      if (links && linkCount > 0) legendEl.append(element("span", `${links.legend} (${linkCount} desenhadas)`, "modelar-key"));
     };
 
     const show = (spec, on) => {
@@ -302,11 +342,14 @@
 
     return {
       // state: { supplyCase, selectedIds (Set | null: no criteria), trunks, alternatives (shown) }
+      // Returns a promise that settles when the links of this selection are drawn.
       update: (next) => {
         Object.assign(state, next);
         layers.filter((spec) => dynamic(spec) && loaded.has(spec.id)).forEach(render);
+        return renderLinks();
       },
-      destroy: () => groups.forEach((group) => group.remove())
+      linkCount: () => linkCount,
+      destroy: () => { groups.forEach((group) => group.remove()); linkGroup.remove(); }
     };
   };
 

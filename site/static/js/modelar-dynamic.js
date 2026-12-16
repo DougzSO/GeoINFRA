@@ -1,6 +1,7 @@
 // Modelar "dynamic" view: parameters -> Calcular -> map, table and chart produced by the
 // engine (Pyodide, in a Web Worker). Results are screening alternatives, never approved routes.
-// Loading the page runs the pilot's default configuration; nothing is restored on F5.
+// Loading the page calculates nothing: no network configuration is marked, Calcular is disabled
+// until one is, and nothing is restored on F5.
 (() => {
   const core = window.ModelarDynamicCore;
   const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -128,6 +129,7 @@
 
     const onEdit = (control) => {
       refreshBadge(control);
+      syncCalc();
       if (control.cls === "instant") {
         if (run) renderResults();
         return;
@@ -147,9 +149,7 @@
         entry.nodes = control.options.map((letter) => {
           const box = el("input", { type: "checkbox", checked: values[control.id].includes(letter) });
           box.addEventListener("change", () => {
-            const chosen = control.options.filter((o) => entry.nodes.find((n) => n.box.dataset.letter === o).box.checked);
-            values[control.id] = chosen.length ? chosen : [letter];
-            if (!chosen.length) box.checked = true;
+            values[control.id] = control.options.filter((o) => entry.nodes.find((n) => n.box.dataset.letter === o).box.checked);
             onEdit(control);
           });
           box.dataset.letter = letter;
@@ -285,12 +285,21 @@
     };
 
     const request = () => core.toRunRequest(controls, values);
+    const NO_CONFIG = "Marque uma ou mais configurações e clique em Calcular.";
+    // Calcular needs a marked configuration and no run in progress.
+    const syncCalc = () => {
+      const calc = alive ? $("calc") : null;
+      if (calc) calc.disabled = busy || !core.canCalculate(values);
+    };
     const updateStale = () => {
       stale = Boolean(run) && core.isStale(run.fingerprint, request());
       $("results").classList.toggle("is-stale", stale);
       $("calc").classList.toggle("is-pending", stale);
-      if (stale) setState("Parâmetros alterados, resultado desatualizado. Clique em Calcular.", "stale");
+      syncCalc();
+      if (!core.canCalculate(values)) setState(run ? `Nenhuma configuração marcada; resultado desatualizado. ${NO_CONFIG}` : NO_CONFIG, run ? "stale" : "idle");
+      else if (stale) setState("Parâmetros alterados, resultado desatualizado. Clique em Calcular.", "stale");
       else if (run) setState(describeRun(), "ok");
+      else setState("Configurações marcadas. Clique em Calcular.", "idle");
     };
 
     const describeRun = () => {
@@ -305,11 +314,11 @@
 
     /* ---------- run ---------- */
     const calculate = async () => {
-      if (busy || !controls.length) return;
+      if (busy || !controls.length || !core.canCalculate(values)) return;
       busy = true;
       const mine = ++generation;
       const req = request();
-      $("calc").disabled = true;
+      syncCalc();
       $("results").setAttribute("aria-busy", "true");
       setState(window.ModelarEngineWarm ? "Calculando…" : "Calculando; a primeira execução carrega o motor Pyodide (pode levar um minuto)…", "busy");
       try {
@@ -334,8 +343,7 @@
       } finally {
         busy = false;
         if (alive) {
-          const calc = $("calc");
-          if (calc) calc.disabled = false;
+          syncCalc();
           const results = $("results");
           if (results) results.removeAttribute("aria-busy");
         }
@@ -658,7 +666,7 @@
       $("reset").addEventListener("click", () => {
         values = core.defaultValues(controls);
         inputs.forEach((entry, id) => { entry.sync(); refreshBadge(controls.find((c) => c.id === id)); });
-        calculate();
+        updateStale(); // back to "no configuration marked": nothing is calculated until Calcular
       });
       $("save").addEventListener("click", async () => {
         if (!run || !store) return;
@@ -686,7 +694,7 @@
       const contextSpecs = (contract.portal && contract.portal.context_layers) || [];
       if (contextSpecs.length) {
         contextMap = window.ModelarContext.create({
-          map, specs: contextSpecs, load, live,
+          map, specs: contextSpecs, links: contract.portal.trunk_links, load, live,
           controlEl: $("context-layers"), legendEl: $("legend-context"),
           onError: (error) => { if (!(error instanceof StaleSelection) && live()) setState(`Aviso: uma camada de contexto não carregou (${error.message}). As demais continuam no mapa.`, "warn"); },
         });
@@ -698,8 +706,8 @@
       buildPanel();
       wire();
       renderSaved();
-      if (saved && saved.dynamic && saved.run) { run = saved.run; renderResults(); updateStale(); }
-      else await calculate();
+      if (saved && saved.dynamic && saved.run) { run = saved.run; renderResults(); }
+      updateStale(); // a fresh load calculates nothing: it says to mark a configuration
     };
     start().catch((error) => {
       if (error instanceof StaleSelection) return;
