@@ -55,5 +55,6 @@
     init: (workerUrl, signal) => call({ type: "init" }, workerUrl, signal),
     run: (pilotId, preset, params, workerUrl, signal) =>
       call({ type: "run", pilot_id: pilotId, preset, params: params || {} }, workerUrl, signal),
+    price: (request, workerUrl, signal) => call({ type: "price", request }, workerUrl, signal),
   };
 })(window);

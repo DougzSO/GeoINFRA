@@ -34,6 +34,22 @@
       "source_ref": "STOLAROFF, J. K. et al. Transport cost for carbon removal projects with biomass and CO2 storage. Frontiers in Energy Research, Lausanne, v. 9, art. 639943, 2021. DOI: 10.3389/fenrg.2021.639943. Disponível em: https://doi.org/10.3389/fenrg.2021.639943. Acesso em: 13 dez. 2026.",
       "note": "Categoria 'short haul (< 800 km)'; apenas informativo.",
       "blocking": false
+    },
+    "ship_capacity_mt_per_year": {
+      "min": 2.5,
+      "max": 20,
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "note": "Escalas das Tabelas 1 e 2 da fonte (2,5 e 20 Mt/ano), Europa; apenas informativo.",
+      "blocking": false
+    },
+    "ship_distance_km": {
+      "min": 180,
+      "max": 1500,
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "note": "Distâncias das Tabelas 1 e 2 da fonte; apenas informativo.",
+      "blocking": false
     }
   },
   "terrain_factors": {
@@ -346,6 +362,66 @@
       "base_year": null,
       "currency": null,
       "note": "Terminais: sem fonte; saída 'não incluído'.",
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    "SHIP-ZEP-180": {
+      "value": 8.2,
+      "unit": "EUR/t",
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "source_url": "https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/",
+      "base_year": 2009,
+      "currency": "EUR",
+      "note": "Tabela 1: navio, 180 km, 2,5 Mt/ano, Europa, sem liquefação (liquefação à parte, LIQ-ZEP). Ponto publicado; o custo entre pontos é interpolado linearmente e fora de 180–1500 km é extrapolado com sinal de fora do domínio.",
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    "SHIP-ZEP-500": {
+      "value": 9.5,
+      "unit": "EUR/t",
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "source_url": "https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/",
+      "base_year": 2009,
+      "currency": "EUR",
+      "note": "Tabela 1: navio, 500 km, 2,5 Mt/ano, Europa, sem liquefação (liquefação à parte, LIQ-ZEP). Ponto publicado; o custo entre pontos é interpolado linearmente e fora de 180–1500 km é extrapolado com sinal de fora do domínio.",
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    "SHIP-ZEP-750": {
+      "value": 10.6,
+      "unit": "EUR/t",
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "source_url": "https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/",
+      "base_year": 2009,
+      "currency": "EUR",
+      "note": "Tabela 1: navio, 750 km, 2,5 Mt/ano, Europa, sem liquefação (liquefação à parte, LIQ-ZEP). Ponto publicado; o custo entre pontos é interpolado linearmente e fora de 180–1500 km é extrapolado com sinal de fora do domínio.",
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    "SHIP-ZEP-1500": {
+      "value": 14.5,
+      "unit": "EUR/t",
+      "origin": "LITERATURA",
+      "source_ref": "ZERO EMISSIONS PLATFORM. The costs of CO2 transport: post-demonstration CCS in the EU. Brussels: ZEP, 2011. Disponível em: https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/. Acesso em: 13 dez. 2026.",
+      "source_url": "https://carbonmanagementeurope.org/document/the-costs-of-co2-transport/",
+      "base_year": 2009,
+      "currency": "EUR",
+      "note": "Tabela 1: navio, 1500 km, 2,5 Mt/ano, Europa, sem liquefação (liquefação à parte, LIQ-ZEP). Ponto publicado; o custo entre pontos é interpolado linearmente e fora de 180–1500 km é extrapolado com sinal de fora do domínio.",
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    "TRANSFER-HANDLING": {
+      "value": 2.0,
+      "unit": "USD/t",
+      "origin": "LITERATURA",
+      "source_ref": "STOLAROFF, J. K. et al. Transport cost for carbon removal projects with biomass and CO2 storage. Frontiers in Energy Research, Lausanne, v. 9, art. 639943, 2021. DOI: 10.3389/fenrg.2021.639943. Disponível em: https://doi.org/10.3389/fenrg.2021.639943. Acesso em: 13 dez. 2026.",
+      "source_url": "https://doi.org/10.3389/fenrg.2021.639943",
+      "base_year": null,
+      "currency": "USD",
+      "note": "Transbordo por troca de modal (decisão do responsável de 20/12/2026, ADR-0039): mesmo valor de carregamento da Tabela 2 de Stolaroff et al. (2021). Cobre só o carregamento; descarga, tempo e espera não estão cobertos.",
       "lower_bound": null,
       "upper_bound": null
     }

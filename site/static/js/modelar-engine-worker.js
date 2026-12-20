@@ -1,10 +1,10 @@
 /* Web Worker of the Modelar engine (a MODULE worker: Pyodide 314 refuses classic workers).
  * Pyodide comes from jsDelivr (pinned version).
- * Messages in:  { id, type: "init" } | { id, type: "run", pilot_id, preset, params }
+ * Messages in:  { id, type: "init" } | { id, type: "run", pilot_id, preset, params } | { id, type: "price", request }
  * Messages out: { id, ok: true, ...} | { id, ok: false, error }
  */
 import "./fetch-retry.js?v=20261216-4"; // sets self.GeoInfraFetch; bump with baseof.html
-import "./modelar-engine-core.js?v=20261216-4"; // sets self.ModelarEngineCore; bump with baseof.html
+import "./modelar-engine-core.js?v=20261220-1"; // sets self.ModelarEngineCore; bump with baseof.html
 
 const here = new URL(".", self.location.href); // .../js/
 const engineBase = new URL("../modelar/engine/", here);
@@ -58,6 +58,8 @@ self.onmessage = async (event) => {
     } else if (type === "run") {
       const { pilot_id: pilotId, preset, params } = event.data;
       self.postMessage({ id, ok: true, ...(await engine.run(pilotId, preset, params)) });
+    } else if (type === "price") {
+      self.postMessage({ id, ok: true, ...(await engine.price(event.data.request)) });
     } else {
       throw new Error("unknown message type: " + type);
     }

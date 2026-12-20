@@ -25,6 +25,7 @@ MODULES = (
     "engine.py",
     "hashing.py",
     "netopt.py",
+    "od_pricing.py",
     "parameters.py",
     "pilot_reader.py",
 )

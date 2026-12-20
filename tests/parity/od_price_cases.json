@@ -1,0 +1,17 @@
+{
+  "tolerance_relative": 1e-9,
+  "cases": [
+    {"id": "pipeline-300", "annual_t": 1000000, "options": {},
+     "alternatives": [{"id": "a", "legs": [{"mode": "pipeline", "km": 300, "role": "trunk"}], "transfers": 0}]},
+    {"id": "road-500", "annual_t": 250000, "options": {},
+     "alternatives": [{"id": "a", "legs": [{"mode": "road", "km": 12, "role": "access"}, {"mode": "road", "km": 500, "role": "trunk"}], "transfers": 0}]},
+    {"id": "rail-chain", "annual_t": 500000, "options": {"target_currency": "BRL"},
+     "alternatives": [{"id": "a", "legs": [{"mode": "road", "km": 10}, {"mode": "rail", "km": 406}, {"mode": "road", "km": 15}], "transfers": 2}]},
+    {"id": "ship-chain-high-brl", "annual_t": 2500000, "options": {"target_currency": "BRL", "variant": "high", "target_year": 2023},
+     "alternatives": [{"id": "a", "legs": [{"mode": "road", "km": 20}, {"mode": "ship", "km": 867}, {"mode": "road", "km": 30}], "transfers": 2}]},
+    {"id": "pipeline-ship-no-liq-short-sea", "annual_t": 100000, "options": {"include_liquefaction": false},
+     "alternatives": [{"id": "a", "legs": [{"mode": "pipeline", "km": 150}, {"mode": "ship", "km": 100}, {"mode": "road", "km": 8}], "transfers": 2}]},
+    {"id": "transfer-override-long-sea", "annual_t": 3000000, "options": {"cost_overrides": {"TRANSFER-HANDLING": 5.0}},
+     "alternatives": [{"id": "a", "legs": [{"mode": "road", "km": 5}, {"mode": "ship", "km": 2000}, {"mode": "road", "km": 5}], "transfers": 2}]}
+  ]
+}

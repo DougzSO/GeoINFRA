@@ -110,7 +110,8 @@ const summaries = (stage) =>
 test("the seven sections sit in the pilot header, not in the stage", async () => {
   const { stage, info } = await boot();
   const markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
-  assert.deepStrictEqual(markers, ["intro-sp", "view-dynamic", "section"]);
+  // SP offers two tabs (dynamic view and the national free origin-destination view, ADR-0040)
+  assert.deepStrictEqual(markers, ["div", "intro-sp", "view-dynamic", "section"]);
   assert.strictEqual(summaries(info).length, 7);
   assert.strictEqual(summaries(info)[0], "Identificação");
 });
@@ -126,8 +127,8 @@ test("switching to ES shows the ES text only and destroys the SP view", async ()
   assert.deepStrictEqual(views, ["destroy-dynamic"]);
   assert.strictEqual(stage.find((n) => n.tag === "div" && n.children.length === 8).length, 0);
   const tabs = stage.find((n) => n.tag === "button");
-  assert.deepStrictEqual(tabs.map((b) => b.dataset.view), ["dynamic", "corridors"]);
-  assert.deepStrictEqual(tabs.map((b) => b.attrs["aria-pressed"]), ["true", "false"]);
+  assert.deepStrictEqual(tabs.map((b) => b.dataset.view), ["dynamic", "corridors", "od"]);
+  assert.deepStrictEqual(tabs.map((b) => b.attrs["aria-pressed"]), ["true", "false", "false"]);
   tabs[1].listeners.click();
   markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
   assert.deepStrictEqual(markers, ["div", "intro-es", "div", "view-corridors", "section"]);

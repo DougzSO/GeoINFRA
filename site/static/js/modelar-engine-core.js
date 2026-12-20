@@ -75,7 +75,17 @@
       return { result: JSON.parse(out), timings: { fetch_ms: fetchMs, solve_ms: solveMs } };
     }
 
-    return { init, run };
+    /* price(request): request = { annual_t, alternatives: [{id, legs: [{mode, km, role}], transfers}],
+     * options } -> { result, timings }. One Python call (geoinfra.od_pricing); no file is read. */
+    async function price(request) {
+      await init();
+      const t = performance.now();
+      py.globals.set("_req", JSON.stringify(request));
+      const out = py.runPython("import geoinfra.od_pricing as _od; _od.price_json(_req)");
+      return { result: JSON.parse(out), timings: { solve_ms: performance.now() - t } };
+    }
+
+    return { init, run, price };
   }
 
   const api = { createEngine, hex, PYODIDE_VERSION, PYODIDE_INDEX, PACKAGES };

@@ -162,7 +162,7 @@
       stage.append(element("p", `Piloto em preparação: ainda não há dados publicados de ${pilot.name}.`));
       return;
     }
-    stage.append(...tabs(pilot, name), ...clone(`[data-pilot-intro="${pilot.id}"]`), ...((pilot.indicators_view ?? pilot.view) === name ? indicators(pilot) : []), ...clone(`[data-view="${name}"]`), ...modesBlock(pilot));
+    stage.append(...tabs(pilot, name), ...clone(`[data-pilot-intro="${pilot.id}"]`), ...((pilot.indicators_view ?? pilot.view) === name ? indicators(pilot) : []), ...clone(`[data-view="${name}"]`), ...(name === "od" ? [] : modesBlock(pilot)));
     try {
       view = factory(stage, context, saved[`${pilot.id}:${name}`]);
     } catch (error) {

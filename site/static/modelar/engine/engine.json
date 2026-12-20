@@ -1,11 +1,11 @@
 {
   "cost_parameters": {
     "file": "cost-parameters.json",
-    "sha256": "7055500cb0a40668ff371dbf5c9b3be80e90bc2dc023804ac82bd64a469d3f9a"
+    "sha256": "384a0893894db55127acbc5814d25ea650cf31373dcc2df1c813a593ce573e41"
   },
   "wheel": "geoinfra_engine-0.1.0-py3-none-any.whl",
-  "bytes": 57278,
-  "sha256": "924ef307911c6e4f0dd02d0fc937e9722fdc7da53da071bb2631909f13018790",
+  "bytes": 62793,
+  "sha256": "3cf5e37e68d0d9d69aeb47da071e0016a07f8c1413eef01c4df9f77655fb54e1",
   "version": "0.1.0",
   "pilots": {
     "compiled": {
@@ -34,10 +34,12 @@
     "geoinfra/costs/pipeline.py",
     "geoinfra/costs/registry.py",
     "geoinfra/costs/road_rail.py",
+    "geoinfra/costs/ship.py",
     "geoinfra/costs/types.py",
     "geoinfra/engine.py",
     "geoinfra/hashing.py",
     "geoinfra/netopt.py",
+    "geoinfra/od_pricing.py",
     "geoinfra/parameters.py",
     "geoinfra/pilot_reader.py"
   ]

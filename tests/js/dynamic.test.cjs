@@ -242,7 +242,7 @@ test("ES: registry entry, corridors view and texts are identical to the publishe
   const es = registry.pilots.find((p) => p.id === "es");
   const { modes, case_document, view, view_tabs, indicators_view, modules, runs, explainer, ...data } = es;
   assert.ok(modes && case_document && explainer && runs);
-  assert.deepStrictEqual(view_tabs.map((t) => t.view), ["dynamic", "corridors"]);
+  assert.deepStrictEqual(view_tabs.map((t) => t.view), ["dynamic", "corridors", "od"]);
   assert.strictEqual(indicators_view, "corridors");
   assert.ok(modules.includes("corridors") && modules.includes("routing_runs"));
   const canonical = JSON.stringify(sortKeys(data));

@@ -11,6 +11,16 @@
       "status": "SP-2 · ALTERNATIVAS DE TRIAGEM · SEM ROTA APROVADA",
       "priority": 1,
       "view": "dynamic",
+      "view_tabs": [
+        {
+          "view": "dynamic",
+          "label": "Alternativas SP-2 (visão dinâmica)"
+        },
+        {
+          "view": "od",
+          "label": "Origem e destino livres (Brasil, triagem 1 km)"
+        }
+      ],
       "data_version": "sp-1c",
       "bounds": [
         [
@@ -289,6 +299,10 @@
         {
           "view": "corridors",
           "label": "Corredores hipotéticos 8E (triagem de condicionantes)"
+        },
+        {
+          "view": "od",
+          "label": "Origem e destino livres (Brasil, triagem 1 km)"
         }
       ],
       "indicators_view": "corridors"
