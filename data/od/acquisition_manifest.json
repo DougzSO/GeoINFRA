@@ -1,0 +1,1263 @@
+{
+ "schema": "geoinfra.od.acquisition/1",
+ "note": "Raw files live in data/raw/od/ (ignored by Git). 404 on an SRTM tile means a tile without land (sea only).",
+ "files": [
+  {
+   "layer": "antaq_installations",
+   "institution": "ANTAQ",
+   "dataset": "Instalacoes portuarias 2025-05-06",
+   "url": "https://www.gov.br/antaq/pt-br/central-de-conteudos/Instalaesporturias06052025.zip/@@download/file",
+   "file": "antaq/Instalaesporturias06052025.zip",
+   "kind": "http",
+   "accessed_utc": "2026-12-20T19:20:06Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 518623,
+   "sha256": "79e28332bdd031388a6f2305e4f1e2e741c057a64a63724ea4278f78a040fb63",
+   "seconds": 1.7
+  },
+  {
+   "layer": "antaq_ven",
+   "institution": "ANTAQ",
+   "dataset": "Vias Interiores Economicamente Navegadas 2022",
+   "url": "https://www.gov.br/antaq/pt-br/central-de-conteudos/SHP_VEN2022completo.zip/@@download/file",
+   "file": "antaq/SHP_VEN2022completo.zip",
+   "kind": "http",
+   "accessed_utc": "2026-12-20T19:20:06Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 710326,
+   "sha256": "a324b2af08d9fdea9ee45fcd20116a95851f39223efca97d4fb9b5d9c8738a2b",
+   "seconds": 1.8
+  },
+  {
+   "layer": "antt_rail_network",
+   "institution": "ANTT",
+   "dataset": "Malha ferroviaria, Declaracao de Rede 2025 (shapefile mar/2026)",
+   "url": "https://www.gov.br/antt/pt-br/assuntos/ferrovias/declaracao-de-rede/declaracao-de-rede-2025/shapefile-mar-2026.zip/@@download/file",
+   "file": "antt/shapefile-mar-2026.zip",
+   "kind": "http",
+   "accessed_utc": "2026-12-20T19:30:21Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": true
+   },
+   "bytes": 26699939,
+   "sha256": "3a6b007ddad6cf9f70b467bc8de671631a29d31f782cd87ce091e535ed293e7d",
+   "seconds": 0.6
+  },
+  {
+   "layer": "cnuc",
+   "institution": "MMA (CNUC)",
+   "dataset": "Poligono CNUC 2025_08 (latest direct link; 2026_03 and 2026_07 are on SharePoint, not scriptable)",
+   "url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/6ba9a557-87e8-4882-acb7-b3e0f0ea192d/download/shp_cnuc_2025_08.zip",
+   "file": "cnuc/shp_cnuc_2025_08.zip",
+   "kind": "http",
+   "accessed_utc": "2026-12-20T19:27:17Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 45856979,
+   "sha256": "97d754c1e01881d5f94e2f9e465fa95fe37b58c24a3df46989c7b30a9bb93fc6",
+   "seconds": 433.3
+  },
+  {
+   "layer": "ibge_bc250",
+   "institution": "IBGE",
+   "dataset": "BC250 versao 2025, GeoPackage (roads, rail, hydrography, urban)",
+   "url": "https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2025/geopackage/bc250_gpkg_2026-03-03.zip",
+   "file": "ibge/bc250_gpkg_2026-03-03.zip",
+   "kind": "http",
+   "accessed_utc": "2026-12-20T19:26:01Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 863971886,
+   "sha256": "ff223482c743b81fff6b422378e6ada9406abedcff3f9768afb7cbef1da80781",
+   "seconds": 358.4
+  },
+  {
+   "layer": "infra_rail_container_terminals",
+   "institution": "Infra S.A. (ANTT)",
+   "dataset": "Terminais de conteiner, FeatureServer/28",
+   "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Terminais_de_Conteiner/FeatureServer/28",
+   "file": "antt/infra_container_terminals.geojson",
+   "kind": "arcgis",
+   "accessed_utc": "2026-12-20T19:30:21Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false,
+    "features": 47
+   },
+   "bytes": 14556,
+   "sha256": "6e003e4244f9016ff9d2d591e9e6f30c430202ab76ebdc3b055de0aa31dc87af",
+   "seconds": 0.9
+  },
+  {
+   "layer": "infra_rail_yards",
+   "institution": "Infra S.A. (ANTT yards)",
+   "dataset": "Patios ferroviarios, FeatureServer/18",
+   "url": "https://geo.infrasa.gov.br/server/rest/services/Hosted/Patios_Ferroviarios/FeatureServer/18",
+   "file": "antt/infra_rail_yards.geojson",
+   "kind": "arcgis",
+   "accessed_utc": "2026-12-20T19:30:22Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false,
+    "features": 2110
+   },
+   "bytes": 708648,
+   "sha256": "d9b2c8f2276e11acc0ac6c43b35085d4839e973609e552fc8aad1d2572590211",
+   "seconds": 1.6
+  },
+  {
+   "layer": "ipr_rail_terminals",
+   "institution": "IPR (Database_05_set_publico_WFL1)",
+   "dataset": "Terminais Ferroviarios, layer 365",
+   "url": "https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer/365",
+   "file": "ipr/rail_terminals.geojson",
+   "kind": "arcgis",
+   "accessed_utc": "2026-12-20T19:20:13Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false,
+    "features": 396
+   },
+   "bytes": 90453,
+   "sha256": "4c9aa5fad427d5baa85c5c46dc97f1f790fc25b0aeb8bb46fd56403b542b700f",
+   "seconds": 1.1
+  },
+  {
+   "layer": "srtm_22_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_12.zip",
+   "file": "srtm/srtm_22_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:20:41Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 31708709,
+   "sha256": "0f8077bdd1c4f6e7b25be238fedcfda166c314fd48070c5e9c797e3f3fb30b7d",
+   "seconds": 28.7
+  },
+  {
+   "layer": "srtm_22_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_13.zip",
+   "file": "srtm/srtm_22_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:21:05Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 26076987,
+   "sha256": "ab7969b844f2fcc76ab41cef4009d8fb43edbe6d17444ef1f1175fa4b3667f2e",
+   "seconds": 23.5
+  },
+  {
+   "layer": "srtm_22_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_14.zip",
+   "file": "srtm/srtm_22_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:21:11Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 30113691,
+   "sha256": "9fb69959fec802c6b5b780acd8db65f2e6773ac6cf06e44ddace98decf816b3b",
+   "seconds": 28.7
+  },
+  {
+   "layer": "srtm_22_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_15.zip",
+   "file": "srtm/srtm_22_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:21:43Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 46677063,
+   "sha256": "aff29f0085cc695494852f2c22e50fe2cf325238b0445a115a958f1f4fa5d526",
+   "seconds": 38.8
+  },
+  {
+   "layer": "srtm_22_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_16.zip",
+   "file": "srtm/srtm_22_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:21:37Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 19935991,
+   "sha256": "71e820c4770987db4f3a65c81a8fdc5974962893fc591037a4c30b3d558ebba2",
+   "seconds": 26.0
+  },
+  {
+   "layer": "srtm_22_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_17.zip",
+   "file": "srtm/srtm_22_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:21:46Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 3482490,
+   "sha256": "d45d351e1df527e5a22e197ad490f520a4188c9e62129fb0346f2aa664bc7011",
+   "seconds": 9.1
+  },
+  {
+   "layer": "srtm_22_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_22_18.zip",
+   "file": "srtm/srtm_22_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:21:58Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 10466891,
+   "sha256": "ea7d74a2fd0c550b3cb3aaf86344a75ce344f8ae4c07084d3a607b5b4e85a808",
+   "seconds": 14.4
+  },
+  {
+   "layer": "srtm_23_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_12.zip",
+   "file": "srtm/srtm_23_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:22:24Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 30342932,
+   "sha256": "837298d4a76259d9a983bfb68c67ef7ed3accd7650dcd88c352e4dfa764c1cfd",
+   "seconds": 38.2
+  },
+  {
+   "layer": "srtm_23_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_13.zip",
+   "file": "srtm/srtm_23_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:22:27Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 24318519,
+   "sha256": "e04c5b1e2c57a0e4897ce056acfd58f752a7796ec823f895e3806d4a13648845",
+   "seconds": 29.4
+  },
+  {
+   "layer": "srtm_23_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_14.zip",
+   "file": "srtm/srtm_23_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:22:53Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 26926536,
+   "sha256": "d418bed0796d8bd43dc2639b3eead3ebbed1e0271a66e5c850a92dfec12d597e",
+   "seconds": 28.5
+  },
+  {
+   "layer": "srtm_23_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_15.zip",
+   "file": "srtm/srtm_23_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:23:15Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 28747084,
+   "sha256": "cd1dafb9964538c7506ba87cd59d48f01117763b7fc64db31ea04ee2d66b8d54",
+   "seconds": 47.4
+  },
+  {
+   "layer": "srtm_23_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_16.zip",
+   "file": "srtm/srtm_23_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:23:39Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 43249027,
+   "sha256": "9f45a93d5c75363b3a503bf677533d24e5457a288d9e97135582bd48955ede95",
+   "seconds": 46.4
+  },
+  {
+   "layer": "srtm_23_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_17.zip",
+   "file": "srtm/srtm_23_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:24:18Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 45078242,
+   "sha256": "5bca49f9cd17d0b47c2e37978b45b4cea428f41b87f5169a64bf594dd154d225",
+   "seconds": 63.6
+  },
+  {
+   "layer": "srtm_23_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_23_18.zip",
+   "file": "srtm/srtm_23_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:24:23Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 46829172,
+   "sha256": "b8ca44c73407622add5ab1898a3dd2795c43e176e48a65f103963723815716d8",
+   "seconds": 43.9
+  },
+  {
+   "layer": "srtm_24_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_12.zip",
+   "file": "srtm/srtm_24_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:24:50Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 35393685,
+   "sha256": "13fa404a58ad1e8927a8a35ea01493b8a2134a8fa3301df407060041c87c4221",
+   "seconds": 32.1
+  },
+  {
+   "layer": "srtm_24_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_13.zip",
+   "file": "srtm/srtm_24_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:25:09Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 22958148,
+   "sha256": "059af2b64b01df071ec180625cac6e22d85797603d305560fc7f08bcc238c9a8",
+   "seconds": 46.5
+  },
+  {
+   "layer": "srtm_24_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_14.zip",
+   "file": "srtm/srtm_24_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:25:18Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 24861160,
+   "sha256": "5cd85452732dd805b3769a58f3ac132bca10294bffc09c46305019ee5626940d",
+   "seconds": 27.1
+  },
+  {
+   "layer": "srtm_24_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_15.zip",
+   "file": "srtm/srtm_24_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:25:38Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 28145775,
+   "sha256": "56c6d4c2dbbd4c135e23c27857d4382fa9861a06c8eb91d1a89af9acee0b6dee",
+   "seconds": 28.2
+  },
+  {
+   "layer": "srtm_24_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_16.zip",
+   "file": "srtm/srtm_24_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:25:53Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 30670835,
+   "sha256": "130fcc6592cadb5796d44db28d96ac79db17824c0d657850a9e5bbfd9b294201",
+   "seconds": 36.0
+  },
+  {
+   "layer": "srtm_24_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_17.zip",
+   "file": "srtm/srtm_24_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:10Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 28041263,
+   "sha256": "2766106c4761f3dd63be10248c80f6cea99eddfe0be974c9139e513e3a2b912f",
+   "seconds": 32.0
+  },
+  {
+   "layer": "srtm_24_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_24_18.zip",
+   "file": "srtm/srtm_24_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:07Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 18949889,
+   "sha256": "dc215e8cd6e3a55e1dda1705693ebfc1bb136980ee9cc8dd652bce28c10b82f2",
+   "seconds": 13.8
+  },
+  {
+   "layer": "srtm_25_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_12.zip",
+   "file": "srtm/srtm_25_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:27Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 35386048,
+   "sha256": "9a06bbcf7308f7ed9b7d63555af57cf599ed773a013ab8be7d2e58226bc0479e",
+   "seconds": 24.5
+  },
+  {
+   "layer": "srtm_25_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_13.zip",
+   "file": "srtm/srtm_25_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:43Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 31184080,
+   "sha256": "b7485bbfe67cafc1728022cbefa4d2deb69260a810ab70bebcbaf4bd619edfc3",
+   "seconds": 36.3
+  },
+  {
+   "layer": "srtm_25_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_14.zip",
+   "file": "srtm/srtm_25_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:42Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 34036828,
+   "sha256": "eaf56f9607e1ad7f10b923495cb4a277e67c142254cd5758c020bdbee41a23d5",
+   "seconds": 32.6
+  },
+  {
+   "layer": "srtm_25_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_15.zip",
+   "file": "srtm/srtm_25_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:53Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 29123856,
+   "sha256": "efa0dbcbeea0dd34f5c59fe1d43e088355bb0f1069db8a2cf89e912c38817afb",
+   "seconds": 26.4
+  },
+  {
+   "layer": "srtm_25_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_16.zip",
+   "file": "srtm/srtm_25_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:26:59Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 25236312,
+   "sha256": "1429f17b2a7a16d75ded3d98e21ff7a12b90bd28330e589a3393f62c59f3ba8d",
+   "seconds": 16.6
+  },
+  {
+   "layer": "srtm_25_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_17.zip",
+   "file": "srtm/srtm_25_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:14Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 24929669,
+   "sha256": "e9f72d8abfe011a2c0594dff29c4cd39910d19f41cce1147f5908cb531930f9b",
+   "seconds": 30.3
+  },
+  {
+   "layer": "srtm_25_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_25_18.zip",
+   "file": "srtm/srtm_25_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:15Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 21896195,
+   "sha256": "1d4d537da331c37420e0454ac8b679af6447269aabf72b05660c761eba824038",
+   "seconds": 21.6
+  },
+  {
+   "layer": "srtm_26_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_12.zip",
+   "file": "srtm/srtm_26_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:10Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 30223410,
+   "sha256": "4d290b560626c6fe6ce093ca8963ba15a2382a91d9fc32f5a4c824323ee417d4",
+   "seconds": 11.2
+  },
+  {
+   "layer": "srtm_26_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_13.zip",
+   "file": "srtm/srtm_26_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:36Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 30483868,
+   "sha256": "df7e3c8e4c43eb5d95c9aab17f38e2c5398f88063232a505ff23bb98bc91518f",
+   "seconds": 25.6
+  },
+  {
+   "layer": "srtm_26_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_14.zip",
+   "file": "srtm/srtm_26_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:36Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 32624690,
+   "sha256": "9cd090708d393ed020492b077bcbee3be51e1945aba74cabaa9c9659c8fd0d15",
+   "seconds": 22.3
+  },
+  {
+   "layer": "srtm_26_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_15.zip",
+   "file": "srtm/srtm_26_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:42Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 25397431,
+   "sha256": "a5a786ab1dcadda5f461d3e46730e6f7e93a3203003ba1ea7e78813eae5ebefd",
+   "seconds": 26.5
+  },
+  {
+   "layer": "srtm_26_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_16.zip",
+   "file": "srtm/srtm_26_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:50Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 32859462,
+   "sha256": "b14a96671b37c078201712068f6ce159040b487e3097af5bdd34701153661458",
+   "seconds": 32.0
+  },
+  {
+   "layer": "srtm_26_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_17.zip",
+   "file": "srtm/srtm_26_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:30Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 31403891,
+   "sha256": "5f5e1da89ddca44c92c132f36cbe35513907a602f8295f2e23fc6af49171d8ac",
+   "seconds": 54.2
+  },
+  {
+   "layer": "srtm_26_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_26_18.zip",
+   "file": "srtm/srtm_26_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:06Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 39589922,
+   "sha256": "b76816f0d8b40d800b7c1e59b4a8bcaef0a86234258f2bd57519a970b688f0d0",
+   "seconds": 29.6
+  },
+  {
+   "layer": "srtm_27_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_12.zip",
+   "file": "srtm/srtm_27_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:27:48Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 353813,
+   "sha256": "301c0d0534b01b3d3022ede6797606b4340a32cb6df76c9696a38f6aca3b055a",
+   "seconds": 6.8
+  },
+  {
+   "layer": "srtm_27_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_13.zip",
+   "file": "srtm/srtm_27_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:10Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 23706640,
+   "sha256": "69fd2c88b44be3c3ed7c3dcc27c2c4e5fd5a35a7edb94ce67985428d7531620e",
+   "seconds": 21.3
+  },
+  {
+   "layer": "srtm_27_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_14.zip",
+   "file": "srtm/srtm_27_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:22Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 31394747,
+   "sha256": "795f7348b1aeed1018b2e432e60d1b1d241c25421bd664281a426535862f477d",
+   "seconds": 32.3
+  },
+  {
+   "layer": "srtm_27_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_15.zip",
+   "file": "srtm/srtm_27_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:45Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 32243659,
+   "sha256": "7c2ec03322eb1345b9be706eb87212c461e17bdd8863c96e0c1698be5847f151",
+   "seconds": 39.0
+  },
+  {
+   "layer": "srtm_27_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_16.zip",
+   "file": "srtm/srtm_27_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:55Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 35431884,
+   "sha256": "c40bde68ba18d70d7206d3eaadaf6f86d63ed07e70b6e3da8f970b1cec19d28d",
+   "seconds": 44.9
+  },
+  {
+   "layer": "srtm_27_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_17.zip",
+   "file": "srtm/srtm_27_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:53Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 34820411,
+   "sha256": "043ddf3684500584ef7288a50883ba812ecbd25d4c3c4703f2e0e04cb4386df5",
+   "seconds": 30.8
+  },
+  {
+   "layer": "srtm_27_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_27_18.zip",
+   "file": "srtm/srtm_27_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:54Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 10443966,
+   "sha256": "17753c69aa1668c2411e63ad2137200b84138730001d96b1d580692dad30613b",
+   "seconds": 24.1
+  },
+  {
+   "layer": "srtm_28_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_12.zip",
+   "file": "srtm/srtm_28_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:28:46Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 1.5
+  },
+  {
+   "layer": "srtm_28_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_13.zip",
+   "file": "srtm/srtm_28_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:01Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 13955022,
+   "sha256": "74638de757f0f9af49d14c5bf766a7d311c75cf5ebeeec8d57f3c4caab1b3fa7",
+   "seconds": 14.9
+  },
+  {
+   "layer": "srtm_28_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_14.zip",
+   "file": "srtm/srtm_28_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:28Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 31834806,
+   "sha256": "15357bd0816f831ab1b87b53bba45f60ba78d54e49ba62600d8cc28d5dcf8bd8",
+   "seconds": 35.5
+  },
+  {
+   "layer": "srtm_28_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_15.zip",
+   "file": "srtm/srtm_28_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:31Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 34318261,
+   "sha256": "6b6682d5ee4bea8d206766441bd1ef6464d22c16354d133b3c011194ad3ff5fe",
+   "seconds": 36.8
+  },
+  {
+   "layer": "srtm_28_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_16.zip",
+   "file": "srtm/srtm_28_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:43Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 41707750,
+   "sha256": "2fe9a43ed08842f62e433510404604a791524cef249518331b8298984e833fc2",
+   "seconds": 48.1
+  },
+  {
+   "layer": "srtm_28_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_17.zip",
+   "file": "srtm/srtm_28_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:34Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 21665684,
+   "sha256": "f2d8b8b31ee769b2edbbc14f4f1b3fd136dfdcb0209b6a256fdc64a8ac52de33",
+   "seconds": 33.1
+  },
+  {
+   "layer": "srtm_28_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_28_18.zip",
+   "file": "srtm/srtm_28_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:30Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 1.4
+  },
+  {
+   "layer": "srtm_29_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_12.zip",
+   "file": "srtm/srtm_29_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:31Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 1.1
+  },
+  {
+   "layer": "srtm_29_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_13.zip",
+   "file": "srtm/srtm_29_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:41Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 4839073,
+   "sha256": "a3a501449254ef313d4a5126166998c960eb1c8f53c3e5adb15181ffc2f36d05",
+   "seconds": 10.4
+  },
+  {
+   "layer": "srtm_29_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_14.zip",
+   "file": "srtm/srtm_29_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:54Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 33008792,
+   "sha256": "b53a3119a433c44e554313b4d656129d02c22c6322b20a97e6ca36ca800795cf",
+   "seconds": 23.0
+  },
+  {
+   "layer": "srtm_29_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_15.zip",
+   "file": "srtm/srtm_29_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:53Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 15089000,
+   "sha256": "0c7afbb886da8bf39b3ecb26ee69a48b3672242edf0411c5ddee71b31f75779b",
+   "seconds": 19.0
+  },
+  {
+   "layer": "srtm_29_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_16.zip",
+   "file": "srtm/srtm_29_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:54Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 5200150,
+   "sha256": "f667a2462c3ab3c64955726b44bc0f2ea8b9d55ebfe3bc4831b9614423e3e723",
+   "seconds": 12.9
+  },
+  {
+   "layer": "srtm_29_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_17.zip",
+   "file": "srtm/srtm_29_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:44Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 1.1
+  },
+  {
+   "layer": "srtm_29_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_29_18.zip",
+   "file": "srtm/srtm_29_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:45Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 1.1
+  },
+  {
+   "layer": "srtm_30_12",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_12.zip",
+   "file": "srtm/srtm_30_12.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:46Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 1.3
+  },
+  {
+   "layer": "srtm_30_13",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_13.zip",
+   "file": "srtm/srtm_30_13.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:49Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 131052,
+   "sha256": "e0881ce439be3d4a85566b5fd459e16a4babe275f6b4daaedfe58d48e71a1840",
+   "seconds": 2.7
+  },
+  {
+   "layer": "srtm_30_14",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_14.zip",
+   "file": "srtm/srtm_30_14.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:54Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 518980,
+   "sha256": "ed52fc520f8f00e7edac4265b70717246f641cda022f3371f53ada55714c6972",
+   "seconds": 5.0
+  },
+  {
+   "layer": "srtm_30_15",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_15.zip",
+   "file": "srtm/srtm_30_15.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:54Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 0.9
+  },
+  {
+   "layer": "srtm_30_16",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_16.zip",
+   "file": "srtm/srtm_30_16.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:55Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 0.8
+  },
+  {
+   "layer": "srtm_30_17",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_17.zip",
+   "file": "srtm/srtm_30_17.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:55Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 0.7
+  },
+  {
+   "layer": "srtm_30_18",
+   "institution": "CGIAR-CSI (SRTM v4.1, 3 arc-second)",
+   "dataset": "SRTM 90 m 5x5 degree tile",
+   "url": "https://srtm.csi.cgiar.org/wp-content/uploads/files/srtm_5x5/TIFF/srtm_30_18.zip",
+   "file": "srtm/srtm_30_18.zip",
+   "kind": "http",
+   "group": "srtm",
+   "accessed_utc": "2026-12-20T19:29:55Z",
+   "result": {
+    "ok": false,
+    "error": "HTTP 404"
+   },
+   "seconds": 0.7
+  }
+ ],
+ "runs": [
+  {
+   "only": "all",
+   "wall_seconds": 590.5,
+   "finished_utc": "2026-12-20 (first full run; ArcGIS layers of Infra S.A. failed with HTTP 500 and were repaired in the second run)"
+  },
+  {
+   "only": [
+    "antt"
+   ],
+   "wall_seconds": 1.6,
+   "finished_utc": "2026-12-20"
+  }
+ ]
+}

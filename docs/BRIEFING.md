@@ -28,6 +28,16 @@ de São Paulo até a REPLAN. O motor roda no navegador (portal Modelar) e no Pyt
 - Resultado reproduzível: duas execuções dão os mesmos valores.
 - Piloto do Espírito Santo como demonstração hipotética: LCOT de 41,91 USD/t, sem valor para decisão.
 
+## Origem-destino livre, fase 1 (dados nacionais)
+
+Em 20/12/2026 foram gerados os dados que permitirão calcular alternativas entre dois pontos quaisquer do Brasil
+([ADR-0039](decisions/ADR-0039-od-livre-fase-1.md)). Ainda **não há cálculo nem interface**: só a superfície de custo de 1 km (preset W1, hipótese), o grafo rodoviário
+nacional, os grafos ferroviário e hidroviário, a lista de terminais candidatos e as distâncias marítimas entre portos.
+Contagens, tamanhos e tempos de geração estão no ADR (os números do briefing vêm de `docs/results/`); as fontes brutas
+ficam fora do Git.
+Licenças: SRTM (CIAT) restringe redistribuição, e ANTT e ANTAQ têm "CC BY-ND 3.0 na página; derivados publicados por
+decisão do responsável (ADR-0022); suspender se houver objeção". Tabela em [METHODOLOGY E.1.1](METHODOLOGY.md).
+
 ## O que ainda não entrega
 
 - Não aprova rota, viabilidade, licença nem projeto de engenharia; as linhas são retas esquemáticas entre nós do grafo.

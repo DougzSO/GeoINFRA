@@ -148,6 +148,28 @@ usable internally and released for redistribution are recorded separately
 ([acquisition](research/pilot-sp-sp1b-acquisition.md)). A permissive page does
 not release a layer while another official document contradicts it.
 
+#### E.1.1 National layers of the free origin-destination product
+
+Consulted on 2026-12-20 ([ADR-0039](decisions/ADR-0039-od-livre-fase-1.md)). One row per
+layer of the national products in `site/static/data/od/`. Raw files, URLs, access dates and
+SHA-256 are in `data/od/acquisition_manifest.json`. "Situação para o portal" follows the
+same convention as above and **is not a licence**.
+
+| Layer (use) | Source and file | Licence found | Attribution | Situação para o portal | Substituta liberada |
+|---|---|---|---|---|---|
+| SRTM (slope) | CIAT-CSI SRTM v4.1, 3 arc-second, void-filled; 53 tiles of 5° | not open: the package `readme.txt` forbids "commercial, non-free resale, or redistribution without explicit written permission from CIAT"; derived from USGS/NASA SRTM (public domain at origin) | required: Jarvis, Reuter, Nelson, Guevara (2008), CIAT | published only as a derived aggregate (mean slope per 1 km cell inside a cost multiplier); the DEM is not redistributed; reading is the author's | USGS/NASA SRTM (public domain), for example the AWS tiles used in the SP |
+| IBGE BC250 2025 (country, built-up area, water bodies, roads, rail) | `bc250_gpkg_2026-03-03.zip` | none named (open-data regime, Decree 8.777/2016; terms per product not read) | cite IBGE | liberada (regime de dados abertos; termos por produto não lidos) | não necessária |
+| CNUC (protected areas, APA) | MMA `shp_cnuc_2025_08.zip`; the 2026 versions are only on SharePoint, not scriptable | CC-BY (CKAN `license_id` = `cc-by`) | required: MMA, CNUC | liberada | não necessária |
+| ANTAQ port installations 2025 (terminals, ports, sea network) | `Instalaesporturias06052025.zip` | CC BY-ND 3.0 on the page; file-level licence not confirmed | cite ANTAQ | CC BY-ND 3.0 na página; derivados publicados por decisão do responsável (ADR-0022); suspender se houver objeção | IBGE BC250 `hdv_complexo_portuario_p` (135 points; fewer, no private terminals) |
+| ANTAQ VEN 2022 (inland waterways) | `SHP_VEN2022completo.zip` | CC BY-ND 3.0 on the page; file-level licence not confirmed | cite ANTAQ | CC BY-ND 3.0 na página; derivados publicados por decisão do responsável (ADR-0022); suspender se houver objeção | IBGE BC250 `hdv_trecho_hidroviario_l` (134 lines) |
+| ANTT rail network, Declaração de Rede 2025 (evaluated only) | `shapefile-mar-2026.zip`; no CRS file | CC BY-ND 3.0 on the page; file-level licence not confirmed | cite ANTT | not published: no derived graph leaves the repository (not routable, ADR-0039); same ND decision applies if used | IBGE BC250 `fer_trecho_ferroviario_l` (the published rail graph) |
+| ANTT rail terminals (container), Infra S.A. mirror, layer 28 | `geo.infrasa.gov.br` FeatureServer/28 (47 points) | `licenseInfo` empty | cite ANTT and Infra S.A. | CC BY-ND 3.0 na página da ANTT; derivados publicados por decisão do responsável (ADR-0022); suspender se houver objeção | none registered (IPR terminals below) |
+| IPR rail terminals, layer 365 | IPR platform (396 points) | none; terms of use, non-commercial research | required | liberada pela decisão de 13/12/2026 (uso com citação; suspensão se houver objeção) | none registered |
+
+Not used: Infra S.A. rail yards (layer 18, 2 110 points; downloaded, kept in `data/raw/od/`).
+**Open point:** the file-level licence of every ANTT and ANTAQ file is unconfirmed; ND may
+forbid derivatives. The portal rests on the author's decision, which is not a licence.
+
 ### Future operational platform: data release gate
 
 GeoINFRA today is a **research and development environment**, not the future

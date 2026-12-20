@@ -1,0 +1,1441 @@
+{
+ "schema": "geoinfra.od.surface/1",
+ "status": "HYPOTHESIS: preset W1 weights and the SP factors applied to national layers; screening surface, not validated; not comparable cell by cell with the 500 m pilots",
+ "grid": {
+  "crs_proj4": "+proj=aea +lat_1=-2 +lat_2=-22 +lat_0=-12 +lon_0=-54 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+  "crs_note": "Albers equal-area, IBGE-style parameters, GRS80; distance scale error not corrected",
+  "cell_m": 1000.0,
+  "x0": -2293000.0,
+  "y0": 1925000.0,
+  "rows": 4608,
+  "cols": 4608,
+  "block": 256,
+  "origin": "upper-left corner; row grows south, column grows east"
+ },
+ "encoding": {
+  "dtype": "uint8",
+  "block_file": "gzip of row-major uint8, 256 x 256, row 0 = north",
+  "q0": "NoData (outside Brazil)",
+  "q_1_254": "multiplier = 1 + (q - 1) * 4 / 253  (1 = no penalty, 5 = all four factors at maximum)",
+  "scale_denominator": 253
+ },
+ "function": "multiplier = 1 + w_apa*apa + w_urban*urban + w_water*water + w_slope*min(slope_pct/45,1)",
+ "preset": {
+  "name": "W1",
+  "w_apa": 1.0,
+  "w_urban": 1.0,
+  "w_water": 1.0,
+  "w_slope": 1.0,
+  "slope_form": "linear",
+  "status": "HYPOTHESIS"
+ },
+ "step_cost_rule": "8 neighbours, step = length_km * (m_a + m_b) / 2, as geoinfra.exploratory.step_weights",
+ "not_included": [
+  "river, road and rail crossing charges (k=0.5 in W1)",
+  "exclusion classes (parks, indigenous land, quilombola): not used by W1 in the pilot either",
+  "CNUC categories other than APA (counted in stats, not in the multiplier)"
+ ],
+ "sources": [
+  "SRTM v4.1 3 arc-second (slope, mean of every 2nd pixel per cell)",
+  "IBGE BC250 2025 (country, densely built-up areas, water bodies)",
+  "CNUC 2025_08 (APA = category 'Area de Protecao Ambiental')"
+ ],
+ "stats": {
+  "mean_multiplier_domain": 1.2252507209777832,
+  "share_cells_apa_gt0": 0.05817731080771382,
+  "share_cells_urban_gt0": 0.00799714332418072,
+  "share_cells_water_gt0": 0.044840446136159375,
+  "mean_slope_pct_domain": 6.609847545623779,
+  "share_cells_other_uc_gt0_not_in_surface": 0.138756362657483
+ },
+ "info": {
+  "domain_cells": 8521793,
+  "cnuc_features": 3122,
+  "cnuc_apa_features": 508,
+  "domain_cells_without_slope": 123694
+ },
+ "blocks": [
+  {
+   "file": "b_00_04.u8.gz",
+   "row": 0,
+   "col": 4,
+   "bytes_gz": 9615,
+   "sha256_gz": "fcb6b1da3ff55053e0cd1eb327bf9bdd4dfa89407e257d45515d18c936aac624",
+   "land_cells": 12980
+  },
+  {
+   "file": "b_00_05.u8.gz",
+   "row": 0,
+   "col": 5,
+   "bytes_gz": 20001,
+   "sha256_gz": "f4c0bed562d8d54f5b2fa40e8cd3fc3c5bae3fbff492130e660a652415cc8464",
+   "land_cells": 31654
+  },
+  {
+   "file": "b_00_06.u8.gz",
+   "row": 0,
+   "col": 6,
+   "bytes_gz": 11623,
+   "sha256_gz": "6791bb9a14f0bc5b6ba2a51f61605f9da320e5762fbca578c0e11a2c730669a2",
+   "land_cells": 21322
+  },
+  {
+   "file": "b_00_09.u8.gz",
+   "row": 0,
+   "col": 9,
+   "bytes_gz": 3573,
+   "sha256_gz": "c3fef145454d8324d53fa287b940e828419bb5b9ad09cf67607a06aa86c2b9e8",
+   "land_cells": 5086
+  },
+  {
+   "file": "b_00_10.u8.gz",
+   "row": 0,
+   "col": 10,
+   "bytes_gz": 4828,
+   "sha256_gz": "95b09921ba17137a69f569d5f2dd1cb94d80f2814c08a0c670aac82bec3c83b8",
+   "land_cells": 8742
+  },
+  {
+   "file": "b_01_01.u8.gz",
+   "row": 1,
+   "col": 1,
+   "bytes_gz": 284,
+   "sha256_gz": "1c517af2c3546e8ac0f9995c9517d503dce040a623b87f1cab365a6efc6b6db9",
+   "land_cells": 166
+  },
+  {
+   "file": "b_01_02.u8.gz",
+   "row": 1,
+   "col": 2,
+   "bytes_gz": 8976,
+   "sha256_gz": "71f80ed142e77a30e8eae29b83b5cc6940d1b68215e12e55ad5d6cdfbe293aaa",
+   "land_cells": 20244
+  },
+  {
+   "file": "b_01_03.u8.gz",
+   "row": 1,
+   "col": 3,
+   "bytes_gz": 3451,
+   "sha256_gz": "42df6ab5f8a037d189ccd495259893c7defec10386420b2e0bdf63b1d0ffa2fa",
+   "land_cells": 6617
+  },
+  {
+   "file": "b_01_04.u8.gz",
+   "row": 1,
+   "col": 4,
+   "bytes_gz": 22620,
+   "sha256_gz": "6466fa98b4e7de31e194671fb0c74149c7f4bbd0bd39328a33f738643685d9e5",
+   "land_cells": 34522
+  },
+  {
+   "file": "b_01_05.u8.gz",
+   "row": 1,
+   "col": 5,
+   "bytes_gz": 34624,
+   "sha256_gz": "234fcbfdf87a45699564789c59a1c8c4efb095d72801905babe0bb80ef4abf6f",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_01_06.u8.gz",
+   "row": 1,
+   "col": 6,
+   "bytes_gz": 21721,
+   "sha256_gz": "d9bfee4a081dfd669d5a7ac8c781ec075d9146a0f76ab27d758fb2cdb9dc398b",
+   "land_cells": 37211
+  },
+  {
+   "file": "b_01_07.u8.gz",
+   "row": 1,
+   "col": 7,
+   "bytes_gz": 20011,
+   "sha256_gz": "81f479b5f1222ea4b0429bf171897fffac71ffcb331804a9d7c6cb8c3df161fb",
+   "land_cells": 30621
+  },
+  {
+   "file": "b_01_08.u8.gz",
+   "row": 1,
+   "col": 8,
+   "bytes_gz": 29537,
+   "sha256_gz": "775af85dbb05ec38741705cf26c6db9dcaa7fdf83f0a044a6d7ce61add66bedc",
+   "land_cells": 46416
+  },
+  {
+   "file": "b_01_09.u8.gz",
+   "row": 1,
+   "col": 9,
+   "bytes_gz": 30651,
+   "sha256_gz": "eb94c7aead60941a8469829f6a7067996ecb6b6810cf264e55023279b1914600",
+   "land_cells": 52762
+  },
+  {
+   "file": "b_01_10.u8.gz",
+   "row": 1,
+   "col": 10,
+   "bytes_gz": 20010,
+   "sha256_gz": "18c9c4cfcde0068e72ae15395b9276a2c8695f1f3ec9947b64404bdc803eeb98",
+   "land_cells": 36826
+  },
+  {
+   "file": "b_02_01.u8.gz",
+   "row": 2,
+   "col": 1,
+   "bytes_gz": 1156,
+   "sha256_gz": "d1e739ba854254483fcc775b30a9de66b95e7821563dc5a8e8406725da51aba7",
+   "land_cells": 1596
+  },
+  {
+   "file": "b_02_02.u8.gz",
+   "row": 2,
+   "col": 2,
+   "bytes_gz": 23459,
+   "sha256_gz": "f1bbf28e87ad62abc95b187fa5a9922a33105b70d32abff9f959847c9b6350b4",
+   "land_cells": 58099
+  },
+  {
+   "file": "b_02_03.u8.gz",
+   "row": 2,
+   "col": 3,
+   "bytes_gz": 29778,
+   "sha256_gz": "6453163a07f8966d8f6596846032ed178147b7d7413366468513437f4e0dea06",
+   "land_cells": 63978
+  },
+  {
+   "file": "b_02_04.u8.gz",
+   "row": 2,
+   "col": 4,
+   "bytes_gz": 27156,
+   "sha256_gz": "7df92ebfa666c70f1a36195b430156a186ea8f72635226b16a3280ea119d4753",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_02_05.u8.gz",
+   "row": 2,
+   "col": 5,
+   "bytes_gz": 29869,
+   "sha256_gz": "0460efc6e02e58de799f8c979bbc80d98bf057ca799507b280d222d9785dc92e",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_02_06.u8.gz",
+   "row": 2,
+   "col": 6,
+   "bytes_gz": 38941,
+   "sha256_gz": "507f103a437c3b3c75d4b2ac68a3f1dc982a9367e2140cff6c1893478c1e3088",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_02_07.u8.gz",
+   "row": 2,
+   "col": 7,
+   "bytes_gz": 40791,
+   "sha256_gz": "00188bcac3d6a9206572328965fb11bea3745895b707483fbc0a8a3b1c6e1ae8",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_02_08.u8.gz",
+   "row": 2,
+   "col": 8,
+   "bytes_gz": 41566,
+   "sha256_gz": "67b80d3c85ea1859bc74de2c7df9c0e7f3a9e84fa7e704eae9f4a47e4b370a5c",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_02_09.u8.gz",
+   "row": 2,
+   "col": 9,
+   "bytes_gz": 41184,
+   "sha256_gz": "f1b81cf6ba13ac9086365aa30d931fcfe24330916d111ed92cbaba2d31f55519",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_02_10.u8.gz",
+   "row": 2,
+   "col": 10,
+   "bytes_gz": 29681,
+   "sha256_gz": "3b49b9af5d3fd933d22b2fcecab19f14a776deb1668850e278bd6876fe5d6710",
+   "land_cells": 61058
+  },
+  {
+   "file": "b_02_11.u8.gz",
+   "row": 2,
+   "col": 11,
+   "bytes_gz": 14375,
+   "sha256_gz": "fc5cd6135f7fa343ff18d2ba7bac2b6e69ee13c069ef10ab2d617a91aaf77f98",
+   "land_cells": 30477
+  },
+  {
+   "file": "b_02_12.u8.gz",
+   "row": 2,
+   "col": 12,
+   "bytes_gz": 7244,
+   "sha256_gz": "e66881b42e366d927675efe6e35fc5cece909e2c0a4f5a04b4040b191b5bdca5",
+   "land_cells": 10812
+  },
+  {
+   "file": "b_03_02.u8.gz",
+   "row": 3,
+   "col": 2,
+   "bytes_gz": 23614,
+   "sha256_gz": "8920bf8021afcdca97834e2cc57bacb8d9ab9dffbcfdaf53e8b74e1ffedcfa07",
+   "land_cells": 53189
+  },
+  {
+   "file": "b_03_03.u8.gz",
+   "row": 3,
+   "col": 3,
+   "bytes_gz": 28334,
+   "sha256_gz": "3392336b621d92e7520c33b1c8805e2472824d0d31822eb79ea5fadd4569d906",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_04.u8.gz",
+   "row": 3,
+   "col": 4,
+   "bytes_gz": 25808,
+   "sha256_gz": "4e1a627ed69af56fc37d3291387b9861960fbdd272e08c88374537598bc5c575",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_05.u8.gz",
+   "row": 3,
+   "col": 5,
+   "bytes_gz": 29747,
+   "sha256_gz": "f1992df7cee4ec822bd9aa00221e30b29a06fb46f4f86568eac6b67da45bd995",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_06.u8.gz",
+   "row": 3,
+   "col": 6,
+   "bytes_gz": 41291,
+   "sha256_gz": "14561ff1d815301fd1abbe7b5a1cdfad2056a29fa1828833838498b256121eb1",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_07.u8.gz",
+   "row": 3,
+   "col": 7,
+   "bytes_gz": 40320,
+   "sha256_gz": "a3e4a110db5bcbe2e0c8b88a7b07c20e68c73366bc37f7ab4d0822e581b2c362",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_08.u8.gz",
+   "row": 3,
+   "col": 8,
+   "bytes_gz": 37371,
+   "sha256_gz": "aef95e1c4cec4f14d906ff508c7dbed1ca32923f978ee7a05224d5a02c325f4b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_09.u8.gz",
+   "row": 3,
+   "col": 9,
+   "bytes_gz": 36525,
+   "sha256_gz": "1a267c79cf4ac39d2a7e0575dfa574e1c6c3eefa265c90963c9f09051532986c",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_10.u8.gz",
+   "row": 3,
+   "col": 10,
+   "bytes_gz": 36357,
+   "sha256_gz": "c0c7b23f1b5f5fb8d8342a020d2a8ff014393f3c9921003a177cca91b09f0392",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_11.u8.gz",
+   "row": 3,
+   "col": 11,
+   "bytes_gz": 30344,
+   "sha256_gz": "a652f059552b9b857b8bc6199d058df891480d0f7231522d0b2ce432a814772c",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_03_12.u8.gz",
+   "row": 3,
+   "col": 12,
+   "bytes_gz": 33059,
+   "sha256_gz": "c06efc1233a3ea954589509bac4fe34c1f684ba344abfe17e06e2a1e69858840",
+   "land_cells": 65282
+  },
+  {
+   "file": "b_03_13.u8.gz",
+   "row": 3,
+   "col": 13,
+   "bytes_gz": 20213,
+   "sha256_gz": "69ae65c5940de69bdf45601184fbf6c51c61151c70d8e51539efb16183c0669e",
+   "land_cells": 36983
+  },
+  {
+   "file": "b_03_14.u8.gz",
+   "row": 3,
+   "col": 14,
+   "bytes_gz": 14171,
+   "sha256_gz": "1f6c4b394e184082e090a5e994a04ca02d4534156138ddea1a9e9348a479b8b2",
+   "land_cells": 23789
+  },
+  {
+   "file": "b_03_15.u8.gz",
+   "row": 3,
+   "col": 15,
+   "bytes_gz": 3394,
+   "sha256_gz": "80d1526fef99efa6f06e8a4deff22cd138c2e1e0068275d4b79b7fa8a012ec92",
+   "land_cells": 6143
+  },
+  {
+   "file": "b_04_00.u8.gz",
+   "row": 4,
+   "col": 0,
+   "bytes_gz": 1415,
+   "sha256_gz": "c4f7d0fb8e0f9e9b34bb44b4de7f16aa429df94a3560c74b105c07cb262be243",
+   "land_cells": 2628
+  },
+  {
+   "file": "b_04_01.u8.gz",
+   "row": 4,
+   "col": 1,
+   "bytes_gz": 14035,
+   "sha256_gz": "792603d96a97940947ec0bbd218f7e0df49ba733ca81f2f1d1c7cd89abeb52b6",
+   "land_cells": 36572
+  },
+  {
+   "file": "b_04_02.u8.gz",
+   "row": 4,
+   "col": 2,
+   "bytes_gz": 26594,
+   "sha256_gz": "3874c9b7cd61dfd824e7795482a2973114e9c35420d7d8da55f4853aa05d8de6",
+   "land_cells": 63098
+  },
+  {
+   "file": "b_04_03.u8.gz",
+   "row": 4,
+   "col": 3,
+   "bytes_gz": 25538,
+   "sha256_gz": "ad31b3d3e1f7a3509e4a7df6447187e046d4ba179feafd2fab5bf65dc7cb1d0c",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_04.u8.gz",
+   "row": 4,
+   "col": 4,
+   "bytes_gz": 26779,
+   "sha256_gz": "76227aed9db933ca86bc4d11dad2b0f888728900f0ee9d5439f8faac41b95014",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_05.u8.gz",
+   "row": 4,
+   "col": 5,
+   "bytes_gz": 28843,
+   "sha256_gz": "f57a7d17f4c56c6cf0672bfcb6407a84a3abaa54d9c3776f3f2b02f009b98b34",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_06.u8.gz",
+   "row": 4,
+   "col": 6,
+   "bytes_gz": 32142,
+   "sha256_gz": "933c279049bcb43270168c299268900e3ecfca80be21cb98e049747d267be10c",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_07.u8.gz",
+   "row": 4,
+   "col": 7,
+   "bytes_gz": 40868,
+   "sha256_gz": "e0f83543fef1a24c994ce755cfc5be72d574cf5ddc40b8a7d70edd8aae5dfdb7",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_08.u8.gz",
+   "row": 4,
+   "col": 8,
+   "bytes_gz": 40973,
+   "sha256_gz": "66addfade2a8213d814f8c69753e2c9e33a7972e29aca93b255f25b27f1f4990",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_09.u8.gz",
+   "row": 4,
+   "col": 9,
+   "bytes_gz": 36599,
+   "sha256_gz": "e0db028b83b09c783906ea8c87bd7dc5df2381d0658b38be60953dd3a66e9e31",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_10.u8.gz",
+   "row": 4,
+   "col": 10,
+   "bytes_gz": 40739,
+   "sha256_gz": "baeec36f5b787d6fa48dcc3dc600534a339fb132df0fd5b93845828556ea0e36",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_11.u8.gz",
+   "row": 4,
+   "col": 11,
+   "bytes_gz": 35326,
+   "sha256_gz": "bab16e08db7e6439d57985ecff3b68301deb0e24d9deae27cdc3d5feae39976c",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_12.u8.gz",
+   "row": 4,
+   "col": 12,
+   "bytes_gz": 39731,
+   "sha256_gz": "32fe9b922668799118f1ec71211fb9dfa5a15ae62e43fc4464308ee251eeeb2b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_13.u8.gz",
+   "row": 4,
+   "col": 13,
+   "bytes_gz": 36043,
+   "sha256_gz": "e7f52c6d2b7f90ec8f1d88fb1eb56e3e4e89f5d16175b203efedb3f1fdcea854",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_14.u8.gz",
+   "row": 4,
+   "col": 14,
+   "bytes_gz": 36783,
+   "sha256_gz": "9bd266cf638bca8cbc159da0a924c421f1d9156e54f9347324ae3a47a460cce5",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_04_15.u8.gz",
+   "row": 4,
+   "col": 15,
+   "bytes_gz": 33362,
+   "sha256_gz": "17d61c0e9a166bd6aae8218fd251894211b6ea0cc3890cf08219fca4f467cbb3",
+   "land_cells": 58466
+  },
+  {
+   "file": "b_04_16.u8.gz",
+   "row": 4,
+   "col": 16,
+   "bytes_gz": 8504,
+   "sha256_gz": "3a069ea53c54a340578c1bc47912af332276272774abd7bff4c4fd7aea6d331a",
+   "land_cells": 19812
+  },
+  {
+   "file": "b_04_17.u8.gz",
+   "row": 4,
+   "col": 17,
+   "bytes_gz": 155,
+   "sha256_gz": "b814ff728e56a33fa16e6098d146593913272e394ce24c10e5acb4a1eda97800",
+   "land_cells": 26
+  },
+  {
+   "file": "b_05_00.u8.gz",
+   "row": 5,
+   "col": 0,
+   "bytes_gz": 10442,
+   "sha256_gz": "bdfdb2804cc6b60a2f9467ec8e4b7c6e6ce317229fc1343a8154b48016ca56d5",
+   "land_cells": 23818
+  },
+  {
+   "file": "b_05_01.u8.gz",
+   "row": 5,
+   "col": 1,
+   "bytes_gz": 27792,
+   "sha256_gz": "e1702508359b1018d0c870695a2d8ea14300f853813d9a8c803bc4c522f39a06",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_02.u8.gz",
+   "row": 5,
+   "col": 2,
+   "bytes_gz": 27361,
+   "sha256_gz": "ab67cb87b814b1429696d46042d5f654491f9dd8d90a72608ebd908d2a8c1f09",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_03.u8.gz",
+   "row": 5,
+   "col": 3,
+   "bytes_gz": 27210,
+   "sha256_gz": "3af09bae4c7e9bfb998e2f8126c7d5eb7f7ca54587684ec36ad0f9b9cb1dad1d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_04.u8.gz",
+   "row": 5,
+   "col": 4,
+   "bytes_gz": 25080,
+   "sha256_gz": "bae47ab8052302b5b4c127674011a44622094d8afd15c59e65a60048d8940eb5",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_05.u8.gz",
+   "row": 5,
+   "col": 5,
+   "bytes_gz": 28373,
+   "sha256_gz": "d9d7ff09b9707e45c40b9cdc3adca20fef58a9931aad9864ba3e23ec7f90ee65",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_06.u8.gz",
+   "row": 5,
+   "col": 6,
+   "bytes_gz": 35548,
+   "sha256_gz": "833da65fdd749989ddc6c536a8f21284a3088abd3263282b4fdcb2b16c188e8b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_07.u8.gz",
+   "row": 5,
+   "col": 7,
+   "bytes_gz": 39630,
+   "sha256_gz": "41e46db0162a0bdb8a13000262fcbc48290ba42518c93b46f1281ba3bd54eb03",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_08.u8.gz",
+   "row": 5,
+   "col": 8,
+   "bytes_gz": 37911,
+   "sha256_gz": "ed292a3aa2ae7d5332a6a7346d35c4dc60a1af531772a63eb50d86190d0228fc",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_09.u8.gz",
+   "row": 5,
+   "col": 9,
+   "bytes_gz": 42719,
+   "sha256_gz": "d2675b2c145a96412d6989c1fe29da4b95ba099464636d6e8d168b304fe00b72",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_10.u8.gz",
+   "row": 5,
+   "col": 10,
+   "bytes_gz": 35393,
+   "sha256_gz": "68f64d75ec1cdcf3dc2b8a32b2735589a5f5bafd73a8a69eb04c40a28abecebf",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_11.u8.gz",
+   "row": 5,
+   "col": 11,
+   "bytes_gz": 33560,
+   "sha256_gz": "0b1118bd4169b2120c7420f99a1f5fef207b8a1a4a3b91f8d391a357b4ce681d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_12.u8.gz",
+   "row": 5,
+   "col": 12,
+   "bytes_gz": 35793,
+   "sha256_gz": "e6dbc0e506da49eb5bc575a2d2b02f6b0348b1642b4a970829b8f0c6e44e7b8b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_13.u8.gz",
+   "row": 5,
+   "col": 13,
+   "bytes_gz": 36431,
+   "sha256_gz": "701b7ce3e8eb4502d4ddb4d76c3c3983fc3951e6b6a7289d3a3eea3deb450e09",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_14.u8.gz",
+   "row": 5,
+   "col": 14,
+   "bytes_gz": 36507,
+   "sha256_gz": "c62c73163a65c88054c123263febe84278dd0f2e011b7f624521a33693f871c1",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_15.u8.gz",
+   "row": 5,
+   "col": 15,
+   "bytes_gz": 40294,
+   "sha256_gz": "2e9fc59abba7eac6abc1d5c2e981e160b245b3218be258702d9937a9881cb759",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_16.u8.gz",
+   "row": 5,
+   "col": 16,
+   "bytes_gz": 38203,
+   "sha256_gz": "473d41d19f317f9b92320062789351aae70490b90958f4667a8dd4d8d43ff332",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_05_17.u8.gz",
+   "row": 5,
+   "col": 17,
+   "bytes_gz": 4929,
+   "sha256_gz": "0fcaafaf27c17b1dba53f7df79347265db33b8ab95f59f023aeda8287ea0999f",
+   "land_cells": 5901
+  },
+  {
+   "file": "b_06_00.u8.gz",
+   "row": 6,
+   "col": 0,
+   "bytes_gz": 5010,
+   "sha256_gz": "e040519660a105d090dc7176214326e7fab0bb919fa4a268eac52fee003aec0e",
+   "land_cells": 9863
+  },
+  {
+   "file": "b_06_01.u8.gz",
+   "row": 6,
+   "col": 1,
+   "bytes_gz": 23298,
+   "sha256_gz": "8e8f766c93746f0b4cfb65a638ab262ca9629611facda6c715fbe2da2aa60477",
+   "land_cells": 51830
+  },
+  {
+   "file": "b_06_02.u8.gz",
+   "row": 6,
+   "col": 2,
+   "bytes_gz": 26817,
+   "sha256_gz": "df2cd05179b9ac43530f9bf88f5e2a60f0e878cd7a6ce27da2943b2712bf0c2d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_03.u8.gz",
+   "row": 6,
+   "col": 3,
+   "bytes_gz": 23468,
+   "sha256_gz": "376b97eeec33ca0609fd10d2ccaf908aaf9d20298066e045c9670c75c02c61b8",
+   "land_cells": 54695
+  },
+  {
+   "file": "b_06_04.u8.gz",
+   "row": 6,
+   "col": 4,
+   "bytes_gz": 30578,
+   "sha256_gz": "27edbc147b0e14eaa8fee162fbd7bf09fe2ea7b00435a5880c44a034f4929e3b",
+   "land_cells": 61499
+  },
+  {
+   "file": "b_06_05.u8.gz",
+   "row": 6,
+   "col": 5,
+   "bytes_gz": 32458,
+   "sha256_gz": "7cd81ca770c241581d4387cd2bfce9ad075dc1a8b827b845af284311982b595a",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_06.u8.gz",
+   "row": 6,
+   "col": 6,
+   "bytes_gz": 34420,
+   "sha256_gz": "9187f07e78b085961b411729a2433a1a2995c25bbe9f36d74f65044e7db2105d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_07.u8.gz",
+   "row": 6,
+   "col": 7,
+   "bytes_gz": 34017,
+   "sha256_gz": "dc52bef54f81e687f89f79002654549a642fcfbf5119f7d726578c92ef939646",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_08.u8.gz",
+   "row": 6,
+   "col": 8,
+   "bytes_gz": 32820,
+   "sha256_gz": "646b1bebbfd4b063eaa6dd6f632425ad3725ed596e9da1310bca9a2e613469a3",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_09.u8.gz",
+   "row": 6,
+   "col": 9,
+   "bytes_gz": 32557,
+   "sha256_gz": "29a2bc78b76d39228803ddae8e0685ea343f40ccc119c6ed9c30e5731d156c05",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_10.u8.gz",
+   "row": 6,
+   "col": 10,
+   "bytes_gz": 31162,
+   "sha256_gz": "c7373a21768f88680828f0d2685daff4f7b4f40f1393cc10a08c4e7d59bf9853",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_11.u8.gz",
+   "row": 6,
+   "col": 11,
+   "bytes_gz": 37233,
+   "sha256_gz": "13928eba939adc74916205bf0e647c98e789d5ab35d98685c02d613f08356cc6",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_12.u8.gz",
+   "row": 6,
+   "col": 12,
+   "bytes_gz": 35581,
+   "sha256_gz": "7250681fbc18ac2de30a863050fe19e5d8ad183c725501d633194aa4a47be8fb",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_13.u8.gz",
+   "row": 6,
+   "col": 13,
+   "bytes_gz": 33007,
+   "sha256_gz": "7af095a1b786c12d4e66a86d077ef9ad131ded1b5f7271783d2d9c74ed66688e",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_14.u8.gz",
+   "row": 6,
+   "col": 14,
+   "bytes_gz": 34609,
+   "sha256_gz": "b21b79739d93abb3cc51c05dada542a09531b870f6f3394260475553680b7b86",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_15.u8.gz",
+   "row": 6,
+   "col": 15,
+   "bytes_gz": 32707,
+   "sha256_gz": "3d8a6f23fa08d3661f2b62ce01ce232579518058ea43ea452fd932031cfc74cc",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_06_16.u8.gz",
+   "row": 6,
+   "col": 16,
+   "bytes_gz": 37159,
+   "sha256_gz": "eccaab52257da183c372005ff0f93110bd2c8d60f800b1025afa8e7911c09ecb",
+   "land_cells": 54282
+  },
+  {
+   "file": "b_06_17.u8.gz",
+   "row": 6,
+   "col": 17,
+   "bytes_gz": 1243,
+   "sha256_gz": "c174b3837b000d3591c6bffccae551a0bfc08d5faee49e7fac90d7ded59f545a",
+   "land_cells": 1126
+  },
+  {
+   "file": "b_07_01.u8.gz",
+   "row": 7,
+   "col": 1,
+   "bytes_gz": 644,
+   "sha256_gz": "a57ac467216055f322b56a335ee7986352c50c71544c4ee0af6224832a763f3e",
+   "land_cells": 662
+  },
+  {
+   "file": "b_07_02.u8.gz",
+   "row": 7,
+   "col": 2,
+   "bytes_gz": 7856,
+   "sha256_gz": "5e284b2e45ce3a3611163cce7721bacf3b908bdc23b6b9675e973012ef37a1f0",
+   "land_cells": 16976
+  },
+  {
+   "file": "b_07_03.u8.gz",
+   "row": 7,
+   "col": 3,
+   "bytes_gz": 961,
+   "sha256_gz": "49a80bb4563e81f7b78cab5ab76fab4ea49aa365f9fed2fe82e8d245ccf5c399",
+   "land_cells": 1282
+  },
+  {
+   "file": "b_07_04.u8.gz",
+   "row": 7,
+   "col": 4,
+   "bytes_gz": 17888,
+   "sha256_gz": "fb9619067591e5fe95457aa646151d03c5c223bf89e99b0b8a704134f4c1724f",
+   "land_cells": 37237
+  },
+  {
+   "file": "b_07_05.u8.gz",
+   "row": 7,
+   "col": 5,
+   "bytes_gz": 31449,
+   "sha256_gz": "b21cd993e76c1f39891ce3edbc29beaa1a065f6311318f775f2ceda7a183fe1b",
+   "land_cells": 63801
+  },
+  {
+   "file": "b_07_06.u8.gz",
+   "row": 7,
+   "col": 6,
+   "bytes_gz": 33753,
+   "sha256_gz": "e1ecfb69f4b28bb24b1a86b652e452ebc79aa8124875c9f277c9210c9795cdcd",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_07.u8.gz",
+   "row": 7,
+   "col": 7,
+   "bytes_gz": 27809,
+   "sha256_gz": "8e43ad353400f16ad12cd8418a6b12e8846accb5cdf2292ad0aecdc55d1bc17b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_08.u8.gz",
+   "row": 7,
+   "col": 8,
+   "bytes_gz": 25756,
+   "sha256_gz": "ea5122b68b1b604582945ea2714f68d8c1a1ae90038813cc4442f033cfe9568d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_09.u8.gz",
+   "row": 7,
+   "col": 9,
+   "bytes_gz": 23425,
+   "sha256_gz": "88b7ad364e954f4164820cd6243e22d5a94b63643fe3d9a0b10c879d2fc3c107",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_10.u8.gz",
+   "row": 7,
+   "col": 10,
+   "bytes_gz": 23892,
+   "sha256_gz": "ee87a54f65b6a84d066867c36af1333681d547be378c64326f2595e609c0564d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_11.u8.gz",
+   "row": 7,
+   "col": 11,
+   "bytes_gz": 34410,
+   "sha256_gz": "20bff89a78d34162c4b29b3ee04267e7b2061f9461c016dc6c9a0e9ee45a5954",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_12.u8.gz",
+   "row": 7,
+   "col": 12,
+   "bytes_gz": 30357,
+   "sha256_gz": "535f04abeccfbddef3c0871b6f03beba53626cbcf7e066be60ca00e7db239b51",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_13.u8.gz",
+   "row": 7,
+   "col": 13,
+   "bytes_gz": 34751,
+   "sha256_gz": "0200c122b9384dcb556b301ce1268d891d884b4d586fa12ddfd7d9623cdb1aee",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_14.u8.gz",
+   "row": 7,
+   "col": 14,
+   "bytes_gz": 36559,
+   "sha256_gz": "d2ffb267b7a3644036328c89bedc68cd33c0b97b21854eaf3f0daa7d005b4f62",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_07_15.u8.gz",
+   "row": 7,
+   "col": 15,
+   "bytes_gz": 33707,
+   "sha256_gz": "c5c0554ef39b0a761f93c262e57a8f2c9252ec9ffb1b444867fd700e1ef872a5",
+   "land_cells": 58284
+  },
+  {
+   "file": "b_07_16.u8.gz",
+   "row": 7,
+   "col": 16,
+   "bytes_gz": 3986,
+   "sha256_gz": "83de35d7a20589f5c7bbc905972f2b5bf2ec84d963ce2844ee27bfd1dd8fccf2",
+   "land_cells": 5277
+  },
+  {
+   "file": "b_08_05.u8.gz",
+   "row": 8,
+   "col": 5,
+   "bytes_gz": 3101,
+   "sha256_gz": "98b8163e5e98db1301cfb45350a5623ee7c4817ca79168fee0d75105f16b5e3f",
+   "land_cells": 7019
+  },
+  {
+   "file": "b_08_06.u8.gz",
+   "row": 8,
+   "col": 6,
+   "bytes_gz": 25366,
+   "sha256_gz": "93066491b6139318391426cfc4613825a0ae23201d4dc76700c5b417842c6219",
+   "land_cells": 51228
+  },
+  {
+   "file": "b_08_07.u8.gz",
+   "row": 8,
+   "col": 7,
+   "bytes_gz": 28605,
+   "sha256_gz": "19a4b50b3f14f7b73545e32913fc28b48436cb5a86295da774c7922a0a7f57dc",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_08.u8.gz",
+   "row": 8,
+   "col": 8,
+   "bytes_gz": 31897,
+   "sha256_gz": "6e476adfc2307ef8c21b632aa60dc47f0eeceae40681d03caca929eab531d3cb",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_09.u8.gz",
+   "row": 8,
+   "col": 9,
+   "bytes_gz": 29651,
+   "sha256_gz": "3fcc1ee05013e80cf24f2f769745baa2dcdda7788b07c9fef81347eae9a95987",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_10.u8.gz",
+   "row": 8,
+   "col": 10,
+   "bytes_gz": 30783,
+   "sha256_gz": "d7af8536162f0be016cf416dab034cde39e7e14f19601491a5a0c3d5aabacef0",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_11.u8.gz",
+   "row": 8,
+   "col": 11,
+   "bytes_gz": 44896,
+   "sha256_gz": "f1861cd0881e513c8a781b37ab6633fa8cc247b2da822056f4e501e8050b142f",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_12.u8.gz",
+   "row": 8,
+   "col": 12,
+   "bytes_gz": 31136,
+   "sha256_gz": "dc75d8c46d3d47206cb678e55ea2d2e0d208cc3feb6a623e5e2e6679c966d391",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_13.u8.gz",
+   "row": 8,
+   "col": 13,
+   "bytes_gz": 35505,
+   "sha256_gz": "965b83757a8443a38abf2a589beac0f55229a6d01ad83b4810294a70c88e9ec6",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_14.u8.gz",
+   "row": 8,
+   "col": 14,
+   "bytes_gz": 46239,
+   "sha256_gz": "5e7803b8e723fc1bd4a16d84f66fe6dedcaba87f76532f421b048f1fab22ce1f",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_08_15.u8.gz",
+   "row": 8,
+   "col": 15,
+   "bytes_gz": 13632,
+   "sha256_gz": "96b14f13247244414726fca108bfbdfea634d40e5cdcce8a9f2c9292a8300134",
+   "land_cells": 16762
+  },
+  {
+   "file": "b_09_06.u8.gz",
+   "row": 9,
+   "col": 6,
+   "bytes_gz": 9634,
+   "sha256_gz": "044a616f106aa2086022c82d4f33982e71aef890ee7f44a6225b7029695579fa",
+   "land_cells": 16984
+  },
+  {
+   "file": "b_09_07.u8.gz",
+   "row": 9,
+   "col": 7,
+   "bytes_gz": 25510,
+   "sha256_gz": "98720ba418317c8b6c55f6e1aa5035b50910fdd26b161be6fb1eb3bd1cad7b75",
+   "land_cells": 58532
+  },
+  {
+   "file": "b_09_08.u8.gz",
+   "row": 9,
+   "col": 8,
+   "bytes_gz": 32388,
+   "sha256_gz": "f2db88e96d03f8495ce8f5ed918768e711067186a081ec3d9938d8660d6a463b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_09.u8.gz",
+   "row": 9,
+   "col": 9,
+   "bytes_gz": 37273,
+   "sha256_gz": "1e5de2f0b8925c6b054d85d7a33d9e9cb3edff7001d00364e4235fca3f13cad8",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_10.u8.gz",
+   "row": 9,
+   "col": 10,
+   "bytes_gz": 38117,
+   "sha256_gz": "7bc4c2fd5b9cb6f5cc5e3eb323dee449553c63a4cecff7deb65e9260bfc265f1",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_11.u8.gz",
+   "row": 9,
+   "col": 11,
+   "bytes_gz": 42106,
+   "sha256_gz": "a33aa8b249b1518706cd9028e05f3367d793d97500be29569ce103e5cec90700",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_12.u8.gz",
+   "row": 9,
+   "col": 12,
+   "bytes_gz": 34865,
+   "sha256_gz": "dc47e18695ff8cd3eec279a3837c87393006bb66d8c1bf205db2f9eafe464731",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_13.u8.gz",
+   "row": 9,
+   "col": 13,
+   "bytes_gz": 41865,
+   "sha256_gz": "2fb6ee20f04e759675b59e224098978004e001386dce445496c1bb0230626ebc",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_14.u8.gz",
+   "row": 9,
+   "col": 14,
+   "bytes_gz": 46102,
+   "sha256_gz": "5694c21ec6391eb8c2775f87e5124cc67b07d33d0cc9525d4911ac9ea698807b",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_09_15.u8.gz",
+   "row": 9,
+   "col": 15,
+   "bytes_gz": 6740,
+   "sha256_gz": "0dc26f2d97b9011e8333f83d1b10601dbbc9361f9b63f569a982c5d247104a25",
+   "land_cells": 8685
+  },
+  {
+   "file": "b_10_07.u8.gz",
+   "row": 10,
+   "col": 7,
+   "bytes_gz": 15118,
+   "sha256_gz": "9f4ea69323ce63bf802706152b9ce03772db510e0b0429737f0c77ba2ba653a2",
+   "land_cells": 38594
+  },
+  {
+   "file": "b_10_08.u8.gz",
+   "row": 10,
+   "col": 8,
+   "bytes_gz": 27635,
+   "sha256_gz": "ee1edb43bb272604dcf3c054c5ef23755cd7b1b7e2dd0f89742c81c9cbe2e5d0",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_10_09.u8.gz",
+   "row": 10,
+   "col": 9,
+   "bytes_gz": 32596,
+   "sha256_gz": "d441a9eead30696553be9c52921d585aea08893ea1024e09b5c24397318a3686",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_10_10.u8.gz",
+   "row": 10,
+   "col": 10,
+   "bytes_gz": 33089,
+   "sha256_gz": "02c5e4dc5f5e8a41d894a1363c8b22c172463e4dbdb7d9b002da51846a8f72f2",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_10_11.u8.gz",
+   "row": 10,
+   "col": 11,
+   "bytes_gz": 40265,
+   "sha256_gz": "52936f9a86ce5fa2251286d667a5f673c24cd95bf8bba90a3a53118ca371e850",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_10_12.u8.gz",
+   "row": 10,
+   "col": 12,
+   "bytes_gz": 39965,
+   "sha256_gz": "7b1924623f3c4081b57134c4b5ed9c7ee334d65c2d03bd7bf6ebd53342d1c761",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_10_13.u8.gz",
+   "row": 10,
+   "col": 13,
+   "bytes_gz": 49207,
+   "sha256_gz": "9edd1baea4aabbb05998badb8000f704f4dadee029c1016a51305aa64e4aca22",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_10_14.u8.gz",
+   "row": 10,
+   "col": 14,
+   "bytes_gz": 40379,
+   "sha256_gz": "4fbf3597944f9167dc1c24f7d3d2881eee918195bbe46b60eec23bdd10cbad12",
+   "land_cells": 55991
+  },
+  {
+   "file": "b_10_15.u8.gz",
+   "row": 10,
+   "col": 15,
+   "bytes_gz": 576,
+   "sha256_gz": "ef8c2cf1c46241b8fb56ae4628b78201fdc56eeacd27ecf68cc5498cedfd4a89",
+   "land_cells": 472
+  },
+  {
+   "file": "b_11_07.u8.gz",
+   "row": 11,
+   "col": 7,
+   "bytes_gz": 21234,
+   "sha256_gz": "345fdabdfbfeba4a78d41cbaffb97a32d83a574712b569f1094d49ffd254e6a5",
+   "land_cells": 41354
+  },
+  {
+   "file": "b_11_08.u8.gz",
+   "row": 11,
+   "col": 8,
+   "bytes_gz": 30843,
+   "sha256_gz": "a08339aa8abf62b3e0b8cf5b0292f5b7bf21db430e9d5c71c52ed2115cb1f263",
+   "land_cells": 65483
+  },
+  {
+   "file": "b_11_09.u8.gz",
+   "row": 11,
+   "col": 9,
+   "bytes_gz": 26911,
+   "sha256_gz": "17ce3b479a6ec289313e1a4d8e9942c63d092a710e1044d55e6121ada4bc14af",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_11_10.u8.gz",
+   "row": 11,
+   "col": 10,
+   "bytes_gz": 32163,
+   "sha256_gz": "26f2f33c0b21d0a373eca9bd0b7830c0bd9e68c8934a5ce86c5a47db91fc9f16",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_11_11.u8.gz",
+   "row": 11,
+   "col": 11,
+   "bytes_gz": 40144,
+   "sha256_gz": "e684b93b863819e07411e28b77cb762994c3a38822f5cac9cf91a78c6616566d",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_11_12.u8.gz",
+   "row": 11,
+   "col": 12,
+   "bytes_gz": 44341,
+   "sha256_gz": "4e9818bd90c08d796556b779b9e6a706e62123e0e317ec96cd0de0d0b1ef0dcd",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_11_13.u8.gz",
+   "row": 11,
+   "col": 13,
+   "bytes_gz": 47652,
+   "sha256_gz": "fdc2011ac1a5c6ae9fd667105d1fa05ab49384e9263ac4502edb58726f60e3f9",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_11_14.u8.gz",
+   "row": 11,
+   "col": 14,
+   "bytes_gz": 19641,
+   "sha256_gz": "f733ba57a475fbc1567fb6b11c7f03e12e9c065cd2d963eaa319214c2508ea47",
+   "land_cells": 25825
+  },
+  {
+   "file": "b_12_07.u8.gz",
+   "row": 12,
+   "col": 7,
+   "bytes_gz": 184,
+   "sha256_gz": "20c4b2aaae113b5bcc6c46f6371b73e0068dc219617457ad1e343e7779cc4596",
+   "land_cells": 79
+  },
+  {
+   "file": "b_12_08.u8.gz",
+   "row": 12,
+   "col": 8,
+   "bytes_gz": 19944,
+   "sha256_gz": "a811f92b5ea4eb6ac01cf18f64f5cd0f88826ada025a4ce1d310d95423d8d3e9",
+   "land_cells": 35808
+  },
+  {
+   "file": "b_12_09.u8.gz",
+   "row": 12,
+   "col": 9,
+   "bytes_gz": 36119,
+   "sha256_gz": "d98610f0146bd294955c5e15c01a43f9e3dc46dfaf51d1bec9cb74875fc22526",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_12_10.u8.gz",
+   "row": 12,
+   "col": 10,
+   "bytes_gz": 42201,
+   "sha256_gz": "cd12bde0f582a78760d689989f45f4aaebe8bdcd0721f6400f26fe50052417c3",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_12_11.u8.gz",
+   "row": 12,
+   "col": 11,
+   "bytes_gz": 46696,
+   "sha256_gz": "8e7498c09ae46a04f781d6d59e9683471514950d520de9f464c4d27a3d66422d",
+   "land_cells": 63090
+  },
+  {
+   "file": "b_12_12.u8.gz",
+   "row": 12,
+   "col": 12,
+   "bytes_gz": 33311,
+   "sha256_gz": "33aa98057452387d41dab026a9e0ad4a55e24e041e67dad243aa9a05b9a97578",
+   "land_cells": 39349
+  },
+  {
+   "file": "b_12_13.u8.gz",
+   "row": 12,
+   "col": 13,
+   "bytes_gz": 19414,
+   "sha256_gz": "d93890b293b1c3941b18bd5fd5f52de11860d7330da04c3e5accec61430ac74e",
+   "land_cells": 22504
+  },
+  {
+   "file": "b_12_14.u8.gz",
+   "row": 12,
+   "col": 14,
+   "bytes_gz": 652,
+   "sha256_gz": "a7c7f4739c4f03531704cdd5ef80b545162a48d37c0f216478203cd809be5158",
+   "land_cells": 840
+  },
+  {
+   "file": "b_13_08.u8.gz",
+   "row": 13,
+   "col": 8,
+   "bytes_gz": 4916,
+   "sha256_gz": "f2fb90c384ec283e925cdcad54775f7a28749418203a2d229ac858026a4c893b",
+   "land_cells": 6573
+  },
+  {
+   "file": "b_13_09.u8.gz",
+   "row": 13,
+   "col": 9,
+   "bytes_gz": 42149,
+   "sha256_gz": "4c3cacfb0a92e29f5b6f2210465cf8e2b2e2a331f64a78ffa4918af578b5e9ca",
+   "land_cells": 63551
+  },
+  {
+   "file": "b_13_10.u8.gz",
+   "row": 13,
+   "col": 10,
+   "bytes_gz": 46584,
+   "sha256_gz": "f0a24a60f518656a4206f488a9892fb6f4c5e2e61df5a4f822546678faed994e",
+   "land_cells": 65536
+  },
+  {
+   "file": "b_13_11.u8.gz",
+   "row": 13,
+   "col": 11,
+   "bytes_gz": 14418,
+   "sha256_gz": "2a430cf02a6c14c09fbc6828a3d813424eef719f5cd1e7fd939c9da9eb71b580",
+   "land_cells": 16441
+  },
+  {
+   "file": "b_14_07.u8.gz",
+   "row": 14,
+   "col": 7,
+   "bytes_gz": 415,
+   "sha256_gz": "3ca0ff9a287ce315fe536b91015a9db2ce78fc35045b16380ae6097a36263c74",
+   "land_cells": 399
+  },
+  {
+   "file": "b_14_08.u8.gz",
+   "row": 14,
+   "col": 8,
+   "bytes_gz": 19942,
+   "sha256_gz": "8b540b8d504cf44916f5023864f8fa02e325401041875171c87ce60abd415e88",
+   "land_cells": 37701
+  },
+  {
+   "file": "b_14_09.u8.gz",
+   "row": 14,
+   "col": 9,
+   "bytes_gz": 40929,
+   "sha256_gz": "74d32348ba6082d06789c86b35e74f6b687deb40f1d9f523ea67ebe3717939a1",
+   "land_cells": 65271
+  },
+  {
+   "file": "b_14_10.u8.gz",
+   "row": 14,
+   "col": 10,
+   "bytes_gz": 43510,
+   "sha256_gz": "ea64937686c82d9f6cac9c3595e8680b6e661c84208158a3d342509431607c9e",
+   "land_cells": 61909
+  },
+  {
+   "file": "b_14_11.u8.gz",
+   "row": 14,
+   "col": 11,
+   "bytes_gz": 4302,
+   "sha256_gz": "919cab0241cdfd7cf5e1859aea02fcbc0f6855c279c71846b9bdd8f91a7b3d1d",
+   "land_cells": 4528
+  },
+  {
+   "file": "b_15_07.u8.gz",
+   "row": 15,
+   "col": 7,
+   "bytes_gz": 3555,
+   "sha256_gz": "9ce18820857b1ff83488cc7f926074c4b60df7385e6efe96f62bae0b5c2eec19",
+   "land_cells": 6964
+  },
+  {
+   "file": "b_15_08.u8.gz",
+   "row": 15,
+   "col": 8,
+   "bytes_gz": 15317,
+   "sha256_gz": "8884c5e5dc9fdc76ba7252caeeb54abcc90e7120b42e0926b66b678ac9e1f49b",
+   "land_cells": 52377
+  },
+  {
+   "file": "b_15_09.u8.gz",
+   "row": 15,
+   "col": 9,
+   "bytes_gz": 17370,
+   "sha256_gz": "79d81b449ea3a183b46661a3eabdd925c297621b1130f5a87e26fd1a8090d6d3",
+   "land_cells": 65499
+  },
+  {
+   "file": "b_15_10.u8.gz",
+   "row": 15,
+   "col": 10,
+   "bytes_gz": 12250,
+   "sha256_gz": "1bac12b7b25ad86d36e64cb7a468acdbc018087358399f66a98ef09f953f7f93",
+   "land_cells": 23469
+  },
+  {
+   "file": "b_16_08.u8.gz",
+   "row": 16,
+   "col": 8,
+   "bytes_gz": 331,
+   "sha256_gz": "37a1ad524cd2be73f02aaec60657945e2bead6f5d1555fd277ec37f53d1b8430",
+   "land_cells": 865
+  },
+  {
+   "file": "b_16_09.u8.gz",
+   "row": 16,
+   "col": 9,
+   "bytes_gz": 3979,
+   "sha256_gz": "103bcbc9f9d96cf6332c32fa6a6674e2160923c161eca45f52d4e4c4372f0031",
+   "land_cells": 23553
+  }
+ ],
+ "totals": {
+  "blocks": 172,
+  "bytes_gz": 4565883,
+  "grid_blocks": 324
+ },
+ "seconds": 218.9
+}

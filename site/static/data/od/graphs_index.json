@@ -1,0 +1,373 @@
+{
+ "schema": "geoinfra.od.graphs/1",
+ "graphs": [
+  {
+   "name": "road",
+   "n_nodes": 77656,
+   "n_edges": 112031,
+   "files": {
+    "nodes": {
+     "file": "road_nodes.i32.gz",
+     "dtype": "int32",
+     "shape": [
+      77656,
+      2
+     ],
+     "bytes_gz": 403552,
+     "bytes_raw": 621248,
+     "sha256_gz": "5b2c773d8a209e2bc00584cc25eaa5ae9cd059fc922b68499177c7425ba6335b"
+    },
+    "u": {
+     "file": "road_u.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      112031
+     ],
+     "bytes_gz": 287932,
+     "bytes_raw": 448124,
+     "sha256_gz": "7d750b6868db8578237713bacb43dc8aeada1038d47938d5c52db79fe2a8f506"
+    },
+    "v": {
+     "file": "road_v.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      112031
+     ],
+     "bytes_gz": 290263,
+     "bytes_raw": 448124,
+     "sha256_gz": "301ab220ceb3655ae6c5a94974f8121f993b863ed374ae8b507e92372b91e683"
+    },
+    "km": {
+     "file": "road_km.f32.gz",
+     "dtype": "float32",
+     "shape": [
+      112031
+     ],
+     "bytes_gz": 405687,
+     "bytes_raw": 448124,
+     "sha256_gz": "89f2477b4607db5d19492e0c03933e396190a4901e48a1a864ff153961fe844e"
+    },
+    "cls": {
+     "file": "road_cls.u8.gz",
+     "dtype": "uint8",
+     "shape": [
+      112031
+     ],
+     "bytes_gz": 43496,
+     "bytes_raw": 112031,
+     "sha256_gz": "70c3926fc8b63dddc791aadb191b683b63cb3261d54fb4094ff1acbc7cedabf7"
+    },
+    "geom_offsets": {
+     "file": "road_geom_offsets.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      112032
+     ],
+     "bytes_gz": 158663,
+     "bytes_raw": 448128,
+     "sha256_gz": "001905e8f339451e715099c5205cb0914ea93ea9b13e4ca1a1a1038a54194eea"
+    },
+    "geom_xy_delta": {
+     "file": "road_geom_xy_delta.i32.gz",
+     "dtype": "int32",
+     "shape": [
+      654199,
+      2
+     ],
+     "bytes_gz": 3123217,
+     "bytes_raw": 5233592,
+     "sha256_gz": "fbd955fce2d4d95d820b30cf510fc4dfffbdf9416f962f29c1b1a84d9bebe8b0"
+    }
+   },
+   "bytes_gz_total": 4712810,
+   "stats": {
+    "tolerance_m": 0.0,
+    "source_lines": 124525,
+    "raw_nodes": 89930,
+    "raw_edges": 124542,
+    "self_loops_dropped": 10,
+    "nodes_after_contraction": 79667,
+    "edges_after_contraction": 114279,
+    "components": 194,
+    "largest_component_nodes": 77656,
+    "largest_component_edges": 112031,
+    "second_largest_component_nodes": 714,
+    "fraction_nodes_outside_largest": 0.02524257220681081,
+    "fraction_edges_outside_largest": 0.019671155680396235,
+    "km_total_all_components": 881195.9748515971,
+    "km_largest_component": 855402.4090538858,
+    "fraction_km_outside_largest": 0.029271088990227345,
+    "seconds": 16.0,
+    "source_features": 124687,
+    "excluded_not_operating_or_not_built": 162
+   },
+   "class_legend": "cls = jurisdiction*4 + pavement; jurisdiction 0 unknown/other, 1 federal, 2 state, 3 municipal; pavement 0 unknown, 1 paved, 2 primary (loose), 3 natural bed"
+  },
+  {
+   "name": "rail_ibge",
+   "n_nodes": 196,
+   "n_edges": 229,
+   "files": {
+    "nodes": {
+     "file": "rail_ibge_nodes.i32.gz",
+     "dtype": "int32",
+     "shape": [
+      196,
+      2
+     ],
+     "bytes_gz": 1360,
+     "bytes_raw": 1568,
+     "sha256_gz": "58717038e1c388409273137ac3a6633c4e8a52b7f03d78e258eb720705b92808"
+    },
+    "u": {
+     "file": "rail_ibge_u.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      229
+     ],
+     "bytes_gz": 402,
+     "bytes_raw": 916,
+     "sha256_gz": "2637fbecac2d88b6aeb5cfe12ab81d6d93a5c9271c93b1cc527d3d554e57d0e1"
+    },
+    "v": {
+     "file": "rail_ibge_v.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      229
+     ],
+     "bytes_gz": 407,
+     "bytes_raw": 916,
+     "sha256_gz": "a7d4b2beb9f7e964bbc401c1856b7ed61fc0117b6e4d91faa4bfac9c26058c1b"
+    },
+    "km": {
+     "file": "rail_ibge_km.f32.gz",
+     "dtype": "float32",
+     "shape": [
+      229
+     ],
+     "bytes_gz": 926,
+     "bytes_raw": 916,
+     "sha256_gz": "b4e40b7f3ae23cd40d583902775193fce7b8cc093418530041b96ffbd60a9b34"
+    },
+    "cls": {
+     "file": "rail_ibge_cls.u8.gz",
+     "dtype": "uint8",
+     "shape": [
+      229
+     ],
+     "bytes_gz": 24,
+     "bytes_raw": 229,
+     "sha256_gz": "70e1ce6cbfb4bb4aef6991e337f8db8dd3a981034e619c2544b03588393cb570"
+    },
+    "geom_offsets": {
+     "file": "rail_ibge_geom_offsets.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      230
+     ],
+     "bytes_gz": 491,
+     "bytes_raw": 920,
+     "sha256_gz": "f6b9ff9d710f48ca72855408febc4bc07a54946c4b3617657d5e37b347ae175f"
+    },
+    "geom_xy_delta": {
+     "file": "rail_ibge_geom_xy_delta.i32.gz",
+     "dtype": "int32",
+     "shape": [
+      16901,
+      2
+     ],
+     "bytes_gz": 72020,
+     "bytes_raw": 135208,
+     "sha256_gz": "bb4d51f52cf1f51019dabfc76e0a07b77d2e6171b49ae010b48a32c0fce12675"
+    }
+   },
+   "bytes_gz_total": 75630,
+   "stats": {
+    "tolerance_m": 0.0,
+    "source_lines": 455,
+    "raw_nodes": 594,
+    "raw_edges": 776,
+    "self_loops_dropped": 3,
+    "nodes_after_contraction": 420,
+    "edges_after_contraction": 602,
+    "components": 20,
+    "largest_component_nodes": 196,
+    "largest_component_edges": 229,
+    "second_largest_component_nodes": 167,
+    "fraction_nodes_outside_largest": 0.5333333333333333,
+    "fraction_edges_outside_largest": 0.6196013289036545,
+    "km_total_all_components": 27058.35527267631,
+    "km_largest_component": 24058.901138047993,
+    "fraction_km_outside_largest": 0.11085131022938344,
+    "seconds": 0.5,
+    "source_features": 500
+   },
+   "class_legend": "0"
+  },
+  {
+   "name": "waterway_ven",
+   "n_nodes": 81,
+   "n_edges": 91,
+   "files": {
+    "nodes": {
+     "file": "waterway_ven_nodes.i32.gz",
+     "dtype": "int32",
+     "shape": [
+      81,
+      2
+     ],
+     "bytes_gz": 600,
+     "bytes_raw": 648,
+     "sha256_gz": "639c9b5ecbe1716de02ed9907aa57e27adb3fd770a09314df85688bea8b2246b"
+    },
+    "u": {
+     "file": "waterway_ven_u.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      91
+     ],
+     "bytes_gz": 163,
+     "bytes_raw": 364,
+     "sha256_gz": "c3a9de67ae7bac593359bc71df0f43cf100b3da8fb85df71fe439a57efc21430"
+    },
+    "v": {
+     "file": "waterway_ven_v.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      91
+     ],
+     "bytes_gz": 161,
+     "bytes_raw": 364,
+     "sha256_gz": "7cc0759dc4d3fc9433ff10e6894f8cd2d28bff64f4bfa6721d1419c342223e82"
+    },
+    "km": {
+     "file": "waterway_ven_km.f32.gz",
+     "dtype": "float32",
+     "shape": [
+      91
+     ],
+     "bytes_gz": 369,
+     "bytes_raw": 364,
+     "sha256_gz": "f0ec4f9363549fa05289e0b037f9ce75eb5f8afdfba800a4131198c83fd9860a"
+    },
+    "cls": {
+     "file": "waterway_ven_cls.u8.gz",
+     "dtype": "uint8",
+     "shape": [
+      91
+     ],
+     "bytes_gz": 24,
+     "bytes_raw": 91,
+     "sha256_gz": "6ff76dd36185273868036693a08ed89cd864e48799d57f0f609141624fe07433"
+    },
+    "geom_offsets": {
+     "file": "waterway_ven_geom_offsets.u32.gz",
+     "dtype": "uint32",
+     "shape": [
+      92
+     ],
+     "bytes_gz": 229,
+     "bytes_raw": 368,
+     "sha256_gz": "6b837205a262e25052fa775accd5f48aeaf55b9a83e698438f653e42bf4efa23"
+    },
+    "geom_xy_delta": {
+     "file": "waterway_ven_geom_xy_delta.i32.gz",
+     "dtype": "int32",
+     "shape": [
+      8733,
+      2
+     ],
+     "bytes_gz": 36306,
+     "bytes_raw": 69864,
+     "sha256_gz": "0459f7110629f05d166f23d722028250b38697d3a95544597219a4751f3bbeb3"
+    }
+   },
+   "bytes_gz_total": 37852,
+   "stats": {
+    "tolerance_m": 1.0,
+    "source_lines": 313,
+    "raw_nodes": 325,
+    "raw_edges": 328,
+    "self_loops_dropped": 4,
+    "nodes_after_contraction": 107,
+    "edges_after_contraction": 110,
+    "components": 8,
+    "largest_component_nodes": 81,
+    "largest_component_edges": 91,
+    "second_largest_component_nodes": 12,
+    "fraction_nodes_outside_largest": 0.2429906542056075,
+    "fraction_edges_outside_largest": 0.17272727272727273,
+    "km_total_all_components": 19899.16975456817,
+    "km_largest_component": 16798.408666034564,
+    "fraction_km_outside_largest": 0.1558236412261259,
+    "seconds": 0.2
+   },
+   "class_legend": "0"
+  }
+ ],
+ "coordinate_unit": "integer, 1e-5 degree (EPSG:4674 lon, lat)",
+ "evaluated_not_published": [
+  {
+   "name": "rail_antt",
+   "reason": "not routable: stake-to-stake segments leave gaps; the largest component holds a tiny share of the km",
+   "stats": {
+    "tolerance_m": 1.0,
+    "source_lines": 1877,
+    "raw_nodes": 3319,
+    "raw_edges": 4164,
+    "self_loops_dropped": 382,
+    "nodes_after_contraction": 1503,
+    "edges_after_contraction": 2348,
+    "components": 154,
+    "largest_component_nodes": 278,
+    "largest_component_edges": 556,
+    "second_largest_component_nodes": 168,
+    "fraction_nodes_outside_largest": 0.8150365934797072,
+    "fraction_edges_outside_largest": 0.7632027257240205,
+    "km_total_all_components": 30773.06933597724,
+    "km_largest_component": 460.9657412606539,
+    "fraction_km_outside_largest": 0.9850204821550987,
+    "seconds": 0.6,
+    "declared_extension_km_sum": 31381.627,
+    "crs_assumed": "EPSG:4674 (the shapefile has no CRS file; bounds are degrees inside Brazil)"
+   }
+  }
+ ],
+ "terminals": {
+  "file": "terminals.json.gz",
+  "count": 1622,
+  "by_kind": {
+   "rail_terminal": 396,
+   "rail_container_terminal": 47,
+   "port_installation": 1179
+  },
+  "bytes_gz": 60194,
+  "sha256_gz": "51ebb62cbc00994950d0e4292b5bdc462a97dd6fb6514b3b1c8e793dda4db2ba"
+ },
+ "sea": {
+  "cell_km": 5.0,
+  "sea_cells_total": 120544,
+  "sea_cells_main_component": 120528,
+  "band_km_from_brazil_land": 450,
+  "port_snap_max_km": 30,
+  "ports_input": 1179,
+  "ports_maritime": 298,
+  "distinct_sea_cells_used": 147,
+  "matrix_dtype": "uint16 km, 65535 = unreachable, rows/cols = ports_maritime order",
+  "distance_basis": "sum of 5 km cell steps (8 neighbours); excludes the port access distance (see access_km)",
+  "seconds": 10.0,
+  "matrix": {
+   "file": "sea_matrix.u16.gz",
+   "dtype": "uint16",
+   "shape": [
+    298,
+    298
+   ],
+   "bytes_gz": 90438,
+   "bytes_raw": 177608,
+   "sha256_gz": "f87ad9a95919df1b720bbc3e2993bc7fabcda39d8e6af88d06cc793b3959d1ef"
+  }
+ },
+ "seconds_total": 33.0,
+ "bytes_gz_total": 4976924
+}
