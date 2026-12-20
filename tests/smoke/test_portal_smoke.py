@@ -244,7 +244,9 @@ def _assert_cost_curve(session: _Session) -> None:
     total = sum(
         float(steps.nth(i).get_attribute("data-kt")) for i in range(steps.count())
     )
-    delivered = page.inner_text("[data-dyn=table] tbody tr.is-selected td:nth-child(8)")
+    delivered = page.inner_text(
+        "[data-dyn=table] tbody tr.is-selected td:nth-child(11)"
+    )
     assert abs(total - float(delivered.replace(".", "").replace(",", "."))) <= 0.051
     values = [
         float(steps.nth(i).get_attribute("data-value")) for i in range(steps.count())
@@ -362,6 +364,101 @@ def test_every_sp_preset_ends_in_a_result_or_a_readable_status(
     _assert_readable(browser_page, preset)
 
 
+def _assert_no_orphan_legend(session: _Session, where: str) -> None:
+    """Every legend item names an active layer, a shown alternative or a drawn chart part."""
+    orphans = session.page.evaluate(
+        """() => {
+            const root = document.querySelector('#modelar');
+            const on = new Set([...root.querySelectorAll('input[data-context-layer]:checked')]
+                .map(i => i.dataset.contextLayer));
+            if (root.querySelectorAll('.leaflet-ctx_trunk_links-pane path').length)
+                on.add('ctx_trunk_links');
+            const shown = new Set([...root.querySelectorAll('[data-dyn=table] tr.is-selected')]
+                .map(r => r.dataset.alt));
+            const bad = [...root.querySelectorAll('[data-dyn=legend] .modelar-key')]
+                .filter(k => !(on.has(k.dataset.layer) || shown.has(k.dataset.alt)))
+                .map(k => k.textContent);
+            root.querySelectorAll('.dyn-series').forEach(k => {
+                if (!shown.has(k.dataset.alt)) bad.push(k.textContent);
+            });
+            const segments = [...root.querySelectorAll('.dyn-seg')]
+                .map(s => getComputedStyle(s).backgroundColor);
+            root.querySelectorAll('[data-dyn=chart] .dyn-keys i').forEach(i => {
+                if (!segments.includes(getComputedStyle(i).backgroundColor))
+                    bad.push(i.parentElement.textContent);
+            });
+            return bad;
+        }"""
+    )
+    assert orphans == [], f"{where}: legend item without an active layer {orphans}"
+
+
+def test_one_two_and_three_selected_alternatives_drive_map_and_curves(
+    browser_page: _Session,
+) -> None:
+    page = browser_page.page
+    page.select_option(
+        "[data-dyn=panel] select:has(option[value='W1-ibge'])", "W1-ibge"
+    )
+    _mark_and_calculate(browser_page)
+
+    def drawn() -> tuple[set[str], set[str], set[str]]:
+        colours = set(
+            page.eval_on_selector_all(
+                ".leaflet-alternatives-pane path",
+                "ps => ps.map(p => p.getAttribute('stroke'))",
+            )
+        )
+        curve, dots = (
+            set(
+                page.eval_on_selector_all(
+                    f"[data-dyn={name}] {what}", "ns => ns.map(n => n.dataset.alt)"
+                )
+            )
+            for name, what in (
+                ("chart-curve", ".dyn-step"),
+                ("chart-distance", ".dyn-point"),
+            )
+        )
+        return colours, curve, dots
+
+    def box(alt: str):
+        return page.locator(f"[data-dyn=table] tr[data-alt={alt}] input[type=checkbox]")
+
+    # nothing marked: the lowest LCOT alone, and the page says so
+    colours, curve, dots = drawn()
+    assert (len(colours), len(curve)) == (1, 1) and curve == dots, (colours, curve)
+    assert "menor LCOT" in page.inner_text("[data-dyn=selection-note]")
+    chosen: set[str] = set()
+    for alt in ("b", "c", "e"):
+        box(alt).check()
+        chosen.add(alt)
+        colours, curve, dots = drawn()
+        assert curve == dots == chosen, (chosen, curve, dots)
+        assert len(colours) == len(chosen), (chosen, colours)
+        assert page.is_hidden("[data-dyn=selection-note]")
+        _assert_no_orphan_legend(browser_page, f"selection {sorted(chosen)}")
+    # a chart legend hides one series in both curves; the map keeps it
+    page.click("[data-dyn=chart-curve] .dyn-series[data-alt=c]")
+    colours, curve, dots = drawn()
+    assert curve == dots == {"b", "e"} and len(colours) == 3, (curve, dots, colours)
+    heights = page.eval_on_selector_all(
+        ".dyn-scatter", "ns => ns.map(n => n.viewBox.baseVal.height)"
+    )
+    assert heights == [480, 480], heights
+    shot = os.environ.get("GEOINFRA_SCREENSHOT_SELECTION")
+    if shot:
+        page.screenshot(path=shot, full_page=True)
+    # a layer switched off takes its legend with it
+    page.uncheck("input[data-context-layer=ctx_corridors]")
+    assert page.locator("[data-dyn=legend] [data-layer=ctx_corridors]").count() == 0
+    _assert_no_orphan_legend(browser_page, "layer off")
+    page.check("input[data-context-layer=ctx_corridors]")
+    for alt in chosen:
+        box(alt).uncheck()
+    assert browser_page.errors == []
+
+
 def test_infeasible_equality_is_a_readable_row_with_reason_and_suggestion(
     browser_page: _Session,
 ) -> None:
@@ -369,6 +466,11 @@ def test_infeasible_equality_is_a_readable_row_with_reason_and_suggestion(
     page = browser_page.page
     page.select_option(
         "[data-dyn=panel] select:has(option[value='W2-ibge'])", "W2-ibge"
+    )
+    page.eval_on_selector_all(
+        "details.dyn-group",
+        "ds => ds.filter(d => d.querySelector('summary').textContent === 'Avançado')"
+        ".forEach(d => d.open = true)",
     )
     field = page.locator(
         ".dyn-field:has(.dyn-label:text('Penalidade de déficit')) input"

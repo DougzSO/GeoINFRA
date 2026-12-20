@@ -52,16 +52,16 @@ W2-ibge-sensitivity-r2. A penalidade de déficit é uma hipótese; ver limitaç�
 | Alternativa | Entregue (kt/ano) | Tronco (km) | Ramal (km) | Custo anual (USD) | LCOT (USD/t) |
 |---|---|---|---|---|---|
 | b, rede compartilhada | 8.422,4 | 15,9 | 9.491,5 | 873 milhões | 103,61 |
-| c, tronco pela faixa | 8.422,4 | 937,5 | 6.096,9 | 680 milhões | 80,71 |
+| c, tronco pela faixa | 8.422,4 | 937,5 | 6.096,9 | 679 milhões | 80,67 |
 
-- Em c, o custo anual de 680 milhões se divide em 583 milhões de CAPEX anualizado e 97 milhões de OPEX
+- Em c, o custo anual de 679 milhões se divide em 582 milhões de CAPEX anualizado e 97 milhões de OPEX
   (divisão derivada dos parâmetros PIPE-CRF 0,1500 e PIPE-OM 0,0250, não saída separada do motor).
-- Usar a faixa como tronco reduz o LCOT de 103,61 para 80,71 USD/t neste cenário. Nos quatro cenários
-  completos, c fica entre 79,45 e 82,00 USD/t.
+- Usar a faixa como tronco reduz o LCOT de 103,61 para 80,67 USD/t neste cenário. Nos quatro cenários
+  completos, c fica entre 79,45 e 81,98 USD/t.
 - Em W2-ibge, W3-ibge e P-ana, a alternativa b **não atende todas as fontes** com a penalidade padrão
-  (não atendido: 1.569,2; 1.345,0 e 1.309,0 kt/ano). O LCOT de b nesses cenários (85,70; 80,96 e 94,56) é de
+  (não atendido: 1.566,7; 1.345,0 e 1.306,9 kt/ano). O LCOT de b nesses cenários (84,83; 80,73 e 94,72) é de
   um sistema que entrega menos e não é comparável com o de c.
-- Entre as usinas, o LCOT de c em W1-ibge vai de 3,48 a 164,94 USD/t (mediana 75,39). A dispersão é grande:
+- Entre as usinas, o LCOT de c em W1-ibge vai de 3,48 a 164,87 USD/t (mediana 75,36). A dispersão é grande:
   o custo por usina depende muito da distância até o tronco.
 
 Figuras: [LCOT por alternativa](../results/figures/sp-lcot.svg),

@@ -260,6 +260,7 @@
           if (!live()) return;
           loaded.set(spec.id, { data, nodeMap });
           render(spec);
+          drawLegend();
         })().catch((error) => { pending.delete(spec.id); onError(error); }));
       }
       return pending.get(spec.id);
@@ -296,21 +297,28 @@
     };
 
     const drawLegend = () => {
-      const swatch = (colour, text) => {
+      // every item names the layer that draws it: no legend without an active layer
+      const swatch = (layer, colour, text) => {
         const item = element("span", undefined, "modelar-key");
+        item.dataset.layer = layer;
         const box = element("i");
         box.style.background = colour;
         item.append(box, text);
         return item;
       };
       legendEl.replaceChildren(element("strong", "Camadas de contexto"));
-      layers.filter((spec) => visible.get(spec.id)).forEach((spec) => {
+      const note = (layer, text) => {
+        const item = element("span", text, "modelar-key");
+        item.dataset.layer = layer;
+        return item;
+      };
+      layers.filter((spec) => visible.get(spec.id) && loaded.has(spec.id)).forEach((spec) => {
         if (spec.style?.color_by) {
-          Object.values(spec.style.color_by.values).forEach(([colour, text]) => legendEl.append(swatch(colour, text)));
-          legendEl.append(element("span", spec.legend, "modelar-key"));
-        } else legendEl.append(swatch(spec.style?.color ?? "#071a2b", spec.legend));
+          Object.values(spec.style.color_by.values).forEach(([colour, text]) => legendEl.append(swatch(spec.id, colour, text)));
+          legendEl.append(note(spec.id, spec.legend));
+        } else legendEl.append(swatch(spec.id, spec.style?.color ?? "#071a2b", spec.legend));
       });
-      if (links && linkCount > 0) legendEl.append(element("span", `${links.legend} (${linkCount} desenhadas)`, "modelar-key"));
+      if (links && linkCount > 0) legendEl.append(note(links.id, `${links.legend} (${linkCount} desenhadas)`));
     };
 
     const show = (spec, on) => {

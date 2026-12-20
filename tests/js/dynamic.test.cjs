@@ -127,7 +127,6 @@ test("instant controls never make the result stale; engine-bound controls do", (
   const first = core.toRunRequest(controls, values);
   const print = core.fingerprint(first);
   values.sort_by = "cost_per_t";
-  values.map_metric = "cost_per_km";
   values.level2_rows = 5;
   assert.strictEqual(core.isStale(print, core.toRunRequest(controls, values)), false);
   values.mip_rel_gap = 0.05;
@@ -160,16 +159,25 @@ test("CAPEX annualised and OPEX come from the effective CRF and O&M", () => {
   assert.ok(Math.abs(d.capex_annualized + d.opex + d.penalty - 100) < 1e-9);
 });
 
-test("map colours by cost only between comparable alternatives", () => {
-  assert.strictEqual(core.comparable([alt("a", 1), alt("b", 2)]).ok, true);
-  const other = alt("c", 3);
-  other.level1.delivered_kt_per_year = 50;
-  assert.strictEqual(core.comparable([alt("a", 1), other]).ok, false);
-  const brl = alt("d", 3);
-  brl.level1.objective.currency = "BRL";
-  assert.match(core.comparable([alt("a", 1), brl]).reason, /moeda/);
-  const scale = core.colorScale([1, 5, 9]);
-  assert.notStrictEqual(scale.color(1), scale.color(9));
+test("the selection is the marked rows with a solution; with none, the lowest LCOT, flagged", () => {
+  const cheapTotal = alt("a", 1);
+  cheapTotal.level1.cost_per_t = 9;
+  const cheapLcot = alt("b", 2);
+  const none = { id: "c", status: "infeasible" };
+  const ranked = [cheapTotal, cheapLcot, none];
+  const ids = (sel) => sel.alts.map((a) => a.id);
+  const empty = core.effectiveSelection(ranked, new Set());
+  assert.deepStrictEqual([ids(empty), empty.auto], [["b"], true]);
+  const two = core.effectiveSelection(ranked, new Set(["a", "b", "c"]));
+  assert.deepStrictEqual([ids(two), two.auto], [["a", "b"], false]);
+  assert.deepStrictEqual(core.effectiveSelection([none], new Set(["c"])).alts, []);
+  assert.strictEqual(new Set(["a", "b", "c", "d", "e"].map(core.altColor)).size, 5);
+});
+
+test("solver facts: time, gap reached and why it stopped", () => {
+  assert.deepStrictEqual(core.solverFacts({ status: "optimal", solver: { seconds: 0.5, mip_gap: 0 } }), { seconds: 0.5, gap: 0, stop: "ótimo provado" });
+  assert.strictEqual(core.solverFacts({ status: "feasible_not_proven", solver: { seconds: 60, mip_gap: 0.02 } }).stop, "limite de tempo");
+  assert.deepStrictEqual(core.solverFacts({ id: "b" }), { seconds: null, gap: null, stop: "não informado" });
 });
 
 test("warnings: out of domain and not included stay visible", () => {
@@ -379,7 +387,7 @@ test("an alternative without a solution gives no cost, km, flow, scale or rankin
     const facts = core.costFacts(a);
     assert.strictEqual(facts.trunkKm, null);
     assert.strictEqual(facts.branchKm, null);
-    assert.strictEqual(core.comparable([good, a]).ok, false);
+    assert.deepStrictEqual(core.effectiveSelection([good, a], new Set([a.id])).alts, [good]);
     assert.doesNotThrow(() => core.sourcesOfLevel2(a, 5));
   }
   // skeleton fields absent altogether (an older saved run) still cannot throw

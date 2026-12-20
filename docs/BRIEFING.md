@@ -22,9 +22,9 @@ de São Paulo até a REPLAN. O motor roda no navegador (portal Modelar) e no Pyt
 
 - Cinco cenários espaciais de São Paulo, com 131 usinas e oferta central de 8.422,4 kt/ano no cenário padrão.
 - Duas alternativas de sistema: rede compartilhada (b) e tronco pela faixa existente com ramais (c).
-- Cenário padrão (W1-ibge): o tronco pela faixa tem LCOT de 80,71 USD/t, contra 103,61 USD/t da rede compartilhada;
-  custo anual de 680 milhões contra 873 milhões de USD (base 2024); tronco de 937,5 km e ramais de 6.096,9 km.
-- Nos quatro cenários completos, o tronco pela faixa fica entre 79,45 e 82,00 USD/t.
+- Cenário padrão (W1-ibge): o tronco pela faixa tem LCOT de 80,67 USD/t, contra 103,61 USD/t da rede compartilhada;
+  custo anual de 679 milhões contra 873 milhões de USD (base 2024); tronco de 937,5 km e ramais de 6.096,9 km.
+- Nos quatro cenários completos, o tronco pela faixa fica entre 79,45 e 81,98 USD/t.
 - Resultado reproduzível: duas execuções dão os mesmos valores.
 - Piloto do Espírito Santo como demonstração hipotética: LCOT de 41,91 USD/t, sem valor para decisão.
 
@@ -45,11 +45,11 @@ de São Paulo até a REPLAN. O motor roda no navegador (portal Modelar) e no Pyt
 | Cenário W1-ibge | Entregue (kt/ano) | Tronco (km) | Ramal (km) | Custo anual (USD) | LCOT (USD/t) |
 |---|---|---|---|---|---|
 | b, rede compartilhada | 8.422,4 | 15,9 | 9.491,5 | 873 milhões | 103,61 |
-| c, tronco pela faixa | 8.422,4 | 937,5 | 6.096,9 | 680 milhões | 80,71 |
+| c, tronco pela faixa | 8.422,4 | 937,5 | 6.096,9 | 679 milhões | 80,67 |
 
-Atenção: em W2-ibge, W3-ibge e P-ana a rede compartilhada deixa de atender 1.569,2; 1.345,0 e 1.309,0 kt/ano com a
+Atenção: em W2-ibge, W3-ibge e P-ana a rede compartilhada deixa de atender 1.566,7; 1.345,0 e 1.306,9 kt/ano com a
 penalidade padrão; o LCOT dela nesses cenários não é comparável com o do tronco pela faixa.
-Dentro de c, o LCOT por usina vai de 3,48 a 164,94 USD/t (mediana 75,39).
+Dentro de c, o LCOT por usina vai de 3,48 a 164,87 USD/t (mediana 75,36).
 
 ## Perguntas para a Petrobras
 

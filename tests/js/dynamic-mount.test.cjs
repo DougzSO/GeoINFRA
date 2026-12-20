@@ -33,7 +33,7 @@ const walk = (node, found = []) => {
 // any call, property or constructor of the Leaflet stand-in answers with itself
 const stub = new Proxy(function stubbed() {}, { get: (_t, key) => (key === "then" ? undefined : stub), apply: () => stub, set: () => true });
 
-const mount = async (pilotId, result) => {
+const mount = async (pilotId, result, leaflet = stub) => {
   const nodes = {};
   const radios = ["lcot", "annual"].map((value) => Object.assign(new Fake("input"), { value, checked: value === "lcot" }));
   const root = {
@@ -47,7 +47,7 @@ const mount = async (pilotId, result) => {
   Object.assign(global, {
     window: global,
     document: { createElement: (tag) => new Fake(tag), createElementNS: (_ns, tag) => new Fake(tag), body: new Fake("body") },
-    L: stub,
+    L: leaflet,
   });
   global.GeoInfraPilots = { StaleSelection };
   global.GeoInfraMap = { observe: () => () => {}, dispose: () => {} };
@@ -111,7 +111,70 @@ for (const pilotId of ["sp", "es"]) {
 const source = (id, decision, kt, perT, km) => ({ source: id, decision, supply_kt: kt, cost_per_t: perT, total_cost: perT * kt * 1000, km });
 const alternative = (id, total, sources) => ({ id, name: `alt ${id}`, status: "optimal", warnings: [],
   level1: { objective: { total, currency: "USD", base_year: 2024, network_cost: total, direct_leg_cost: 0, shortfall_penalty_cost: 0 }, cost_per_t: total / 1000, delivered_kt_per_year: sources.reduce((s, r) => s + r.supply_kt, 0) },
-  level2: { sources } });
+  level2: { sources },
+  geojson: { type: "FeatureCollection", features: [{ type: "Feature", properties: { mode: "pipeline", km: 1, cost: 1 }, geometry: { type: "LineString", coordinates: [[-47, -22], [-48, -22]] } }] } });
+
+test("selecting 1, 2 and 3 alternatives changes the map and both curves; legends hide a series", async () => {
+  const result = { alternatives: [
+    alternative("b", 3, [source("N1", "pipeline", 100, 30, 80)]),
+    alternative("c", 2, [source("N2", "road", 70, 45, 150), source("N3", "pipeline", 10, 50, 20)]),
+    alternative("e", 9, [source("N4", "road", 20, 60, 60)]),
+  ] };
+  // Leaflet stand-in that records the colour of every alternative drawn since the last clear
+  let onMap = [];
+  const record = (_data, options) => { if (options?.pane === "alternatives") onMap.push(options.style({ properties: {} }).color); return stub; };
+  let groups = 0; // the first layer group of the view is the one of the alternatives
+  const layerGroup = () => {
+    const first = (groups += 1) === 1;
+    const group = new Proxy({}, { get: (_t, key) => (key === "addTo" ? () => group : key === "clearLayers" ? () => { if (first) onMap = []; } : stub) });
+    return group;
+  };
+  const leaflet = new Proxy(function () {}, { get: (_t, key) => (key === "geoJSON" ? record : key === "layerGroup" ? layerGroup : stub[key]) });
+  const view = await mount("sp", result, leaflet);
+  view.boxes[0].checked = true;
+  await view.boxes[0].fire("change");
+  await view.calc.fire("click");
+
+  const nodes = () => view.nodes;
+  const all = (name, test) => walk(nodes()[name]).filter(test);
+  const altsOf = (list) => [...new Set(list.map((n) => n.attrs["data-alt"]))].sort();
+  const curve = () => altsOf(all("chart-curve", (n) => n.attrs.class === "dyn-step"));
+  const dots = () => altsOf(all("chart-distance", (n) => n.attrs.class === "dyn-point"));
+  const check = async (id, on) => {
+    const row = nodes().table.querySelector("tbody").children.find((tr) => tr.attrs["data-alt"] === id);
+    const box = walk(row).find((n) => n.type === "checkbox");
+    box.checked = on;
+    await box.fire("change");
+  };
+  const shows = (ids) => {
+    assert.strictEqual(onMap.length, ids.length);
+    assert.strictEqual(new Set(onMap).size, ids.length); // one colour each
+    assert.deepStrictEqual(curve(), ids);
+    assert.deepStrictEqual(dots(), ids);
+  };
+
+  shows(["c"]); // nothing marked: the lowest LCOT, and the page says so
+  assert.strictEqual(nodes()["selection-note"].hidden, false);
+  assert.match(nodes()["selection-note"].textContent, /menor LCOT \(c\)/);
+  await check("b", true);
+  shows(["b"]);
+  assert.strictEqual(nodes()["selection-note"].hidden, true);
+  await check("c", true);
+  shows(["b", "c"]);
+  await check("e", true);
+  shows(["b", "c", "e"]);
+
+  // the chart legend hides and brings back one series; the map keeps it
+  const key = () => all("chart-curve", (n) => n.tagName === "button" && n.attrs["data-alt"] === "c")[0];
+  await key().fire("click");
+  assert.deepStrictEqual(curve(), ["b", "e"]);
+  assert.deepStrictEqual(dots(), ["b", "e"]);
+  assert.strictEqual(key().attrs["aria-pressed"], "false");
+  assert.strictEqual(onMap.length, 3);
+  await key().fire("click");
+  shows(["b", "c", "e"]);
+  view.view.destroy();
+});
 
 test("the metric toggle changes both charts; the selected row drives the cost curve; a click marks the plant's row", async () => {
   const result = { alternatives: [
@@ -123,7 +186,7 @@ test("the metric toggle changes both charts; the selected row drives the cost cu
   await m.boxes[0].fire("change");
   await m.calc.fire("click");
   const curve = () => walk(m.nodes["chart-curve"]).filter((n) => n.tagName === "rect");
-  const dots = () => walk(m.nodes["chart-distance"]).filter((n) => n.tagName === "circle");
+  const dots = () => walk(m.nodes["chart-distance"]).filter((n) => n.attrs.class === "dyn-point");
   const titles = () => [m.nodes["distance-title"].textContent, m.nodes["curve-title"].textContent];
   const widths = () => curve().reduce((s, n) => s + Number(n.attrs["data-kt"]), 0);
   assert.strictEqual(widths(), 120); // the delivered kt of the first alternative

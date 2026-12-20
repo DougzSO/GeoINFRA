@@ -18,7 +18,7 @@
     "reference_reduction", "allocation", "network_scope", "max_branch_km", "time_limit_s", "mip_rel_gap", "multiple_optima_check",
   ];
   // Keys of the view state that the renderer reads (instant controls).
-  const VIEW_KEYS = ["sort_by", "map_metric", "level2_rows"];
+  const VIEW_KEYS = ["sort_by", "level2_rows"];
   // Configurations of geoinfra.netopt.CONFIGS. The defaults are the shared-network ones, b and c
   // on the reference routes (ADR-0028), plus the truck ones, d and e, when the pilot enables the
   // road mode (they solve in seconds); a stays available for comparison.
@@ -62,7 +62,7 @@
 
   const GROUPS = {
     scenario: "Cenário",
-    model: "Modelo e solver",
+    model: "Avançado",
     cost: "Base de custo",
     view: "Exibição",
   };
@@ -111,7 +111,7 @@
       origin: (contract && contract.sources && contract.sources.origin) || ENGINE_DEFAULT, target: { type: "option", key: "supply_case" },
     });
     add({
-      id: "variant", label: "Variante de custo de duto (baixo, central, alto)", group: "scenario", cls: "fast",
+      id: "variant", label: "Variante de custo de duto", group: "scenario", cls: "fast",
       kind: "select", options: ["low", "central", "high"], default: "central", unit: "variante da literatura",
       origin: "LITERATURA", target: { type: "option", key: "variant" },
     });
@@ -129,23 +129,23 @@
         + "Vazio: entrega obrigatória (igualdade); pode sair inviável.",
     });
     add({
-      id: "reference_reduction", label: "Redução de custo na infraestrutura de referência", group: "model",
+      id: "reference_reduction", label: "Redução na faixa de referência", group: "model",
       cls: "fast", kind: "number", min: 0, max: 0.99, step: 0.05, default: 0, unit: "fração (0 a <1)",
       origin: ENGINE_DEFAULT, target: { type: "option", key: "reference_reduction" },
     });
     add({
-      id: "max_branch_km", label: "Distância máxima do ramal até a faixa (c)", group: "model", cls: "fast",
+      id: "max_branch_km", label: "Ramal máximo (c)", group: "model", cls: "fast",
       kind: "number", min: 0, default: null, unit: "km", origin: ENGINE_DEFAULT,
       target: { type: "option", key: "max_branch_km" },
       hint: "Vazio: sem limite. Fontes cujo ramal até a faixa de referência passa do limite ficam fora da rede c.",
     });
     add({
-      id: "allocation", label: "Rateio do custo da rede compartilhada", group: "model", cls: "fast", kind: "select",
+      id: "allocation", label: "Rateio da rede", group: "model", cls: "fast", kind: "select",
       options: ["flow_km", "flow"], default: "flow_km", unit: "regra", origin: ENGINE_DEFAULT,
       target: { type: "option", key: "allocation" },
     });
     add({
-      id: "network_scope", label: "Trechos candidatos da rede (b, c)", group: "model", cls: "fast", kind: "select",
+      id: "network_scope", label: "Trechos candidatos (b, c)", group: "model", cls: "fast", kind: "select",
       options: Object.keys(SCOPE_LABELS), labels: SCOPE_LABELS, default: "reference_routes", unit: "escopo",
       origin: ENGINE_DEFAULT, target: { type: "option", key: "network_scope" },
       hint: "A versão completa é lenta: o limite de tempo abaixo vale e o resultado pode sair como ótimo não provado.",
@@ -156,7 +156,7 @@
     });
     add({
       id: "mip_rel_gap", label: "Gap relativo do MILP", group: "model", cls: "fast", kind: "number", min: 0, max: 1,
-      step: 0.001, default: 0.01, unit: "fração", origin: ENGINE_DEFAULT,
+      step: "any", default: 1e-7, unit: "fração", origin: ENGINE_DEFAULT,
       target: { type: "option", key: "mip_rel_gap" },
     });
     add({
@@ -164,7 +164,7 @@
       default: false, unit: "—", origin: ENGINE_DEFAULT, target: { type: "option", key: "multiple_optima_check" },
     });
     add({
-      id: "k", label: "Número de classes de capacidade de duto", group: "cost", cls: "fast", kind: "number",
+      id: "k", label: "Classes de capacidade", group: "cost", cls: "fast", kind: "number",
       min: 1, max: 12, step: 1, default: defaults.classes_k ?? 6, unit: "classes", origin: ENGINE_DEFAULT,
       target: { type: "option", key: "k" },
     });
@@ -180,10 +180,10 @@
     });
 
     add({
-      id: "include_liquefaction", label: "Caminhão: incluir liquefação (ZEP 2011, valor de navio, Europa, EUR 2009)",
+      id: "include_liquefaction", label: "Liquefação no caminhão",
       group: "cost", cls: "fast", kind: "bool", default: true, unit: "—", origin: "LITERATURA",
       target: { type: "option", key: "include_liquefaction" },
-      hint: "Transferência de contexto: o valor é da cadeia de navio na Europa e é aplicado ao caminhão, sem efeito de escala. Não inclui terminais.",
+      hint: "ZEP 2011, valor de navio, Europa, EUR 2009. Transferência de contexto: o valor é da cadeia de navio na Europa e é aplicado ao caminhão, sem efeito de escala. Não inclui terminais.",
     });
 
     const notIncluded = [];
@@ -202,7 +202,6 @@
 
     [
       ["sort_by", "Ordenar alternativas por", "select", ["objective", "cost_per_t"], "objective", "critério"],
-      ["map_metric", "Cor das linhas do mapa", "select", ["cost", "cost_per_km"], "cost", "métrica"],
       ["level2_rows", "Linhas do nível 2", "number", null, 25, "linhas"],
     ].forEach(([id, label, kind, options, def, unit]) => {
       add({
@@ -359,36 +358,29 @@
     };
   }
 
-  /* Alternatives may share a map colour scale only when they answer the same question. */
-  function comparable(alts) {
-    if (alts.length < 2) return { ok: true, reason: "" };
-    const first = alts[0];
-    if (alts.some((a) => !hasSolution(a))) return { ok: false, reason: "alguma alternativa não tem solução" };
-    const o = first.level1.objective;
-    for (const a of alts.slice(1)) {
-      const p = a.level1.objective;
-      if (a.status !== "optimal" || first.status !== "optimal") return { ok: false, reason: "alguma alternativa não é ótima" };
-      if (p.currency !== o.currency || p.base_year !== o.base_year) return { ok: false, reason: "moeda ou ano-base diferentes" };
-      const d1 = first.level1.delivered_kt_per_year;
-      const d2 = a.level1.delivered_kt_per_year;
-      if (Math.abs(d1 - d2) > 1e-6 * Math.max(1, d1)) return { ok: false, reason: "volumes entregues diferentes" };
-      if (first.level1.delivery_rule !== a.level1.delivery_rule) return { ok: false, reason: "regras de entrega diferentes" };
-    }
-    return { ok: true, reason: "" };
+  /* One colour per alternative, the same on the map and on both charts. */
+  const ALT_COLORS = { a: "#6a3d9a", b: "#0b3a66", c: "#d6006c", d: "#1a7f37", e: "#8b4513" };
+  const altColor = (id) => ALT_COLORS[id] || "#5f6b7a";
+
+  /* What the map and the two charts show: the rows marked in the table that have a solution. With
+   * none, the solved alternative of lowest LCOT, flagged `auto` so the page can say so. */
+  function effectiveSelection(ranked, marked) {
+    const solved = (ranked || []).filter(hasSolution);
+    const chosen = solved.filter((a) => marked.has(a.id));
+    if (chosen.length || !solved.length) return { alts: chosen, auto: false };
+    const lcot = (a) => (lcotOf(a) === null ? Infinity : lcotOf(a));
+    return { alts: [solved.reduce((best, a) => (lcot(a) < lcot(best) ? a : best))], auto: true };
   }
 
-  const RAMP = ["#d9f0f3", "#8fd0da", "#3aa6bd", "#1c6f9a", "#0b3a66"]; // light cyan to navy
-
-  function colorScale(values) {
-    const finite = values.filter(Number.isFinite);
-    const lo = Math.min(...finite);
-    const hi = Math.max(...finite);
-    const color = (v) => {
-      if (!Number.isFinite(v) || !(hi > lo)) return RAMP[RAMP.length >> 1];
-      const t = Math.min(1, Math.max(0, (v - lo) / (hi - lo)));
-      return RAMP[Math.min(RAMP.length - 1, Math.floor(t * RAMP.length))];
+  /* Per alternative: solve time, gap reached and why the solver stopped. */
+  function solverFacts(alt) {
+    const solver = (alt && alt.solver) || {};
+    const stop = { optimal: "ótimo provado", feasible_not_proven: "limite de tempo", no_solution_in_time: "limite de tempo", infeasible: "inviável" };
+    return {
+      seconds: Number.isFinite(solver.seconds) ? solver.seconds : null,
+      gap: Number.isFinite(solver.mip_gap) ? solver.mip_gap : null,
+      stop: (alt && stop[alt.status]) || "não informado",
     };
-    return { lo, hi, color, ramp: RAMP };
   }
 
   const startsWithText = (text, prefix) => String(text).toLowerCase().startsWith(prefix);
@@ -676,7 +668,7 @@
   const api = {
     COST_OPTIONS, MODEL_OPTIONS, VIEW_KEYS, CONFIG_NAMES, configLabels, referenceIds, referenceLabel, DEFAULT_CONFIGS, canCalculate, GROUPS, USER, ENGINE_DEFAULT,
     buildControls, groupTitle, defaultValues, isEdited, originOf, toRunRequest, requestKeys, fingerprint,
-    isStale, rank, decompose, comparable, colorScale, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
+    isStale, rank, decompose, altColor, effectiveSelection, solverFacts, outOfDomain, notIncluded, sourcesOfLevel2, costFacts,
     hasSolution, statusInfo, STATUS_LABELS, modalsOf, modalLabel, modalSummary, singleModalNote, scopeDeclared, scopeLines, scopeMismatch, roadHasLiquefaction, lcotDistancePoints, supplyCurve, plantsByNode, metricValue, modeColor, lcotOf, defaultCriteriaPreset, DEFAULT_SHORTFALL_PENALTY,
     toCsv, toExportJson, compareRuns, selectByCriteria,
   };

@@ -4,7 +4,7 @@
 > Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.
 
 Data de geração: 2026-12-16
-Commit do código: 15dec4e (com alterações locais)
+Commit do código: 8091b46 (com alterações locais)
 Hash do contrato do piloto (`pilot.yaml`, JSON canônico): `e9ec63931541ba86`
 Configurações executadas: a · opções: `{"multiple_optima_check": false}`
 Parâmetros de custo: PIPE-CRF 0,1500 · PIPE-OM 0,0250 (a divisão CAPEX/OPEX deriva do custo da rede com estes dois valores; não é saída separada do motor)
@@ -13,7 +13,7 @@ Parâmetros de custo: PIPE-CRF 0,1500 · PIPE-OM 0,0250 (a divisão CAPEX/OPEX d
 
 | Preset | Fontes (com oferta) | Destino | Oferta baixa (kt/ano) | Oferta central (kt/ano) | Oferta alta (kt/ano) | Nós | Arestas | Hash dos parâmetros | Hash do grafo |
 |---|---|---|---|---|---|---|---|---|---|
-| corridors-8E | 1 de 3 | D1, D2 | 229,6 | 394,0 | 558,5 | 1.623 | 1.941 | `ee88906cf98c` | `e23e9cc4900b` |
+| corridors-8E | 1 de 3 | D1, D2 | 229,6 | 394,0 | 558,5 | 1.623 | 1.941 | `b380a9cca145` | `e23e9cc4900b` |
 
 ## Base de oferta e grade (lidas do contrato do piloto)
 

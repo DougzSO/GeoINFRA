@@ -164,3 +164,32 @@ faixa em `c`.
 - O grafo do ES tem oferta só no nó O3 (394 kt/ano central); O1 e O2 ficam excluídos até haver
   oferta (`supply_override_kt`, origem `USUÁRIO`). Nada é estimado.
 - Alternativas de triagem: não são rota aprovada, viabilidade nem validação de engenharia.
+
+## Decisão de 16/12/2026: folga relativa padrão de 1e-7 (pendência do ADR-0038)
+
+Com a penalidade de déficit, o termo de penalidade domina o objetivo, e a folga de 1 % aceitava redes mais
+caras que o ótimo. Medidas de `b` e `c` no SciPy/HiGHS nativo (penalidade de 1.000.000 por kt, HIPÓTESE;
+sem verificação de ótimos múltiplos; limite de 600 s), comparando a folga de 1 % com 1e-6. A diferença é
+`(valor a 1 % − valor a 1e-6) / valor a 1e-6`. "Custo" é o objetivo anual (transporte + penalidade). Todos
+os casos saíram `optimal`.
+
+| Piloto | Preset | Alt. | Folga atingida a 1 % | Custo | LCOT | Entregue | Tempo 1 % / 1e-6 (s) |
+|---|---|---|---|---|---|---|---|
+| SP | W1-ibge | b | 0 | 0,000 % | 0,000 % | 0,000 % | 0,1 / 0,1 |
+| SP | W1-ibge | c | 0,0078 % | 0,041 % | 0,041 % | 0,000 % | 5,7 / 9,2 |
+| SP | W2-ibge | b | 0,19 % | **0,383 %** | **1,034 %** | −0,035 % | 0,8 / 4,7 |
+| SP | W2-ibge | c | 0,0072 % | 0,070 % | 0,070 % | 0,000 % | 4,6 / 7,5 |
+| SP | W3-ibge | b | 0,15 % | 0,086 % | **0,288 %** | 0,000 % | 0,8 / 8,1 |
+| SP | W3-ibge | c | 0,0024 % | 0,000 % | 0,000 % | 0,000 % | 4,6 / 13,0 |
+| SP | P-ana | b | 0,039 % | 0,036 % | **−0,166 %** | −0,028 % | 1,0 / 2,1 |
+| SP | P-ana | c | 0,0036 % | 0,028 % | 0,028 % | 0,000 % | 5,8 / 10,1 |
+| SP | W2-ibge-sensitivity-r2 | b | 0 | 0,000 % | 0,000 % | 0,000 % | 0,0 / 0,0 |
+| SP | W2-ibge-sensitivity-r2 | c | 0,21 % | **1,064 %** | **−4,862 %** | −0,965 % | 2,1 / 2,6 |
+| ES | corridors-8E | b | 0 | 0,000 % | 0,000 % | 0,000 % | 0,2 / 0,2 |
+| ES | corridors-8E | c | 0 | 0,000 % | 0,000 % | 0,000 % | 0,1 / 0,1 |
+
+A mudança passa de 0,1 % em quatro casos. **O padrão de `mip_rel_gap` passa a ser 1e-7** (motor e painel),
+o mesmo valor do teto de `d`. Com 1e-7 os doze casos dão os mesmos custos que com 1e-6, em até 11 s no
+nativo. Diferença para `d`: em `b` e `c` é o padrão, não um teto, e quem alterar o campo (origem USUÁRIO)
+obtém a folga que pediu; a tabela do portal mostra a folga atingida, o tempo e o motivo da parada.
+`docs/results/` foi regenerado.

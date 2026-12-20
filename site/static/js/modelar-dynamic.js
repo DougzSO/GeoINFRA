@@ -7,6 +7,8 @@
   const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const CLASS_LABEL = { instant: "instantâneo", fast: "rápido", preset: "preset" };
+  const COLS = 18; // columns of the alternatives table
+  const MARKERS = { pipeline: "círculo", road: "quadrado", truck: "quadrado", rail: "triângulo" };
   const SERIES = [
     ["capex_annualized", "CAPEX anualizado", "#0b3a66"],
     ["opex", "OPEX", "#3aa6bd"],
@@ -64,11 +66,11 @@
     let stale = false;
     let busy = false;
     let generation = 0;
-    let selected = null; // alternative of the cost curve (row of the table)
     let focus = null; // source node clicked on the cost curve
     let plants = new Map(); // source node -> { names, points } (context layer of the plants)
     let contractModes = {}; // modes block of the pilot contract (enabled or not, with the reason)
-    let shown = new Set();
+    let shown = new Set(); // rows marked in the table: they drive the map and both curves
+    let hidden = new Set(); // series switched off in a curve legend
     const expanded = new Set();
     const compareSel = new Set();
     let chartMetric = "lcot"; // "lcot" (money per tonne delivered) or "annual" (money per year)
@@ -131,6 +133,7 @@
       const origin = core.originOf(control, values[control.id]);
       badge.textContent = origin;
       badge.className = `dyn-origin is-${slug(origin)}`;
+      inputs.get(control.id).row.dataset.origin = slug(origin); // marks "saiba mais" without opening it
     };
 
     const onEdit = (control) => {
@@ -179,15 +182,21 @@
         else entry.nodes[0].value = values[control.id] ?? "";
       };
       inputs.set(control.id, entry);
-      const meta = el("span", { class: "dyn-meta" },
-        el("span", { class: "dyn-unit", text: control.unit }),
-        el("span", { class: `dyn-class is-${control.cls}`, text: CLASS_LABEL[control.cls] }),
-        entry.badge);
-      const row = el("div", { class: "dyn-field", title: control.source || control.hint || undefined },
-        el("span", { class: "dyn-label", text: control.label }),
-        el("div", { class: "dyn-inputs" }, entry.nodes),
-        meta,
+      const unit = control.kind === "number" && control.unit !== "—" ? control.unit : "";
+      const more = el("details", { class: "dyn-more" },
+        el("summary", { "aria-label": `Saiba mais: ${control.label}`, title: [unit, control.hint || control.source, `origem: ${control.origin}`].filter(Boolean).join(" · "), text: "ⓘ" }),
+        el("div", { class: "dyn-meta" },
+          el("span", { class: "dyn-unit", text: control.unit }),
+          el("span", { class: `dyn-class is-${control.cls}`, text: CLASS_LABEL[control.cls] }),
+          entry.badge),
+        control.source ? el("small", { text: control.source }) : null,
         control.hint ? el("small", { text: control.hint }) : null);
+      const row = el("div", { class: control.kind === "configs" ? "dyn-field is-block" : "dyn-field" },
+        el("span", { class: "dyn-label", title: unit ? `${control.label} (${unit})` : control.label, text: control.label },
+          unit ? el("small", { class: "dyn-unit-inline", text: ` ${unit}` }) : null),
+        el("div", { class: "dyn-inputs" }, entry.nodes),
+        more);
+      entry.row = row;
       refreshBadge(control);
       return row;
     };
@@ -205,17 +214,17 @@
       const initial = core.defaultCriteriaPreset(presets);
       const state = { name: initial.name, rules: { ...initial.rules }, supplyCase: "central" };
       const result = el("p", { class: "dyn-hint", role: "status", "aria-live": "polite" });
-      const names = el("p", { class: "dyn-hint" });
+      const detail = el("p", { class: "dyn-hint" });
       const nodes = {};
       const refresh = () => {
         const r = state.rules;
         const out = core.selectByCriteria(criteriaTable.rows, r, state.supplyCase);
         const sum = number(out.totalKt, 1);
-        result.textContent = out.selected.length
-          ? `${out.selected.length} usinas selecionadas de ${out.considered} · soma ${sum} kt CO₂/ano (cenário ${state.supplyCase}, classe C, não é fluxo) · ${number(out.lineKm, 0)} km em linha reta até o tronco mais próximo.`
-          : `0 usinas selecionadas de ${out.considered}. Resultado a mostrar, não erro: nenhuma fonte da base SP-1c atende aos critérios no cenário ${state.supplyCase}. Ajuste os limiares ou o cenário.`;
-        if (out.withoutDistance) result.textContent += ` ${out.withoutDistance} fontes sem valor ou sem distância foram excluídas, não tratadas como zero.`;
-        names.textContent = out.selected.slice(0, 12).map((s) => s.name).join(" · ") + (out.selected.length > 12 ? " …" : "");
+        result.textContent = `${out.selected.length} de ${out.considered} usinas · ${number(out.totalKt, 1)} kt CO₂/ano`;
+        detail.textContent = out.selected.length
+          ? `Cenário ${state.supplyCase}, classe C (não é fluxo). ${number(out.lineKm, 0)} km em linha reta até o tronco mais próximo.`
+          : `Nenhuma fonte da base SP-1c atende aos critérios no cenário ${state.supplyCase}: é resultado, não erro. Ajuste os limiares ou o cenário.`;
+        if (out.withoutDistance) detail.textContent += ` ${out.withoutDistance} fontes sem valor ou sem distância foram excluídas, não tratadas como zero.`;
         updateContext({ supplyCase: state.supplyCase, selectedIds: new Set(out.selected.map((s) => s.facility_id)), trunks: r.trunks || [] });
       };
       const edited = () => { state.name = CUSTOM; nodes.preset.value = CUSTOM; refresh(); };
@@ -260,33 +269,37 @@
       const row = (label, ...children) => el("div", { class: "dyn-field" }, el("label", { text: label }), ...children);
       fill();
       refresh();
-      return el("details", { class: "dyn-group", open: true },
-        el("summary", { text: "Critérios de seleção de fontes (preset)" }),
-        el("p", { class: "dyn-hint", text: "Filtra a tabela SP-1c por oferta (kt CO₂/ano) e distância em linha reta (km) até o tronco. Critérios estritos (mais de / menos de). Não altera o cálculo abaixo, não prova conexão nem viabilidade. Origem do preset Petrobras: HIPÓTESE (ADR-0025)." }),
+      return el("details", { class: "dyn-group" },
+        el("summary", { text: "Critérios de seleção de fontes" }),
         row("Preset", nodes.preset),
         row("Cenário de oferta", caseSelect),
         row("Oferta acima de (kt/ano)", nodes.min),
         row("A menos de (km) do tronco", nodes.max),
-        row("Troncos", ...trunkBoxes),
+        row("Troncos", el("div", { class: "dyn-inline" }, trunkBoxes)),
         row(`A menos de (km) de ${destinationName}`, nodes.dest),
-        result, names);
+        result,
+        el("details", { class: "dyn-more is-text" }, el("summary", { text: "saiba mais" }),
+          detail,
+          el("p", { class: "dyn-hint", text: "Filtra a tabela SP-1c por oferta (kt CO₂/ano) e distância em linha reta (km) até o tronco. Critérios estritos (mais de / menos de). Não altera o cálculo, não prova conexão nem viabilidade. Origem do preset Petrobras: HIPÓTESE (ADR-0025)." })));
     };
 
     const buildPanel = () => {
       const panel = $("panel");
       const order = [];
       controls.forEach((c) => { const t = core.groupTitle(c); if (!order.includes(t)) order.push(t); });
-      const blocks = order.map((title, index) => {
-        const block = el("details", { class: "dyn-group", open: index < 2 }, el("summary", { text: title }));
+      order.sort((a, b) => (a === core.GROUPS.model) - (b === core.GROUPS.model)); // "Avançado" last
+      const blocks = order.map((title) => {
+        const block = el("details", { class: "dyn-group", open: title === core.GROUPS.scenario }, el("summary", { text: title }));
         controls.filter((c) => core.groupTitle(c) === title).forEach((c) => block.append(field(c)));
         return block;
       });
       const missing = el("details", { class: "dyn-group" },
         el("summary", { text: `Não incluído no custo (${notIncluded.length})` }),
-        el("p", { class: "dyn-hint", text: "Itens sem valor rastreável: não são estimados nem somados." }),
-        el("ul", {}, notIncluded.map((m) => el("li", {}, el("strong", { text: m.id }), ` — ${m.note || m.unit}`))));
+        el("p", { class: "dyn-hint", text: "Sem valor rastreável: não estimados nem somados." }),
+        el("ul", {}, notIncluded.map((m) => el("li", { title: m.note || m.unit }, el("details", {}, el("summary", { text: m.id }), el("small", { text: m.note || m.unit }))))));
       panel.replaceChildren(
-        el("p", { class: "dyn-hint", text: "Classes: instantâneo recalcula a exibição; rápido e preset exigem Calcular. Campo editado passa a origem USUÁRIO." }),
+        el("details", { class: "dyn-more is-text" }, el("summary", { text: "saiba mais" }),
+          el("p", { class: "dyn-hint", text: "Classes: instantâneo recalcula a exibição; rápido e preset exigem Calcular. Campo editado passa a origem USUÁRIO (ⓘ em laranja); hipótese, ⓘ tracejado." })),
         ...(criteriaTable && presets.length ? [criteriaBlock()] : []), ...blocks, missing);
     };
 
@@ -338,9 +351,9 @@
           values: JSON.parse(JSON.stringify(values)),
           timings: { ...answer.timings, cold, wall_ms: performance.now() - started },
         };
-        selected = null;
         focus = null;
         shown = new Set();
+        hidden = new Set();
         renderResults();
         updateStale();
       } catch (error) {
@@ -368,22 +381,25 @@
       return parts.length ? parts.join(" + ") : core.modalsOf(alt).join(" + ");
     };
 
+    const selection = (ranked) => core.effectiveSelection(ranked, shown);
+
     const drawMap = (ranked) => {
       edgeLayer.clearLayers();
-      const picked = ranked.filter((a) => shown.has(a.id) && core.hasSolution(a) && a.geojson);
-      const verdict = core.comparable(picked);
-      const metric = values.map_metric;
-      const value = (f) => (metric === "cost_per_km" ? f.properties.cost / Math.max(f.properties.km, 1e-9) : f.properties.cost);
-      const useCost = picked.length > 0 && verdict.ok;
-      const scale = useCost ? core.colorScale(picked.flatMap((a) => a.geojson.features.map(value))) : null;
-      const neutral = ["#0b3a66", "#c0561b", "#5b7f2b", "#8a3f9a", "#8a96a3"];
+      const { alts, auto } = selection(ranked);
+      const note = $("selection-note");
+      note.textContent = auto
+        ? `Nenhuma alternativa marcada: mapa e curvas mostram a de menor LCOT (${alts[0].id}). Marque linhas na tabela para comparar.`
+        : "";
+      note.hidden = !auto;
+      const picked = alts.filter((a) => a.geojson);
       picked.forEach((alt, index) => {
         L.geoJSON(alt.geojson, {
           pane: "alternatives",
           renderer: altRenderer,
           style: (f) => ({
-            color: useCost ? scale.color(value(f)) : neutral[index % neutral.length],
-            weight: f.properties.reference ? 2 : 3,
+            color: core.altColor(alt.id),
+            // the first is drawn widest, so that shared stretches keep every colour visible
+            weight: 3 + 3 * (picked.length - 1 - index),
             dashArray: f.properties.mode === "road" ? "2 7" : f.properties.reference ? "6 4" : null,
             lineCap: f.properties.mode === "road" ? "round" : "butt",
             opacity: 0.9,
@@ -396,17 +412,12 @@
       const legend = $("legend-alternatives");
       legend.replaceChildren();
       if (picked.length) {
-        legend.append(el("p", { class: "dyn-modal-legend" }, el("strong", { text: "Modal dos trechos: " }),
-          picked.map((a) => `${a.id} ${modalCounts(a)}`).join("; ") + ". Linha cheia ou tracejada longa: duto; pontilhada: trecho de caminhão, reta esquemática da usina ao destino (os km vêm da matriz rodoviária, não da linha)."));
-      }
-      if (!picked.length) legend.append(el("p", { text: ranked.some(core.hasSolution) ? "Nenhuma alternativa no mapa." : "Nenhuma alternativa com solução: nada a desenhar no mapa (veja o motivo na tabela)." }));
-      else if (useCost) {
-        const unit = metric === "cost_per_km" ? "/km·ano" : "/ano";
-        const cur = picked[0].level1.objective.currency;
-        legend.append(el("div", { class: "dyn-ramp" }, scale.ramp.map((c) => el("i", { style: `background:${c}` }))),
-          el("p", { text: `Cor por custo de trecho: ${money(scale.lo, cur)} a ${money(scale.hi, cur)} ${unit} (escala comum, alternativas comparáveis; linhas retas esquemáticas, não traçados).` }));
+        legend.append(el("div", { class: "dyn-keys" }, picked.map((a) =>
+          el("span", { class: "modelar-key", "data-alt": a.id }, el("i", { style: `background:${core.altColor(a.id)}` }), `${a.id} ${a.name}`))),
+        el("p", { class: "dyn-modal-legend" }, el("strong", { text: "Modal dos trechos: " }),
+          picked.map((a) => `${a.id} ${modalCounts(a)}`).join("; ") + ". Linha cheia ou tracejada longa: duto; pontilhada: caminhão (os km vêm da matriz rodoviária). Retas esquemáticas, não traçados."));
       } else {
-        legend.append(el("p", { class: "dyn-warn", text: `Cor por custo desativada: alternativas não comparáveis (${verdict.reason}). Cada alternativa usa uma cor própria.` }));
+        legend.append(el("p", { text: ranked.some(core.hasSolution) ? "Nenhuma alternativa no mapa." : "Nenhuma alternativa com solução: nada a desenhar no mapa (veja o motivo na tabela)." }));
       }
       const layer = L.featureGroup(edgeLayer.getLayers());
       if (layer.getLayers().length && !map._dynFitted) {
@@ -449,7 +460,9 @@
         list.append(el("div", { class: "dyn-bar-row", role: "listitem", "data-alt": a.id, "data-raw": value === null ? "" : String(value) },
           el("span", { class: "dyn-bar-label", text: label }), track, el("span", { class: "dyn-bar-value", text })));
       });
-      const keys = lcot ? [[null, "LCOT = custo anualizado de transporte ÷ CO₂ entregue", SERIES[0][2]]] : SERIES;
+      // only the parts some bar actually draws get a key
+      const partsOf = (d) => (d.derived ? [d.capex_annualized, d.opex, d.penalty] : [d.network + d.legs, 0, d.penalty]);
+      const keys = lcot ? [[null, "LCOT = custo anualizado de transporte ÷ CO₂ entregue", SERIES[0][2]]] : SERIES.filter((_, k) => rows.some(({ d }) => partsOf(d)[k] > 0));
       box.append(list, el("div", { class: "dyn-keys" }, keys.map(([, label, color]) =>
         el("span", { class: "modelar-key" }, el("i", { style: `background:${color}` }), label))),
       el("p", { class: "dyn-hint", text: lcot
@@ -467,7 +480,7 @@
 
     // Axes of both charts: same size, so the two read side by side.
     const plot = (maxX, maxY, xTitle, currency, label) => {
-      const W = 480, H = 320, L = 62, B = 40, T = 12, R = 14;
+      const W = 480, H = 480, L = 62, B = 40, T = 12, R = 14;
       const node = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "dyn-scatter", role: "img", "aria-label": label, "data-metric": chartMetric });
       const add = (tag, attrs, text) => {
         const child = svg(tag, attrs);
@@ -491,69 +504,103 @@
       return { node, add, sx, sy };
     };
 
-    // Cost x distance by modal: one point per served source (x: km of the truck leg or mean haul of
-    // the pipeline, y: the metric). Truck LCOT points sit on a straight line (linear rate per t-km).
+    // Series legend: one button per selected alternative, click to hide or show it in both curves.
+    const seriesKeys = (ranked, alts) => el("div", { class: "dyn-keys" }, alts.map((a) => {
+      const on = !hidden.has(a.id);
+      const button = el("button", { type: "button", class: "modelar-key dyn-series", "data-alt": a.id, "aria-pressed": String(on), title: on ? "Ocultar a série" : "Mostrar a série" },
+        el("i", { style: `background:${core.altColor(a.id)}` }), `alternativa ${a.id}`);
+      button.addEventListener("click", () => {
+        hidden.has(a.id) ? hidden.delete(a.id) : hidden.add(a.id);
+        drawDistance(ranked);
+        drawCurve(ranked);
+      });
+      return button;
+    }));
+
+    // Point marker by modal: circle (pipeline), square (truck), triangle (rail), diamond (other).
+    const marker = (chart, mode, x, y, attrs) => {
+      if (mode === "pipeline") return chart.add("circle", { ...attrs, cx: x, cy: y, r: 3.2 });
+      if (mode === "road" || mode === "truck") return chart.add("rect", { ...attrs, x: x - 3, y: y - 3, width: 6, height: 6 });
+      return chart.add("path", { ...attrs, d: mode === "rail" ? `M${x} ${y - 4}l4 7h-8z` : `M${x} ${y - 4}l4 4l-4 4l-4-4z` });
+    };
+
+    // Cost x distance: one series per selected alternative (colour), one marker shape per modal.
     const drawDistance = (ranked) => {
       const box = $("chart-distance");
       box.replaceChildren();
       const lcot = chartMetric === "lcot";
-      $("distance-title").textContent = lcot ? "Curva LCOT × distância, por modal" : "Curva custo anual × distância, por modal";
-      const picked = ranked.filter((a) => core.hasSolution(a));
-      const points = core.lcotDistancePoints(picked).filter((p) => Number.isFinite(core.metricValue(p, chartMetric)));
+      $("distance-title").textContent = lcot ? "Curva LCOT × distância" : "Curva custo anual × distância";
+      const { alts } = selection(ranked);
+      const value = (p) => core.metricValue(p, chartMetric);
+      const points = core.lcotDistancePoints(alts.filter((a) => !hidden.has(a.id))).filter((p) => Number.isFinite(value(p)));
       if (!points.length) {
-        box.append(el("p", { class: "dyn-hint", text: "Curva por distância indisponível: nenhuma usina atendida com distância conhecida." }));
+        const off = alts.some((a) => hidden.has(a.id));
+        box.append(el("p", { class: "dyn-hint", text: off ? "Nenhum ponto nas séries visíveis: clique na legenda para mostrar as ocultas." : "Curva por distância indisponível: nenhuma usina atendida com distância conhecida." }));
+        if (off) box.append(seriesKeys(ranked, alts));
         return;
       }
-      const cur = picked[0].level1.objective.currency;
-      const value = (p) => core.metricValue(p, chartMetric);
+      const cur = alts[0].level1.objective.currency;
       const chart = plot(Math.max(...points.map((p) => p.km)) * 1.05 || 1, Math.max(...points.map(value)) * 1.05 || 1,
-        "distância (km)", cur, `${yTitle(cur)} contra a distância em km, por modal`);
+        "distância (km)", cur, `${yTitle(cur)} contra a distância em km, por alternativa`);
       points.forEach((p) => {
-        const c = chart.add("circle", { cx: chart.sx(p.km), cy: chart.sy(value(p)), r: 3, fill: core.modeColor(p.mode), "fill-opacity": 0.55, "data-mode": p.mode, "data-alt": p.alt, "data-value": value(p) });
+        const c = marker(chart, p.mode, chart.sx(p.km), chart.sy(value(p)), { class: "dyn-point", fill: core.altColor(p.alt), "fill-opacity": 0.55, "data-mode": p.mode, "data-alt": p.alt, "data-value": value(p) });
         c.append(Object.assign(svg("title"), { textContent: `${p.alt} · ${plantName(p.source)} (${p.source}) · ${core.modalLabel(p.mode)} · ${number(p.km, 1)} km · ${perUnit(value(p), cur)} · ${number(p.kt, 1)} kt/ano` }));
       });
       const modes = [...new Set(points.map((p) => p.mode))];
+      const shapes = modes.map((m) => `${MARKERS[m] || "losango"}: ${core.modalLabel(m)}`).join("; ");
       const counts = modes.map((m) => `${core.modalLabel(m)}: ${points.filter((p) => p.mode === m).length} pontos`);
-      box.append(chart.node, modeKeys(modes),
-        el("p", { class: "dyn-hint", text: `Um ponto por usina atendida em cada alternativa mostrada (${counts.join("; ")}). Eixo x: km do trecho de caminhão ou distância média ponderada pelo fluxo no duto; eixo y: ${lcot ? "custo por t" : "custo anual alocado"} da usina. No caminhão o custo por t é linear na distância (taxa por t-km, ${picked.some(core.roadHasLiquefaction) ? "mais a liquefação por t, transferência de contexto" : "sem liquefação"}; sem terminais); no duto depende do fluxo agregado, não só da distância. Triagem, não validação.` }));
+      box.append(chart.node, seriesKeys(ranked, alts),
+        el("p", { class: "dyn-hint", text: `Marcadores (${shapes}). Um ponto por usina atendida em cada alternativa selecionada (${counts.join("; ")}). Eixo x: km do trecho de caminhão ou distância média ponderada pelo fluxo no duto; eixo y: ${lcot ? "custo por t" : "custo anual alocado"} da usina. No caminhão o custo por t é linear na distância (taxa por t-km, ${alts.some(core.roadHasLiquefaction) ? "mais a liquefação por t, transferência de contexto" : "sem liquefação"}; sem terminais); no duto depende do fluxo agregado, não só da distância. Triagem, não validação.` }));
     };
 
-    // Transport cost curve of the selected alternative: steps by source, cheapest first.
+    // Transport cost curves of the selected alternatives: overlaid steps by source, cheapest first.
     const drawCurve = (ranked) => {
       const box = $("chart-curve");
       box.replaceChildren();
       const lcot = chartMetric === "lcot";
-      const alt = ranked.find((a) => a.id === selected && core.hasSolution(a));
-      const what = lcot ? "Curva de custo de transporte por usina (LCOT alocado)" : "Curva de custo anual de transporte por usina";
-      $("curve-title").textContent = alt ? `${what}: alternativa ${alt.id}` : what;
-      const { steps, totalKt } = alt ? core.supplyCurve(alt, chartMetric) : { steps: [], totalKt: 0 };
-      if (!steps.length) {
-        box.append(el("p", { class: "dyn-hint", text: "Curva por usina indisponível: a alternativa não atende nenhuma usina." }));
+      const { alts } = selection(ranked);
+      $("curve-title").textContent = lcot ? "Curva de custo de transporte por usina (LCOT alocado)" : "Curva de custo anual de transporte por usina";
+      const series = alts.filter((a) => !hidden.has(a.id)).map((alt) => ({ alt, ...core.supplyCurve(alt, chartMetric) })).filter((c) => c.steps.length);
+      if (!series.length) {
+        const off = alts.some((a) => hidden.has(a.id));
+        box.append(el("p", { class: "dyn-hint", text: off ? "Nenhuma usina nas séries visíveis: clique na legenda para mostrar as ocultas." : "Curva por usina indisponível: nenhuma usina atendida." }));
+        if (off) box.append(seriesKeys(ranked, alts));
         return;
       }
-      const cur = alt.level1.objective.currency;
-      const chart = plot(totalKt, Math.max(...steps.map((s) => s.value)) * 1.05 || 1,
-        "CO₂ acumulado (kt/ano)", cur, `${yTitle(cur)} por usina contra o CO₂ acumulado em kt por ano, alternativa ${alt.id}`);
-      steps.forEach((s) => {
-        const on = focus === s.source;
-        const rect = chart.add("rect", {
-          x: chart.sx(s.x0), y: chart.sy(s.value), width: chart.sx(s.x1) - chart.sx(s.x0), height: chart.sy(0) - chart.sy(s.value),
-          fill: core.modeColor(s.mode), stroke: on ? "#ffb300" : "#fff", "stroke-width": on ? 2.5 : 0.3,
-          class: "dyn-step", tabindex: 0, role: "button", "aria-pressed": String(on),
-          "aria-label": `Destacar ${plantName(s.source)}`, "data-source": s.source, "data-mode": s.mode, "data-kt": s.kt, "data-value": s.value,
-        });
-        rect.append(Object.assign(svg("title"), { textContent: `${plantName(s.source)} (${s.source}) · ${number(s.kt, 1)} kt/ano · ${perUnit(s.value, cur)} · ${core.modalLabel(s.mode)}` }));
-        rect.addEventListener("click", () => pick(ranked, s.source));
-        rect.addEventListener("keydown", (event) => {
-          if (event.key !== "Enter" && event.key !== " ") return;
-          event.preventDefault();
-          pick(ranked, s.source);
+      const cur = series[0].alt.level1.objective.currency;
+      const chart = plot(Math.max(...series.map((c) => c.totalKt)), Math.max(...series.flatMap((c) => c.steps.map((s) => s.value))) * 1.05 || 1,
+        "CO₂ acumulado (kt/ano)", cur, `${yTitle(cur)} por usina contra o CO₂ acumulado em kt por ano, alternativas ${series.map((c) => c.alt.id).join(", ")}`);
+      const fill = series.length > 1 ? 0.18 : 0.45;
+      series.forEach(({ alt, steps }) => {
+        const color = core.altColor(alt.id);
+        let previous = chart.sy(0);
+        steps.forEach((s) => {
+          const on = focus === s.source;
+          const rect = chart.add("rect", {
+            x: chart.sx(s.x0), y: chart.sy(s.value), width: chart.sx(s.x1) - chart.sx(s.x0), height: chart.sy(0) - chart.sy(s.value),
+            fill: color, "fill-opacity": fill, stroke: on ? "#ffb300" : "none", "stroke-width": on ? 2.5 : 0,
+            class: "dyn-step", tabindex: 0, role: "button", "aria-pressed": String(on),
+            "aria-label": `Destacar ${plantName(s.source)}`, "data-alt": alt.id, "data-source": s.source, "data-mode": s.mode, "data-kt": s.kt, "data-value": s.value,
+          });
+          rect.append(Object.assign(svg("title"), { textContent: `${alt.id} · ${plantName(s.source)} (${s.source}) · ${number(s.kt, 1)} kt/ano · ${perUnit(s.value, cur)} · ${core.modalLabel(s.mode)}` }));
+          rect.addEventListener("click", () => pick(ranked, s.source));
+          rect.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            pick(ranked, s.source);
+          });
+          // outline of the step, dotted where the source goes by truck
+          const edge = { stroke: color, "stroke-width": 1.5, "pointer-events": "none" };
+          chart.add("line", { ...edge, x1: chart.sx(s.x0), x2: chart.sx(s.x0), y1: previous, y2: chart.sy(s.value) });
+          chart.add("line", { ...edge, x1: chart.sx(s.x0), x2: chart.sx(s.x1), y1: chart.sy(s.value), y2: chart.sy(s.value), ...(s.mode === "road" ? { "stroke-dasharray": "3 2" } : {}) });
+          previous = chart.sy(s.value);
         });
       });
       const off = focus && !plants.get(focus) ? " (sem posição no mapa)" : "";
-      box.append(chart.node, modeKeys([...new Set(steps.map((s) => s.mode))]),
-        el("p", { class: "dyn-hint", role: "status", text: focus ? `Destacada: ${plantName(focus)} (${focus})${off}; linha marcada no nível 2 da tabela.` : "Clique numa usina para destacá-la no mapa e na tabela; clique numa linha da tabela para trocar a alternativa." }),
-        el("p", { class: "dyn-hint", text: `${steps.length} origens atendidas (um degrau por nó de origem, que pode reunir mais de uma usina), da mais barata à mais cara; a largura é a oferta e a soma é ${number(totalKt, 1)} kt/ano. ${lcot ? "Custo alocado à usina ÷ sua oferta; não inclui a penalidade de déficit." : "Custo anual alocado à usina."} Triagem, não validação.` }));
+      const sizes = series.map((c) => `${c.alt.id}: ${c.steps.length} origens, ${number(c.totalKt, 1)} kt/ano`).join("; ");
+      box.append(chart.node, seriesKeys(ranked, alts),
+        el("p", { class: "dyn-hint", role: "status", text: focus ? `Destacada: ${plantName(focus)} (${focus})${off}; linha marcada no nível 2 da tabela.` : "Clique numa usina para destacá-la no mapa e na tabela." }),
+        el("p", { class: "dyn-hint", text: `Um degrau por nó de origem (pode reunir mais de uma usina), do mais barato ao mais caro; a largura é a oferta (${sizes}). Contorno pontilhado: caminhão. ${lcot ? "Custo alocado à usina ÷ sua oferta; não inclui a penalidade de déficit." : "Custo anual alocado à usina."} Triagem, não validação.` }));
     };
 
     const drawFocus = () => {
@@ -569,27 +616,28 @@
 
     const pick = (ranked, source) => {
       focus = source;
-      expanded.add(selected);
+      selection(ranked).alts.forEach((a) => expanded.add(a.id));
       drawTable(ranked);
       drawCurve(ranked);
       drawFocus();
     };
 
-    const select = (ranked, id) => {
-      if (selected === id) return;
-      selected = id;
+    // The selection changed: map and both curves follow it together.
+    const applySelection = (ranked) => {
       focus = null;
       drawTable(ranked);
+      drawMap(ranked);
+      drawDistance(ranked);
       drawCurve(ranked);
       drawFocus();
     };
 
-    const level2 = (alt) => {
+    const level2 = (alt, on) => {
       const o = alt.level1.objective;
       const l2sources = (alt.level2 && alt.level2.sources) || [];
       const ex = (alt.level1.territorial && alt.level1.territorial.exposed_km) || {};
       const rows = core.sourcesOfLevel2(alt, values.level2_rows);
-      const marked = alt.id === selected ? focus : null;
+      const marked = on ? focus : null;
       // the clicked plant is always listed, even beyond the row limit
       if (marked && !rows.some((r) => r.source === marked)) rows.push(...l2sources.filter((r) => r.source === marked));
       return el("div", { class: "dyn-l2" },
@@ -619,9 +667,19 @@
       ranked.forEach((alt) => {
         // One broken alternative never takes the others down: it becomes a readable row.
         try { drawRow(body, ranked, alt); } catch (error) {
-          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: 15, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
+          body.append(el("tr", { class: "dyn-unsolved" }, el("td", { colSpan: COLS, text: `${alt && alt.id}: não foi possível exibir esta alternativa (${error.message}). Status do motor: ${alt && alt.status}.` })));
         }
       });
+    };
+
+    const solverCells = (alt) => {
+      const f = core.solverFacts(alt);
+      const gap = f.gap === null ? "—" : f.gap === 0 ? "0 %" : f.gap < 1e-6 ? "< 0,0001 %" : `${number(100 * f.gap, 4)} %`;
+      return [
+        el("td", { class: "dyn-minor", text: f.seconds === null ? "—" : `${number(f.seconds, 2)} s` }),
+        el("td", { class: "dyn-minor", text: gap }),
+        el("td", { class: "dyn-minor", text: f.stop }),
+      ];
     };
 
     const drawRow = (body, ranked, alt) => {
@@ -637,9 +695,10 @@
             el("td", { text: core.modalsOf(alt).join(" + ") }),
             scopeCell(alt),
             el("td", { class: "dyn-status is-bad", text: info.label }),
+            ...solverCells(alt),
             ...Array.from({ length: 7 }, () => el("td", { text: "—" })),
             el("td", {}, sealBadges(alt)), el("td", { text: "—" })));
-          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 15 },
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: COLS },
             el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. Motivo informado pelo motor: ${info.reason}` }),
             info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
           return;
@@ -648,16 +707,18 @@
         const facts = core.costFacts(alt);
         const open = expanded.has(alt.id);
         const toggle = el("button", { type: "button", class: "dyn-toggle", "aria-expanded": String(open), text: open ? "▾" : "▸" });
-        const showBox = el("input", { type: "checkbox", checked: shown.has(alt.id), "aria-label": `Mostrar ${alt.id} no mapa` });
-        showBox.addEventListener("change", () => { showBox.checked ? shown.add(alt.id) : shown.delete(alt.id); drawMap(ranked); });
+        const on = selection(ranked).alts.some((a) => a.id === alt.id);
+        const showBox = el("input", { type: "checkbox", checked: shown.has(alt.id), "aria-label": `Mostrar ${alt.id} no mapa e nos gráficos` });
+        showBox.addEventListener("change", () => { showBox.checked ? shown.add(alt.id) : shown.delete(alt.id); applySelection(ranked); });
         toggle.addEventListener("click", () => { open ? expanded.delete(alt.id) : expanded.add(alt.id); drawTable(ranked); });
-        const choose = el("button", { type: "button", class: "dyn-select", "aria-pressed": String(selected === alt.id), title: "Ver a curva de custo por usina desta alternativa", text: `${alt.id} · ${alt.name}` });
-        const row = el("tr", { class: selected === alt.id ? "is-selected" : "" },
+        const choose = el("button", { type: "button", class: "dyn-select", "aria-pressed": String(on), title: "Mostrar só esta alternativa no mapa e nas curvas (a caixa soma outras)", text: `${alt.id} · ${alt.name}` });
+        const row = el("tr", { class: on ? "is-selected" : "", "data-alt": alt.id },
           el("td", {}, toggle), el("td", {}, showBox),
-          el("td", {}, choose),
+          el("td", {}, el("i", { class: "dyn-swatch", style: `background:${core.altColor(alt.id)}` }), choose),
           el("td", { class: "dyn-modal", text: modalCounts(alt) }),
           scopeCell(alt),
           el("td", { class: alt.status === "optimal" ? "dyn-status" : "dyn-status is-warn", text: core.STATUS_LABELS[alt.status] || alt.status }),
+          ...solverCells(alt),
           el("td", { class: "dyn-main-col", text: core.lcotOf(alt) === null ? "—" : `${o.currency ?? ""} ${number(core.lcotOf(alt), 2)}/t`.trim() }),
           el("td", { text: number(alt.level1.delivered_kt_per_year, 1) }),
           el("td", { class: "dyn-minor", text: money(o.total).trim() }),
@@ -667,24 +728,25 @@
           el("td", { class: "dyn-minor", text: number(facts.branchKm, 0) }),
           el("td", {}, sealBadges(alt)),
           el("td", {}, ood.length ? el("span", { class: "dyn-flag", title: ood.join("\n"), text: `fora do domínio (${ood.length})` }) : "—"));
-        // the whole row selects; its own controls keep their meaning
-        row.addEventListener("click", (event) => { if (!event?.target?.closest?.("input, .dyn-toggle")) select(ranked, alt.id); });
+        // the whole row selects it alone; its own controls keep their meaning
+        row.addEventListener("click", (event) => {
+          if (event?.target?.closest?.("input, .dyn-toggle")) return;
+          shown = new Set([alt.id]);
+          applySelection(ranked);
+        });
         body.append(row);
         if (info) {
-          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: 15 },
+          body.append(el("tr", { class: "dyn-unsolved-detail" }, el("td", { colSpan: COLS },
             el("p", { class: "dyn-warn", text: `${alt.id}: ${info.label}. ${info.reason}` }),
             info.tips.length ? el("ul", { class: "dyn-tips" }, info.tips.map((t) => el("li", { text: t }))) : null)));
         }
-        if (open) body.append(el("tr", {}, el("td", { colSpan: 15 }, level2(alt), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
+        if (open) body.append(el("tr", {}, el("td", { colSpan: COLS }, level2(alt, on), ood.map((w) => el("p", { class: "dyn-warn", text: w })))));
       }
     };
 
     function renderResults() {
       const result = run.result;
       const ranked = core.rank(result, values.sort_by);
-      const firstSolved = ranked.find(core.hasSolution);
-      if (!shown.size && firstSolved) shown.add(firstSolved.id);
-      if (!ranked.some((a) => a.id === selected && core.hasSolution(a))) { selected = firstSolved ? firstSolved.id : null; focus = null; }
       const missing = core.notIncluded(result);
       const box = $("not-included");
       box.replaceChildren(...missing.map((w) => el("p", { class: "dyn-warn", text: w })));
@@ -718,9 +780,9 @@
       values = { ...core.defaultValues(controls), ...JSON.parse(JSON.stringify(record.values)) };
       inputs.forEach((entry, id) => { entry.sync(); refreshBadge(controls.find((c) => c.id === id)); });
       run = { request: record.request, fingerprint: core.fingerprint(record.request), result: record.result, values: record.values, timings: {} };
-      selected = null;
       focus = null;
       shown = new Set();
+      hidden = new Set();
       renderResults();
       updateStale();
       setState(`Execução salva “${record.name}” carregada.`, "ok");
@@ -741,7 +803,7 @@
           act("Duplicar", async () => { await store.put({ ...r, id: window.ModelarStore.newId(), name: `${r.name} (cópia)`, created: new Date().toISOString() }); renderSaved(); }),
           act("Excluir", async () => { await store.remove(r.id); compareSel.delete(r.id); renderSaved(); }));
       }));
-      const compare = el("button", { type: "button", text: "Comparar selecionadas (2)" });
+      const compare = el("button", { type: "button", text: "Comparar selecionadas" });
       const out = el("div", { class: "dyn-compare" });
       compare.addEventListener("click", async () => {
         const chosen = records.filter((r) => compareSel.has(r.id));

@@ -150,7 +150,7 @@ class NetoptParams:
     network_scope: str = "reference_routes"
     max_branch_km: float | None = None  # c: longest ramal offered; None: no limit
     time_limit_s: float = 60.0
-    mip_rel_gap: float = 0.01
+    mip_rel_gap: float = 1e-7  # ADR-0028: 1 % moved b and c by more than 0.1 %
     multiple_optima_check: bool = True
     origins: Mapping[str, Mapping[str, str]] = field(default_factory=dict)
     not_included: tuple[str, ...] = ()

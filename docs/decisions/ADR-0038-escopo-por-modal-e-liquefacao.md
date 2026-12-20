@@ -30,6 +30,5 @@ no ES, uma muda (duto com a liquefação, caminhão sem ela).
 
 ## Consequências e pendências
 
-- A folga relativa também vale para `b` e `c` com penalidade; não foi alterada aqui. Verificar o quanto os
-  valores publicados dessas alternativas estão acima do ótimo.
+- A folga relativa de `b` e `c` com penalidade foi medida e apertada em 16/12/2026 (ADR-0028).
 - Sem fonte: compressão, condicionamento, carga e descarga, terminais, liquefação na escala das usinas.
