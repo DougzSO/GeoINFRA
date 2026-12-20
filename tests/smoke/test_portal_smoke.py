@@ -523,7 +523,7 @@ def test_es_pilot_runs_the_dynamic_view_and_keeps_the_corridors_tab(
     modes = page.inner_text(".modelar-modes")
     assert "Rodoviário" in modes and "UTGC Cacimbas" in modes, modes
     tabs = page.locator(".modelar-view-tabs button")
-    assert tabs.count() == 2
+    assert tabs.count() == 3  # dynamic, corridors and the free OD view (ADR-0040)
     assert session.errors == [], session.errors
     # the corridors view of 8E, as published, is the second tab
     tabs.nth(1).click()

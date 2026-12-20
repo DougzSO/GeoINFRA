@@ -28,15 +28,37 @@ de São Paulo até a REPLAN. O motor roda no navegador (portal Modelar) e no Pyt
 - Resultado reproduzível: duas execuções dão os mesmos valores.
 - Piloto do Espírito Santo como demonstração hipotética: LCOT de 41,91 USD/t, sem valor para decisão.
 
-## Origem-destino livre, fase 1 (dados nacionais)
+## Origem-destino livre (dois pontos quaisquer do Brasil)
 
-Em 20/12/2026 foram gerados os dados que permitirão calcular alternativas entre dois pontos quaisquer do Brasil
-([ADR-0039](decisions/ADR-0039-od-livre-fase-1.md)). Ainda **não há cálculo nem interface**: só a superfície de custo de 1 km (preset W1, hipótese), o grafo rodoviário
-nacional, os grafos ferroviário e hidroviário, a lista de terminais candidatos e as distâncias marítimas entre portos.
-Contagens, tamanhos e tempos de geração estão no ADR (os números do briefing vêm de `docs/results/`); as fontes brutas
-ficam fora do Git.
+O Modelar tem a aba **Origem e destino livres** ([ADR-0039](decisions/ADR-0039-od-livre-fase-1.md) para os dados,
+[ADR-0040](decisions/ADR-0040-od-livre-fase-2-view-od.md) para a aba). **Como usar:** clicar origem e destino no
+mapa (ou digitar longitude e latitude), informar a vazão em kt/ano (obrigatória, sem valor padrão) e clicar em
+Calcular. Passo a passo e leitura da tabela: [estudo do origem-destino livre](case-studies/od-livre.md).
+
+**O que significa:** para cada combinação (duto; caminhão; caminhão, ferrovia e caminhão; caminhão, navio e
+caminhão; duto, navio e caminhão) a página mostra a alternativa de menor LCOT, com o motivo quando a combinação
+não existe. É triagem: superfície de custo nacional de 1 km (preset W1, hipótese), grafos rodoviário e ferroviário
+do IBGE, terminal ou porto "próximo" só como filtro em linha reta (padrão 100 km, hipótese) e navio por distância
+em rede marítima, sem calado nem rota.
+
+**Três pares de teste** (vazão ilustrativa de 1.000 kt/ano; detalhes em [`docs/results/od.md`](results/od.md)):
+
+| Par | Menor LCOT (USD/t) | Combinação |
+|---|---|---|
+| Dentro de SP | 37,92 | duto |
+| SP a ES | 89,83 | caminhão, ferrovia e caminhão |
+| Litoral a interior | 91,24 | caminhão, ferrovia e caminhão |
+
+Nos três pares não há alternativa por navio: nenhum porto marítimo fica a menos de 100 km de uma das pontas.
+Esses valores dependem de tarifas de literatura, da superfície W1 e de um escopo de custo parcial; não são
+recomendação nem custo brasileiro validado.
+
+**Onde ver:** no Explorar, a camada **Resultados derivados** mostra esses três exemplos e as alternativas padrão
+de SP e ES em linhas tracejadas violeta (calculado, não observado), com link para o Modelar.
+
 Licenças: SRTM (CIAT) restringe redistribuição, e ANTT e ANTAQ têm "CC BY-ND 3.0 na página; derivados publicados por
 decisão do responsável (ADR-0022); suspender se houver objeção". Tabela em [METHODOLOGY E.1.1](METHODOLOGY.md).
+A metodologia completa está na [seção 10A da METHODOLOGY](METHODOLOGY.md).
 
 ## O que ainda não entrega
 
@@ -71,4 +93,4 @@ Dentro de c, o LCOT por usina vai de 3,48 a 164,87 USD/t (mediana 75,36).
 6. Que parâmetros de custo brasileiros (compressão, condicionamento, terminais) podem ser compartilhados para substituir os de literatura?
 
 Detalhes: [estudo de São Paulo](case-studies/sp.md), [estudo do Espírito Santo](case-studies/es.md),
-[metodologia](METHODOLOGY.md).
+[estudo do origem-destino livre](case-studies/od-livre.md), [metodologia](METHODOLOGY.md).

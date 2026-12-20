@@ -139,6 +139,18 @@
       </div>
     </details>
 
+    <details class="map-layer-section map-derived-section" id="derived-section" data-pilots-url="{{ "data/derived/pilots.geojson" | relURL }}" data-od-url="{{ "data/derived/od-examples.geojson" | relURL }}">
+      <summary><span>Resultados derivados</span><small><span class="map-active-count" data-count-for="derivados" aria-live="polite">0 ativadas</span></small></summary>
+      <div class="map-layer-section-body">
+        <p class="map-derived-note"><strong>Calculado pelo portal, não observado.</strong> Linhas tracejadas violeta são alternativas de triagem do Modelar (ligações esquemáticas ou menor custo em grade de 1 km), não infraestrutura existente nem rota validada.</p>
+        <div id="derived-layer-list" class="map-derived-list"><small class="multimodal-layer-status">Abra esta seção para carregar os resultados.</small></div>
+        <small id="derived-status" class="multimodal-layer-status" role="status" aria-live="polite"></small>
+        <a class="map-catalog-link" id="derived-link-sp" href="{{ "modelar/?pilot=sp" | relURL }}">Abrir São Paulo no Modelar <span>↗</span></a>
+        <a class="map-catalog-link" id="derived-link-es" href="{{ "modelar/?pilot=es" | relURL }}">Abrir Espírito Santo no Modelar <span>↗</span></a>
+        <a class="map-catalog-link" id="derived-link-od" href="{{ "modelar/?pilot=sp" | relURL }}">Origem e destino livres no Modelar (aba "Origem e destino livres") <span>↗</span></a>
+      </div>
+    </details>
+
     <div class="map-actions">
       <button type="button" id="map-fit-brazil" class="map-action-button">Enquadrar Brasil</button>
       <button type="button" id="map-fit-pipelines" class="map-action-button map-action-secondary">Enquadrar gasodutos</button>
@@ -186,12 +198,17 @@
         <span data-node-legend="terminals"><i class="legend-node legend-terminal"></i> Terminal</span>
         <span data-node-legend="ports"><i class="legend-node legend-port"></i> Porto</span>
       </div>
+      <div class="legend-group" data-legend-id="derived" hidden>
+        <strong>Resultados derivados</strong>
+        <span><i class="legend-line legend-derived"></i> Alternativa de triagem (tracejada)</span>
+        <span><i class="legend-node legend-derived-point"></i> Origem ou destino do exemplo</span>
+      </div>
       <div class="legend-group" data-legend-id="scenarios">
         <strong>Cenários locais</strong>
         <span><i class="legend-node legend-scenario-origin"></i> Origem</span>
         <span><i class="legend-node legend-scenario-destination"></i> Destino</span>
       </div>
     </div>
-    <div class="map-stage-bottom"><span>BASE: OPENSTREETMAP</span><span>FONTES: EPE · ANP · DNIT · ANTAQ (espelho histórico)</span></div>
+    <div class="map-stage-bottom"><span>BASE: OPENSTREETMAP</span><span>FONTES: EPE · ANP · DNIT · ANTAQ (espelho histórico) · DERIVADOS: GEOINFRA</span></div>
   </div>
 </div>

@@ -454,6 +454,119 @@ Initial state and links ([ADR-0037](decisions/ADR-0037-ligacoes-aos-troncos-e-ca
 The ADRs of this chain are accepted by the project owner, except ADR-0029, ADR-0030 and ADR-0031, which stay
 proposed until the browser check is recorded in them.
 
+## 10A. Free origin-destination (any two points in Brazil)
+
+Status: screening tool, **not validated** ([ADR-0039](decisions/ADR-0039-od-livre-fase-1.md) for the data,
+[ADR-0040](decisions/ADR-0040-od-livre-fase-2-view-od.md) for the view; evaluation in
+[od-livre.md](architecture/od-livre.md)). The Modelar tab **Origem e destino livres** takes an origin and a
+destination (two map clicks or typed lon/lat, EPSG:4674) and a flow in kt/a (**mandatory, no default**) and returns,
+for each modal combination, the alternative of lowest LCOT. Nothing is calculated on load. The example results are in
+[`results/od.md`](results/od.md) and in the "Resultados derivados" layer of the Explorar page (section 10A.9).
+
+### 10A.1 Data
+
+All national products are derived, light files in `site/static/data/od/`; the raw files stay in `data/raw/od/`
+(outside Git, immutable) with URL, institution, access date and SHA-256 in `data/od/acquisition_manifest.json`.
+
+| Use | Source (access: 20 Dec 2026) |
+|---|---|
+| Slope | SRTM v4.1, 3 arc-second, void-filled (JARVIS *et al.*, 2008; original mission in FARR *et al.*, 2007) |
+| Roads, rail, water bodies, built-up area, country | IBGE BC250, version 2025 (IBGE, 2025) |
+| Protected areas (APA category) | CNUC, August 2025 (BRASIL, 2025) |
+| Port installations, sea ports | ANTAQ, installations of 6 May 2025 (ANTAQ, 2025) |
+| Inland waterways (evaluated; not used by the view) | ANTAQ, VEN 2022 (ANTAQ, 2022) |
+| Rail terminals | IPR platform (PUCRS, 2024) and the container-terminal mirror of Infra S.A. (INFRA S.A., 2026) |
+| Rail network evaluated and **not** used | ANTT, Declaração de Rede 2025 (ANTT, 2026) |
+
+Licences, attribution and release state per layer: [E.1.1](#e11-national-layers-of-the-free-origin-destination-product).
+SRTM of CIAT forbids redistribution without permission: only an aggregate derivative (mean slope per 1 km cell,
+inside a multiplier) is published, and the layer has a public-domain replacement (USGS/NASA SRTM).
+
+### 10A.2 Cost surface
+
+A 1 km national grid (Albers equal-area, GRS80; 4 608 × 4 608 cells, in 256 × 256 blocks of `uint8` in gzip, each
+with a SHA-256 in the index). Cell multiplier, same function as the SP pilot with preset **W1**
+(all weights 1.0; **HIPÓTESE**, defined for SP and not calibrated for Brazil):
+
+`m = 1 + w_apa·apa + w_urban·urban + w_water·water + w_slope·min(slope%/45, 1)`
+
+with each factor the fraction of the cell covered (4 × 4 sampling). Step rule: 8 neighbours, length times the mean
+multiplier of the two cells. Differences from SP, all declared: no crossing charge for rivers, roads and rail;
+built-up area from BC250 (not the 2022 urbanised areas of SP); only the APA category of CNUC; SRTM of CIAT instead
+of the AWS tiles; cells without SRTM pixels get slope 0. A national result is a 1 km screening and is not compared
+cell by cell with the 500 m pilots. The surface is **not yet validated** against the SP surface.
+
+### 10A.3 Graphs and what "connected" means
+
+Road graph (IBGE BC250) and rail graph (IBGE BC250): a node is a line end or a vertex whose coordinate is identical
+in two or more source lines; degree-2 nodes of the same class are merged. **Nothing is connected by proximity.**
+Only the largest component is published; what falls outside it is recorded in the ADR. The ANTT rail network comes
+in station-to-station segments with gaps (its largest component is a small fraction of the network), so it is not
+routable without inferring links, which the project forbids; the published rail graph is the IBGE one. The sea
+network is made of 5 km sea cells within 450 km of the coast, and a matrix of distances between sea ports; it is a
+distance, not a route, and carries no draught.
+
+### 10A.4 Access rules: terminal and port
+
+A terminal or port is "near" an endpoint when it lies within a **straight-line** distance (default 100 km,
+**HIPÓTESE**, editable). This is a filter, not proof of connection or of CO₂ handling. The leg between the point and
+the network (or the terminal) that is not on the network is declared and **billed as truck**, up to a maximum access
+distance (default 50 km, **HIPÓTESE**). A combination with no eligible terminal or port is reported with its reason
+(for example, no sea port within the distance of the destination); it is never silently dropped or replaced.
+
+### 10A.5 Transhipment
+
+Each change of modal pays a handling transfer of 2.0 USD/t (TRANSFER-HANDLING; STOLAROFF *et al.*, 2021;
+loading only; unloading, time and waiting are not covered). Liquefaction (LIQ-ZEP, ZERO EMISSIONS PLATFORM, 2011)
+enters once per chain that has any non-pipeline leg, and can be switched off (ADR-0038).
+
+### 10A.6 Combinations and choice of candidates
+
+Five combinations: pipeline; truck; truck + rail + truck; truck + ship + truck; pipeline + ship + truck. For each
+one the search finds up to five candidates, orders them by a heuristic (rates of the cost JSON; pipeline = 0.25 times
+the truck rate, **only to order**) and keeps the three first; the alternative shown is the one of lowest LCOT priced
+by the cost engine. Pipeline: least-cost path on the 1 km grid (Dijkstra; DIJKSTRA, 1959), only inside a window (box
+of origin and destination plus a margin, default 100 km) and only with the blocks it needs. Truck: BC250 road
+graph. Rail: BC250 rail graph.
+
+### 10A.7 Ship cost
+
+ZEP (2011), Table 1: 2.5 Mt/a, Europe, EUR 2009/t, **without liquefaction**; the values at 180, 500, 750 and 1 500 km
+are interpolated linearly. Outside 180 to 1 500 km the extreme segment is extrapolated and the result is marked
+"out of domain"; a flow outside 2.5 to 20 Mt/a is flagged and never rescaled. The context is European and was **not
+calibrated for Brazil**. Not included: conditioning, loading and unloading at the port, port fees and terminals.
+
+### 10A.8 Split of work and parity
+
+JavaScript only finds routes and distances. Every cost comes from `geoinfra.costs` in Pyodide
+([section 9](#9-browser-engine); PYODIDE, 2024), with parity against native Python tested to a relative tolerance of
+1e-9 (`tests/test_od_pricing.py`). Tests: `tests/js/od.test.cjs` (window, access, combinations) and the browser
+smoke test `tests/smoke/test_od_smoke.py` (three pairs). All of this is structural validation, not engineering
+validation.
+
+### 10A.9 Derived results and how to read them
+
+`scripts/build_od_examples.py` drives the real page for three example pairs (inside SP; SP to ES; coast to
+interior) with an illustrative flow and writes `docs/results/od.md`, `od.csv` and
+`site/static/data/derived/od-examples.geojson`. `scripts/build_derived_pilots.py` writes
+`site/static/data/derived/pilots.geojson` with the default alternatives of SP (preset W1-ibge) and ES. The Explorar
+page shows both under **Resultados derivados**, in dashed violet lines that never reuse the colours of observed
+data, with a badge in every popup and a link back to the Modelar. They are **derived screening results**: no value
+in them is an observation of infrastructure, a route, or a CO₂-ready asset. The BRIEFING and the case studies take
+their numbers from `docs/results/` only (tested).
+
+### 10A.10 Limitations
+
+- Result in 1 km, W1, no crossing charge; not validated against the 500 m SP surface.
+- Ship: distance in a 5 km sea network, no draught, no real route; cost from a European table.
+- The straight-line terminal filter does not prove connection or CO₂ handling; the access leg is billed as truck.
+- Rail is the IBGE network only; ANTT is not routable, and its licence (CC BY-ND 3.0 on the page) is unconfirmed at
+  file level.
+- The cost is partial and its scope differs between modals (compression and conditioning for pipeline; conditioning,
+  loading, unloading and terminals for truck, rail and ship). The LCOT does not include capture.
+- `terminals.json.gz` contains `NaN` (invalid JSON); the client tolerates it. Regenerating it needs authorization.
+- Costs come from international literature, converted by US indices; they are not validated Brazilian costs.
+
 ## 11. Pilots
 
 ### 11.1 São Paulo
@@ -544,9 +657,17 @@ fields are destinations; all corridors are `HYPOTHETICAL`. `S_perm` is diagnosti
 
 ## 14. References
 
+AGÊNCIA NACIONAL DE TRANSPORTES AQUAVIÁRIOS (ANTAQ). *Instalações portuárias* [arquivo digital Instalaesporturias06052025.zip]. Brasília, DF: ANTAQ, 2025. Disponível em: https://www.gov.br/antaq/pt-br/central-de-conteudos/Instalaesporturias06052025.zip/@@download/file. Acesso em: 20 dez. 2026.
+
+AGÊNCIA NACIONAL DE TRANSPORTES AQUAVIÁRIOS (ANTAQ). *Vias interiores economicamente navegadas, 2022* [arquivo digital SHP_VEN2022completo.zip]. Brasília, DF: ANTAQ, 2022. Disponível em: https://www.gov.br/antaq/pt-br/central-de-conteudos/SHP_VEN2022completo.zip/@@download/file. Acesso em: 20 dez. 2026.
+
+AGÊNCIA NACIONAL DE TRANSPORTES TERRESTRES (ANTT). *Malha ferroviária*: declaração de rede 2025 [shapefile de março de 2026]. Brasília, DF: ANTT, 2026. Disponível em: https://www.gov.br/antt/pt-br/assuntos/ferrovias/declaracao-de-rede/declaracao-de-rede-2025/shapefile-mar-2026. Acesso em: 20 dez. 2026.
+
 BRASIL. Decreto nº 8.777, de 11 de maio de 2016. Institui a Política de Dados Abertos do Poder Executivo
 federal. *Diário Oficial da União*, Brasília, DF, 12 maio 2016. Disponível em:
 https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm. Acesso em: 14 dez. 2026.
+
+BRASIL. Ministério do Meio Ambiente. *Cadastro Nacional de Unidades de Conservação (CNUC)*: polígonos, agosto de 2025 [arquivo digital shp_cnuc_2025_08.zip]. Brasília, DF: MMA, 2025. Disponível em: https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/6ba9a557-87e8-4882-acb7-b3e0f0ea192d/download/shp_cnuc_2025_08.zip. Acesso em: 20 dez. 2026.
 
 BRASIL. Banco Central do Brasil. *Taxa de câmbio, dólar americano (venda), PTAX, média anual dos valores
 diários* (SGS, série 1). Brasília, DF: BCB, 2005-2024. Disponível em:
@@ -560,6 +681,12 @@ n. 2, art. RG2004, 2007. DOI: 10.1029/2005RG000183.
 
 HUANGFU, Q.; HALL, J. A. J. Parallelizing the dual revised simplex method. *Mathematical Programming
 Computation*, Berlin, v. 10, n. 1, p. 119-142, 2018. DOI: 10.1007/s12532-017-0130-5.
+
+INFRA S.A. *Terminais de contêiner*: camada 28 do serviço geoespacial da ANTT [serviço de feições]. Brasília, DF: Infra S.A., 2026. Disponível em: https://geo.infrasa.gov.br/server/rest/services/Hosted/Terminais_de_Conteiner/FeatureServer/28. Acesso em: 20 dez. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). *Base Cartográfica Contínua do Brasil, escala 1:250.000 (BC250)*: versão 2025, GeoPackage [arquivo digital bc250_gpkg_2026-03-03.zip]. Rio de Janeiro: IBGE, 2025. Disponível em: https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/versao2025/geopackage/bc250_gpkg_2026-03-03.zip. Acesso em: 20 dez. 2026.
+
+JARVIS, A.; REUTER, H. I.; NELSON, A.; GUEVARA, E. *Hole-filled seamless SRTM data V4*. Cali: International Centre for Tropical Agriculture (CIAT), 2008. Disponível em: https://srtm.csi.cgiar.org/. Acesso em: 20 dez. 2026.
 
 McCOLLUM, D.; OGDEN, J. *Techno-economic models for carbon dioxide compression, transport, and storage &
 correlations for estimating carbon dioxide density and viscosity*. Davis: Institute of Transportation
@@ -600,6 +727,7 @@ There is no ABNT source for the design of configuration c: the motivating study 
 | Kind | Documents |
 |---|---|
 | Decisions | [`decisions/`](decisions/) (ADR-0006 is revised by ADR-0007) |
+| Free origin-destination | [ADR-0039](decisions/ADR-0039-od-livre-fase-1.md), [ADR-0040](decisions/ADR-0040-od-livre-fase-2-view-od.md), [evaluation](architecture/od-livre.md), [results](results/od.md) |
 | Results, case studies, briefing | [`results/`](results/sp.md), [`case-studies/`](case-studies/sp.md), [`BRIEFING.md`](BRIEFING.md) |
 | Data sources | [source register](data/source-register.md), [multimodal audit](data/multimodal-source-audit.md), [IPR](data/ipr-ccus-platform.md), [pending](data/pending-source-investigations.md), [licensing](governance/licensing.md) |
 | Contracts | [domain model](modeling/domain-model.md), [asset model](data/geospatial-asset-model.md), [asset scenarios](architecture/asset-centric-scenarios.md) |

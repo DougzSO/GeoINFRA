@@ -1067,3 +1067,13 @@
 .modelar-table tbody tr.is-focus>td{background:#fff0c2;font-weight:700}
 @media(max-width:700px){.dyn-bar-row{grid-template-columns:1fr}.dyn-layout{grid-template-columns:1fr}}
 .modelar-table td.dyn-scope{min-width:220px;font-size:11px;line-height:1.35}
+
+/* Derived results layer of the Explorar page: dashed violet, never the observed-data colours */
+.legend-line.legend-derived{border-top:3px dashed #7b3fbf;background:none}
+.legend-node.legend-derived-point{background:#fff;border:2px solid #7b3fbf;box-sizing:border-box}
+.layer-symbol.layer-derived{background:repeating-linear-gradient(90deg,#b58be6 0 3px,transparent 3px 5px);border:1px solid #b58be6}
+.map-derived-note{margin:0 0 10px;font-size:10px;line-height:1.6;color:#cdbbea;border-left:3px solid #7b3fbf;padding-left:8px}
+.map-derived-list{display:grid;gap:10px}
+.map-derived-group{margin:6px 0 0;font:9px var(--mono);letter-spacing:.08em;color:#b58be6}
+.map-derived-popup small{display:block;color:#5b6b75}
+.map-derived-popup .map-derived-badge{display:inline-block;margin-bottom:4px;padding:1px 6px;border:1px dashed #7b3fbf;border-radius:999px;font:9px var(--mono);letter-spacing:.06em;color:#5a2d91}
