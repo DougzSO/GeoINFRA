@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="190" viewBox="0 0 760 190" font-family="sans-serif" font-size="12">
+<title>Sensibilidade, duto, 1,0 Mt/ano, 300 km</title>
+<rect width="760" height="190" fill="#fff"/>
+<text x="12" y="18" font-size="14">Sensibilidade, duto, 1,0 Mt/ano, 300 km</text>
+<rect x="228.8" y="40" width="163.1" height="20" fill="#5b8def"/>
+<rect x="392.0" y="40" width="220.0" height="20" fill="#e07b39"/>
+<text x="210" y="54" text-anchor="end">linha de CAPEX do duto</text><text x="648" y="54">17,4 a 55,2</text>
+<rect x="361.1" y="74" width="30.9" height="20" fill="#5b8def"/>
+<rect x="392.0" y="74" width="61.8" height="20" fill="#e07b39"/>
+<text x="210" y="88" text-anchor="end">fator de terreno (PIPE-FT)</text><text x="648" y="88">30,5 a 39,6</text>
+<rect x="392.0" y="108" width="40.5" height="20" fill="#5b8def"/>
+<rect x="364.3" y="108" width="27.7" height="20" fill="#e07b39"/>
+<text x="210" y="122" text-anchor="end">vazão (cenários de oferta)</text><text x="648" y="122">37,5 a 30,8</text>
+<line x1="392.0" y1="34" x2="392.0" y2="142" stroke="#333"/><text x="392.0" y="158" text-anchor="middle">base 33,5 USD/t</text><text x="12" y="176">azul: extremo baixo do fator; laranja: extremo alto</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="156" viewBox="0 0 760 156" font-family="sans-serif" font-size="12">
+<title>Sensibilidade, ferrovia, 3,0 Mt/ano, 300 km</title>
+<rect width="760" height="156" fill="#fff"/>
+<text x="12" y="18" font-size="14">Sensibilidade, ferrovia, 3,0 Mt/ano, 300 km</text>
+<rect x="259.9" y="40" width="323.9" height="20" fill="#5b8def"/>
+<rect x="583.9" y="40" width="0.0" height="20" fill="#e07b39"/>
+<text x="210" y="54" text-anchor="end">liquefação na cadeia</text><text x="648" y="54">19,5 a 27,3</text>
+<rect x="583.9" y="74" width="0.0" height="20" fill="#5b8def"/>
+<rect x="583.9" y="74" width="0.0" height="20" fill="#e07b39"/>
+<text x="210" y="88" text-anchor="end">vazão (cenários de oferta)</text><text x="648" y="88">27,3 a 27,3</text>
+<line x1="583.9" y1="34" x2="583.9" y2="108" stroke="#333"/><text x="583.9" y="124" text-anchor="middle">base 27,3 USD/t</text><text x="12" y="142">azul: extremo baixo do fator; laranja: extremo alto</text>
+</svg>

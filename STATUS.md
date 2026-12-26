@@ -1,7 +1,7 @@
 # GeoINFRA — Estado do projeto
 
-**Atualização:** 15/12/2026. Registro central do estado. A sequência e a
-metodologia estão no plano metodológico v2 (`GEOINFRA_PLANO_METODOLOGICO_ROADMAP_CCUS_v2_2026-12-11.md`,
+**Atualização:** 26/12/2026. Registro central do estado. A sequência e a
+metodologia estão no plano metodológico v3 (`GEOINFRA_PLANO_METODOLOGICO_ROADMAP_v3_2026-12-15.md`,
 mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
 
@@ -478,6 +478,39 @@ e sinalizada, sem bloquear. A faixa de 100 a 500 km das figuras é só informaç
 
 **Verificações:** pytest 719 passaram e 1 foi ignorado (sem `highspy`); testes JS 25 passam;
 Ruff check limpo nos arquivos novos; build do Hugo concluído.
+
+## De 16/12 a 20/12/2026 (publicado em `main`)
+
+| Entrega | Commits | Decisão |
+|---|---|---|
+| Página Modelar revista (LCOT primeiro, barras rotuladas, SP e ES), metodologia e estudos de caso reescritos | `a26c99b`, `a7acd07`, `8083e77` | — |
+| Configuração c como ramais, tronco na faixa e ligação | `67f2663`, `6f10d6f` | ADR-0034 e 0037 |
+| Modal rodoviário em SP, com a REPLAN como destino de caminhão (hipótese) | `b21ff37` | ADR-0035 |
+| ES na visão dinâmica, rotulado como hipótese | `c06aa7f` | ADR-0036 |
+| Escopo de custo declarado por modal e liquefação opcional | `8091b46`, `15dec4e` | ADR-0038 |
+| Comparação de várias alternativas; gap menor no MILP | `885bd55` | ADR-0028 |
+| Origem e destino livres: grade nacional de 1 km, grafos rodoviário, ferroviário e aquaviário, terminais e distâncias marítimas | `a5d202f`, `c938ef1`, `afd4eaf` | ADR-0039 e 0040 |
+| Camada de resultados derivados no Explorar | `d643e2b` | — |
+
+- Os resultados de origem e destino livres são **triagem, não validados** (ADR-0040).
+- ADR-0028, 0032 a 0035 e 0038 a 0040 aceitos. ADR-0029 a 0031, 0036 e 0037 seguem `PROPOSED`, em geral por falta
+  de verificação visual em navegador.
+- "Quality checks" falhou em `d643e2b` e passou em `3dd00c6` (26/12/2026).
+
+## 26/12/2026 (local, sem push)
+
+- **Dados brutos fora do repositório:** `data/raw` passou para a pasta de `GEOINFRA_DATA_ROOT` (541 arquivos,
+  SHA-256 conferido; 8E reproduzida lendo de lá). Commit `6cd7873`, branch `chore/data-root`.
+- **M7, curvas e sensibilidade:** `src/geoinfra/sensitivity.py`, `scripts/build_sensitivity.py` e
+  [resultados](docs/results/m7/README.md). Custos de literatura, parciais; os modais não têm o mesmo escopo.
+  Sem faixa com fonte, ficaram fora da sensibilidade: taxa de desconto, fator de localização, tarifas de
+  transporte e uso de faixa existente. Não está no portal. Branch `feat/transit-time`.
+- **Tempo de transporte e resumo no portal:** cálculo em `src/geoinfra/transit_time.py`; o "Resumo das rotas"
+  (visão dinâmica e origem-destino) mostra custo, distância e tempo só de ida, com valores de literatura europeia
+  (`data/assumptions/transport-time.json`, hipótese para o Brasil). Falta a verificação visual em navegador.
+  [ADR-0041](docs/decisions/ADR-0041-tempo-de-transporte.md) `PROPOSED`. Branch `feat/transit-time`.
+- **Próximos passos:** [backlog](docs/research/backlog-pos-ferias.md). No plano v3, falta a M8 (Relatório
+  Técnico 1, 29/03/2027).
 
 ## Verificações (14/12/2026)
 
