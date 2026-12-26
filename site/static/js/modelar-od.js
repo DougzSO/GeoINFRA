@@ -426,10 +426,12 @@
       const { alternatives: alts, reasons, basis, curve } = run.result;
       const cur = basis ? basis.currency : run.request.currency;
       const t = run.timings;
+      const summary = window.ModelarSummary.render(window.ModelarSummary.odRows(alts));
+      if (summary) results.append(summary);
       results.append(el("p", { class: "dyn-hint", "data-od": "timing", text: `Tempo do cálculo de rota: ${number(t.route_ms, 0)} ms (distância em linha reta ${number(t.straight_km, 0)} km${t.window ? `; janela do duto ${number(t.window.cells / 1e6, 2)} milhões de células, ${t.window.blocks_loaded} bloco(s)` : ""}); custos pelo motor: ${number(t.pricing_ms, 0)} ms.` }));
       if (alts.length) {
         const keys = el("div", { class: "dyn-keys" }, [...new Set(alts.map((a) => a.combo))].map((c) => el("span", { class: "modelar-key" }, el("i", { style: `background:${COMBO_COLOR[c]}` }), core.COMBOS[c])));
-        results.append(el("h3", { text: `Alternativas (${cur} de ${basis.year}; LCOT por t de CO₂ entregue)` }), keys, table(alts, cur),
+        results.append(el("h3", { text: `Detalhes técnicos (${cur} de ${basis.year}; LCOT por t de CO₂ entregue)` }), keys, table(alts, cur),
           el("p", { class: "dyn-warn", "data-od": "scope-note", text: "Escopo não equivalente: o custo de cada modal inclui itens diferentes (liquefação, transbordo, compressão, terminais). Veja “itens não incluídos” no detalhe. LCOT parcial; não inclui captura." }),
           ...alts.map((a) => detail(a, cur)),
           el("div", { class: "dyn-pair" },

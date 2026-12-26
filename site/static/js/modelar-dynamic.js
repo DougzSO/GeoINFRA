@@ -756,6 +756,10 @@
       // each part on its own: a failure in one never blanks the page, it says what failed
       const failures = [];
       const part = (name, fn) => { try { fn(); } catch (error) { failures.push(`${name}: ${error.message}`); } };
+      part("resumo", () => {
+        const block = window.ModelarSummary.render(window.ModelarSummary.dynamicRows(ranked, core));
+        $("summary").replaceChildren(...(block ? [block] : []));
+      });
       part("tabela", () => drawTable(ranked));
       part("mapa", () => drawMap(ranked));
       part("gráfico", () => drawChart(ranked));

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "note": "Parâmetros do tempo de viagem só de ida (ADR-0041). Valores de estudos europeus; a transferência para o Brasil é HIPÓTESE. Copiados em site/static/js/modelar-summary.js (teste confere a igualdade). Não inclui filas, condicionamento, paradas obrigatórias nem o retorno vazio.",
+  "accessed": "2026-12-26",
+  "modes": {
+    "road": { "speed_kmh": 65, "loading_h": 1, "unloading_h": 1, "port_h": 0, "origin": "LITERATURA", "source_ref": "ashkavand2025" },
+    "rail": { "speed_kmh": 18, "loading_h": 6, "unloading_h": 12, "port_h": 0, "origin": "LITERATURA", "source_ref": "sievert2024" },
+    "ship": { "speed_kmh": 27.78, "loading_h": 15, "unloading_h": 15, "port_h": 2, "origin": "LITERATURA", "source_ref": "sievert2024" }
+  },
+  "sources": {
+    "ashkavand2025": "ASHKAVAND, M. et al. Techno-economic assessment of liquefied CO2 transport via trucking. International Journal of Greenhouse Gas Control, v. 147, 104491, 2025. DOI 10.1016/j.ijggc.2025.104491.",
+    "sievert2024": "SIEVERT, K.; STEFANESCU, A. S.; OEUVRAY, P.; STEFFEN, B. The impact of financing structures on the cost of CO2 transport. Cambridge: MIT CEEPR, 2024. (Working Paper 2024-12), tabelas E7 (trem) e E8 (navio)."
+  }
+}

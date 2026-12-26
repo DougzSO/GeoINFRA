@@ -1077,3 +1077,15 @@
 .map-derived-group{margin:6px 0 0;font:9px var(--mono);letter-spacing:.08em;color:#b58be6}
 .map-derived-popup small{display:block;color:#5b6b75}
 .map-derived-popup .map-derived-badge{display:inline-block;margin-bottom:4px;padding:1px 6px;border:1px dashed #7b3fbf;border-radius:999px;font:9px var(--mono);letter-spacing:.06em;color:#5a2d91}
+.modelar-summary h3{margin:0 0 6px}
+.modelar-verdict{margin:0 0 10px;padding:10px 12px;border-left:4px solid #3aa6bd;background:#e3f4f7;color:var(--navy);font-size:15px;font-weight:600}
+.modelar-summary .modelar-table-wrap{max-height:none}
+.modelar-summary-table{font-size:14px}
+.modelar-summary-table td{vertical-align:top}
+.modelar-summary-table tbody tr{cursor:default}
+.modelar-summary-table tr.is-best>td{background:#e3f4f7}
+.modelar-summary-table small{display:block;color:#5f6b7a;font-size:11px}
+.modelar-summary-table td.modelar-key-number strong{color:var(--navy);font-size:17px;white-space:nowrap}
+.modelar-badge{display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border-radius:10px;background:var(--navy);color:var(--white);font-size:11px}
+.modelar-badge.is-time{background:#3aa6bd;color:#071a2b}
+.modelar-summary-table small.modelar-alert{color:#8a4b00}

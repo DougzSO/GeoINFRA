@@ -52,6 +52,7 @@ const mount = async (pilotId, result, leaflet = stub) => {
   global.GeoInfraPilots = { StaleSelection };
   global.GeoInfraMap = { observe: () => () => {}, dispose: () => {} };
   global.ModelarDynamicCore = core;
+  global.ModelarSummary = require("../../site/static/js/modelar-summary.js");
   global.ModelarContext = require("../../site/static/js/modelar-context.js");
   global.ModelarEngine = { run: async (...args) => { runs.push(args); if (!result) throw new Error("engine stub"); return { result, timings: {} }; } };
   delete require.cache[require.resolve("../../site/static/js/modelar-dynamic.js")];
