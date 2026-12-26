@@ -23,8 +23,10 @@ from build_hypothetical_corridors import (
 )
 from pyproj import Transformer
 
+from geoinfra.paths import data_path
+
 SITE = ROOT / "site" / "static" / "data" / "modelar" / "pilot-es"
-APP_UNION = ROOT / "data" / "raw" / "lote8c" / "app" / "union.npy"
+APP_UNION = data_path("data/raw/lote8c/app/union.npy")
 PIXEL_M = 500
 
 # Colours identify categories; they are not a cost scale.

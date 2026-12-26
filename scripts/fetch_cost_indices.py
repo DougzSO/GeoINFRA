@@ -34,8 +34,10 @@ from typing import Any
 
 import requests
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR = ROOT / "data" / "raw" / "cost-indices"
+RAW_DIR = data_path("data/raw/cost-indices")
 OUTPUT = ROOT / "data" / "assumptions" / "cost-indices.json"
 USER_AGENT = "GeoINFRA-cost-indices/1.0 (research; generic client)"
 FIRST_YEAR = 2005

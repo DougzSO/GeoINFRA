@@ -21,8 +21,10 @@ from pathlib import Path
 import shapely
 from shapely.geometry import box, shape
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "raw" / "sp1a"
+OUT = data_path("data/raw/sp1a")
 STATE = ROOT / "site/static/data/modelar/pilot-sp-0/state.geojson"
 IBGE = "https://geoservicos.ibge.gov.br/geoserver/ows"
 DATAGEO = "https://datageo.ambiente.sp.gov.br/geoserver/datageo/ows"

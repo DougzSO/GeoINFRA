@@ -27,9 +27,10 @@ from build_hypothetical_corridors import INTERIM, IPR, ROOT
 from pyproj import Transformer
 
 from geoinfra.execution import STORE, execute, verify
+from geoinfra.paths import data_path
 from geoinfra.pilots import LEGACY_PILOT_ID
 
-RAW = ROOT / "data" / "raw"
+RAW = data_path("data/raw")
 CODE_FILES = [
     *(
         ROOT / "src" / "geoinfra" / f"{name}.py"
@@ -89,7 +90,7 @@ def sources(settings) -> list[Path]:
     for name in IPR_LAYERS:
         folder = IPR / name
         direct += sorted(p for p in folder.rglob("*") if p.is_file()) or [folder]
-    return direct + [ROOT / p for p in upstream_files() if (ROOT / p).is_file()]
+    return direct + [data_path(p) for p in upstream_files() if data_path(p).is_file()]
 
 
 def environment() -> dict[str, str]:

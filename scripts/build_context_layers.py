@@ -32,6 +32,7 @@ import yaml
 from shapely.geometry import mapping, shape
 
 from geoinfra.arcgis_snapshot import read_features
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTAL = ROOT / "site/static/data/modelar"
@@ -115,7 +116,7 @@ def build(pilot: dict, spec: dict) -> dict:
         by_fid = {(str(r["layer_id"]), int(r["fid"])): r for r in rows if r["fid"]}
         key, part = ("paths", "LineString") if kind == "lines" else ("rings", "Polygon")
         for snapshot in spec["snapshots"]:
-            for feature in read_features(ROOT / snapshot):
+            for feature in read_features(data_path(snapshot)):
                 layer = str(spec["layer_by_snapshot"][snapshot])
                 row = by_fid.get((layer, feature["attributes"]["FID"]))
                 if row is None:

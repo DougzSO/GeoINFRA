@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from geoinfra import corridor_graph as cg
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
 SP_LOCAL = [
@@ -120,6 +121,9 @@ def _check_outputs(out: Path, pilot: str, preset: str) -> tuple[dict, dict]:
     return manifest, graph
 
 
+@pytest.mark.skipif(
+    not data_path("data/raw/ipr_ccus").is_dir(), reason="local raw data are not in Git"
+)
 def test_es_graph_built_by_the_same_script(tmp_path: Path) -> None:
     builder = _builder()
     builder.build("es", "corridors-8E", tmp_path)

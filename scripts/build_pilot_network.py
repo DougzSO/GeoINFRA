@@ -15,6 +15,7 @@ from typing import Any
 
 from geoinfra.arcgis_snapshot import AreaIndex, read_features
 from geoinfra.emissions import classify_co2
+from geoinfra.paths import data_path
 from geoinfra.pilot_network import (
     PipelineLayer,
     build_pipeline_network,
@@ -345,7 +346,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     snapshot = (
-        args.snapshot or sorted((ROOT / "data" / "raw" / "ipr_ccus").iterdir())[-1]
+        args.snapshot or sorted(data_path("data/raw/ipr_ccus").iterdir())[-1]
     )
     tables = build(snapshot)
     args.output.mkdir(parents=True, exist_ok=True)

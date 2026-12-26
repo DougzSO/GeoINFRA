@@ -17,6 +17,7 @@ from audit_ipr_services import PRIORITY_LAYERS, REFERENCE_SERVICE
 
 from geoinfra.arcgis_audit import ArcGISQueryError, http_get
 from geoinfra.arcgis_snapshot import profile_features, read_features, snapshot_layer
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE_LAYER = 21
@@ -36,7 +37,7 @@ def main() -> None:
     parser.add_argument(
         "--directory",
         type=Path,
-        default=ROOT / "data" / "raw" / "ipr_ccus" / date.today().isoformat(),
+        default=data_path("data/raw/ipr_ccus") / date.today().isoformat(),
     )
     parser.add_argument(
         "--profile",

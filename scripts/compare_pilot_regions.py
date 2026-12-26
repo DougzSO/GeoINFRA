@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from geoinfra.arcgis_snapshot import AreaIndex, distance_to_rings_km, read_features
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
 STATES = ("ES", "PR")
@@ -212,7 +213,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     snapshot = (
-        args.snapshot or sorted((ROOT / "data" / "raw" / "ipr_ccus").iterdir())[-1]
+        args.snapshot or sorted(data_path("data/raw/ipr_ccus").iterdir())[-1]
     )
 
     rows = build_rows(snapshot)

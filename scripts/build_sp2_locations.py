@@ -35,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_sp2_network as net  # noqa: E402
 
+from geoinfra.paths import data_path
+
 ROOT = net.ROOT
 SP2 = net.SP2
 LOC = SP2 / "locations"
@@ -109,7 +111,7 @@ def git_head() -> str:
 
 def resolve(file_ref: str, data_root: Path) -> Path | None:
     if file_ref.startswith("repo:"):
-        return ROOT / file_ref[5:]
+        return data_path(file_ref[5:])
     if file_ref.startswith("data:"):
         return data_root / file_ref[5:]
     return None

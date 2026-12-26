@@ -26,12 +26,14 @@ from collections import Counter
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from geoinfra.paths import data_path
+
 if TYPE_CHECKING:
     import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "data/networks/pilot_sp/plants.csv"
-IPR = ROOT / "data/raw/ipr_ccus/2026-12-13/layer_0004/page_0000.json"
+IPR = data_path("data/raw/ipr_ccus/2026-12-13/layer_0004/page_0000.json")
 OUT = ROOT / "data/supply/sp1c"
 
 ANP_PANEL = "raw/sp/supply/anp/pb-da-etanol.zip"

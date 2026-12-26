@@ -41,6 +41,7 @@ from build_sp2_balance import DAYS, JULY  # noqa: E402
 from run_sp1b_experiments import CELL_KM, Model, forward  # noqa: E402
 
 from geoinfra.network_design import junctions_and_segments, rooted  # noqa: E402
+from geoinfra.paths import logical_name
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "data/processed/pilot_sp/sp1b"
@@ -1368,7 +1369,7 @@ def write_outputs(res: dict) -> None:
             s: sum(c["status"] == s for c in checks) for s in ("pass", "fail", "info")
         },
         "inputs_sha256": {
-            str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p) for p in inputs
+            logical_name(p): sha256_file(p) for p in inputs
         },
         "code_sha256": {
             str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p) for p in code

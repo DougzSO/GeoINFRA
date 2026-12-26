@@ -21,6 +21,8 @@ import shapely
 import yaml
 from shapely.geometry import shape
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -34,7 +36,7 @@ def main() -> int:
     source = (pilot["grid"].get("road_raster") or {}).get("source")
     if not source:
         raise SystemExit("grid.road_raster.source is not declared in pilot.yaml")
-    folder = ROOT / source["raw_folder"]
+    folder = data_path(source["raw_folder"])
     extent = json.loads((ROOT / source["extent"]).read_text("utf-8"))["features"]
     bounds = shapely.union_all([shape(f["geometry"]) for f in extent]).bounds
     fetch_sp1a.OUT = folder.parent

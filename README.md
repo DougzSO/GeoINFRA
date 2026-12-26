@@ -40,6 +40,19 @@ Para instalar as dependências geoespaciais opcionais:
 python -m pip install -e ".[dev,geo]"
 ```
 
+## Dados brutos
+
+Os dados brutos ficam fora do repositório, em `$env:GEOINFRA_DATA_ROOT\raw`.
+Arquivos versionados continuam citando `data/raw/...`: é um nome lógico, resolvido
+por `src/geoinfra/paths.py`.
+
+```powershell
+[Environment]::SetEnvironmentVariable('GEOINFRA_DATA_ROOT', 'D:\Douglas\GeoINFRA_data', 'User')
+```
+
+Abra um novo terminal depois de definir. Sem a variável, os testes que dependem dos
+brutos são pulados e os scripts que os leem falham com o nome dela no erro.
+
 ## Portal local
 
 ```powershell

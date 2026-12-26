@@ -11,6 +11,8 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
+from geoinfra.paths import data_path
+
 pytest.importorskip("geopandas")
 pytest.importorskip("pyproj")
 
@@ -377,7 +379,7 @@ def test_manifest_hashes_match_the_written_files() -> None:
         assert hashlib.sha256((net.OUT / name).read_bytes()).hexdigest() == expected
     assert manifest["checks"]["fail"] == 0
     for rel, expected in manifest["inputs_sha256"].items():
-        path = ROOT / rel
+        path = data_path(rel)
         if path.exists():
             assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, rel
 

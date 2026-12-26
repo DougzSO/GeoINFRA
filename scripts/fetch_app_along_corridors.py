@@ -24,9 +24,11 @@ import shapely
 from pyproj import Transformer
 from shapely.geometry import shape
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "networks" / "pilot_es_hypothetical"
-RAW = ROOT / "data" / "raw" / "lote8c" / "app"
+RAW = data_path("data/raw/lote8c/app")
 WFS = "https://ide.geobases.es.gov.br/geoserver/ows"
 LAYER = "geonode:APPS_1"
 

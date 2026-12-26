@@ -33,13 +33,14 @@ from geoinfra.grid import (
     mark_polygon,
     mask_outside,
 )
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data/raw/sp1a"
+RAW = data_path("data/raw/sp1a")
 OUT = ROOT / "data/processed/pilot_sp/grid500"
 TRACKED = ROOT / "data/networks/pilot_sp/sp1a"
 SITE = ROOT / "site/static/data/modelar/pilot-sp-0"
-CNUC = ROOT / "data/raw/lote8b/layers/cnuc_2025_08.zip"
+CNUC = data_path("data/raw/lote8b/layers/cnuc_2025_08.zip")
 SOURCE_CRS = "EPSG:4674"
 GRID_CRS = (
     "+proj=lcc +lat_1=-20.8 +lat_2=-24.2 +lat_0=-22.5 +lon_0=-48.6 "

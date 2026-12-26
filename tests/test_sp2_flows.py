@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import run_sp2_flows as flows  # noqa: E402
 
 from geoinfra import lp  # noqa: E402
+from geoinfra.paths import data_path  # noqa: E402
 
 NET = flows.REFERENCE
 LEVEL_FACTOR = {"low": 0.8, "central": 1.0, "high": 1.2}
@@ -427,7 +428,7 @@ def test_recorded_run_manifest_matches_its_files():
     for name, digest in manifest["outputs_sha256"].items():
         assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest, name
     for rel, digest in manifest["inputs_sha256"].items():
-        path = ROOT / rel
+        path = data_path(rel)
         if path.exists():
             assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, rel
 

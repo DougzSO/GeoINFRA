@@ -31,11 +31,15 @@ from geoinfra.parameters import (
     resolved_scenario,
     scenario_policy,
 )
+from geoinfra.paths import logical_name, raw_root
 from geoinfra.pilots import LEGACY_PILOT_ID, runnable_pilot
 from geoinfra.runs import validate_run
 
 STORE = ROOT / "data" / "runs" / "local"  # ignored by Git
-PROTECTED = tuple(ROOT / p for p in ("data/networks", "data/raw", "site"))
+PROTECTED = (
+    *(ROOT / p for p in ("data/networks", "data/raw", "site")),
+    raw_root(),
+)
 ENGINE_ID = "geoinfra.least_cost"
 METHOD_ID = "vmbe-0.2-screening"
 LIMITATIONS = (
@@ -57,7 +61,9 @@ def sha256_file(path: Path) -> str:
 
 def _relative(path: Path) -> str:
     path = Path(path).resolve()
-    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+    if path.is_relative_to(ROOT) or path.is_relative_to(raw_root()):
+        return logical_name(path)
+    return str(path)
 
 
 def source_records(

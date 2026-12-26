@@ -11,11 +11,13 @@ from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_PORTS = (
-    ROOT / "data" / "raw" / "lote4" / "antaq-instalacoes-portuarias-2025.zip"
+    data_path("data/raw/lote4/antaq-instalacoes-portuarias-2025.zip")
 )
-DEFAULT_VEN = ROOT / "data" / "raw" / "lote4" / "antaq-ven-2022.zip"
+DEFAULT_VEN = data_path("data/raw/lote4/antaq-ven-2022.zip")
 BRAZIL_ENVELOPE = (-75.0, -35.0, -25.0, 10.0)
 REQUIRED_SHAPEFILE_COMPONENTS = {".shp", ".shx", ".dbf", ".prj"}
 PORT_FIELDS = (

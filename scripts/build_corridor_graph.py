@@ -37,6 +37,7 @@ from pyproj import Transformer
 
 from geoinfra import corridor_graph as cg
 from geoinfra.exploratory import path_to, shortest_tree
+from geoinfra.paths import logical_name
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_CRS = "EPSG:4674"
@@ -54,7 +55,7 @@ def sha256(path: Path) -> str:
 
 def rel(path: Path) -> str:
     try:
-        return path.resolve().relative_to(ROOT).as_posix()
+        return logical_name(path.resolve())
     except ValueError:
         return path.as_posix()
 

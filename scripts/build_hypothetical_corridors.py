@@ -31,14 +31,15 @@ from geoinfra.parameters import (
     engine_settings,
     load_configuration,
 )
+from geoinfra.paths import data_path
 from geoinfra.screening import classify
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "networks" / "pilot_es_hypothetical"
 INTERIM = ROOT / "data" / "interim" / "pilot_es"
-IPR = ROOT / "data" / "raw" / "ipr_ccus" / "2026-12-13"
-L8B = ROOT / "data" / "raw" / "lote8b" / "layers"
-L8C = ROOT / "data" / "raw" / "lote8c" / "layers"
+IPR = data_path("data/raw/ipr_ccus/2026-12-13")
+L8B = data_path("data/raw/lote8b/layers")
+L8C = data_path("data/raw/lote8c/layers")
 LAYER_CRS = "EPSG:4674"
 
 LAND_USE = {

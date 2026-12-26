@@ -4,6 +4,8 @@ import csv
 import importlib.util
 from pathlib import Path
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
 CENTRAL = ROOT / "data" / "supply" / "sp2" / "missing_parameters.csv"
 ACQ_DIR = ROOT / "data" / "supply" / "sp2" / "acquisition"
@@ -80,7 +82,7 @@ def test_evidence_references_are_known_folders_or_existing_files() -> None:
     for row in _read(REGISTER):
         for ref in (r.strip() for r in row["evidence_refs"].split(";")):
             if ref.startswith("repo:"):
-                assert (ROOT / ref[5:]).exists(), (row["param_id"], ref)
+                assert data_path(ref[5:]).exists(), (row["param_id"], ref)
             else:
                 assert ref in EXTERNAL_FOLDERS, (row["param_id"], ref)
 

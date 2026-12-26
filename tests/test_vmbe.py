@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSUMPTIONS = ROOT / "data/assumptions"
 PILOT = ROOT / "data/networks/pilot_es_hypothetical"
@@ -92,7 +94,7 @@ def test_version_8e_splits_one_criterion_and_keeps_the_weights():
 
 def test_local_source_copies_match_their_hash():
     for row in rows("vmbe-sources.csv"):
-        path = ROOT / row["arquivo_local"]
+        path = data_path(row["arquivo_local"])
         if row["arquivo_local"] and path.is_file():
             assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
 

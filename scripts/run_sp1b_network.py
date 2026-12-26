@@ -46,6 +46,7 @@ from geoinfra.network_design import (
     shared_tree,
     sources_served,
 )
+from geoinfra.paths import logical_name
 
 DRAINAGE = ("ibge", "ana")
 TRUNK_THRESHOLDS = (5, 10, 25)
@@ -382,7 +383,7 @@ def main() -> None:
         "units": len(model.plants),
         "excluded_in_test": EXCLUDED,
         "inputs_sha256": {
-            f.relative_to(ROOT).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+            logical_name(f): hashlib.sha256(f.read_bytes()).hexdigest()
             for f in inputs
         },
         "wall_seconds": math.ceil(time.time() - started),

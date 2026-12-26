@@ -24,6 +24,7 @@ from run_sp1b_network import EXCLUDED, NAMED, P, measure, one_at_a_time
 
 from geoinfra.exploratory import event_masks
 from geoinfra.network_design import rooted, shared_tree
+from geoinfra.paths import logical_name
 
 DRAINAGE = ("ibge", "ana", "cpla")
 PATH_WEIGHTS = (0.0, 0.1, 0.25, 0.5, 0.75, 1.0)
@@ -159,7 +160,7 @@ def main() -> None:
         "policy": P,
         "ibge_and_ana_reproduce_recorded_networks": True,
         "inputs_sha256": {
-            f.relative_to(ROOT).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest()
+            logical_name(f): hashlib.sha256(f.read_bytes()).hexdigest()
             for f in inputs
         },
         "wall_seconds": round(time.time() - started),

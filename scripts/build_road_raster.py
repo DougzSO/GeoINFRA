@@ -23,6 +23,7 @@ from pyproj import Transformer
 from shapely.geometry import shape
 
 from geoinfra.grid import GridSpec, line_cells
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_CRS = "EPSG:4674"
@@ -44,7 +45,7 @@ def main() -> int:
     )
     forward = Transformer.from_crs(SOURCE_CRS, cells.crs, always_xy=True)
     mask = np.zeros(cells.shape, np.uint8)
-    pages = sorted((ROOT / spec["source"]["raw_folder"]).glob("page-*.geojson"))
+    pages = sorted(data_path(spec["source"]["raw_folder"]).glob("page-*.geojson"))
     if not pages:
         raise SystemExit("no downloaded pages; run fetch_pilot_road_layer.py first")
     segments = 0

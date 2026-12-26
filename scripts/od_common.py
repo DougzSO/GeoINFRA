@@ -15,8 +15,10 @@ from pathlib import Path
 import numpy as np
 from pyproj import CRS, Transformer
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw" / "od"
+RAW = data_path("data/raw/od")
 INTERIM = ROOT / "data" / "interim" / "od"  # ignored by Git
 OUT = ROOT / "site" / "static" / "data" / "od"
 

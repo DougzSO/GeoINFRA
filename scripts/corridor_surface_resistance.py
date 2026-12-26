@@ -50,6 +50,7 @@ from geoinfra.alternatives import NEIGHBOUR_LENGTH  # noqa: E402
 from geoinfra.arcgis_snapshot import read_features  # noqa: E402
 from geoinfra.exploratory import DIRECTIONS  # noqa: E402
 from geoinfra.grid import GridSpec, line_cells  # noqa: E402
+from geoinfra.paths import data_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CELL_M = 250
@@ -96,7 +97,7 @@ def _reference_cells(pilot: dict, spec: dict, window: GridSpec, ctx) -> set[int]
     wanted = {int(r["asset_id"].rsplit("/", 1)[1]) for r in rows}
     project = projector(ctx.parameters["crs_grid"])
     lines = []
-    for feature in read_features(ROOT / spec["geometry"]["snapshot"]):
+    for feature in read_features(data_path(spec["geometry"]["snapshot"])):
         if feature["attributes"]["FID"] in wanted:
             lines.extend(project(_line(path)) for path in feature["geometry"]["paths"])
     r, c, _ = line_cells(window, np.array(lines, dtype=object))

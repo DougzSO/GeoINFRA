@@ -25,6 +25,7 @@ from run_sp2_alternatives import write_csv
 
 from geoinfra.alt_validation import matched_share, provenance_status
 from geoinfra.alternatives import dilate, near_overlap, path_length_km, zone_of
+from geoinfra.paths import data_path
 
 ALT = ROOT / "data/supply/sp2/alternatives"
 OUT = ALT / "alt-sp2-v3-report"
@@ -475,7 +476,7 @@ def main() -> None:
         for kind, rec in (("code", code), ("data", data)):
             cur = {}
             for name in rec:
-                f = ROOT / name.split(" (")[0]
+                f = data_path(name.split(" (")[0])
                 cur[name] = sha(f) if f.exists() else None
             for r in provenance_status(rec, cur):
                 prov.append({"run": run, "kind": kind} | r)

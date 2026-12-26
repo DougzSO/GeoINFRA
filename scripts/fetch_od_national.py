@@ -25,8 +25,10 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from geoinfra.paths import data_path
+
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw" / "od"
+RAW = data_path("data/raw/od")
 TRACKED = ROOT / "data" / "od" / "acquisition_manifest.json"
 UA = "GeoINFRA-research/0.1 (od-livre phase 1)"
 

@@ -18,9 +18,11 @@ from pyproj import CRS, Geod, Transformer
 from shapely.geometry import MultiLineString, Point, Polygon, box, mapping
 from shapely.ops import nearest_points, unary_union
 
+from geoinfra.paths import data_path, logical_name
+
 ROOT = Path(__file__).resolve().parents[1]
-SNAPSHOT = ROOT / "data/raw/ipr_ccus/2026-12-13"
-CNUC = ROOT / "data/raw/lote8b/layers/cnuc_2025_08.zip"
+SNAPSHOT = data_path("data/raw/ipr_ccus/2026-12-13")
+CNUC = data_path("data/raw/lote8b/layers/cnuc_2025_08.zip")
 TABLES = ROOT / "data/networks/pilot_sp"
 PORTAL = ROOT / "site/static/data/modelar/pilot-sp-0"
 VERSION = "sp-1c"
@@ -579,7 +581,7 @@ def main() -> None:
             "pilot_id": "sp",
             "data_version": VERSION,
             "script": "scripts/build_sp0.py",
-            "inputs": {p.relative_to(ROOT).as_posix(): sha256(p) for p in inputs},
+            "inputs": {logical_name(p): sha256(p) for p in inputs},
             "outputs": {p.relative_to(ROOT).as_posix(): sha256(p) for p in outputs},
         },
         indent=2,
