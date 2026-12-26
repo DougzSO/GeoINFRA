@@ -38,7 +38,7 @@ def test_both_pilots_run_the_dynamic_view_and_es_keeps_corridors_as_a_tab() -> N
     by_id = {p["id"]: p for p in _registry()["pilots"]}
     assert by_id["sp"]["view"] == "dynamic"
     assert by_id["es"]["view"] == "dynamic"
-    # "od" is the national free origin-destination tab (ADR-0040), offered by both pilots
+    # "od" is the national free origin-destination tab (ADR-0040), offered by both
     assert [t["view"] for t in by_id["es"]["view_tabs"]] == [
         "dynamic",
         "corridors",

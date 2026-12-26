@@ -789,7 +789,7 @@ reproducibility). Outputs, all local and git-ignored except the manifests, in
 `data/supply/sp2/alternatives/`: `alt-sp2-v2-validation` (sweep, 58 files, manifest with hashes),
 `alt-sp2-v2-report` (tables for the 131 sources), `alt-sp2-v2-maps-final` (48 maps;
 `alt-sp2-v2-maps` is a first redraw with a known defect, keep or discard). Earlier runs
-`alt-sp2-v1-*` are untouched (hashes in `D:\Douglas\GeoINFRA_local_backup\preservacao-etapa-2-1.sha256`).
+`alt-sp2-v1-*` are untouched (hashes in `D:\_BACKUPS\GeoINFRA\local_backup\preservacao-etapa-2-1.sha256`).
 
 **Sample.** 24 of 131 sources, deterministic (seed 20260101; greedy balance, order-independent):
 8 per tercile of distance to REPLAN, of annual central supply and of share of the reference path
