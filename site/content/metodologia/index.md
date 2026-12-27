@@ -11,14 +11,14 @@ status = "TRIAGEM PRELIMINAR · NÃO VALIDADA"
 
 | Modal | Caminho usado |
 |---|---|
-| Duto | Menor custo numa grade de 1 km que encarece APA, área urbanizada, corpo d'água e declividade |
+| Duto | Menor custo numa grade de 1 km que evita terras indígenas, quilombos e unidades de conservação e encarece APA, área urbanizada, corpo d'água e declividade |
 | Caminhão | Malha rodoviária do IBGE (BC250, 2025) |
 | Trem | Malha ferroviária do IBGE, entre terminais próximos |
 | Navio | Distância entre portos da ANTAQ; é uma distância, não uma rota de navegação |
 
 São comparadas cinco combinações: duto; caminhão; caminhão + trem + caminhão; caminhão + navio + caminhão; duto + navio + caminhão. Nada é ligado só por estar próximo no mapa. O trecho entre o ponto marcado e a rede ou o terminal é cobrado como caminhão.
 
-O duto evita as áreas acima **quando o desvio compensa**, mas pode atravessá-las. Outras restrições (terras indígenas, quilombos, outras categorias de unidade de conservação) não entram no cálculo entre dois pontos.
+O duto desvia de terras indígenas, territórios quilombolas e unidades de conservação (exceto APA, com peso menor). Ele pode passar por elas onde **já existe duto, ferrovia ou rodovia**, ou quando o desvio seria muito longo. É uma preferência de traçado, não um bloqueio nem uma análise legal. Áreas menores que meio quilômetro quadrado podem não ser vistas.
 
 ## Como o custo e o tempo são calculados
 

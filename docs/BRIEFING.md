@@ -45,9 +45,9 @@ em rede marítima, sem calado nem rota.
 
 | Par | Menor LCOT (USD/t) | Combinação |
 |---|---|---|
-| Dentro de SP | 37,92 | duto |
+| Dentro de SP | 37,87 | duto |
 | SP a ES | 89,83 | caminhão, ferrovia e caminhão |
-| Litoral a interior | 91,24 | caminhão, ferrovia e caminhão |
+| Litoral a interior | 91,26 | caminhão, ferrovia e caminhão |
 
 Nos três pares não há alternativa por navio: nenhum porto marítimo fica a menos de 100 km de uma das pontas.
 Esses valores dependem de tarifas de literatura, da superfície W1 e de um escopo de custo parcial; não são

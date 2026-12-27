@@ -3,15 +3,15 @@
 > Gerado por `scripts/build_od_examples.py`. Não editar à mão: rode o script de novo.
 > Triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.
 
-Data de geração: 2026-12-20
-Commit do código: afd4eaf (com alterações locais)
+Data de geração: 2026-12-27
+Commit do código: c404c4d (com alterações locais)
 
 ## Entradas comuns
 
 - Vazão: 1.000 kt/ano, **valor ilustrativo deste documento**; a página não tem vazão padrão.
 - Moeda e ano-base: USD de 2024; variante de oferta: central.
 - Liquefação do caminhão e do trecho não-duto: incluída (ADR-0038).
-- Superfície de custo nacional de 1 km, preset W1 (HIPÓTESE); sem cobrança por travessia.
+- Superfície de custo nacional de 1 km, preset W1 (HIPÓTESE); sem cobrança por travessia; o duto desvia de áreas restritas (ADR-0042).
 - Caminhão: grafo rodoviário IBGE BC250. Ferrovia: malha IBGE BC250 (a malha ANTT não é roteável). Navio: distância na rede marítima de 5 km, sem calado nem rota real.
 - Terminal ou porto "próximo" é filtro em linha reta, não prova de conexão nem de manuseio de CO₂.
 - Parâmetros HIPÓTESE editáveis na página: margem da janela, distância máxima a terminal ou porto e acesso máximo (valores abaixo, por par).
@@ -20,13 +20,13 @@ Coordenadas em EPSG:4674 (lon, lat), as que a página registrou ao clicar no map
 
 ## par-1: dentro de SP
 
-Origem -47,15057; -22,75727 · destino -49,38080; -20,81654 · distância em linha reta 315,6 km · margem 100 km · terminal ou porto a até 100 km · acesso até 50 km.
+Origem -47,15057; -22,75849 · destino -49,38080; -20,81778 · distância em linha reta 315,6 km · margem 100 km · terminal ou porto a até 100 km · acesso até 50 km.
 
 | Alt. | Combinação | Total (km) | Duto | Caminhão | Ferrovia | Navio | CAPEX anualizado | OPEX | Custo anual | LCOT | Selos | Fora do domínio |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| OD-1 | Duto | 334,7 | 334,7 | 0,0 | 0,0 | 0,0 | 32.506.615 | 5.417.769 | 37.924.384 | 37,92 | LITERATURA+HIPÓTESE | não |
-| OD-2 | Caminhão + ferrovia + caminhão | 422,3 | 0,0 | 16,1 | 406,3 | 0,0 | 0 | 45.848.039 | 45.848.039 | 45,85 | LITERATURA+HIPÓTESE | não |
-| OD-3 | Caminhão | 335,7 | 0,0 | 335,7 | 0,0 | 0,0 | 0 | 55.580.325 | 55.580.325 | 55,58 | LITERATURA+HIPÓTESE | não |
+| OD-1 | Duto | 334,3 | 334,3 | 0,0 | 0,0 | 0,0 | 32.461.159 | 5.410.193 | 37.871.353 | 37,87 | LITERATURA+HIPÓTESE | não |
+| OD-2 | Caminhão + ferrovia + caminhão | 418,6 | 0,0 | 12,3 | 406,3 | 0,0 | 0 | 45.313.776 | 45.313.776 | 45,31 | LITERATURA+HIPÓTESE | não |
+| OD-3 | Caminhão | 334,6 | 0,0 | 334,6 | 0,0 | 0,0 | 0 | 55.426.886 | 55.426.886 | 55,43 | LITERATURA+HIPÓTESE | não |
 
 Valores anuais em USD de 2024; LCOT em USD/t. Custo parcial: no caminhão e na ferrovia faltam condicionamento, carga e descarga em hub e terminais; no duto faltam compressão e condicionamento; o LCOT não inclui captura.
 
@@ -43,13 +43,13 @@ Notas das alternativas:
 
 ## par-2: SP-ES
 
-Origem -47,15057; -22,75727 · destino -40,33905; -20,31766 · distância em linha reta 754,8 km · margem 100 km · terminal ou porto a até 100 km · acesso até 50 km.
+Origem -47,15057; -22,75849 · destino -40,33905; -20,31891 · distância em linha reta 754,8 km · margem 100 km · terminal ou porto a até 100 km · acesso até 50 km.
 
 | Alt. | Combinação | Total (km) | Duto | Caminhão | Ferrovia | Navio | CAPEX anualizado | OPEX | Custo anual | LCOT | Selos | Fora do domínio |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| OD-1 | Caminhão + ferrovia + caminhão | 1.208,9 | 0,0 | 12,5 | 1.196,4 | 0,0 | 0 | 89.828.902 | 89.828.902 | 89,83 | LITERATURA+HIPÓTESE | não |
+| OD-1 | Caminhão + ferrovia + caminhão | 1.208,9 | 0,0 | 12,5 | 1.196,4 | 0,0 | 0 | 89.831.683 | 89.831.683 | 89,83 | LITERATURA+HIPÓTESE | não |
 | OD-2 | Duto | 826,0 | 826,0 | 0,0 | 0,0 | 0,0 | 90.218.507 | 15.036.418 | 105.254.925 | 105,25 | LITERATURA+HIPÓTESE | não |
-| OD-3 | Caminhão | 950,9 | 0,0 | 950,9 | 0,0 | 0,0 | 0 | 142.962.306 | 142.962.306 | 142,96 | LITERATURA+HIPÓTESE | não |
+| OD-3 | Caminhão | 950,9 | 0,0 | 950,9 | 0,0 | 0,0 | 0 | 142.965.086 | 142.965.086 | 142,97 | LITERATURA+HIPÓTESE | não |
 
 Valores anuais em USD de 2024; LCOT em USD/t. Custo parcial: no caminhão e na ferrovia faltam condicionamento, carga e descarga em hub e terminais; no duto faltam compressão e condicionamento; o LCOT não inclui captura.
 
@@ -65,13 +65,13 @@ Notas das alternativas:
 
 ## par-3: litoral-interior
 
-Origem -46,29913; -23,95747 · destino -47,93060; -15,77780 · distância em linha reta 925,4 km · margem 100 km · terminal ou porto a até 100 km · acesso até 50 km.
+Origem -46,29913; -23,95869 · destino -47,93060; -15,77908 · distância em linha reta 925,4 km · margem 100 km · terminal ou porto a até 100 km · acesso até 50 km.
 
 | Alt. | Combinação | Total (km) | Duto | Caminhão | Ferrovia | Navio | CAPEX anualizado | OPEX | Custo anual | LCOT | Selos | Fora do domínio |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| OD-1 | Caminhão + ferrovia + caminhão | 1.242,5 | 0,0 | 6,9 | 1.235,7 | 0,0 | 0 | 91.242.299 | 91.242.299 | 91,24 | LITERATURA+HIPÓTESE | não |
-| OD-2 | Duto | 978,7 | 978,7 | 0,0 | 0,0 | 0,0 | 109.283.076 | 18.213.846 | 127.496.922 | 127,50 | LITERATURA+HIPÓTESE | não |
-| OD-3 | Caminhão | 1.069,7 | 0,0 | 1.069,7 | 0,0 | 0,0 | 0 | 159.843.891 | 159.843.891 | 159,84 | LITERATURA+HIPÓTESE | não |
+| OD-1 | Caminhão + ferrovia + caminhão | 1.242,6 | 0,0 | 7,0 | 1.235,7 | 0,0 | 0 | 91.256.736 | 91.256.736 | 91,26 | LITERATURA+HIPÓTESE | não |
+| OD-2 | Duto | 1.002,7 | 1.002,7 | 0,0 | 0,0 | 0,0 | 112.310.804 | 18.718.467 | 131.029.271 | 131,03 | LITERATURA+HIPÓTESE | não |
+| OD-3 | Caminhão | 1.069,8 | 0,0 | 1.069,8 | 0,0 | 0,0 | 0 | 159.858.328 | 159.858.328 | 159,86 | LITERATURA+HIPÓTESE | não |
 
 Valores anuais em USD de 2024; LCOT em USD/t. Custo parcial: no caminhão e na ferrovia faltam condicionamento, carga e descarga em hub e terminais; no duto faltam compressão e condicionamento; o LCOT não inclui captura.
 

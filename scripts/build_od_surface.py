@@ -1,4 +1,4 @@
-"""National 1 km cost surface for the free-OD product (preset W1 as a HYPOTHESIS; ADR-0039).
+"""National 1 km cost surface for the free-OD product (preset W1 as a HYPOTHESIS; ADR-0039, ADR-0042).
 
 Same function as the SP pilot (``scripts/run_sp1b_experiments.py``, ``Context.weights``):
     multiplier = 1 + w_apa*apa + w_urban*urban + w_water*water + w_slope*min(slope%/45, 1)
@@ -36,7 +36,11 @@ W1 = {
     "slope_form": "linear",
 }
 SLOPE_FULL = 45.0
-SCALE = 253  # q-1 spans 0..253 for multiplier 1..5 (max penalty 4)
+# Byte encoding: 1..127 = multiplier 1..5 of W1; adding FLAG marks a restricted cell.
+BASE_STEPS = 126  # q-1 spans 0..126 for the W1 penalty 0..4
+FLAG = 127
+W_RESTRICTED = 30.0  # HYPOTHESIS: value tested for indigenous and quilombola land in the pilots
+RESTRICTED_SHARE = 0.5  # a cell is restricted when half of it or more is inside the areas
 
 
 def project(geoms) -> np.ndarray:
@@ -77,6 +81,37 @@ def cover(geoms: np.ndarray) -> np.ndarray:
     return out
 
 
+def touched(geoms) -> np.ndarray:
+    """Cells crossed by the (lon/lat) lines, sampled every 100 m."""
+    out = np.zeros((ROWS, COLS), bool)
+    lines = shapely.segmentize(project(geoms), 100.0)
+    xy = shapely.get_coordinates(lines)
+    col = np.floor((xy[:, 0] - X0) / CELL).astype(np.int64)
+    row = np.floor((Y0 - xy[:, 1]) / CELL).astype(np.int64)
+    ok = (row >= 0) & (row < ROWS) & (col >= 0) & (col < COLS)
+    out[row[ok], col[ok]] = True
+    return out
+
+
+def corridors() -> np.ndarray:
+    """Cells with an existing duct, railway or road, where a new duct may follow it."""
+    out = np.zeros((ROWS, COLS), bool)
+    for layer in (
+        "dut_trecho_duto_l",
+        "fer_trecho_ferroviario_l",
+        "rod_trecho_rodoviario_l",
+    ):
+        df = pyogrio.read_dataframe(BC250, layer=layer)
+        if "situacaofisica" in df:
+            df = df[
+                ~df.situacaofisica.isin(
+                    ["Abandonada", "Em construção", "Planejada", "Destruída"]
+                )
+            ]
+        out |= touched(df.geometry.to_numpy())
+    return out
+
+
 def main() -> None:
     t0 = time.time()
     info: dict = {}
@@ -101,8 +136,21 @@ def main() -> None:
     info["cnuc_features"] = len(uc)
     info["cnuc_apa_features"] = int(is_apa.sum())
     apa = cover(project(uc[is_apa].geometry.to_numpy()))
-    other_uc = cover(project(uc[~is_apa].geometry.to_numpy()))
     lap("cnuc")
+
+    areas = [uc[~is_apa].geometry.to_numpy()]
+    for name in ("ibge_indigenous_land", "ibge_quilombola"):
+        layer = pyogrio.read_dataframe(RAW / f"territorios/{name}.geojson", columns=[])
+        info[f"{name}_features"] = len(layer)
+        areas.append(layer.geometry.to_numpy())
+    restricted_share = cover(project(shapely.make_valid(np.concatenate(areas))))
+    in_areas = domain & (restricted_share >= RESTRICTED_SHARE)
+    lap("restricted areas")
+    reusable = corridors()
+    restricted = in_areas & ~reusable
+    info["cells_in_restricted_areas"] = int(in_areas.sum())
+    info["cells_exempt_by_existing_corridor"] = int((in_areas & reusable).sum())
+    lap("corridors")
 
     urb = pyogrio.read_dataframe(BC250, layer="lml_area_densamente_edificada_a")
     urban = cover(project(urb.geometry.to_numpy()))
@@ -130,9 +178,10 @@ def main() -> None:
     )
     penalty = np.where(domain, penalty, 0)
     q = np.zeros((ROWS, COLS), np.uint8)
-    q[domain] = np.clip(np.rint(penalty[domain] / 4 * SCALE) + 1, 1, 254).astype(
+    q[domain] = np.clip(np.rint(penalty[domain] / 4 * BASE_STEPS) + 1, 1, FLAG).astype(
         np.uint8
     )
+    q[restricted] += FLAG
     np.save(INTERIM / "surface_q.npy", q)
     np.save(INTERIM / "domain.npy", domain)
 
@@ -161,12 +210,14 @@ def main() -> None:
     lap(f"{len(blocks)} blocks")
 
     stats = {
-        "mean_multiplier_domain": float(1 + penalty[domain].mean()),
+        "mean_multiplier_domain": float(
+            1 + penalty[domain].mean() + W_RESTRICTED * restricted[domain].mean()
+        ),
+        "share_cells_restricted": float(restricted[domain].mean()),
         "share_cells_apa_gt0": float((f["apa"][domain] > 0).mean()),
         "share_cells_urban_gt0": float((f["urban"][domain] > 0).mean()),
         "share_cells_water_gt0": float((f["water"][domain] > 0).mean()),
         "mean_slope_pct_domain": float(slope[domain].mean()),
-        "share_cells_other_uc_gt0_not_in_surface": float((other_uc[domain] > 0).mean()),
     }
     index = {
         "schema": "geoinfra.od.surface/1",
@@ -177,21 +228,25 @@ def main() -> None:
             "dtype": "uint8",
             "block_file": "gzip of row-major uint8, 256 x 256, row 0 = north",
             "q0": "NoData (outside Brazil)",
-            "q_1_254": "multiplier = 1 + (q - 1) * 4 / 253  (1 = no penalty, 5 = all four factors at maximum)",
-            "scale_denominator": SCALE,
+            "q_1_127": "multiplier = 1 + (q - 1) * 4 / 126  (1 = no penalty, 5 = all four factors at maximum)",
+            "q_128_254": "restricted cell: the multiplier of q - 127, plus w_restricted",
+            "scale_denominator": BASE_STEPS,
+            "restricted_flag": FLAG,
+            "w_restricted": W_RESTRICTED,
         },
-        "function": "multiplier = 1 + w_apa*apa + w_urban*urban + w_water*water + w_slope*min(slope_pct/45,1)",
+        "function": "multiplier = 1 + w_apa*apa + w_urban*urban + w_water*water + w_slope*min(slope_pct/45,1) + w_restricted*restricted",
+        "restricted_rule": "indigenous land, quilombola territory and CNUC units other than APA covering half of the cell or more; not applied where an existing duct, railway or road crosses the cell (HYPOTHESIS, ADR-0042)",
         "preset": {"name": "W1", **W1, "status": "HYPOTHESIS"},
         "step_cost_rule": "8 neighbours, step = length_km * (m_a + m_b) / 2, as geoinfra.exploratory.step_weights",
         "not_included": [
             "river, road and rail crossing charges (k=0.5 in W1)",
-            "exclusion classes (parks, indigenous land, quilombola): not used by W1 in the pilot either",
-            "CNUC categories other than APA (counted in stats, not in the multiplier)",
+            "legal analysis of any area: the penalty is a routing preference, not a verdict",
         ],
         "sources": [
             "SRTM v4.1 3 arc-second (slope, mean of every 2nd pixel per cell)",
             "IBGE BC250 2025 (country, densely built-up areas, water bodies)",
-            "CNUC 2025_08 (APA = category 'Area de Protecao Ambiental')",
+            "CNUC 2025_08 (APA = category 'Area de Protecao Ambiental'; other categories restricted)",
+            "IBGE Censo 2022: indigenous land and quilombola territories",
         ],
         "stats": stats,
         "info": info,

@@ -124,7 +124,11 @@
   /* ---------- the surface: window, blocks, least cost ---------- */
   const MULT = new Float64Array(256);
   MULT[0] = Infinity; // q = 0 is NoData (outside Brazil)
-  for (let q = 1; q < 256; q += 1) MULT[q] = 1 + ((q - 1) * 4) / 253;
+  // 1..127: multiplier 1..5; 128..254: restricted cell (ADR-0042), the same plus W_RESTRICTED
+  const RESTRICTED_FLAG = 127, W_RESTRICTED = 30;
+  for (let q = 1; q < 256; q += 1) {
+    MULT[q] = q <= RESTRICTED_FLAG ? 1 + ((q - 1) * 4) / 126 : 1 + ((q - 1 - RESTRICTED_FLAG) * 4) / 126 + W_RESTRICTED;
+  }
 
   const cellOf = (grid, x, y) => [Math.floor((grid.y0 - y) / grid.cell_m), Math.floor((x - grid.x0) / grid.cell_m)];
   const cellCenter = (grid, row, col) => [grid.x0 + (col + 0.5) * grid.cell_m, grid.y0 - (row + 0.5) * grid.cell_m];

@@ -109,7 +109,7 @@
     const panel = el("aside", { class: "dyn-panel", "aria-label": "Parâmetros" });
     root.append(el("div", { class: "dyn-layout", "data-od": "layout" }, panel,
       el("div", { class: "dyn-main" },
-        el("p", { class: "dyn-notice", role: "note", text: "Triagem em grade nacional de 1 km. Superfície de custo do duto com o preset W1: HIPÓTESE, definido para o SP e não calibrado para o Brasil. Caminhão no grafo rodoviário IBGE BC250; ferrovia na malha IBGE BC250 (a malha ANTT não é roteável); navio por distância na rede marítima de 5 km (sem calado nem rota). Terminal ou porto a menos da distância máxima é um filtro em linha reta, não prova de ligação nem de manuseio de CO₂. Não é rota validada, orçamento nem parecer de viabilidade." }),
+        el("p", { class: "dyn-notice", role: "note", text: "Triagem em grade nacional de 1 km. O duto desvia de terras indígenas, quilombos e unidades de conservação, salvo onde já há duto, ferrovia ou rodovia. Superfície de custo com o preset W1: HIPÓTESE, definido para o SP e não calibrado para o Brasil. Caminhão no grafo rodoviário IBGE BC250; ferrovia na malha IBGE BC250 (a malha ANTT não é roteável); navio por distância na rede marítima de 5 km (sem calado nem rota). Terminal ou porto a menos da distância máxima é um filtro em linha reta, não prova de ligação nem de manuseio de CO₂. Não é rota validada, orçamento nem parecer de viabilidade." }),
         el("div", { class: "dyn-bar" }, calc, clear, state),
         mapBox, results, exportBox,
         el("h3", { text: "Execuções salvas" }), el("div", { class: "dyn-savebar" }, saveName, saveBtn), savedBox)));

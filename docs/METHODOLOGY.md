@@ -472,7 +472,8 @@ All national products are derived, light files in `site/static/data/od/`; the ra
 |---|---|
 | Slope | SRTM v4.1, 3 arc-second, void-filled (JARVIS *et al.*, 2008; original mission in FARR *et al.*, 2007) |
 | Roads, rail, water bodies, built-up area, country | IBGE BC250, version 2025 (IBGE, 2025) |
-| Protected areas (APA category) | CNUC, August 2025 (BRASIL, 2025) |
+| Protected areas | CNUC, August 2025 (BRASIL, 2025) |
+| Indigenous land and quilombola territories | IBGE, Censo 2022, WFS (access: 27 Dec 2026) |
 | Port installations, sea ports | ANTAQ, installations of 6 May 2025 (ANTAQ, 2025) |
 | Inland waterways (evaluated; not used by the view) | ANTAQ, VEN 2022 (ANTAQ, 2022) |
 | Rail terminals | IPR platform (PUCRS, 2024) and the container-terminal mirror of Infra S.A. (INFRA S.A., 2026) |
@@ -488,11 +489,16 @@ A 1 km national grid (Albers equal-area, GRS80; 4 608 × 4 608 cells, in 256 × 
 with a SHA-256 in the index). Cell multiplier, same function as the SP pilot with preset **W1**
 (all weights 1.0; **HIPÓTESE**, defined for SP and not calibrated for Brazil):
 
-`m = 1 + w_apa·apa + w_urban·urban + w_water·water + w_slope·min(slope%/45, 1)`
+`m = 1 + w_apa·apa + w_urban·urban + w_water·water + w_slope·min(slope%/45, 1) + w_restricted·restricted`
 
-with each factor the fraction of the cell covered (4 × 4 sampling). Step rule: 8 neighbours, length times the mean
+with each factor the fraction of the cell covered (4 × 4 sampling). `restricted` is 0 or 1
+([ADR-0042](decisions/ADR-0042-areas-restritas-na-superficie-od.md)): 1 when half of the cell or more is inside
+indigenous land or a quilombola territory (IBGE, Censo 2022) or a CNUC unit of any category other than APA, and
+no existing duct, railway or road of the BC250 crosses the cell. `w_restricted` = 30 (**HIPÓTESE**: the value tested
+for indigenous and quilombola land in the pilots). It is a penalty, not a block and not a legal verdict. Step rule: 8 neighbours, length times the mean
 multiplier of the two cells. Differences from SP, all declared: no crossing charge for rivers, roads and rail;
-built-up area from BC250 (not the 2022 urbanised areas of SP); only the APA category of CNUC; SRTM of CIAT instead
+built-up area from BC250 (not the 2022 urbanised areas of SP); the APA category of CNUC weighs as in SP and the
+other categories enter as restricted; SRTM of CIAT instead
 of the AWS tiles; cells without SRTM pixels get slope 0. A national result is a 1 km screening and is not compared
 cell by cell with the 500 m pilots. The surface is **not yet validated** against the SP surface.
 
@@ -558,6 +564,8 @@ their numbers from `docs/results/` only (tested).
 ### 10A.10 Limitations
 
 - Result in 1 km, W1, no crossing charge; not validated against the 500 m SP surface.
+- Restricted areas are avoided by a high cost weight, not forbidden (10A.2); reusing a corridor assumes, without
+  checking, that right-of-way can be obtained there.
 - Ship: distance in a 5 km sea network, no draught, no real route; cost from a European table.
 - The straight-line terminal filter does not prove connection or CO₂ handling; the access leg is billed as truck.
 - Rail is the IBGE network only; ANTT is not routable, and its licence (CC BY-ND 3.0 on the page) is unconfirmed at

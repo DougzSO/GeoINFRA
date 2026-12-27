@@ -5,7 +5,7 @@ manifest with URL, institution, access date (UTC), size and SHA-256 of every fil
 Existing files of the expected size are kept (the run resumes). When a URL fails, the
 declared official alternative is tried and the failure is recorded in the manifest.
 
-    python scripts/fetch_od_national.py [--only srtm ibge cnuc antaq antt ipr] [--root DIR]
+    python scripts/fetch_od_national.py [--only srtm ibge territorios cnuc antaq antt ipr] [--root DIR]
 
 Tracked output (small): ``data/od/acquisition_manifest.json``. See ADR-0039.
 """
@@ -35,6 +35,10 @@ UA = "GeoINFRA-research/0.1 (od-livre phase 1)"
 IBGE_URL = (
     "https://geoftp.ibge.gov.br/cartas_e_mapas/bases_cartograficas_continuas/bc250/"
     "versao2025/geopackage/bc250_gpkg_2026-03-03.zip"
+)
+IBGE_WFS = (
+    "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0"
+    "&request=GetFeature&outputFormat=application/json&srsName=EPSG:4674&typeNames="
 )
 CNUC_URL = (
     "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/"
@@ -169,6 +173,21 @@ def plan(only: set[str]) -> list[dict]:
                 kind="http",
             )
         )
+    if want("territorios"):
+        for lid, layer, desc in (
+            ("ibge_indigenous_land", "qg_2022_610_terraindigena__v02", "Terras indigenas, Censo 2022"),
+            ("ibge_quilombola", "qg_2022_620_territorioquilombola__v02", "Territorios quilombolas, Censo 2022"),
+        ):
+            jobs.append(
+                entry(
+                    lid,
+                    "IBGE",
+                    desc,
+                    IBGE_WFS + "CGMAT:" + layer,
+                    RAW / f"territorios/{lid}.geojson",
+                    kind="http",
+                )
+            )
     if want("cnuc"):
         jobs.append(
             entry(

@@ -1,6 +1,27 @@
 {
  "schema": "geoinfra.od.acquisition/1",
  "note": "Raw files live in data/raw/od/ (ignored by Git). 404 on an SRTM tile means a tile without land (sea only).",
+ "runs": [
+  {
+   "only": "all",
+   "wall_seconds": 590.5,
+   "finished_utc": "2026-12-20 (first full run; ArcGIS layers of Infra S.A. failed with HTTP 500 and were repaired in the second run)"
+  },
+  {
+   "only": [
+    "antt"
+   ],
+   "wall_seconds": 1.6,
+   "finished_utc": "2026-12-20"
+  },
+  {
+   "only": [
+    "territorios"
+   ],
+   "wall_seconds": 10.1,
+   "finished_utc": "2026-12-27T16:12:35Z"
+  }
+ ],
  "files": [
   {
    "layer": "antaq_installations",
@@ -86,6 +107,40 @@
    "bytes": 863971886,
    "sha256": "ff223482c743b81fff6b422378e6ada9406abedcff3f9768afb7cbef1da80781",
    "seconds": 358.4
+  },
+  {
+   "layer": "ibge_indigenous_land",
+   "institution": "IBGE",
+   "dataset": "Terras indigenas, Censo 2022",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4674&typeNames=CGMAT:qg_2022_610_terraindigena__v02",
+   "file": "territorios/ibge_indigenous_land.geojson",
+   "kind": "http",
+   "accessed_utc": "2026-12-27T16:12:35Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 38798607,
+   "sha256": "21abad03970df04db13397653a2ed6e9361b063457c61f9d340cb22e736c1ab6",
+   "seconds": 10.1
+  },
+  {
+   "layer": "ibge_quilombola",
+   "institution": "IBGE",
+   "dataset": "Territorios quilombolas, Censo 2022",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json&srsName=EPSG:4674&typeNames=CGMAT:qg_2022_620_territorioquilombola__v02",
+   "file": "territorios/ibge_quilombola.geojson",
+   "kind": "http",
+   "accessed_utc": "2026-12-27T16:12:28Z",
+   "result": {
+    "ok": true,
+    "http": 200,
+    "reused": false
+   },
+   "bytes": 5393171,
+   "sha256": "b85280b65d4447affd8a1f613adacc0d1ced24177925ecf8fc9aa05c28ceac4e",
+   "seconds": 2.5
   },
   {
    "layer": "infra_rail_container_terminals",
@@ -1244,20 +1299,6 @@
     "error": "HTTP 404"
    },
    "seconds": 0.7
-  }
- ],
- "runs": [
-  {
-   "only": "all",
-   "wall_seconds": 590.5,
-   "finished_utc": "2026-12-20 (first full run; ArcGIS layers of Infra S.A. failed with HTTP 500 and were repaired in the second run)"
-  },
-  {
-   "only": [
-    "antt"
-   ],
-   "wall_seconds": 1.6,
-   "finished_utc": "2026-12-20"
   }
  ]
 }

@@ -30,6 +30,8 @@ em [METHODOLOGY, seção 10A](../METHODOLOGY.md) e em [ADR-0040](../decisions/AD
   modais (no duto faltam compressão e condicionamento; no caminhão e na ferrovia faltam condicionamento, carga e
   descarga em hub e terminais) e o LCOT não inclui captura.
 - O traçado do duto é o menor custo em grade de 1 km com a superfície W1 (hipótese); não é rota de engenharia.
+  O duto desvia de terras indígenas, quilombos e unidades de conservação (exceto APA), salvo onde já há duto,
+  ferrovia ou rodovia ([ADR-0042](../decisions/ADR-0042-areas-restritas-na-superficie-od.md)).
   Caminhão e ferrovia seguem as malhas do IBGE; terminal ou porto "próximo" é só um filtro em linha reta.
 - Uma combinação ausente tem **motivo explícito** (por exemplo, nenhum porto marítimo dentro da distância máxima).
 
@@ -39,9 +41,9 @@ Vazão ilustrativa de 1.000 kt/ano, apenas para este documento (a página não t
 
 | Par | Linha reta (km) | Menor LCOT (USD/t) | Combinação | Maior LCOT (USD/t) | Combinação |
 |---|---|---|---|---|---|
-| Dentro de SP | 315,6 | 37,92 | duto (334,7 km) | 55,58 | caminhão (335,7 km) |
-| SP a ES | 754,8 | 89,83 | caminhão + ferrovia + caminhão (1.208,9 km) | 142,96 | caminhão (950,9 km) |
-| Litoral a interior | 925,4 | 91,24 | caminhão + ferrovia + caminhão (1.242,5 km) | 159,84 | caminhão (1.069,7 km) |
+| Dentro de SP | 315,6 | 37,87 | duto (334,3 km) | 55,43 | caminhão (334,6 km) |
+| SP a ES | 754,8 | 89,83 | caminhão + ferrovia + caminhão (1.208,9 km) | 142,97 | caminhão (950,9 km) |
+| Litoral a interior | 925,4 | 91,26 | caminhão + ferrovia + caminhão (1.242,6 km) | 159,86 | caminhão (1.069,8 km) |
 
 Em todos os pares a combinação com navio não existe: não há porto marítimo a menos de 100 km de uma das pontas
 (motivos completos em `docs/results/od.md`). No par dentro de SP o duto fica abaixo das demais; nos pares longos

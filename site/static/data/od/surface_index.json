@@ -16,10 +16,14 @@
   "dtype": "uint8",
   "block_file": "gzip of row-major uint8, 256 x 256, row 0 = north",
   "q0": "NoData (outside Brazil)",
-  "q_1_254": "multiplier = 1 + (q - 1) * 4 / 253  (1 = no penalty, 5 = all four factors at maximum)",
-  "scale_denominator": 253
+  "q_1_127": "multiplier = 1 + (q - 1) * 4 / 126  (1 = no penalty, 5 = all four factors at maximum)",
+  "q_128_254": "restricted cell: the multiplier of q - 127, plus w_restricted",
+  "scale_denominator": 126,
+  "restricted_flag": 127,
+  "w_restricted": 30.0
  },
- "function": "multiplier = 1 + w_apa*apa + w_urban*urban + w_water*water + w_slope*min(slope_pct/45,1)",
+ "function": "multiplier = 1 + w_apa*apa + w_urban*urban + w_water*water + w_slope*min(slope_pct/45,1) + w_restricted*restricted",
+ "restricted_rule": "indigenous land, quilombola territory and CNUC units other than APA covering half of the cell or more; not applied where an existing duct, railway or road crosses the cell (HYPOTHESIS, ADR-0042)",
  "preset": {
   "name": "W1",
   "w_apa": 1.0,
@@ -32,26 +36,30 @@
  "step_cost_rule": "8 neighbours, step = length_km * (m_a + m_b) / 2, as geoinfra.exploratory.step_weights",
  "not_included": [
   "river, road and rail crossing charges (k=0.5 in W1)",
-  "exclusion classes (parks, indigenous land, quilombola): not used by W1 in the pilot either",
-  "CNUC categories other than APA (counted in stats, not in the multiplier)"
+  "legal analysis of any area: the penalty is a routing preference, not a verdict"
  ],
  "sources": [
   "SRTM v4.1 3 arc-second (slope, mean of every 2nd pixel per cell)",
   "IBGE BC250 2025 (country, densely built-up areas, water bodies)",
-  "CNUC 2025_08 (APA = category 'Area de Protecao Ambiental')"
+  "CNUC 2025_08 (APA = category 'Area de Protecao Ambiental'; other categories restricted)",
+  "IBGE Censo 2022: indigenous land and quilombola territories"
  ],
  "stats": {
-  "mean_multiplier_domain": 1.2252507209777832,
+  "mean_multiplier_domain": 8.929492070186805,
+  "share_cells_restricted": 0.2568080449736341,
   "share_cells_apa_gt0": 0.05817731080771382,
   "share_cells_urban_gt0": 0.00799714332418072,
   "share_cells_water_gt0": 0.044840446136159375,
-  "mean_slope_pct_domain": 6.609847545623779,
-  "share_cells_other_uc_gt0_not_in_surface": 0.138756362657483
+  "mean_slope_pct_domain": 6.609847545623779
  },
  "info": {
   "domain_cells": 8521793,
   "cnuc_features": 3122,
   "cnuc_apa_features": 508,
+  "ibge_indigenous_land_features": 573,
+  "ibge_quilombola_features": 495,
+  "cells_in_restricted_areas": 2213753,
+  "cells_exempt_by_existing_corridor": 25288,
   "domain_cells_without_slope": 123694
  },
  "blocks": [
@@ -59,1383 +67,1383 @@
    "file": "b_00_04.u8.gz",
    "row": 0,
    "col": 4,
-   "bytes_gz": 9615,
-   "sha256_gz": "fcb6b1da3ff55053e0cd1eb327bf9bdd4dfa89407e257d45515d18c936aac624",
+   "bytes_gz": 8510,
+   "sha256_gz": "13c8dd628f7f8fca48c8bf80bffb4977e3f43c250f9d5298eb7b026c661a6bdf",
    "land_cells": 12980
   },
   {
    "file": "b_00_05.u8.gz",
    "row": 0,
    "col": 5,
-   "bytes_gz": 20001,
-   "sha256_gz": "f4c0bed562d8d54f5b2fa40e8cd3fc3c5bae3fbff492130e660a652415cc8464",
+   "bytes_gz": 18063,
+   "sha256_gz": "95730cb8426e6d30b562647ef2106b09ec3fa8c877d001b159dcdc75a96563f2",
    "land_cells": 31654
   },
   {
    "file": "b_00_06.u8.gz",
    "row": 0,
    "col": 6,
-   "bytes_gz": 11623,
-   "sha256_gz": "6791bb9a14f0bc5b6ba2a51f61605f9da320e5762fbca578c0e11a2c730669a2",
+   "bytes_gz": 10684,
+   "sha256_gz": "bda05e5b13c70250b4ac970d66e8b80e9f599b80f2bbf20c51e217166da6a468",
    "land_cells": 21322
   },
   {
    "file": "b_00_09.u8.gz",
    "row": 0,
    "col": 9,
-   "bytes_gz": 3573,
-   "sha256_gz": "c3fef145454d8324d53fa287b940e828419bb5b9ad09cf67607a06aa86c2b9e8",
+   "bytes_gz": 3101,
+   "sha256_gz": "232949fccf0f2846b5b712cc196ec17739211bfa8227834c5d705e980051f0b3",
    "land_cells": 5086
   },
   {
    "file": "b_00_10.u8.gz",
    "row": 0,
    "col": 10,
-   "bytes_gz": 4828,
-   "sha256_gz": "95b09921ba17137a69f569d5f2dd1cb94d80f2814c08a0c670aac82bec3c83b8",
+   "bytes_gz": 3982,
+   "sha256_gz": "cddc1e07c18721370b8fe9af4eae8104aa2063c222dd85ed107993734ec85401",
    "land_cells": 8742
   },
   {
    "file": "b_01_01.u8.gz",
    "row": 1,
    "col": 1,
-   "bytes_gz": 284,
-   "sha256_gz": "1c517af2c3546e8ac0f9995c9517d503dce040a623b87f1cab365a6efc6b6db9",
+   "bytes_gz": 255,
+   "sha256_gz": "d9d1853f9f5150d1c5f2f1befd2734f10c6db8710179322caf8f003a6bf73b6c",
    "land_cells": 166
   },
   {
    "file": "b_01_02.u8.gz",
    "row": 1,
    "col": 2,
-   "bytes_gz": 8976,
-   "sha256_gz": "71f80ed142e77a30e8eae29b83b5cc6940d1b68215e12e55ad5d6cdfbe293aaa",
+   "bytes_gz": 6392,
+   "sha256_gz": "8bb6bab3d8e93ca2abde9820b9692f7f5800c9dc95947a7f0e7211bcdbde56a3",
    "land_cells": 20244
   },
   {
    "file": "b_01_03.u8.gz",
    "row": 1,
    "col": 3,
-   "bytes_gz": 3451,
-   "sha256_gz": "42df6ab5f8a037d189ccd495259893c7defec10386420b2e0bdf63b1d0ffa2fa",
+   "bytes_gz": 2680,
+   "sha256_gz": "c302ba1717a4f75e0be1bea12b0c6a10778d2c426b06de18d7e15296588a83c6",
    "land_cells": 6617
   },
   {
    "file": "b_01_04.u8.gz",
    "row": 1,
    "col": 4,
-   "bytes_gz": 22620,
-   "sha256_gz": "6466fa98b4e7de31e194671fb0c74149c7f4bbd0bd39328a33f738643685d9e5",
+   "bytes_gz": 18783,
+   "sha256_gz": "d94322adb1549c24f49df9bed4f80763a0e883aa8aeb7452396e9ecb162f7363",
    "land_cells": 34522
   },
   {
    "file": "b_01_05.u8.gz",
    "row": 1,
    "col": 5,
-   "bytes_gz": 34624,
-   "sha256_gz": "234fcbfdf87a45699564789c59a1c8c4efb095d72801905babe0bb80ef4abf6f",
+   "bytes_gz": 28268,
+   "sha256_gz": "01b628f1f86d74445978675166cb8792a1eb418454515cd9ec3e2ff71537e2c8",
    "land_cells": 65536
   },
   {
    "file": "b_01_06.u8.gz",
    "row": 1,
    "col": 6,
-   "bytes_gz": 21721,
-   "sha256_gz": "d9bfee4a081dfd669d5a7ac8c781ec075d9146a0f76ab27d758fb2cdb9dc398b",
+   "bytes_gz": 18467,
+   "sha256_gz": "e45dd817f8246f7a54441797c73703df3026f01f41a0a6e9b5627cabbcbe01f1",
    "land_cells": 37211
   },
   {
    "file": "b_01_07.u8.gz",
    "row": 1,
    "col": 7,
-   "bytes_gz": 20011,
-   "sha256_gz": "81f479b5f1222ea4b0429bf171897fffac71ffcb331804a9d7c6cb8c3df161fb",
+   "bytes_gz": 16088,
+   "sha256_gz": "b6f3cc1ea42f713cd146ec2f70d6de9bbc3c47d7f7bc7504058ba86965c42c9e",
    "land_cells": 30621
   },
   {
    "file": "b_01_08.u8.gz",
    "row": 1,
    "col": 8,
-   "bytes_gz": 29537,
-   "sha256_gz": "775af85dbb05ec38741705cf26c6db9dcaa7fdf83f0a044a6d7ce61add66bedc",
+   "bytes_gz": 23731,
+   "sha256_gz": "506f94906f9caab2dd3ddd73d2f3aae15aa86fb8ea90bca9363051e5a6af4cd7",
    "land_cells": 46416
   },
   {
    "file": "b_01_09.u8.gz",
    "row": 1,
    "col": 9,
-   "bytes_gz": 30651,
-   "sha256_gz": "eb94c7aead60941a8469829f6a7067996ecb6b6810cf264e55023279b1914600",
+   "bytes_gz": 25253,
+   "sha256_gz": "60807764b35d91e8c0eab20023f37a26227fc3c69649d4901ac2c8cb34d5e6ac",
    "land_cells": 52762
   },
   {
    "file": "b_01_10.u8.gz",
    "row": 1,
    "col": 10,
-   "bytes_gz": 20010,
-   "sha256_gz": "18c9c4cfcde0068e72ae15395b9276a2c8695f1f3ec9947b64404bdc803eeb98",
+   "bytes_gz": 16306,
+   "sha256_gz": "e35f0b02e787c8cc953a0f21547c71a8d59610964f19a4e2e28b6645f5697be7",
    "land_cells": 36826
   },
   {
    "file": "b_02_01.u8.gz",
    "row": 2,
    "col": 1,
-   "bytes_gz": 1156,
-   "sha256_gz": "d1e739ba854254483fcc775b30a9de66b95e7821563dc5a8e8406725da51aba7",
+   "bytes_gz": 919,
+   "sha256_gz": "3ac0a9b761c5988167a372925830a5461b8bde6df869b05f9a9268c2d6117a3d",
    "land_cells": 1596
   },
   {
    "file": "b_02_02.u8.gz",
    "row": 2,
    "col": 2,
-   "bytes_gz": 23459,
-   "sha256_gz": "f1bbf28e87ad62abc95b187fa5a9922a33105b70d32abff9f959847c9b6350b4",
+   "bytes_gz": 16601,
+   "sha256_gz": "ab2f11383b1fa4bb9d8919482bdce67b90bb2e3b6ff023f4134fbc4fb682bc40",
    "land_cells": 58099
   },
   {
    "file": "b_02_03.u8.gz",
    "row": 2,
    "col": 3,
-   "bytes_gz": 29778,
-   "sha256_gz": "6453163a07f8966d8f6596846032ed178147b7d7413366468513437f4e0dea06",
+   "bytes_gz": 23344,
+   "sha256_gz": "e008abd5f6f1d44b1e5ac02c686203f4d31b06fb573280637a05385ce2d88ff9",
    "land_cells": 63978
   },
   {
    "file": "b_02_04.u8.gz",
    "row": 2,
    "col": 4,
-   "bytes_gz": 27156,
-   "sha256_gz": "7df92ebfa666c70f1a36195b430156a186ea8f72635226b16a3280ea119d4753",
+   "bytes_gz": 20727,
+   "sha256_gz": "7ff3fdeb862cefa82cc9df962ba7793a2c546dac7a781943e63955e6f7baabbe",
    "land_cells": 65536
   },
   {
    "file": "b_02_05.u8.gz",
    "row": 2,
    "col": 5,
-   "bytes_gz": 29869,
-   "sha256_gz": "0460efc6e02e58de799f8c979bbc80d98bf057ca799507b280d222d9785dc92e",
+   "bytes_gz": 23822,
+   "sha256_gz": "43ce03beecc9c88a4e5b0daeaf20c71e89f07836b4931294c1b4102784a1ba16",
    "land_cells": 65536
   },
   {
    "file": "b_02_06.u8.gz",
    "row": 2,
    "col": 6,
-   "bytes_gz": 38941,
-   "sha256_gz": "507f103a437c3b3c75d4b2ac68a3f1dc982a9367e2140cff6c1893478c1e3088",
+   "bytes_gz": 32779,
+   "sha256_gz": "fd5cb2e3d66593eb22eed0d078192ac1575a50a40399dda9a23c9a103d770958",
    "land_cells": 65536
   },
   {
    "file": "b_02_07.u8.gz",
    "row": 2,
    "col": 7,
-   "bytes_gz": 40791,
-   "sha256_gz": "00188bcac3d6a9206572328965fb11bea3745895b707483fbc0a8a3b1c6e1ae8",
+   "bytes_gz": 33311,
+   "sha256_gz": "454f1b477dd67830b1d26f97e9c3c88a8a39cfa59592ccb22538c1dee9f3ff5e",
    "land_cells": 65536
   },
   {
    "file": "b_02_08.u8.gz",
    "row": 2,
    "col": 8,
-   "bytes_gz": 41566,
-   "sha256_gz": "67b80d3c85ea1859bc74de2c7df9c0e7f3a9e84fa7e704eae9f4a47e4b370a5c",
+   "bytes_gz": 34441,
+   "sha256_gz": "94083ded1df809448bb18c50e4867954a1f0c88148b21e25eeb62f205b4a8ac6",
    "land_cells": 65536
   },
   {
    "file": "b_02_09.u8.gz",
    "row": 2,
    "col": 9,
-   "bytes_gz": 41184,
-   "sha256_gz": "f1b81cf6ba13ac9086365aa30d931fcfe24330916d111ed92cbaba2d31f55519",
+   "bytes_gz": 35789,
+   "sha256_gz": "76d26ec3101ffd28ae2e2344de53f497720a2b95a1c854a0179a4d7333ef9393",
    "land_cells": 65536
   },
   {
    "file": "b_02_10.u8.gz",
    "row": 2,
    "col": 10,
-   "bytes_gz": 29681,
-   "sha256_gz": "3b49b9af5d3fd933d22b2fcecab19f14a776deb1668850e278bd6876fe5d6710",
+   "bytes_gz": 23068,
+   "sha256_gz": "26e3429b7dd611757ff9ae25c2768aca49947a55f03f3265aa1292c1645786ff",
    "land_cells": 61058
   },
   {
    "file": "b_02_11.u8.gz",
    "row": 2,
    "col": 11,
-   "bytes_gz": 14375,
-   "sha256_gz": "fc5cd6135f7fa343ff18d2ba7bac2b6e69ee13c069ef10ab2d617a91aaf77f98",
+   "bytes_gz": 11186,
+   "sha256_gz": "4ea183d61c64771c0078b53308617d39c7d429fa1c2e25dd5d56ad7eab28a83f",
    "land_cells": 30477
   },
   {
    "file": "b_02_12.u8.gz",
    "row": 2,
    "col": 12,
-   "bytes_gz": 7244,
-   "sha256_gz": "e66881b42e366d927675efe6e35fc5cece909e2c0a4f5a04b4040b191b5bdca5",
+   "bytes_gz": 6246,
+   "sha256_gz": "8634be76a040fffef904a4356879003c53cfce85fc71c3b4b9998e518ac7e8f3",
    "land_cells": 10812
   },
   {
    "file": "b_03_02.u8.gz",
    "row": 3,
    "col": 2,
-   "bytes_gz": 23614,
-   "sha256_gz": "8920bf8021afcdca97834e2cc57bacb8d9ab9dffbcfdaf53e8b74e1ffedcfa07",
+   "bytes_gz": 18274,
+   "sha256_gz": "d13f17f40028cc915742b054ea66f06541c8f9af8cd2812dc8952bca12ad2201",
    "land_cells": 53189
   },
   {
    "file": "b_03_03.u8.gz",
    "row": 3,
    "col": 3,
-   "bytes_gz": 28334,
-   "sha256_gz": "3392336b621d92e7520c33b1c8805e2472824d0d31822eb79ea5fadd4569d906",
+   "bytes_gz": 22881,
+   "sha256_gz": "586b9f9bba05e7cb20b19baa4f1b17c6f40d715facb9f496de5ecba825db4c79",
    "land_cells": 65536
   },
   {
    "file": "b_03_04.u8.gz",
    "row": 3,
    "col": 4,
-   "bytes_gz": 25808,
-   "sha256_gz": "4e1a627ed69af56fc37d3291387b9861960fbdd272e08c88374537598bc5c575",
+   "bytes_gz": 20041,
+   "sha256_gz": "34c7ce77cd82d2a6e518ae00720322620e8066b2375cfe81bcdd19c0a68ff514",
    "land_cells": 65536
   },
   {
    "file": "b_03_05.u8.gz",
    "row": 3,
    "col": 5,
-   "bytes_gz": 29747,
-   "sha256_gz": "f1992df7cee4ec822bd9aa00221e30b29a06fb46f4f86568eac6b67da45bd995",
+   "bytes_gz": 23760,
+   "sha256_gz": "e05c0463f9c6e3ac110d765eba9b122debe94f6080735cef4172e6a825aef22e",
    "land_cells": 65536
   },
   {
    "file": "b_03_06.u8.gz",
    "row": 3,
    "col": 6,
-   "bytes_gz": 41291,
-   "sha256_gz": "14561ff1d815301fd1abbe7b5a1cdfad2056a29fa1828833838498b256121eb1",
+   "bytes_gz": 34231,
+   "sha256_gz": "3544da53448b2c61494da7193b91e021d8371180235cb309e8fd23d6dbeebfdd",
    "land_cells": 65536
   },
   {
    "file": "b_03_07.u8.gz",
    "row": 3,
    "col": 7,
-   "bytes_gz": 40320,
-   "sha256_gz": "a3e4a110db5bcbe2e0c8b88a7b07c20e68c73366bc37f7ab4d0822e581b2c362",
+   "bytes_gz": 33777,
+   "sha256_gz": "12c90a6e959108bcfef1c1a45bf1de2906c493b9f9e7f4c7ff814cef6d711882",
    "land_cells": 65536
   },
   {
    "file": "b_03_08.u8.gz",
    "row": 3,
    "col": 8,
-   "bytes_gz": 37371,
-   "sha256_gz": "aef95e1c4cec4f14d906ff508c7dbed1ca32923f978ee7a05224d5a02c325f4b",
+   "bytes_gz": 30807,
+   "sha256_gz": "8c11d5a896036664b17ace257de871df1a181db5d257b22d632435fe60589e3a",
    "land_cells": 65536
   },
   {
    "file": "b_03_09.u8.gz",
    "row": 3,
    "col": 9,
-   "bytes_gz": 36525,
-   "sha256_gz": "1a267c79cf4ac39d2a7e0575dfa574e1c6c3eefa265c90963c9f09051532986c",
+   "bytes_gz": 30158,
+   "sha256_gz": "8e458c65e78b60b2360885a33059ab32192407ba93387bdc80cf66f427fe3019",
    "land_cells": 65536
   },
   {
    "file": "b_03_10.u8.gz",
    "row": 3,
    "col": 10,
-   "bytes_gz": 36357,
-   "sha256_gz": "c0c7b23f1b5f5fb8d8342a020d2a8ff014393f3c9921003a177cca91b09f0392",
+   "bytes_gz": 28950,
+   "sha256_gz": "05af6629b0c9d52ca5051bf7cbf1931575b420f08500da42119a79459f907644",
    "land_cells": 65536
   },
   {
    "file": "b_03_11.u8.gz",
    "row": 3,
    "col": 11,
-   "bytes_gz": 30344,
-   "sha256_gz": "a652f059552b9b857b8bc6199d058df891480d0f7231522d0b2ce432a814772c",
+   "bytes_gz": 22627,
+   "sha256_gz": "e460281d9f8628cbc1346dd6046933df9374e1e43dc049f09a890d7987542ee0",
    "land_cells": 65536
   },
   {
    "file": "b_03_12.u8.gz",
    "row": 3,
    "col": 12,
-   "bytes_gz": 33059,
-   "sha256_gz": "c06efc1233a3ea954589509bac4fe34c1f684ba344abfe17e06e2a1e69858840",
+   "bytes_gz": 26320,
+   "sha256_gz": "fe52836c016c2a89b921c31cd0cbf9c0da95c241f3070ac82b1cc49e28df5e2a",
    "land_cells": 65282
   },
   {
    "file": "b_03_13.u8.gz",
    "row": 3,
    "col": 13,
-   "bytes_gz": 20213,
-   "sha256_gz": "69ae65c5940de69bdf45601184fbf6c51c61151c70d8e51539efb16183c0669e",
+   "bytes_gz": 16461,
+   "sha256_gz": "3ed6c641127db285ad79ecbcc05c20e9117089377261ef86c326eb5396c9b59e",
    "land_cells": 36983
   },
   {
    "file": "b_03_14.u8.gz",
    "row": 3,
    "col": 14,
-   "bytes_gz": 14171,
-   "sha256_gz": "1f6c4b394e184082e090a5e994a04ca02d4534156138ddea1a9e9348a479b8b2",
+   "bytes_gz": 11256,
+   "sha256_gz": "f06c3c399d3a7cddfc8f6be9ce4371fdaecf09c229065db05008090daddb83c8",
    "land_cells": 23789
   },
   {
    "file": "b_03_15.u8.gz",
    "row": 3,
    "col": 15,
-   "bytes_gz": 3394,
-   "sha256_gz": "80d1526fef99efa6f06e8a4deff22cd138c2e1e0068275d4b79b7fa8a012ec92",
+   "bytes_gz": 2712,
+   "sha256_gz": "01a60a9c6a93b0229d8b180728d22f077e96b9314734435fddb4f87826923cd3",
    "land_cells": 6143
   },
   {
    "file": "b_04_00.u8.gz",
    "row": 4,
    "col": 0,
-   "bytes_gz": 1415,
-   "sha256_gz": "c4f7d0fb8e0f9e9b34bb44b4de7f16aa429df94a3560c74b105c07cb262be243",
+   "bytes_gz": 1080,
+   "sha256_gz": "093b29e8445757db91aaf4e4069ffe3c53affe93306d53fa623af439113dec82",
    "land_cells": 2628
   },
   {
    "file": "b_04_01.u8.gz",
    "row": 4,
    "col": 1,
-   "bytes_gz": 14035,
-   "sha256_gz": "792603d96a97940947ec0bbd218f7e0df49ba733ca81f2f1d1c7cd89abeb52b6",
+   "bytes_gz": 10133,
+   "sha256_gz": "66b6be2a924b1a987f5ffeb3f9d505d16a7129da2b59f0b0ffe7fb63e83bce02",
    "land_cells": 36572
   },
   {
    "file": "b_04_02.u8.gz",
    "row": 4,
    "col": 2,
-   "bytes_gz": 26594,
-   "sha256_gz": "3874c9b7cd61dfd824e7795482a2973114e9c35420d7d8da55f4853aa05d8de6",
+   "bytes_gz": 20138,
+   "sha256_gz": "17c49e8a64dca2a63a79bf8e2d1a949560db81c6a015db7d7763a5e6d755e1e3",
    "land_cells": 63098
   },
   {
    "file": "b_04_03.u8.gz",
    "row": 4,
    "col": 3,
-   "bytes_gz": 25538,
-   "sha256_gz": "ad31b3d3e1f7a3509e4a7df6447187e046d4ba179feafd2fab5bf65dc7cb1d0c",
+   "bytes_gz": 19704,
+   "sha256_gz": "9f7d6983dd70447bc710e719a29c2bf0e89c59255e4644f320f9fee9abfdf9b8",
    "land_cells": 65536
   },
   {
    "file": "b_04_04.u8.gz",
    "row": 4,
    "col": 4,
-   "bytes_gz": 26779,
-   "sha256_gz": "76227aed9db933ca86bc4d11dad2b0f888728900f0ee9d5439f8faac41b95014",
+   "bytes_gz": 20286,
+   "sha256_gz": "73064fdea568d42b13c97ae4420a48c2078d17ea7d435c7674e8d57d26de98c0",
    "land_cells": 65536
   },
   {
    "file": "b_04_05.u8.gz",
    "row": 4,
    "col": 5,
-   "bytes_gz": 28843,
-   "sha256_gz": "f57a7d17f4c56c6cf0672bfcb6407a84a3abaa54d9c3776f3f2b02f009b98b34",
+   "bytes_gz": 23746,
+   "sha256_gz": "5a2343ccc4c7b5e4c7b5e932748207dd5f66f58b1dcbaec0db4d26a97578b978",
    "land_cells": 65536
   },
   {
    "file": "b_04_06.u8.gz",
    "row": 4,
    "col": 6,
-   "bytes_gz": 32142,
-   "sha256_gz": "933c279049bcb43270168c299268900e3ecfca80be21cb98e049747d267be10c",
+   "bytes_gz": 26667,
+   "sha256_gz": "31a21e6e08a083d81b58018ade8caa67c1471fa9c1f007c29f335cca6964a26e",
    "land_cells": 65536
   },
   {
    "file": "b_04_07.u8.gz",
    "row": 4,
    "col": 7,
-   "bytes_gz": 40868,
-   "sha256_gz": "e0f83543fef1a24c994ce755cfc5be72d574cf5ddc40b8a7d70edd8aae5dfdb7",
+   "bytes_gz": 34091,
+   "sha256_gz": "3f62498d160d486db791f00173d9fd9d4f85f86d1c6a4792e0e765bbbf4f89c4",
    "land_cells": 65536
   },
   {
    "file": "b_04_08.u8.gz",
    "row": 4,
    "col": 8,
-   "bytes_gz": 40973,
-   "sha256_gz": "66addfade2a8213d814f8c69753e2c9e33a7972e29aca93b255f25b27f1f4990",
+   "bytes_gz": 35445,
+   "sha256_gz": "742ec404c69477b969cc1534b1c3d747156ae938648f0d87106e28ea3a641a28",
    "land_cells": 65536
   },
   {
    "file": "b_04_09.u8.gz",
    "row": 4,
    "col": 9,
-   "bytes_gz": 36599,
-   "sha256_gz": "e0db028b83b09c783906ea8c87bd7dc5df2381d0658b38be60953dd3a66e9e31",
+   "bytes_gz": 29798,
+   "sha256_gz": "95a9ea119c9981b7d7031dfb691791ce806c50acc225a84109880cf738d152ac",
    "land_cells": 65536
   },
   {
    "file": "b_04_10.u8.gz",
    "row": 4,
    "col": 10,
-   "bytes_gz": 40739,
-   "sha256_gz": "baeec36f5b787d6fa48dcc3dc600534a339fb132df0fd5b93845828556ea0e36",
+   "bytes_gz": 34656,
+   "sha256_gz": "5aa8fb0814af1ea40c36607ba9cef55dbd4a803093b1a65feaf9dec959524d47",
    "land_cells": 65536
   },
   {
    "file": "b_04_11.u8.gz",
    "row": 4,
    "col": 11,
-   "bytes_gz": 35326,
-   "sha256_gz": "bab16e08db7e6439d57985ecff3b68301deb0e24d9deae27cdc3d5feae39976c",
+   "bytes_gz": 27838,
+   "sha256_gz": "0e4de19704cb3eb0ac266b0327f89ef0a0c2159a3308687e64e1ea5b3522afb2",
    "land_cells": 65536
   },
   {
    "file": "b_04_12.u8.gz",
    "row": 4,
    "col": 12,
-   "bytes_gz": 39731,
-   "sha256_gz": "32fe9b922668799118f1ec71211fb9dfa5a15ae62e43fc4464308ee251eeeb2b",
+   "bytes_gz": 33573,
+   "sha256_gz": "548baa4cb62b7e3c0cca04acf471949e42a5b6bc697a32894bc4d0d3c39bf908",
    "land_cells": 65536
   },
   {
    "file": "b_04_13.u8.gz",
    "row": 4,
    "col": 13,
-   "bytes_gz": 36043,
-   "sha256_gz": "e7f52c6d2b7f90ec8f1d88fb1eb56e3e4e89f5d16175b203efedb3f1fdcea854",
+   "bytes_gz": 27909,
+   "sha256_gz": "36ab186457a522a41f19c88f9e9f254d39937a9247a1807916680805df6f1744",
    "land_cells": 65536
   },
   {
    "file": "b_04_14.u8.gz",
    "row": 4,
    "col": 14,
-   "bytes_gz": 36783,
-   "sha256_gz": "9bd266cf638bca8cbc159da0a924c421f1d9156e54f9347324ae3a47a460cce5",
+   "bytes_gz": 28881,
+   "sha256_gz": "162d9c29f7b5227c271c7e8e1c1a5ca49f9b26c50332a38b3501ea2af7e25c84",
    "land_cells": 65536
   },
   {
    "file": "b_04_15.u8.gz",
    "row": 4,
    "col": 15,
-   "bytes_gz": 33362,
-   "sha256_gz": "17d61c0e9a166bd6aae8218fd251894211b6ea0cc3890cf08219fca4f467cbb3",
+   "bytes_gz": 26417,
+   "sha256_gz": "b00300b9150943502c6f410eef1b59ff57f2506836c54336d2ea271216569041",
    "land_cells": 58466
   },
   {
    "file": "b_04_16.u8.gz",
    "row": 4,
    "col": 16,
-   "bytes_gz": 8504,
-   "sha256_gz": "3a069ea53c54a340578c1bc47912af332276272774abd7bff4c4fd7aea6d331a",
+   "bytes_gz": 6187,
+   "sha256_gz": "17025921cf87aba6772715c10533bcf60398ba828a942cb7167e057d158dd040",
    "land_cells": 19812
   },
   {
    "file": "b_04_17.u8.gz",
    "row": 4,
    "col": 17,
-   "bytes_gz": 155,
-   "sha256_gz": "b814ff728e56a33fa16e6098d146593913272e394ce24c10e5acb4a1eda97800",
+   "bytes_gz": 152,
+   "sha256_gz": "0b5335a368bb801bf56f7ef0905404da9e104f8d207292dd4ad71cd36b4f04d6",
    "land_cells": 26
   },
   {
    "file": "b_05_00.u8.gz",
    "row": 5,
    "col": 0,
-   "bytes_gz": 10442,
-   "sha256_gz": "bdfdb2804cc6b60a2f9467ec8e4b7c6e6ce317229fc1343a8154b48016ca56d5",
+   "bytes_gz": 7842,
+   "sha256_gz": "c9cf0031648a81ab7f3ed982d208f3486171e4defa205b52dcfce19ceddaff7c",
    "land_cells": 23818
   },
   {
    "file": "b_05_01.u8.gz",
    "row": 5,
    "col": 1,
-   "bytes_gz": 27792,
-   "sha256_gz": "e1702508359b1018d0c870695a2d8ea14300f853813d9a8c803bc4c522f39a06",
+   "bytes_gz": 20737,
+   "sha256_gz": "1b5048396e5451e3e43934ffb2237ba4a06320b31932226bd0d73354de8e3cda",
    "land_cells": 65536
   },
   {
    "file": "b_05_02.u8.gz",
    "row": 5,
    "col": 2,
-   "bytes_gz": 27361,
-   "sha256_gz": "ab67cb87b814b1429696d46042d5f654491f9dd8d90a72608ebd908d2a8c1f09",
+   "bytes_gz": 20760,
+   "sha256_gz": "3de0251710014863f79585e63abdd0c64cdb2462f218f410b77bcb22a6ee6813",
    "land_cells": 65536
   },
   {
    "file": "b_05_03.u8.gz",
    "row": 5,
    "col": 3,
-   "bytes_gz": 27210,
-   "sha256_gz": "3af09bae4c7e9bfb998e2f8126c7d5eb7f7ca54587684ec36ad0f9b9cb1dad1d",
+   "bytes_gz": 20941,
+   "sha256_gz": "feb95364532bd886376e3377bc5cbd8cc532964457da3301c8c4fdfbbd34394a",
    "land_cells": 65536
   },
   {
    "file": "b_05_04.u8.gz",
    "row": 5,
    "col": 4,
-   "bytes_gz": 25080,
-   "sha256_gz": "bae47ab8052302b5b4c127674011a44622094d8afd15c59e65a60048d8940eb5",
+   "bytes_gz": 19825,
+   "sha256_gz": "9c60cafb91bd4d4ad429aac815f8677fb1e0e7d2101012bc137a6d8625d0cc29",
    "land_cells": 65536
   },
   {
    "file": "b_05_05.u8.gz",
    "row": 5,
    "col": 5,
-   "bytes_gz": 28373,
-   "sha256_gz": "d9d7ff09b9707e45c40b9cdc3adca20fef58a9931aad9864ba3e23ec7f90ee65",
+   "bytes_gz": 22588,
+   "sha256_gz": "c3c1f56ff02197cf300e9899923b171d6429a4aeafd3b63fceb28c2fa26075b4",
    "land_cells": 65536
   },
   {
    "file": "b_05_06.u8.gz",
    "row": 5,
    "col": 6,
-   "bytes_gz": 35548,
-   "sha256_gz": "833da65fdd749989ddc6c536a8f21284a3088abd3263282b4fdcb2b16c188e8b",
+   "bytes_gz": 29319,
+   "sha256_gz": "6a71b3dc562076af8b2bfc6a501675df6247f80323b7ebc9f2ef564efd7815e2",
    "land_cells": 65536
   },
   {
    "file": "b_05_07.u8.gz",
    "row": 5,
    "col": 7,
-   "bytes_gz": 39630,
-   "sha256_gz": "41e46db0162a0bdb8a13000262fcbc48290ba42518c93b46f1281ba3bd54eb03",
+   "bytes_gz": 31966,
+   "sha256_gz": "4f8938c9bc46688f47eb4d5040b06b976998228c01b16eae8d917319ed7fbc32",
    "land_cells": 65536
   },
   {
    "file": "b_05_08.u8.gz",
    "row": 5,
    "col": 8,
-   "bytes_gz": 37911,
-   "sha256_gz": "ed292a3aa2ae7d5332a6a7346d35c4dc60a1af531772a63eb50d86190d0228fc",
+   "bytes_gz": 32805,
+   "sha256_gz": "304427f207a038da3e15d8e6cd7233c3cd563fc54ebfc106bcd399cddc17cc8c",
    "land_cells": 65536
   },
   {
    "file": "b_05_09.u8.gz",
    "row": 5,
    "col": 9,
-   "bytes_gz": 42719,
-   "sha256_gz": "d2675b2c145a96412d6989c1fe29da4b95ba099464636d6e8d168b304fe00b72",
+   "bytes_gz": 35984,
+   "sha256_gz": "8364563556ea60281b284b49e63adad82ad7eacafc67070088cf08e1216c2f3a",
    "land_cells": 65536
   },
   {
    "file": "b_05_10.u8.gz",
    "row": 5,
    "col": 10,
-   "bytes_gz": 35393,
-   "sha256_gz": "68f64d75ec1cdcf3dc2b8a32b2735589a5f5bafd73a8a69eb04c40a28abecebf",
+   "bytes_gz": 29739,
+   "sha256_gz": "58b01cc487bc7f6771be3519fc57c6d17b7290a322023994d9c1409fbc9bb036",
    "land_cells": 65536
   },
   {
    "file": "b_05_11.u8.gz",
    "row": 5,
    "col": 11,
-   "bytes_gz": 33560,
-   "sha256_gz": "0b1118bd4169b2120c7420f99a1f5fef207b8a1a4a3b91f8d391a357b4ce681d",
+   "bytes_gz": 26446,
+   "sha256_gz": "da5fced6ab83e85278d2c4d5178e0b14a29b38e4beb11c888dadb625ee9bb2e8",
    "land_cells": 65536
   },
   {
    "file": "b_05_12.u8.gz",
    "row": 5,
    "col": 12,
-   "bytes_gz": 35793,
-   "sha256_gz": "e6dbc0e506da49eb5bc575a2d2b02f6b0348b1642b4a970829b8f0c6e44e7b8b",
+   "bytes_gz": 28845,
+   "sha256_gz": "ce212623ed1f288a141d9336b68061cd3c8f3e54510206d6ad6b9bfa177b2f43",
    "land_cells": 65536
   },
   {
    "file": "b_05_13.u8.gz",
    "row": 5,
    "col": 13,
-   "bytes_gz": 36431,
-   "sha256_gz": "701b7ce3e8eb4502d4ddb4d76c3c3983fc3951e6b6a7289d3a3eea3deb450e09",
+   "bytes_gz": 28521,
+   "sha256_gz": "f5b8549cdc582abd7d1adb97bccc85e902a1389b8fded932b2db1722f2075ee1",
    "land_cells": 65536
   },
   {
    "file": "b_05_14.u8.gz",
    "row": 5,
    "col": 14,
-   "bytes_gz": 36507,
-   "sha256_gz": "c62c73163a65c88054c123263febe84278dd0f2e011b7f624521a33693f871c1",
+   "bytes_gz": 28381,
+   "sha256_gz": "75e22671216610da4e8a35efbbfa5c2f5679fa946a4f7fc3315fdcfe8805571c",
    "land_cells": 65536
   },
   {
    "file": "b_05_15.u8.gz",
    "row": 5,
    "col": 15,
-   "bytes_gz": 40294,
-   "sha256_gz": "2e9fc59abba7eac6abc1d5c2e981e160b245b3218be258702d9937a9881cb759",
+   "bytes_gz": 32593,
+   "sha256_gz": "9a95605a01ef5c180d801ae3fe6fa780cc60a933a0de250303ddecc828fecbdd",
    "land_cells": 65536
   },
   {
    "file": "b_05_16.u8.gz",
    "row": 5,
    "col": 16,
-   "bytes_gz": 38203,
-   "sha256_gz": "473d41d19f317f9b92320062789351aae70490b90958f4667a8dd4d8d43ff332",
+   "bytes_gz": 30340,
+   "sha256_gz": "bfd3d879e7880515d7b16a6c14a257b9e0aa7d8f8b2f862f41b6ed1044d0e5cf",
    "land_cells": 65536
   },
   {
    "file": "b_05_17.u8.gz",
    "row": 5,
    "col": 17,
-   "bytes_gz": 4929,
-   "sha256_gz": "0fcaafaf27c17b1dba53f7df79347265db33b8ab95f59f023aeda8287ea0999f",
+   "bytes_gz": 4442,
+   "sha256_gz": "ab5dcaa612f27afc0b94b7f2e4fc6c4e6427c00231670cad6da8e97679fea491",
    "land_cells": 5901
   },
   {
    "file": "b_06_00.u8.gz",
    "row": 6,
    "col": 0,
-   "bytes_gz": 5010,
-   "sha256_gz": "e040519660a105d090dc7176214326e7fab0bb919fa4a268eac52fee003aec0e",
+   "bytes_gz": 3979,
+   "sha256_gz": "0e65c9ab848ae8dcc5ad9b4157338f0bf848533d5bbb8a5d1df6a84be3dbf47c",
    "land_cells": 9863
   },
   {
    "file": "b_06_01.u8.gz",
    "row": 6,
    "col": 1,
-   "bytes_gz": 23298,
-   "sha256_gz": "8e8f766c93746f0b4cfb65a638ab262ca9629611facda6c715fbe2da2aa60477",
+   "bytes_gz": 17880,
+   "sha256_gz": "69a55de24fa7b0ad7e48e22bddaf04797dbef89059cc01207c72b5b9ceb2e3dc",
    "land_cells": 51830
   },
   {
    "file": "b_06_02.u8.gz",
    "row": 6,
    "col": 2,
-   "bytes_gz": 26817,
-   "sha256_gz": "df2cd05179b9ac43530f9bf88f5e2a60f0e878cd7a6ce27da2943b2712bf0c2d",
+   "bytes_gz": 19842,
+   "sha256_gz": "fa5b48c6da0d846392a55c974b989dce585ddff618edb7673ae8ba024e510553",
    "land_cells": 65536
   },
   {
    "file": "b_06_03.u8.gz",
    "row": 6,
    "col": 3,
-   "bytes_gz": 23468,
-   "sha256_gz": "376b97eeec33ca0609fd10d2ccaf908aaf9d20298066e045c9670c75c02c61b8",
+   "bytes_gz": 17776,
+   "sha256_gz": "c6632e05a698e85f640b698b04476a312ce5e3dd2a5e025493c846bea18584ac",
    "land_cells": 54695
   },
   {
    "file": "b_06_04.u8.gz",
    "row": 6,
    "col": 4,
-   "bytes_gz": 30578,
-   "sha256_gz": "27edbc147b0e14eaa8fee162fbd7bf09fe2ea7b00435a5880c44a034f4929e3b",
+   "bytes_gz": 25105,
+   "sha256_gz": "51318cb380d297cd50f1056df2d09214820e19592f3b3e0105e075fb4378bf4b",
    "land_cells": 61499
   },
   {
    "file": "b_06_05.u8.gz",
    "row": 6,
    "col": 5,
-   "bytes_gz": 32458,
-   "sha256_gz": "7cd81ca770c241581d4387cd2bfce9ad075dc1a8b827b845af284311982b595a",
+   "bytes_gz": 26827,
+   "sha256_gz": "24bf66a20a24afcf865b15cb700a9f675d0a1d56a7b1b5880546c9da36b7aa40",
    "land_cells": 65536
   },
   {
    "file": "b_06_06.u8.gz",
    "row": 6,
    "col": 6,
-   "bytes_gz": 34420,
-   "sha256_gz": "9187f07e78b085961b411729a2433a1a2995c25bbe9f36d74f65044e7db2105d",
+   "bytes_gz": 28655,
+   "sha256_gz": "b8c58ef67a389749c41d4a95553f626fd964b7684e5ba6acaf997b3589207bf7",
    "land_cells": 65536
   },
   {
    "file": "b_06_07.u8.gz",
    "row": 6,
    "col": 7,
-   "bytes_gz": 34017,
-   "sha256_gz": "dc52bef54f81e687f89f79002654549a642fcfbf5119f7d726578c92ef939646",
+   "bytes_gz": 27406,
+   "sha256_gz": "b17516a61514874a6c17d1ab725b2a1d94aaeda6cde415710082dc6d986c968e",
    "land_cells": 65536
   },
   {
    "file": "b_06_08.u8.gz",
    "row": 6,
    "col": 8,
-   "bytes_gz": 32820,
-   "sha256_gz": "646b1bebbfd4b063eaa6dd6f632425ad3725ed596e9da1310bca9a2e613469a3",
+   "bytes_gz": 26175,
+   "sha256_gz": "67f8a7df68bedfd4e08d00ed005c0831f39e7caa1a9fc2f3eed90a80017779e1",
    "land_cells": 65536
   },
   {
    "file": "b_06_09.u8.gz",
    "row": 6,
    "col": 9,
-   "bytes_gz": 32557,
-   "sha256_gz": "29a2bc78b76d39228803ddae8e0685ea343f40ccc119c6ed9c30e5731d156c05",
+   "bytes_gz": 27439,
+   "sha256_gz": "2933065940ea755c3cf0b3071f82ad1e810c7cd4d41114b44c2c9ae7dd025e86",
    "land_cells": 65536
   },
   {
    "file": "b_06_10.u8.gz",
    "row": 6,
    "col": 10,
-   "bytes_gz": 31162,
-   "sha256_gz": "c7373a21768f88680828f0d2685daff4f7b4f40f1393cc10a08c4e7d59bf9853",
+   "bytes_gz": 23429,
+   "sha256_gz": "3f05015f412f1594d4d3ddac2aa93daa572bbc2fcd9af7ed8a2f49bd51367868",
    "land_cells": 65536
   },
   {
    "file": "b_06_11.u8.gz",
    "row": 6,
    "col": 11,
-   "bytes_gz": 37233,
-   "sha256_gz": "13928eba939adc74916205bf0e647c98e789d5ab35d98685c02d613f08356cc6",
+   "bytes_gz": 29793,
+   "sha256_gz": "69c7c36d5122108e5460eb3b61295fe0eeaee8bc8f0307224ccbe1341a1b1a75",
    "land_cells": 65536
   },
   {
    "file": "b_06_12.u8.gz",
    "row": 6,
    "col": 12,
-   "bytes_gz": 35581,
-   "sha256_gz": "7250681fbc18ac2de30a863050fe19e5d8ad183c725501d633194aa4a47be8fb",
+   "bytes_gz": 29374,
+   "sha256_gz": "8143a4f0d49b5e6000d1a2974bf0282cb575aa41dc4ddbbe1681c95ea7472072",
    "land_cells": 65536
   },
   {
    "file": "b_06_13.u8.gz",
    "row": 6,
    "col": 13,
-   "bytes_gz": 33007,
-   "sha256_gz": "7af095a1b786c12d4e66a86d077ef9ad131ded1b5f7271783d2d9c74ed66688e",
+   "bytes_gz": 26456,
+   "sha256_gz": "ad29990d58d6eb686b8dd821ef2debc92cc822b3716f355b0aecf7eb4e06c823",
    "land_cells": 65536
   },
   {
    "file": "b_06_14.u8.gz",
    "row": 6,
    "col": 14,
-   "bytes_gz": 34609,
-   "sha256_gz": "b21b79739d93abb3cc51c05dada542a09531b870f6f3394260475553680b7b86",
+   "bytes_gz": 27911,
+   "sha256_gz": "0083a2ddbb763175fe374cf783bd62b9d550c4f60ef369f03428c6200584d37f",
    "land_cells": 65536
   },
   {
    "file": "b_06_15.u8.gz",
    "row": 6,
    "col": 15,
-   "bytes_gz": 32707,
-   "sha256_gz": "3d8a6f23fa08d3661f2b62ce01ce232579518058ea43ea452fd932031cfc74cc",
+   "bytes_gz": 25594,
+   "sha256_gz": "21d1943e0a3b71ebeae8d3468eb124442fc0cf2be9f6bf20e12b00577d7ad504",
    "land_cells": 65536
   },
   {
    "file": "b_06_16.u8.gz",
    "row": 6,
    "col": 16,
-   "bytes_gz": 37159,
-   "sha256_gz": "eccaab52257da183c372005ff0f93110bd2c8d60f800b1025afa8e7911c09ecb",
+   "bytes_gz": 30685,
+   "sha256_gz": "180359e603fde117847a0bdbf8fc02dc7cac0b55d4d982fbd4ee1f42fa4c57f0",
    "land_cells": 54282
   },
   {
    "file": "b_06_17.u8.gz",
    "row": 6,
    "col": 17,
-   "bytes_gz": 1243,
-   "sha256_gz": "c174b3837b000d3591c6bffccae551a0bfc08d5faee49e7fac90d7ded59f545a",
+   "bytes_gz": 1165,
+   "sha256_gz": "5e18936c5d0b0d2a8e401e7f764fc8395f4c285562bbfb54a8d26bfe46ad93c3",
    "land_cells": 1126
   },
   {
    "file": "b_07_01.u8.gz",
    "row": 7,
    "col": 1,
-   "bytes_gz": 644,
-   "sha256_gz": "a57ac467216055f322b56a335ee7986352c50c71544c4ee0af6224832a763f3e",
+   "bytes_gz": 537,
+   "sha256_gz": "84f4461c8e0405c879f18a9f7d3ed1649a1e158483006216c245ec8e489e1d7e",
    "land_cells": 662
   },
   {
    "file": "b_07_02.u8.gz",
    "row": 7,
    "col": 2,
-   "bytes_gz": 7856,
-   "sha256_gz": "5e284b2e45ce3a3611163cce7721bacf3b908bdc23b6b9675e973012ef37a1f0",
+   "bytes_gz": 6139,
+   "sha256_gz": "48028401e5887b71c4a2577667a32b30d12c7d215e2869b6e7e9962a6445c036",
    "land_cells": 16976
   },
   {
    "file": "b_07_03.u8.gz",
    "row": 7,
    "col": 3,
-   "bytes_gz": 961,
-   "sha256_gz": "49a80bb4563e81f7b78cab5ab76fab4ea49aa365f9fed2fe82e8d245ccf5c399",
+   "bytes_gz": 769,
+   "sha256_gz": "8e5d915f0ed0ee7790f6bba2ec0c4fc46873e54fbb01729aef9fe91b17ca7698",
    "land_cells": 1282
   },
   {
    "file": "b_07_04.u8.gz",
    "row": 7,
    "col": 4,
-   "bytes_gz": 17888,
-   "sha256_gz": "fb9619067591e5fe95457aa646151d03c5c223bf89e99b0b8a704134f4c1724f",
+   "bytes_gz": 14510,
+   "sha256_gz": "6b2b63ce459e7a4cefe13c0a17c5ae10fc85550a14a896549aa44b3db3a5d2ce",
    "land_cells": 37237
   },
   {
    "file": "b_07_05.u8.gz",
    "row": 7,
    "col": 5,
-   "bytes_gz": 31449,
-   "sha256_gz": "b21cd993e76c1f39891ce3edbc29beaa1a065f6311318f775f2ceda7a183fe1b",
+   "bytes_gz": 25585,
+   "sha256_gz": "14eb7b1f95944a86b3366b2dfbc2746e173ea20c226fd0a66f4d15abb64dca4c",
    "land_cells": 63801
   },
   {
    "file": "b_07_06.u8.gz",
    "row": 7,
    "col": 6,
-   "bytes_gz": 33753,
-   "sha256_gz": "e1ecfb69f4b28bb24b1a86b652e452ebc79aa8124875c9f277c9210c9795cdcd",
+   "bytes_gz": 28070,
+   "sha256_gz": "f272ca4f4524de41ed043de9af7094b7ff83fd1fe297b7fc8396ef5f60668b89",
    "land_cells": 65536
   },
   {
    "file": "b_07_07.u8.gz",
    "row": 7,
    "col": 7,
-   "bytes_gz": 27809,
-   "sha256_gz": "8e43ad353400f16ad12cd8418a6b12e8846accb5cdf2292ad0aecdc55d1bc17b",
+   "bytes_gz": 20979,
+   "sha256_gz": "d0ba5d328eee3175cea6700eeb7aaac3c7c63fc34327ebdc39ea82b696304bff",
    "land_cells": 65536
   },
   {
    "file": "b_07_08.u8.gz",
    "row": 7,
    "col": 8,
-   "bytes_gz": 25756,
-   "sha256_gz": "ea5122b68b1b604582945ea2714f68d8c1a1ae90038813cc4442f033cfe9568d",
+   "bytes_gz": 18260,
+   "sha256_gz": "9b11d34b9f1bd6a2424251be885e2883f0fb7c61fdb1f02e32d8a9277b767a14",
    "land_cells": 65536
   },
   {
    "file": "b_07_09.u8.gz",
    "row": 7,
    "col": 9,
-   "bytes_gz": 23425,
-   "sha256_gz": "88b7ad364e954f4164820cd6243e22d5a94b63643fe3d9a0b10c879d2fc3c107",
+   "bytes_gz": 16741,
+   "sha256_gz": "015a5c3d7f185d340507c4246d950dbbd1ef472f6d6ead5ee815d4596d809092",
    "land_cells": 65536
   },
   {
    "file": "b_07_10.u8.gz",
    "row": 7,
    "col": 10,
-   "bytes_gz": 23892,
-   "sha256_gz": "ee87a54f65b6a84d066867c36af1333681d547be378c64326f2595e609c0564d",
+   "bytes_gz": 16449,
+   "sha256_gz": "7bb52b4aaa01a2a316a437b012bbaf3f861780eeddac4f540170360a266e3334",
    "land_cells": 65536
   },
   {
    "file": "b_07_11.u8.gz",
    "row": 7,
    "col": 11,
-   "bytes_gz": 34410,
-   "sha256_gz": "20bff89a78d34162c4b29b3ee04267e7b2061f9461c016dc6c9a0e9ee45a5954",
+   "bytes_gz": 26904,
+   "sha256_gz": "66b1b4370f5a9d4c53178bf59dcd14aa285b978cbe90a2311707af8c4e23fe1a",
    "land_cells": 65536
   },
   {
    "file": "b_07_12.u8.gz",
    "row": 7,
    "col": 12,
-   "bytes_gz": 30357,
-   "sha256_gz": "535f04abeccfbddef3c0871b6f03beba53626cbcf7e066be60ca00e7db239b51",
+   "bytes_gz": 23002,
+   "sha256_gz": "795cb384cf841038d9e430d0c6443aab8222cc60161c0721763cc6fad5f3d103",
    "land_cells": 65536
   },
   {
    "file": "b_07_13.u8.gz",
    "row": 7,
    "col": 13,
-   "bytes_gz": 34751,
-   "sha256_gz": "0200c122b9384dcb556b301ce1268d891d884b4d586fa12ddfd7d9623cdb1aee",
+   "bytes_gz": 27034,
+   "sha256_gz": "4ef4d8435297b6947741b9fbdc79c344de46fc42a02eef9295abffbbff663eb9",
    "land_cells": 65536
   },
   {
    "file": "b_07_14.u8.gz",
    "row": 7,
    "col": 14,
-   "bytes_gz": 36559,
-   "sha256_gz": "d2ffb267b7a3644036328c89bedc68cd33c0b97b21854eaf3f0daa7d005b4f62",
+   "bytes_gz": 28343,
+   "sha256_gz": "f26476472f58ec2e0886f094b3b41ad4ee723a1eeddbe1be57e69c7a2a9c7378",
    "land_cells": 65536
   },
   {
    "file": "b_07_15.u8.gz",
    "row": 7,
    "col": 15,
-   "bytes_gz": 33707,
-   "sha256_gz": "c5c0554ef39b0a761f93c262e57a8f2c9252ec9ffb1b444867fd700e1ef872a5",
+   "bytes_gz": 26541,
+   "sha256_gz": "491de2279aa7639c9d6819b6c713f015cdf54e5e2bec14c4b845e28e2cf25014",
    "land_cells": 58284
   },
   {
    "file": "b_07_16.u8.gz",
    "row": 7,
    "col": 16,
-   "bytes_gz": 3986,
-   "sha256_gz": "83de35d7a20589f5c7bbc905972f2b5bf2ec84d963ce2844ee27bfd1dd8fccf2",
+   "bytes_gz": 3507,
+   "sha256_gz": "80b5560729dbf60d0e5fdb67109506b73be81c80e34197ebdde5706795b11471",
    "land_cells": 5277
   },
   {
    "file": "b_08_05.u8.gz",
    "row": 8,
    "col": 5,
-   "bytes_gz": 3101,
-   "sha256_gz": "98b8163e5e98db1301cfb45350a5623ee7c4817ca79168fee0d75105f16b5e3f",
+   "bytes_gz": 2319,
+   "sha256_gz": "cd3ece4544a18d8fce7a2ca0aadbeb79a5a68f406d11e0bd45771293c246c903",
    "land_cells": 7019
   },
   {
    "file": "b_08_06.u8.gz",
    "row": 8,
    "col": 6,
-   "bytes_gz": 25366,
-   "sha256_gz": "93066491b6139318391426cfc4613825a0ae23201d4dc76700c5b417842c6219",
+   "bytes_gz": 20589,
+   "sha256_gz": "ca5f466eb16fa791d647f44955b32dfa8f1fed2794390103c392ffb6f0de0dfd",
    "land_cells": 51228
   },
   {
    "file": "b_08_07.u8.gz",
    "row": 8,
    "col": 7,
-   "bytes_gz": 28605,
-   "sha256_gz": "19a4b50b3f14f7b73545e32913fc28b48436cb5a86295da774c7922a0a7f57dc",
+   "bytes_gz": 21425,
+   "sha256_gz": "1bd2de397e4a6edaacb351ffd9aa4695767c8f5fde03f055bf81e2b780578b9d",
    "land_cells": 65536
   },
   {
    "file": "b_08_08.u8.gz",
    "row": 8,
    "col": 8,
-   "bytes_gz": 31897,
-   "sha256_gz": "6e476adfc2307ef8c21b632aa60dc47f0eeceae40681d03caca929eab531d3cb",
+   "bytes_gz": 23838,
+   "sha256_gz": "d27c11732630382786749401fb2165a0e19f0177b4a0dd64e4d9e0f4a65aad51",
    "land_cells": 65536
   },
   {
    "file": "b_08_09.u8.gz",
    "row": 8,
    "col": 9,
-   "bytes_gz": 29651,
-   "sha256_gz": "3fcc1ee05013e80cf24f2f769745baa2dcdda7788b07c9fef81347eae9a95987",
+   "bytes_gz": 22437,
+   "sha256_gz": "e5304db8baf1bed0cdd7ba2bd82f529d3fee50b9da516721c6d4d8e1aba7d111",
    "land_cells": 65536
   },
   {
    "file": "b_08_10.u8.gz",
    "row": 8,
    "col": 10,
-   "bytes_gz": 30783,
-   "sha256_gz": "d7af8536162f0be016cf416dab034cde39e7e14f19601491a5a0c3d5aabacef0",
+   "bytes_gz": 22371,
+   "sha256_gz": "8988b44a1dbda17d242cd7de4dc0efb7e907e6ecf5ce3a1563b02401d11a6930",
    "land_cells": 65536
   },
   {
    "file": "b_08_11.u8.gz",
    "row": 8,
    "col": 11,
-   "bytes_gz": 44896,
-   "sha256_gz": "f1861cd0881e513c8a781b37ab6633fa8cc247b2da822056f4e501e8050b142f",
+   "bytes_gz": 38253,
+   "sha256_gz": "0bba7e830ab8239097e25ca94d83018a8de527fd0c683186899744adb2ff0171",
    "land_cells": 65536
   },
   {
    "file": "b_08_12.u8.gz",
    "row": 8,
    "col": 12,
-   "bytes_gz": 31136,
-   "sha256_gz": "dc75d8c46d3d47206cb678e55ea2d2e0d208cc3feb6a623e5e2e6679c966d391",
+   "bytes_gz": 23499,
+   "sha256_gz": "dedaec34f928157a58a8a9930358f94f51ba0bccda88b4ef805fdcafad2d763a",
    "land_cells": 65536
   },
   {
    "file": "b_08_13.u8.gz",
    "row": 8,
    "col": 13,
-   "bytes_gz": 35505,
-   "sha256_gz": "965b83757a8443a38abf2a589beac0f55229a6d01ad83b4810294a70c88e9ec6",
+   "bytes_gz": 28483,
+   "sha256_gz": "62461e93d202f214f512b905fee247b4b049e4149b93131ac2b604cc3a05b7cb",
    "land_cells": 65536
   },
   {
    "file": "b_08_14.u8.gz",
    "row": 8,
    "col": 14,
-   "bytes_gz": 46239,
-   "sha256_gz": "5e7803b8e723fc1bd4a16d84f66fe6dedcaba87f76532f421b048f1fab22ce1f",
+   "bytes_gz": 39070,
+   "sha256_gz": "4cae885027e02cd0a581b08696158a6d7165cfaea40db21881feeb2aa0997aba",
    "land_cells": 65536
   },
   {
    "file": "b_08_15.u8.gz",
    "row": 8,
    "col": 15,
-   "bytes_gz": 13632,
-   "sha256_gz": "96b14f13247244414726fca108bfbdfea634d40e5cdcce8a9f2c9292a8300134",
+   "bytes_gz": 11821,
+   "sha256_gz": "354f8c56f380d3fcf8b79ded258eaeb9962e642cc26a1983879776ab8b89c614",
    "land_cells": 16762
   },
   {
    "file": "b_09_06.u8.gz",
    "row": 9,
    "col": 6,
-   "bytes_gz": 9634,
-   "sha256_gz": "044a616f106aa2086022c82d4f33982e71aef890ee7f44a6225b7029695579fa",
+   "bytes_gz": 7737,
+   "sha256_gz": "194b32e7376e12fdf6b236e27da4795b5539513d4577c84b7908bbc21d0439fd",
    "land_cells": 16984
   },
   {
    "file": "b_09_07.u8.gz",
    "row": 9,
    "col": 7,
-   "bytes_gz": 25510,
-   "sha256_gz": "98720ba418317c8b6c55f6e1aa5035b50910fdd26b161be6fb1eb3bd1cad7b75",
+   "bytes_gz": 18824,
+   "sha256_gz": "51a0b940ed10c065fcf862fbbeac9e73b0da1188c656c365cf8f570b1ad09266",
    "land_cells": 58532
   },
   {
    "file": "b_09_08.u8.gz",
    "row": 9,
    "col": 8,
-   "bytes_gz": 32388,
-   "sha256_gz": "f2db88e96d03f8495ce8f5ed918768e711067186a081ec3d9938d8660d6a463b",
+   "bytes_gz": 24175,
+   "sha256_gz": "3f5ce594fd3ff4f5d0ef1ec45af9b33ff0ca4fa54c3e53e24cb49bf2f0ef5649",
    "land_cells": 65536
   },
   {
    "file": "b_09_09.u8.gz",
    "row": 9,
    "col": 9,
-   "bytes_gz": 37273,
-   "sha256_gz": "1e5de2f0b8925c6b054d85d7a33d9e9cb3edff7001d00364e4235fca3f13cad8",
+   "bytes_gz": 29096,
+   "sha256_gz": "4a87e7ca49daf9ead9ecc73eaec9043cbfbd6a6a35250aad4917a253b31aa03b",
    "land_cells": 65536
   },
   {
    "file": "b_09_10.u8.gz",
    "row": 9,
    "col": 10,
-   "bytes_gz": 38117,
-   "sha256_gz": "7bc4c2fd5b9cb6f5cc5e3eb323dee449553c63a4cecff7deb65e9260bfc265f1",
+   "bytes_gz": 29646,
+   "sha256_gz": "05cb99f9f190dcbe8b3d4ac64c49ed413a05ed851ee4549887deb0163f772b99",
    "land_cells": 65536
   },
   {
    "file": "b_09_11.u8.gz",
    "row": 9,
    "col": 11,
-   "bytes_gz": 42106,
-   "sha256_gz": "a33aa8b249b1518706cd9028e05f3367d793d97500be29569ce103e5cec90700",
+   "bytes_gz": 33850,
+   "sha256_gz": "1d378acbfcc50eabd9febd2a8b664d77268eafc18bea086b97e22f79f774168f",
    "land_cells": 65536
   },
   {
    "file": "b_09_12.u8.gz",
    "row": 9,
    "col": 12,
-   "bytes_gz": 34865,
-   "sha256_gz": "dc47e18695ff8cd3eec279a3837c87393006bb66d8c1bf205db2f9eafe464731",
+   "bytes_gz": 26756,
+   "sha256_gz": "9a0d8643f1753eb8924d1ac45eab61c333136ef9c76b47596f946797e0480490",
    "land_cells": 65536
   },
   {
    "file": "b_09_13.u8.gz",
    "row": 9,
    "col": 13,
-   "bytes_gz": 41865,
-   "sha256_gz": "2fb6ee20f04e759675b59e224098978004e001386dce445496c1bb0230626ebc",
+   "bytes_gz": 35191,
+   "sha256_gz": "fb11f888d51593d7c9b1488c7fb47d907d84292d5e7a920a5bd5fae3dc8a245f",
    "land_cells": 65536
   },
   {
    "file": "b_09_14.u8.gz",
    "row": 9,
    "col": 14,
-   "bytes_gz": 46102,
-   "sha256_gz": "5694c21ec6391eb8c2775f87e5124cc67b07d33d0cc9525d4911ac9ea698807b",
+   "bytes_gz": 39293,
+   "sha256_gz": "74fef4a9608d0a4a33a21bf453fd5c6e17b7624f8dbcc9199aba056827717ef9",
    "land_cells": 65536
   },
   {
    "file": "b_09_15.u8.gz",
    "row": 9,
    "col": 15,
-   "bytes_gz": 6740,
-   "sha256_gz": "0dc26f2d97b9011e8333f83d1b10601dbbc9361f9b63f569a982c5d247104a25",
+   "bytes_gz": 6163,
+   "sha256_gz": "38e0e30a2a16f16f7dcd38fba9ec89e54dd80e03107f726e6f622afccfd3a49e",
    "land_cells": 8685
   },
   {
    "file": "b_10_07.u8.gz",
    "row": 10,
    "col": 7,
-   "bytes_gz": 15118,
-   "sha256_gz": "9f4ea69323ce63bf802706152b9ce03772db510e0b0429737f0c77ba2ba653a2",
+   "bytes_gz": 11017,
+   "sha256_gz": "ed1f874733e7988ac021a498b13a2928ca11bf3414301c0d5dbfd37f252e7e30",
    "land_cells": 38594
   },
   {
    "file": "b_10_08.u8.gz",
    "row": 10,
    "col": 8,
-   "bytes_gz": 27635,
-   "sha256_gz": "ee1edb43bb272604dcf3c054c5ef23755cd7b1b7e2dd0f89742c81c9cbe2e5d0",
+   "bytes_gz": 18425,
+   "sha256_gz": "f2a02bbffea7a06cc87d13dd369360c1153a2440ac159530828ff60191c4cb8d",
    "land_cells": 65536
   },
   {
    "file": "b_10_09.u8.gz",
    "row": 10,
    "col": 9,
-   "bytes_gz": 32596,
-   "sha256_gz": "d441a9eead30696553be9c52921d585aea08893ea1024e09b5c24397318a3686",
+   "bytes_gz": 24420,
+   "sha256_gz": "b9a0c22e951c1cb37049062629dbd4ce4e980482970fce301ba5f02346c1c814",
    "land_cells": 65536
   },
   {
    "file": "b_10_10.u8.gz",
    "row": 10,
    "col": 10,
-   "bytes_gz": 33089,
-   "sha256_gz": "02c5e4dc5f5e8a41d894a1363c8b22c172463e4dbdb7d9b002da51846a8f72f2",
+   "bytes_gz": 24898,
+   "sha256_gz": "88deb31ac67b49565760a19336ed01a9f1cfca1bd56bcff5dd8ea6865e2eaf7b",
    "land_cells": 65536
   },
   {
    "file": "b_10_11.u8.gz",
    "row": 10,
    "col": 11,
-   "bytes_gz": 40265,
-   "sha256_gz": "52936f9a86ce5fa2251286d667a5f673c24cd95bf8bba90a3a53118ca371e850",
+   "bytes_gz": 31656,
+   "sha256_gz": "39a78ab7e1652f22f1b06a165473fd2c9452b737d2e687d8bd9c420be52dc74e",
    "land_cells": 65536
   },
   {
    "file": "b_10_12.u8.gz",
    "row": 10,
    "col": 12,
-   "bytes_gz": 39965,
-   "sha256_gz": "7b1924623f3c4081b57134c4b5ed9c7ee334d65c2d03bd7bf6ebd53342d1c761",
+   "bytes_gz": 31638,
+   "sha256_gz": "296738e51a5dce5942bcb465767c77b8e8f88c3b3cf585cfa8cc838ee8e8226f",
    "land_cells": 65536
   },
   {
    "file": "b_10_13.u8.gz",
    "row": 10,
    "col": 13,
-   "bytes_gz": 49207,
-   "sha256_gz": "9edd1baea4aabbb05998badb8000f704f4dadee029c1016a51305aa64e4aca22",
+   "bytes_gz": 42387,
+   "sha256_gz": "9ef6a6b3f082c7f1a79ce6ed87781835352a25c44852538862bb395576e11cb8",
    "land_cells": 65536
   },
   {
    "file": "b_10_14.u8.gz",
    "row": 10,
    "col": 14,
-   "bytes_gz": 40379,
-   "sha256_gz": "4fbf3597944f9167dc1c24f7d3d2881eee918195bbe46b60eec23bdd10cbad12",
+   "bytes_gz": 34114,
+   "sha256_gz": "3006b40a2adc16fcd675f0ecc77c6c0c50f73728514acab0b63a4e4e9cabee31",
    "land_cells": 55991
   },
   {
    "file": "b_10_15.u8.gz",
    "row": 10,
    "col": 15,
-   "bytes_gz": 576,
-   "sha256_gz": "ef8c2cf1c46241b8fb56ae4628b78201fdc56eeacd27ecf68cc5498cedfd4a89",
+   "bytes_gz": 526,
+   "sha256_gz": "940f30ebff912b399ae7abc823950834d928592733cd9a21e647a42a1560ccc2",
    "land_cells": 472
   },
   {
    "file": "b_11_07.u8.gz",
    "row": 11,
    "col": 7,
-   "bytes_gz": 21234,
-   "sha256_gz": "345fdabdfbfeba4a78d41cbaffb97a32d83a574712b569f1094d49ffd254e6a5",
+   "bytes_gz": 16361,
+   "sha256_gz": "28d1a76767b67918ff02bbfb4a9c2632c6d9a93a9a2c747ab6faffe9de1ecc22",
    "land_cells": 41354
   },
   {
    "file": "b_11_08.u8.gz",
    "row": 11,
    "col": 8,
-   "bytes_gz": 30843,
-   "sha256_gz": "a08339aa8abf62b3e0b8cf5b0292f5b7bf21db430e9d5c71c52ed2115cb1f263",
+   "bytes_gz": 22669,
+   "sha256_gz": "4e73b9fdec2094e6a610d3c5fcfaf3036540dfacd6e85301685b6181610519b5",
    "land_cells": 65483
   },
   {
    "file": "b_11_09.u8.gz",
    "row": 11,
    "col": 9,
-   "bytes_gz": 26911,
-   "sha256_gz": "17ce3b479a6ec289313e1a4d8e9942c63d092a710e1044d55e6121ada4bc14af",
+   "bytes_gz": 18560,
+   "sha256_gz": "0a31b4f841e50eab7278c9d0b4dfe837ea90680b30e243740f5e981a349fa8cb",
    "land_cells": 65536
   },
   {
    "file": "b_11_10.u8.gz",
    "row": 11,
    "col": 10,
-   "bytes_gz": 32163,
-   "sha256_gz": "26f2f33c0b21d0a373eca9bd0b7830c0bd9e68c8934a5ce86c5a47db91fc9f16",
+   "bytes_gz": 23564,
+   "sha256_gz": "b073ddb1ba418688684470bd559819495b11e569035ad2d5c54764cfd28c12de",
    "land_cells": 65536
   },
   {
    "file": "b_11_11.u8.gz",
    "row": 11,
    "col": 11,
-   "bytes_gz": 40144,
-   "sha256_gz": "e684b93b863819e07411e28b77cb762994c3a38822f5cac9cf91a78c6616566d",
+   "bytes_gz": 32147,
+   "sha256_gz": "7426b8784057297e895435f12d9841ea06f561fc5033becf92545134ab2f2d95",
    "land_cells": 65536
   },
   {
    "file": "b_11_12.u8.gz",
    "row": 11,
    "col": 12,
-   "bytes_gz": 44341,
-   "sha256_gz": "4e9818bd90c08d796556b779b9e6a706e62123e0e317ec96cd0de0d0b1ef0dcd",
+   "bytes_gz": 36514,
+   "sha256_gz": "fec476584f72baf5c37afc88ec6b70cea09a527dd3c77d78a6f3ebc0876cca43",
    "land_cells": 65536
   },
   {
    "file": "b_11_13.u8.gz",
    "row": 11,
    "col": 13,
-   "bytes_gz": 47652,
-   "sha256_gz": "fdc2011ac1a5c6ae9fd667105d1fa05ab49384e9263ac4502edb58726f60e3f9",
+   "bytes_gz": 41029,
+   "sha256_gz": "8853dad831a2ae01d6ed2cfa65fe1b1cde14edf67783e8a1952c16f826e12b8b",
    "land_cells": 65536
   },
   {
    "file": "b_11_14.u8.gz",
    "row": 11,
    "col": 14,
-   "bytes_gz": 19641,
-   "sha256_gz": "f733ba57a475fbc1567fb6b11c7f03e12e9c065cd2d963eaa319214c2508ea47",
+   "bytes_gz": 17287,
+   "sha256_gz": "d6fda380c69556c9ea4c524ffadd6465c27c44ca35273b8171b00ea805a38573",
    "land_cells": 25825
   },
   {
    "file": "b_12_07.u8.gz",
    "row": 12,
    "col": 7,
-   "bytes_gz": 184,
-   "sha256_gz": "20c4b2aaae113b5bcc6c46f6371b73e0068dc219617457ad1e343e7779cc4596",
+   "bytes_gz": 177,
+   "sha256_gz": "d967ed77c3bcbaeb79350b1a22a921f5a3ac1452e4d6ebe93deaee914e5e7287",
    "land_cells": 79
   },
   {
    "file": "b_12_08.u8.gz",
    "row": 12,
    "col": 8,
-   "bytes_gz": 19944,
-   "sha256_gz": "a811f92b5ea4eb6ac01cf18f64f5cd0f88826ada025a4ce1d310d95423d8d3e9",
+   "bytes_gz": 15367,
+   "sha256_gz": "763e76be712bf7433e6ba66d8958d7c6f21712849da3af2bacff401ebca252e8",
    "land_cells": 35808
   },
   {
    "file": "b_12_09.u8.gz",
    "row": 12,
    "col": 9,
-   "bytes_gz": 36119,
-   "sha256_gz": "d98610f0146bd294955c5e15c01a43f9e3dc46dfaf51d1bec9cb74875fc22526",
+   "bytes_gz": 27926,
+   "sha256_gz": "3dc3b8ea49ee841ee1324abd20a2dc11b11caf65960cfe94d431efb7be29b8e4",
    "land_cells": 65536
   },
   {
    "file": "b_12_10.u8.gz",
    "row": 12,
    "col": 10,
-   "bytes_gz": 42201,
-   "sha256_gz": "cd12bde0f582a78760d689989f45f4aaebe8bdcd0721f6400f26fe50052417c3",
+   "bytes_gz": 33614,
+   "sha256_gz": "81e22101fd3e4c8c5b4582114df811d6d8560096bff58c1536738aa10239e5fc",
    "land_cells": 65536
   },
   {
    "file": "b_12_11.u8.gz",
    "row": 12,
    "col": 11,
-   "bytes_gz": 46696,
-   "sha256_gz": "8e7498c09ae46a04f781d6d59e9683471514950d520de9f464c4d27a3d66422d",
+   "bytes_gz": 39349,
+   "sha256_gz": "3a0f799f49e0c8750c5b39ad2e63e2716028f61a0333d5dce17c55646633e0b6",
    "land_cells": 63090
   },
   {
    "file": "b_12_12.u8.gz",
    "row": 12,
    "col": 12,
-   "bytes_gz": 33311,
-   "sha256_gz": "33aa98057452387d41dab026a9e0ad4a55e24e041e67dad243aa9a05b9a97578",
+   "bytes_gz": 29728,
+   "sha256_gz": "d9339de7c645bb6787c44dcd4db74c2a5141b7629ebe0d045b2d1a897cd4a7dd",
    "land_cells": 39349
   },
   {
    "file": "b_12_13.u8.gz",
    "row": 12,
    "col": 13,
-   "bytes_gz": 19414,
-   "sha256_gz": "d93890b293b1c3941b18bd5fd5f52de11860d7330da04c3e5accec61430ac74e",
+   "bytes_gz": 17542,
+   "sha256_gz": "c1920e2ecdfd1bb55c820612710c21a881f705ae2946d15d1960fb8a23ccb410",
    "land_cells": 22504
   },
   {
    "file": "b_12_14.u8.gz",
    "row": 12,
    "col": 14,
-   "bytes_gz": 652,
-   "sha256_gz": "a7c7f4739c4f03531704cdd5ef80b545162a48d37c0f216478203cd809be5158",
+   "bytes_gz": 556,
+   "sha256_gz": "944c56aea8279738ba55c9cc3a29d3bbbc4cb855c62662eea8a04cea52b5101b",
    "land_cells": 840
   },
   {
    "file": "b_13_08.u8.gz",
    "row": 13,
    "col": 8,
-   "bytes_gz": 4916,
-   "sha256_gz": "f2fb90c384ec283e925cdcad54775f7a28749418203a2d229ac858026a4c893b",
+   "bytes_gz": 4325,
+   "sha256_gz": "07e37d95b1c77c22f0d6619c0b340d09a2c23c591a37ba028b3a99ff041a8362",
    "land_cells": 6573
   },
   {
    "file": "b_13_09.u8.gz",
    "row": 13,
    "col": 9,
-   "bytes_gz": 42149,
-   "sha256_gz": "4c3cacfb0a92e29f5b6f2210465cf8e2b2e2a331f64a78ffa4918af578b5e9ca",
+   "bytes_gz": 35222,
+   "sha256_gz": "9667ffa2cb189134fd6ca1a20fc2a11237ffb7b43cded738d83e66697c39e73e",
    "land_cells": 63551
   },
   {
    "file": "b_13_10.u8.gz",
    "row": 13,
    "col": 10,
-   "bytes_gz": 46584,
-   "sha256_gz": "f0a24a60f518656a4206f488a9892fb6f4c5e2e61df5a4f822546678faed994e",
+   "bytes_gz": 38977,
+   "sha256_gz": "fc2d97d88877b975c64412e624f46708d7c62bf257084a64fa03bba56bb3707d",
    "land_cells": 65536
   },
   {
    "file": "b_13_11.u8.gz",
    "row": 13,
    "col": 11,
-   "bytes_gz": 14418,
-   "sha256_gz": "2a430cf02a6c14c09fbc6828a3d813424eef719f5cd1e7fd939c9da9eb71b580",
+   "bytes_gz": 13724,
+   "sha256_gz": "87d053d12f6a398194999ac31712fa85052534c4a79453b7cfa3b9dc57df0ade",
    "land_cells": 16441
   },
   {
    "file": "b_14_07.u8.gz",
    "row": 14,
    "col": 7,
-   "bytes_gz": 415,
-   "sha256_gz": "3ca0ff9a287ce315fe536b91015a9db2ce78fc35045b16380ae6097a36263c74",
+   "bytes_gz": 340,
+   "sha256_gz": "d55cd496ab3d21f46edde655e7b824ef1269dc4b742a5e145f01dc8ceaa27383",
    "land_cells": 399
   },
   {
    "file": "b_14_08.u8.gz",
    "row": 14,
    "col": 8,
-   "bytes_gz": 19942,
-   "sha256_gz": "8b540b8d504cf44916f5023864f8fa02e325401041875171c87ce60abd415e88",
+   "bytes_gz": 14934,
+   "sha256_gz": "bf47c740dd43ca3b50f3a03e310e4f3454bb20086fd9c99fd360d8ac88006ab8",
    "land_cells": 37701
   },
   {
    "file": "b_14_09.u8.gz",
    "row": 14,
    "col": 9,
-   "bytes_gz": 40929,
-   "sha256_gz": "74d32348ba6082d06789c86b35e74f6b687deb40f1d9f523ea67ebe3717939a1",
+   "bytes_gz": 33522,
+   "sha256_gz": "572923397c232504e6238a2e675abfbe29fb0d143a3c8cfd9b5b7152630bd229",
    "land_cells": 65271
   },
   {
    "file": "b_14_10.u8.gz",
    "row": 14,
    "col": 10,
-   "bytes_gz": 43510,
-   "sha256_gz": "ea64937686c82d9f6cac9c3595e8680b6e661c84208158a3d342509431607c9e",
+   "bytes_gz": 36871,
+   "sha256_gz": "ee82757c9c653a5266973265fcb5f70cbabfc259eb23596b21cc8377e26a2f97",
    "land_cells": 61909
   },
   {
    "file": "b_14_11.u8.gz",
    "row": 14,
    "col": 11,
-   "bytes_gz": 4302,
-   "sha256_gz": "919cab0241cdfd7cf5e1859aea02fcbc0f6855c279c71846b9bdd8f91a7b3d1d",
+   "bytes_gz": 4069,
+   "sha256_gz": "deef291c7d04b0ea664f9dc387bb64014d3e34865155065016ef3646d63db994",
    "land_cells": 4528
   },
   {
    "file": "b_15_07.u8.gz",
    "row": 15,
    "col": 7,
-   "bytes_gz": 3555,
-   "sha256_gz": "9ce18820857b1ff83488cc7f926074c4b60df7385e6efe96f62bae0b5c2eec19",
+   "bytes_gz": 2927,
+   "sha256_gz": "7eaf262c2c2b6c0563fd68bc881aa5edd1c349688ca0b3191bdf36c9b3ee004a",
    "land_cells": 6964
   },
   {
    "file": "b_15_08.u8.gz",
    "row": 15,
    "col": 8,
-   "bytes_gz": 15317,
-   "sha256_gz": "8884c5e5dc9fdc76ba7252caeeb54abcc90e7120b42e0926b66b678ac9e1f49b",
+   "bytes_gz": 12592,
+   "sha256_gz": "b4ba990c5b4fbcb06173dac5430b36d791cdd608dabe5472cc6bf24d4625acc4",
    "land_cells": 52377
   },
   {
    "file": "b_15_09.u8.gz",
    "row": 15,
    "col": 9,
-   "bytes_gz": 17370,
-   "sha256_gz": "79d81b449ea3a183b46661a3eabdd925c297621b1130f5a87e26fd1a8090d6d3",
+   "bytes_gz": 14805,
+   "sha256_gz": "1a98e34e0e06a65d33414e2479a876a3298c8381f7dfd909fb8aaa6777104ca1",
    "land_cells": 65499
   },
   {
    "file": "b_15_10.u8.gz",
    "row": 15,
    "col": 10,
-   "bytes_gz": 12250,
-   "sha256_gz": "1bac12b7b25ad86d36e64cb7a468acdbc018087358399f66a98ef09f953f7f93",
+   "bytes_gz": 11178,
+   "sha256_gz": "723d24a61bfb028cbf42ab6eaafebcf4c7b55086dd59c0c2c5e8493a8f33c0af",
    "land_cells": 23469
   },
   {
    "file": "b_16_08.u8.gz",
    "row": 16,
    "col": 8,
-   "bytes_gz": 331,
-   "sha256_gz": "37a1ad524cd2be73f02aaec60657945e2bead6f5d1555fd277ec37f53d1b8430",
+   "bytes_gz": 329,
+   "sha256_gz": "b7f0914e828b456d358ffdc029d17961dc41b41ac85fd42429fb01b130dbfe77",
    "land_cells": 865
   },
   {
    "file": "b_16_09.u8.gz",
    "row": 16,
    "col": 9,
-   "bytes_gz": 3979,
-   "sha256_gz": "103bcbc9f9d96cf6332c32fa6a6674e2160923c161eca45f52d4e4c4372f0031",
+   "bytes_gz": 4123,
+   "sha256_gz": "c63afdf3705c2840db62029774a68a2ab8702a16a4771651f9b0281d4becb17a",
    "land_cells": 23553
   }
  ],
  "totals": {
   "blocks": 172,
-  "bytes_gz": 4565883,
+  "bytes_gz": 3666932,
   "grid_blocks": 324
  },
- "seconds": 218.9
+ "seconds": 229.9
 }

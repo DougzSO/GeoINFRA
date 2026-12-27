@@ -262,7 +262,7 @@ def markdown(
         f"- Vazão: {br(FLOW_KT)} kt/ano, **valor ilustrativo deste documento**; a página não tem vazão padrão.",
         f"- Moeda e ano-base: {basis['currency']} de {basis['year']}; variante de oferta: {basis['variant']}.",
         f"- Liquefação do caminhão e do trecho não-duto: {'incluída' if basis['include_liquefaction'] else 'não incluída'} (ADR-0038).",
-        "- Superfície de custo nacional de 1 km, preset W1 (HIPÓTESE); sem cobrança por travessia.",
+        "- Superfície de custo nacional de 1 km, preset W1 (HIPÓTESE); sem cobrança por travessia; o duto desvia de áreas restritas (ADR-0042).",
         "- Caminhão: grafo rodoviário IBGE BC250. Ferrovia: malha IBGE BC250 (a malha ANTT não é roteável). "
         "Navio: distância na rede marítima de 5 km, sem calado nem rota real.",
         '- Terminal ou porto "próximo" é filtro em linha reta, não prova de conexão nem de manuseio de CO₂.',
