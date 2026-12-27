@@ -4,7 +4,7 @@ Network lines are thin and reference pipelines and protected-area outlines are
 drawn above them, so that neither hides the other. Cave positions are never
 drawn: only record counts in 25 km tiles. The earlier maps are left in place.
 
-Usage: python scripts/map_sp1b_three.py --root <external data root>
+Usage: python scripts/archive/map_sp1b_three.py --root <external data root>
 """
 
 from __future__ import annotations
@@ -13,7 +13,10 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import map_sp1b
 import numpy as np

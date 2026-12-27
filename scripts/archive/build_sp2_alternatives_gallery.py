@@ -6,7 +6,7 @@ origins for the six scenarios, plus one scenario-comparison map per origin, and
 writes a static ``index.html`` (no server, no network, no tiles). It does not
 approve anything: cartographic approval is the project lead's, after looking.
 
-Usage: python scripts/build_sp2_alternatives_gallery.py [--origins 14]
+Usage: python scripts/archive/build_sp2_alternatives_gallery.py [--origins 14]
 """
 
 from __future__ import annotations
@@ -14,9 +14,13 @@ from __future__ import annotations
 import argparse
 import gc
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from build_sp1a_grid import ROOT
 from build_sp2_alternatives_multiscenario import RUNS, route_key
 from build_sp2_alternatives_report import num, quality, read
@@ -305,7 +309,7 @@ def main() -> None:
                 "scenario_runs": run_meta,
                 "cartographic_approval": "not given; pending the project lead's visual review",
                 "code": {
-                    "scripts/build_sp2_alternatives_gallery.py": sha(Path(__file__)),
+                    "scripts/archive/build_sp2_alternatives_gallery.py": sha(Path(__file__)),
                     "scripts/run_sp2_alternatives_validation.py (draw_map)": sha(
                         ROOT / "scripts/run_sp2_alternatives_validation.py"
                     ),

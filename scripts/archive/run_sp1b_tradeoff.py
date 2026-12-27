@@ -4,15 +4,20 @@ One parameter, ``path_weight``, moves the shared network from the Steiner
 heuristic (0) to the shortest-path tree (1). No flows or capacities are
 assumed, so no value of the parameter is preferred.
 
-Usage: python scripts/run_sp1b_tradeoff.py
+Usage: python scripts/archive/run_sp1b_tradeoff.py
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import sys
+from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from build_sp1a_grid import ROOT
 from diagnose_sp1b import TABLES, write
 from run_sp1b_experiments import LOCAL, Model

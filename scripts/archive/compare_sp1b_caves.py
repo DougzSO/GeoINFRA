@@ -3,7 +3,7 @@
 Counts only: no coordinate, name, identifier or per-cell position is written or
 printed. No influence area is derived, and no model weight or state changes.
 
-Usage: python scripts/compare_sp1b_caves.py --root <external data root>
+Usage: python scripts/archive/compare_sp1b_caves.py --root <external data root>
 """
 
 from __future__ import annotations
@@ -12,10 +12,14 @@ import argparse
 import collections
 import json
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
 import shapely
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from build_sp1a_grid import RAW, project
 from diagnose_sp1b import state_outline, write
 from shapely.geometry import shape
