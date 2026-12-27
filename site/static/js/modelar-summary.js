@@ -158,7 +158,131 @@
       node("p", "dyn-hint", "Tempo estimado, só ida: carga + percurso + descarga (caminhão 65 km/h e 1 h + 1 h; trem 18 km/h e 6 h + 12 h; navio 27,8 km/h, 15 h + 15 h e 2 h de porto). Valores de estudos europeus (Ashkavand et al., 2025; Sievert et al., 2024), aplicados ao Brasil como hipótese. Sem filas, paradas nem retorno vazio."));
   }
 
-  const api = { TIME_PARAMS, tripHours, duration, segments, odRows, dynamicRows, order, render };
+  /* ---------- origin-destination: routes side by side ---------- */
+  const PART_NAME = { transport: "transporte", liquefaction: "liquefação", transfer: "transbordo" };
+
+  // Cost per tonne split into the chain items the engine adds once and the rest (the legs).
+  function costParts(price) {
+    const chain = price.chain_items || {};
+    const perT = (key) => (chain[key] ? (chain[key].annual_total * price.lcot) / price.annual_total : 0);
+    const liquefaction = perT("liquefaction"), transfer = perT("transfer");
+    return { transport: price.lcot - liquefaction - transfer, liquefaction, transfer };
+  }
+
+  // Smallest and largest of the values, or null when the source gives a single value.
+  function spread(values) {
+    const v = values.filter(Number.isFinite);
+    if (!v.length) return null;
+    const lo = Math.min(...v), hi = Math.max(...v);
+    return hi - lo > 0.005 ? [lo, hi] : null;
+  }
+
+  const perTonne = (v, cur) => `${cur ?? ""} ${number(v, 2)}`.trim();
+
+  const overlaps = (x, y) => Boolean(x.range) && y.perT >= x.range[0] && y.perT <= x.range[1];
+
+  // Why the cheapest route is the cheapest: the gap to the second one, part by part.
+  function why(items, cur) {
+    const [a, b] = [...items].sort((x, y) => x.perT - y.perT);
+    if (!a) return null;
+    if (!b) return `${a.name} é a única rota possível com os modais e limites escolhidos.`;
+    const gap = b.perT - a.perT;
+    const deltas = Object.keys(PART_NAME).map((k) => [PART_NAME[k], b.parts[k] - a.parts[k]]);
+    const listed = (sign) => deltas.filter(([, d]) => d * sign >= 0.005).sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))
+      .map(([name, d]) => `${name} ${perTonne(Math.abs(d), cur)}`).join(", ");
+    const more = listed(1), less = listed(-1);
+    return `${a.name} custa ${perTonne(a.perT, cur)} por tonelada, ${perTonne(gap, cur)} (${number((100 * gap) / b.perT)}%) a menos que ${b.name}.`
+      + (more ? ` A segunda rota paga a mais em: ${more}.` : "")
+      + (less ? ` Em compensação, ela paga menos em: ${less}.` : "")
+      + (overlaps(a, b) || overlaps(b, a) ? " A faixa de custo do duto alcança o valor da outra rota: a ordem pode mudar." : "");
+  }
+
+  /* Smallest flow (kt/yr) from which the pipeline is not dearer than the best other route, for the
+   * fixed routes. `evaluate(kt)` resolves to { pipe, other } in cost per tonne. A log grid finds the
+   * last crossing, bisection narrows it. */
+  async function breakEvenFlow(evaluate, { min = 50, max = 20000, steps = 13, refine = 8 } = {}) {
+    const grid = Array.from({ length: steps }, (_, i) => min * (max / min) ** (i / (steps - 1)));
+    const wins = [];
+    for (const kt of grid) {
+      const { pipe, other } = await evaluate(kt);
+      wins.push(pipe <= other);
+    }
+    const lastLoss = wins.lastIndexOf(false);
+    if (lastLoss === -1) return { kt: null, always: true, never: false, min, max };
+    if (lastLoss === steps - 1) return { kt: null, always: false, never: true, min, max };
+    let lo = grid[lastLoss], hi = grid[lastLoss + 1];
+    for (let i = 0; i < refine; i += 1) {
+      const mid = Math.sqrt(lo * hi);
+      const { pipe, other } = await evaluate(mid);
+      if (pipe <= other) hi = mid; else lo = mid;
+    }
+    return { kt: hi, always: false, never: false, min, max };
+  }
+
+  const roundKt = (kt) => (kt >= 1000 ? Math.round(kt / 100) * 100 : Math.round(kt / 10) * 10);
+
+  // One or two sentences on the volume from which a pipeline pays off.
+  function breakEvenText(be, flow) {
+    if (!be) return null;
+    const rival = be.rival;
+    const one = (r) => (r.always ? `já é mais barato a ${number(r.min)} mil t/ano` : r.never ? `não fica mais barato até ${number(r.max)} mil t/ano` : `passa a ser mais barato a partir de cerca de ${number(roundKt(r.kt))} mil t/ano`);
+    let text = `O duto ${one(be.central)}, comparado a ${rival}. Sua vazão: ${number(flow)} mil t/ano.`;
+    if (be.low && be.high) {
+      const kts = [be.low, be.central, be.high];
+      if (kts.every((r) => r.kt !== null)) {
+        const [lo, hi] = [Math.min(...kts.map((r) => r.kt)), Math.max(...kts.map((r) => r.kt))];
+        if (roundKt(lo) !== roundKt(hi)) text += ` Com o custo do duto nas variantes baixa e alta, esse volume fica entre ${number(roundKt(lo))} e ${number(roundKt(hi))} mil t/ano.`;
+      } else if (new Set(kts.map((r) => `${r.always}|${r.never}|${r.kt === null}`)).size > 1) {
+        text += " Com o custo do duto nas variantes baixa ou alta, essa conclusão muda.";
+      }
+    }
+    return text;
+  }
+
+  /* The side-by-side block of the origin-destination view: one column per route, cheapest first. */
+  function renderCompare({ alternatives, ranges = {}, breakEven = null, flow = null }) {
+    if (!alternatives.length) return null;
+    const byId = new Map(alternatives.map((a) => [a.id, a]));
+    const { rows, cheapest, fastest } = order(odRows(alternatives));
+    const items = rows.map((r) => ({ name: r.name, perT: r.perT, parts: costParts(byId.get(r.id).price), range: ranges[r.id] }));
+    const head = [node("th", "", "")];
+    rows.forEach((r, i) => {
+      const th = node("th", r === cheapest ? "is-best" : "", "", node("strong", "", `${i + 1}º · ${r.name}`), node("small", "", r.id));
+      if (r === cheapest) th.append(node("span", "modelar-badge", "Menor custo"));
+      if (r === fastest) th.append(node("span", "modelar-badge is-time", "Menor tempo de viagem"));
+      r.alerts.forEach((t) => th.append(node("small", "modelar-alert", `⚠ ${t}`)));
+      head.push(th);
+    });
+    const line = (label, make, className) => node("tr", "", "", node("th", "", label),
+      ...rows.map((r, i) => {
+        const [main, sub] = make(r, items[i]);
+        return cell(main, sub, [className, r === cheapest ? "is-best" : ""].filter(Boolean).join(" "));
+      }));
+    const body = [
+      line("Custo por tonelada", (r) => [perTonne(r.perT, r.currency), ranges[r.id] ? `faixa ${number(ranges[r.id][0], 2)} a ${number(ranges[r.id][1], 2)}` : "a fonte não dá faixa"], "modelar-key-number"),
+      line("Custo total por ano", (r) => [money(r.annual, r.currency)]),
+      line("Do que é feito (por t)", (r, item) => [`Transporte ${number(item.parts.transport, 2)}`,
+        [["liquefaction", "liquefação"], ["transfer", "transbordo"]].filter(([k]) => item.parts[k] > 0.005).map(([k, n]) => `${n} ${number(item.parts[k], 2)}`).join(" + ")]),
+      line("Distância", (r) => [r.distance, r.distanceNote]),
+      line("Tempo de viagem", (r) => [r.time, r.timeNote]),
+      line("Investimento em duto", (r) => (Number.isFinite(r.capex) ? [money(r.capex, r.currency), "gasto único"] : ["—", "sem duto"])),
+    ];
+    const verdict = `Menor custo: ${cheapest.name}, ${perTonne(cheapest.perT, cheapest.currency)} por tonelada de CO₂ (${money(cheapest.annual, cheapest.currency)} por ano).${cheapest.alerts.length ? ` Atenção: ${cheapest.alerts.join("; ")}.` : ""}`;
+    const section = node("section", "modelar-summary", "",
+      node("h3", "", "Comparação das rotas"),
+      node("p", "modelar-verdict", verdict),
+      node("p", "modelar-why", `Por que esta rota: ${why(items, cheapest.currency)}`));
+    const volume = breakEvenText(breakEven, flow);
+    if (volume) section.append(node("p", "modelar-breakeven", `Quando o duto compensa: ${volume}`));
+    section.append(
+      node("div", "modelar-table-wrap", "", node("table", "modelar-table modelar-summary-table modelar-compare-table", "",
+        node("thead", "", "", node("tr", "", "", ...head)), node("tbody", "", "", ...body))),
+      node("p", "dyn-hint", "Triagem, não é rota aprovada. Os custos de cada modal incluem itens diferentes; o 1º lugar não prova que a rota é a melhor. Custo sem captura. A faixa do custo vem só das variantes baixa e alta do duto; o volume de equilíbrio mantém os mesmos traçados."),
+      node("p", "dyn-hint", "Tempo estimado, só ida: carga + percurso + descarga (caminhão 65 km/h e 1 h + 1 h; trem 18 km/h e 6 h + 12 h; navio 27,8 km/h, 15 h + 15 h e 2 h de porto). Valores de estudos europeus (Ashkavand et al., 2025; Sievert et al., 2024), aplicados ao Brasil como hipótese. Sem filas, paradas nem retorno vazio."));
+    return section;
+  }
+
+  const api = { TIME_PARAMS, tripHours, duration, segments, odRows, dynamicRows, order, render, costParts, spread, why, breakEvenFlow, breakEvenText, renderCompare };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ModelarSummary = api;
 })(typeof self !== "undefined" ? self : globalThis);

@@ -11,6 +11,7 @@ estimate for decision or a feasibility statement.
 
 from __future__ import annotations
 
+import functools
 import json
 import math
 from collections.abc import Mapping, Sequence
@@ -225,6 +226,12 @@ def _chain(
     }
 
 
+@functools.lru_cache(maxsize=1)
+def _tables() -> tuple[Mapping[str, Any], Indices]:
+    """Parameters and price indices, read once: the portal prices many flows a click."""
+    return load_params(), Indices.load()
+
+
 def price(
     annual_t: float,
     alternatives: Sequence[Mapping[str, Any]],
@@ -240,8 +247,8 @@ def price(
     currency = options.get("target_currency", "USD")
     variant = options.get("variant", "central")
     include_liq = bool(options.get("include_liquefaction", True))
-    params = apply_overrides(load_params(), options.get("cost_overrides"))
-    indices = Indices.load()
+    loaded, indices = _tables()
+    params = apply_overrides(loaded, options.get("cost_overrides"))  # a copy
     year = options.get("target_year") or indices.last_complete_year
     return {
         "basis": {

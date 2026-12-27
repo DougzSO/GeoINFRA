@@ -255,6 +255,32 @@
     };
     const priceWorker = (request) => window.ModelarEngine.price(request, undefined, abort.signal);
 
+    /* Same legs, other assumptions: the pipeline variants give the cost range, and a scan of flows
+     * gives the volume from which the pipeline is not dearer than the best other route. */
+    async function sensitivity(alternatives, annualT, options) {
+      const summary = window.ModelarSummary;
+      const ranges = {};
+      if (!alternatives.length) return { ranges, breakEven: null };
+      const variants = ["low", "central", "high"];
+      const price = async (alts, t, variant) => (await priceWorker(core.pricingRequest(alts, t, { ...options, variant }))).result.alternatives.map((a) => a.lcot);
+      const byVariant = [];
+      for (const v of variants) byVariant.push(await price(alternatives, annualT, v));
+      alternatives.forEach((a, i) => { ranges[a.id] = summary.spread(byVariant.map((values) => values[i])); });
+      const pipe = alternatives.find((a) => a.combo === "pipeline");
+      const others = alternatives.filter((a) => a.combo === "road" || a.combo === "rail" || a.combo === "ship");
+      if (!pipe || !others.length) return { ranges, breakEven: null };
+      const best = others.reduce((x, y) => (y.price.lcot < x.price.lcot ? y : x));
+      const breakEven = { rival: summary.odRows([best])[0].name };
+      for (const v of variants) {
+        breakEven[v] = await summary.breakEvenFlow(async (kt) => {
+          const [p, ...rest] = await price([pipe, ...others], kt * 1000, v);
+          return { pipe: p, other: Math.min(...rest) };
+        });
+        if (!live()) break;
+      }
+      return { ranges, breakEven };
+    }
+
     async function calculate() {
       const why = problem();
       if (why || busy) return;
@@ -293,9 +319,11 @@
           }
           curve = { flows_kt: flows, series };
         }
+        const { ranges, breakEven } = await sensitivity(alternatives, annualT, options);
+        if (!live()) return;
         const totalMs = performance.now() - t0;
         const timings = { route_ms: routeMs, pricing_ms: performance.now() - tp, total_ms: totalMs, route_detail: plan.timings, window: plan.pipeline, straight_km: plan.straight_km };
-        const result = { alternatives, reasons: plan.reasons, basis, curve };
+        const result = { alternatives, reasons: plan.reasons, basis, curve, ranges, breakEven };
         run = { request: req, fingerprint: core.fingerprint(req), result, timings };
         console.info(`[od] cálculo de rota ${number(routeMs, 0)} ms; custos ${number(timings.pricing_ms, 0)} ms; total ${number(totalMs, 0)} ms`, timings.route_detail);
         shown.clear();
@@ -426,7 +454,7 @@
       const { alternatives: alts, reasons, basis, curve } = run.result;
       const cur = basis ? basis.currency : run.request.currency;
       const t = run.timings;
-      const summary = window.ModelarSummary.render(window.ModelarSummary.odRows(alts));
+      const summary = window.ModelarSummary.renderCompare({ alternatives: alts, ranges: run.result.ranges, breakEven: run.result.breakEven, flow: run.request.annual_kt });
       if (summary) results.append(summary);
       results.append(el("p", { class: "dyn-hint", "data-od": "timing", text: `Tempo do cálculo de rota: ${number(t.route_ms, 0)} ms (distância em linha reta ${number(t.straight_km, 0)} km${t.window ? `; janela do duto ${number(t.window.cells / 1e6, 2)} milhões de células, ${t.window.blocks_loaded} bloco(s)` : ""}); custos pelo motor: ${number(t.pricing_ms, 0)} ms.` }));
       if (alts.length) {

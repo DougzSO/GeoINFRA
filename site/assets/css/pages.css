@@ -1089,5 +1089,9 @@
 .modelar-badge{display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border-radius:10px;background:var(--navy);color:var(--white);font-size:11px}
 .modelar-badge.is-time{background:#3aa6bd;color:#071a2b}
 .modelar-summary-table small.modelar-alert{color:#8a4b00}
+.modelar-why,.modelar-breakeven{margin:0 0 8px;font-size:14px}
+.modelar-compare-table th{background:#fff;color:var(--navy);text-align:left;vertical-align:top;text-transform:none}
+.modelar-compare-table tbody th{white-space:nowrap}
+.modelar-compare-table thead th.is-best,.modelar-compare-table td.is-best{background:#e3f4f7}
 
 .modelar[data-active-view="od"] :is(.modelar-pilot,.modelar-pilot-info,.modelar-warning-line){display:none}

@@ -81,3 +81,52 @@ test("the block says the cheapest route first and highlights its row", () => {
   outside.price.out_of_domain = true;
   assert.ok(texts(summary.render(summary.odRows([outside]))).some((t) => t.startsWith("Menor custo") && t.includes("Atenção: fora da faixa")));
 });
+
+test("cost parts: chain items per tonne, the rest is transport", () => {
+  const parts = summary.costParts({ lcot: 50, annual_total: 5e6, chain_items: { liquefaction: { annual_total: 6e5 }, transfer: { annual_total: 4e5 } } });
+  assert.deepStrictEqual(parts, { transport: 40, liquefaction: 6, transfer: 4 });
+  assert.deepStrictEqual(summary.spread([20, 18, 25]), [18, 25]);
+  assert.strictEqual(summary.spread([20, 20, 20]), null);
+});
+
+test("why: the gap to the second route, split into what each one pays more", () => {
+  const items = [
+    { name: "Caminhão", perT: 50, parts: { transport: 44, liquefaction: 6, transfer: 0 } },
+    { name: "Duto", perT: 40, parts: { transport: 40, liquefaction: 0, transfer: 0 } },
+  ];
+  const text = summary.why(items, "USD");
+  assert.ok(text.startsWith("Duto custa USD 40,00 por tonelada, USD 10,00 (20%) a menos que Caminhão."), text);
+  assert.ok(text.includes("liquefação USD 6,00") && text.includes("transporte USD 4,00") && !text.includes("paga a menos"), text);
+  assert.ok(summary.why([items[1]], "USD").includes("única rota"));
+  assert.ok(!text.includes("a ordem pode mudar"));
+  assert.ok(summary.why([items[0], { ...items[1], range: [30, 60] }], "USD").includes("a ordem pode mudar"));
+});
+
+test("break-even flow: found by scan and bisection; always and never are told apart", async () => {
+  const at = (kt0) => async (kt) => ({ pipe: (40 * kt0) / kt, other: 40 });
+  const found = await summary.breakEvenFlow(at(800));
+  assert.ok(Math.abs(found.kt - 800) < 2, String(found.kt));
+  assert.strictEqual((await summary.breakEvenFlow(at(10))).always, true);
+  assert.strictEqual((await summary.breakEvenFlow(at(1e6))).never, true);
+  const text = summary.breakEvenText({ rival: "Caminhão", central: found, low: await summary.breakEvenFlow(at(500)), high: await summary.breakEvenFlow(at(1200)) }, 1000);
+  assert.ok(text.includes("a partir de cerca de 800 mil t/ano") && text.includes("entre 500 e 1.200 mil t/ano"), text);
+});
+
+test("side by side: one column per route, cheapest first and highlighted", () => {
+  const fake = (tag) => ({ tag, textContent: "", className: "", children: [], append(...c) { this.children.push(...c); } });
+  global.document = { createElement: fake };
+  const all = (n) => [n, ...n.children.flatMap(all)];
+  const block = summary.renderCompare({
+    alternatives: [
+      price(30, { id: "OD-2", legs: [{ mode: "road", km: 65 }] }),
+      price(20, { id: "OD-1", legs: [{ mode: "pipeline", km: 310 }] }),
+    ],
+    ranges: { "OD-1": [18, 25] }, flow: 1000,
+  });
+  const texts = all(block).map((n) => n.textContent);
+  assert.ok(texts.indexOf("1º · Duto") < texts.indexOf("2º · Caminhão"));
+  assert.ok(texts.includes("faixa 18,00 a 25,00") && texts.includes("a fonte não dá faixa"));
+  assert.ok(texts.some((t) => t.startsWith("Por que esta rota: Duto custa")));
+  assert.ok(!texts.some((t) => t.startsWith("Quando o duto compensa")));
+  assert.strictEqual(summary.renderCompare({ alternatives: [] }), null);
+});
