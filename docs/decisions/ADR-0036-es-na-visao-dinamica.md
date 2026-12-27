@@ -1,9 +1,11 @@
 # ADR-0036 — ES na visão dinâmica: configurações a–e, rotulado como hipótese
 
-Data: 16/12/2026. Situação: **PROPOSED** (autorizado pelo responsável em 16/12/2026; a
+Data: 16/12/2026. Situação: **ACCEPTED** (autorizado pelo responsável em 16/12/2026; a
 verificação visual do mapa em navegador é do responsável). Supera o
 [ADR-0030](ADR-0030-es-no-portal-como-demonstracao.md) **apenas** quanto a "só a configuração a"
 e à visão `corridors` como padrão. O aviso fixo de demonstração do ADR-0030 continua.
+
+Aceito pelo responsável em 27/12/2026; a conferência visual será feita ao final.
 
 ## Decisão
 

@@ -1,9 +1,11 @@
 # ADR-0029 — Motor de custos e alternativas no navegador (Pyodide)
 
-Data: 15/12/2026. Situação: **PROPOSED** (paridade e medição prontas; falta checagem em
+Data: 15/12/2026. Situação: **ACCEPTED** (paridade e medição prontas; falta checagem em
 navegador real e no CI do GitHub, que o responsável fará após push e publicação).
 Usa o [ADR-0027](ADR-0027-motor-de-custos-por-modal.md) (custos) e o
 [ADR-0028](ADR-0028-alternativas-de-sistema-por-milp.md) (alternativas por MILP).
+
+Aceito pelo responsável em 27/12/2026; a conferência visual será feita ao final.
 
 ## Decisão
 

@@ -24,3 +24,12 @@ Não substitui o plano v3 (fora do repositório) nem o `STATUS.md`. Lista o que 
 
 Nenhuma rota aprovada, nenhum custo brasileiro validado, capacidade de recebimento da REPLAN e especificação do CO₂
 desconhecidas.
+
+## Fontes levantadas em 27/12/2026
+
+- **Taxa de desconto:** 7,63% ao ano, em termos reais, é o WACC da ANP para o transporte de gás natural no ciclo
+  2026-2030 (Decisão de Diretoria 835/2025; Nota Técnica 6/2025/SIM-CTR/SIM/ANP-RJ, SEI 5561426, item 123). Usar para
+  duto de CO₂ é **HIPÓTESE**. Texto conferido na
+  [nota técnica](https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2025/arquivos-consultas-audiencias-publicas-2025/cp-12-2025/sei-5561426-nota-tecnica-6.pdf).
+- **Fator de localização Brasil:** não encontrei valor atual de acesso livre; as séries vistas (S&P Global PEP, Intratec)
+  são pagas. Segue fora da sensibilidade.

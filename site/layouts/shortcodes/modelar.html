@@ -1,4 +1,4 @@
-<div id="modelar" class="modelar" data-root="{{ "data/modelar/" | relURL }}" data-repo="{{ site.Params.repository }}">
+<div id="modelar" class="modelar" data-root="{{ "data/modelar/" | relURL }}" data-repo="{{ site.Params.repository }}"{{ if .Page.IsHome }} data-default-view="od"{{ end }}>
   <div class="modelar-pilot">
     <label for="modelar-pilot-select">Piloto em análise</label>
     <select id="modelar-pilot-select" disabled></select>

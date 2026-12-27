@@ -27,7 +27,7 @@ mantido fora do repositório, na pasta acima dele). Metodologia consolidada:
 | 10B — LP do piloto ES | `[BLOCKED]` | Falta segunda fonte com oferta fundamentada e decisão de alocação relevante |
 | Padronização da página ES (15/12/2026) | `[DONE]` no portal local | Área explicativa de sete seções acima do mapa, comum a SP e ES; sem alteração de dados, pesos ou resultados; aprovação cartográfica do usuário não concedida |
 | M0 — decisões de base da trilha Modelar dinâmico (15/12/2026) | `[DONE]` | ADR-0022 a ADR-0025 ACCEPTED; METHODOLOGY E.1, F, G e seção "Dynamic modelling"; pesquisa de parâmetros encerrada (31 parâmetros). Sem código. |
-| M0.1 a M6 — trilha Modelar dinâmico (15/12/2026) | `[DONE]`, ADR-0028 a ADR-0031 `PROPOSED`, sem validação visual do responsável | Ver a seção "Trilha Modelar dinâmico M0.1 a M6". ADR-0026, 0027 e 0032 ACCEPTED |
+| M0.1 a M6 — trilha Modelar dinâmico (15/12/2026) | `[DONE]`, ADR-0028 a ADR-0031 aceitos (0029 a 0031 em 27/12/2026), sem validação visual do responsável | Ver a seção "Trilha Modelar dinâmico M0.1 a M6". ADR-0026, 0027 e 0032 ACCEPTED |
 
 ## Lote 7A
 
@@ -511,6 +511,12 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
   [ADR-0041](docs/decisions/ADR-0041-tempo-de-transporte.md) `PROPOSED`. Branch `feat/transit-time`.
 - **Próximos passos:** [backlog](docs/research/backlog-pos-ferias.md). No plano v3, falta a M8 (Relatório
   Técnico 1, 29/03/2027).
+
+## 27/12/2026
+
+- ADR-0029, 0030, 0031, 0036, 0037 e 0041 aceitos pelo responsável; a conferência visual será feita ao final.
+  As menções a `PROPOSED` nas seções anteriores são o estado daquela data.
+- Autorizada a simplificação do portal (branch `feat/portal-rotas`).
 
 ## Verificações (14/12/2026)
 

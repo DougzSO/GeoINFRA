@@ -154,6 +154,7 @@
     currentView = name;
     chooser.value = pilot.id;
     root.dataset.pilot = pilot.id;
+    root.dataset.activeView = name;
     stage.replaceChildren();
     const context = loader.select(pilot);
     describe(pilot);
@@ -195,7 +196,11 @@
       // Parameters of a shared link belong to the corridors view when the pilot offers it.
       const linked = pilot.view_tabs?.some((tab) => tab.view === "corridors") ? "corridors" : pilot.view;
       if (params.has("pilot") ? [...params.keys()].length > 1 : legacy) saved[`${pilot.id}:${linked}`] = params;
-      show(pilot, legacy || [...params.keys()].length > 1 ? linked : pilot.view);
+      // The home page opens on the view it names (two free points), unless the link asks for something else.
+      const preferred = !params.toString() && pilot.view_tabs?.some((tab) => tab.view === root.dataset.defaultView)
+        ? root.dataset.defaultView
+        : pilot.view;
+      show(pilot, legacy || [...params.keys()].length > 1 ? linked : preferred);
     }
 
     chooser.addEventListener("change", () => {

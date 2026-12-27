@@ -13,12 +13,12 @@
       "view": "dynamic",
       "view_tabs": [
         {
-          "view": "dynamic",
-          "label": "Alternativas SP-2 (visão dinâmica)"
+          "view": "od",
+          "label": "Rota entre dois pontos"
         },
         {
-          "view": "od",
-          "label": "Origem e destino livres (Brasil, triagem 1 km)"
+          "view": "dynamic",
+          "label": "Casos piloto (SP e ES)"
         }
       ],
       "data_version": "sp-1c",
@@ -293,16 +293,16 @@
       "case_document": "docs/research/pilot-es-network.md",
       "view_tabs": [
         {
+          "view": "od",
+          "label": "Rota entre dois pontos"
+        },
+        {
           "view": "dynamic",
           "label": "Alternativas de rede (visão dinâmica)"
         },
         {
           "view": "corridors",
           "label": "Corredores hipotéticos 8E (triagem de condicionantes)"
-        },
-        {
-          "view": "od",
-          "label": "Origem e destino livres (Brasil, triagem 1 km)"
         }
       ],
       "indicators_view": "corridors"

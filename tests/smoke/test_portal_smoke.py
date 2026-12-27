@@ -525,8 +525,8 @@ def test_es_pilot_runs_the_dynamic_view_and_keeps_the_corridors_tab(
     tabs = page.locator(".modelar-view-tabs button")
     assert tabs.count() == 3  # dynamic, corridors and the free OD view (ADR-0040)
     assert session.errors == [], session.errors
-    # the corridors view of 8E, as published, is the second tab
-    tabs.nth(1).click()
+    # the corridors view of 8E, as published, stays one click away
+    page.locator(".modelar-view-tabs button[data-view=corridors]").click()
     page.wait_for_timeout(4000)
     content = page.inner_text("main")
     assert "Espírito" in content
@@ -618,14 +618,13 @@ def test_map_and_tabs_survive_reload_tab_switches_and_pilot_switches(
     _assert_no_foreign_names(session, "es")
     page.reload()  # F5
     _assert_view_mounted(session, "es", "dynamic")
-    tabs = page.locator(".modelar-view-tabs button")
     for turn in range(3):
-        tabs.nth(1).click()
+        page.locator(".modelar-view-tabs button[data-view=corridors]").click()
         _assert_view_mounted(session, "es", "corridors")
-        assert tabs.nth(1).get_attribute("aria-pressed") == "true", turn
-        tabs.nth(0).click()
+        assert page.locator(".modelar-view-tabs button[data-view=corridors]").get_attribute("aria-pressed") == "true", turn
+        page.locator(".modelar-view-tabs button[data-view=dynamic]").click()
         _assert_view_mounted(session, "es", "dynamic")
-        assert tabs.nth(0).get_attribute("aria-pressed") == "true", turn
+        assert page.locator(".modelar-view-tabs button[data-view=dynamic]").get_attribute("aria-pressed") == "true", turn
     for target in ("sp", "es", "sp"):
         page.select_option("#modelar-pilot-select", target)
         _assert_view_mounted(session, target, "dynamic")
@@ -633,7 +632,7 @@ def test_map_and_tabs_survive_reload_tab_switches_and_pilot_switches(
     # 8E again after the pilot switches: its filters fill and its map is alone on the page
     page.select_option("#modelar-pilot-select", "es")
     _assert_view_mounted(session, "es", "dynamic")
-    page.locator(".modelar-view-tabs button").nth(1).click()
+    page.locator(".modelar-view-tabs button[data-view=corridors]").click()
     _assert_view_mounted(session, "es", "corridors")
     page.close()
 
@@ -667,9 +666,9 @@ def test_a_failing_engine_json_leaves_the_map_and_the_layers_working(
     assert len(calls) == 3, calls  # three tries, then a readable message
     _assert_view_mounted(session, "es", "dynamic")
     # the tabs and the pilot selector still work with the engine down
-    page.locator(".modelar-view-tabs button").nth(1).click()
+    page.locator(".modelar-view-tabs button[data-view=corridors]").click()
     _assert_view_mounted(session, "es", "corridors")
-    page.locator(".modelar-view-tabs button").nth(0).click()
+    page.locator(".modelar-view-tabs button[data-view=dynamic]").click()
     _assert_view_mounted(session, "es", "dynamic")
     page.select_option("#modelar-pilot-select", "sp")
     _assert_view_mounted(session, "sp", "dynamic")

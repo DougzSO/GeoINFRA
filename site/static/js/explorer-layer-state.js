@@ -4,8 +4,7 @@
   const sections = {
     dutoviario: ["layer-epe-pipelines", "layer-anp-wells"],
     terrestre: ["layer-dnit-roads", "layer-dnit-rail", "layer-dnit-terminals"],
-    aquaviario: ["layer-dnit-waterways", "layer-dnit-locks", "layer-dnit-ports"],
-    cenarios: ["layer-local-scenarios"]
+    aquaviario: ["layer-dnit-waterways", "layer-dnit-locks", "layer-dnit-ports"]
   };
 
   const legendForToggle = {
@@ -70,10 +69,6 @@
     const nodesActive = ["layer-dnit-locks", "layer-dnit-terminals", "layer-dnit-ports"]
       .some((id) => document.getElementById(id)?.checked);
     setLegendVisibility("nodes", nodesActive);
-    setLegendVisibility(
-      "scenarios",
-      document.getElementById("layer-local-scenarios")?.checked
-    );
   };
 
   document.querySelectorAll(".map-sidebar input[type='checkbox']").forEach((toggle) => {

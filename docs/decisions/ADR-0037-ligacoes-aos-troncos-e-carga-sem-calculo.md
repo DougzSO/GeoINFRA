@@ -1,9 +1,11 @@
 # ADR-0037 — Ligações aos troncos pela seleção "Troncos" e carga sem cálculo
 
-Data: 16/12/2026. Situação: **PROPOSED** (pedido do responsável em 16/12/2026; a verificação visual
+Data: 16/12/2026. Situação: **ACCEPTED** (pedido do responsável em 16/12/2026; a verificação visual
 no navegador é do responsável). Ajusta o [ADR-0033](ADR-0033-camadas-de-contexto-na-visao-dinamica.md)
 (camadas de contexto) e o [ADR-0036](ADR-0036-es-na-visao-dinamica.md) (a página abria com b, c, d e e
 já calculadas).
+
+Aceito pelo responsável em 27/12/2026; a conferência visual será feita ao final.
 
 ## Decisão
 

@@ -127,9 +127,9 @@ test("switching to ES shows the ES text only and destroys the SP view", async ()
   assert.deepStrictEqual(views, ["destroy-dynamic"]);
   assert.strictEqual(stage.find((n) => n.tag === "div" && n.children.length === 8).length, 0);
   const tabs = stage.find((n) => n.tag === "button");
-  assert.deepStrictEqual(tabs.map((b) => b.dataset.view), ["dynamic", "corridors", "od"]);
-  assert.deepStrictEqual(tabs.map((b) => b.attrs["aria-pressed"]), ["true", "false", "false"]);
-  tabs[1].listeners.click();
+  assert.deepStrictEqual(tabs.map((b) => b.dataset.view), ["od", "dynamic", "corridors"]);
+  assert.deepStrictEqual(tabs.map((b) => b.attrs["aria-pressed"]), ["false", "true", "false"]);
+  tabs[2].listeners.click();
   markers = stage.children.map((c) => c.children[0]?.marker ?? c.tag);
   assert.deepStrictEqual(markers, ["div", "intro-es", "div", "view-corridors", "section"]);
   assert.deepStrictEqual(views, ["destroy-dynamic", "destroy-dynamic"]);

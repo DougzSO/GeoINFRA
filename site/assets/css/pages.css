@@ -1089,3 +1089,5 @@
 .modelar-badge{display:inline-block;margin:4px 4px 0 0;padding:2px 8px;border-radius:10px;background:var(--navy);color:var(--white);font-size:11px}
 .modelar-badge.is-time{background:#3aa6bd;color:#071a2b}
 .modelar-summary-table small.modelar-alert{color:#8a4b00}
+
+.modelar[data-active-view="od"] :is(.modelar-pilot,.modelar-pilot-info,.modelar-warning-line){display:none}

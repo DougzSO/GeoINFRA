@@ -40,12 +40,12 @@ def test_both_pilots_run_the_dynamic_view_and_es_keeps_corridors_as_a_tab() -> N
     assert by_id["es"]["view"] == "dynamic"
     # "od" is the national free origin-destination tab (ADR-0040), offered by both
     assert [t["view"] for t in by_id["es"]["view_tabs"]] == [
+        "od",
         "dynamic",
         "corridors",
-        "od",
     ]
     assert by_id["es"]["indicators_view"] == "corridors"
-    assert [t["view"] for t in by_id["sp"]["view_tabs"]] == ["dynamic", "od"]
+    assert [t["view"] for t in by_id["sp"]["view_tabs"]] == ["od", "dynamic"]
     assert by_id["es"]["data_version"] == "8E"
     assert by_id["es"]["data"]["base"] == "pilot-es-8e-app/"
 

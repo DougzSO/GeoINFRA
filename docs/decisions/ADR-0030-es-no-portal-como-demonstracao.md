@@ -1,9 +1,11 @@
 # ADR-0030 — ES no portal: motor de triagem como demonstração rotulada
 
-Data: 15/12/2026. Situação: **PROPOSED** (liberação autorizada pelo responsável em
+Data: 15/12/2026. Situação: **ACCEPTED** (liberação autorizada pelo responsável em
 15/12/2026; falta checagem em navegador). Supera o [ADR-0010](ADR-0010-lote-10b-evidencias-primeiro.md)
 **apenas** quanto à execução do motor de triagem do [ADR-0029](ADR-0029-motor-no-navegador-pyodide.md)
 no portal. A execução do LP do ES continua `[BLOCKED]`.
+
+Aceito pelo responsável em 27/12/2026; a conferência visual será feita ao final.
 
 > **Nota (16/12/2026):** o [ADR-0036](ADR-0036-es-na-visao-dinamica.md) supera este quanto a
 > "só a configuração a": o ES roda a–e na visão dinâmica. O aviso fixo permanece.

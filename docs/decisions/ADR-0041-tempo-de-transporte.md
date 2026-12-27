@@ -1,6 +1,6 @@
 # ADR-0041 — Tempo de transporte por rota
 
-**Status:** PROPOSED (26/12/2026). Sem aceite do responsável.
+**Status:** ACCEPTED (27/12/2026). Aceito pelo responsável em 27/12/2026; a conferência visual será feita ao final.
 
 ## Contexto
 

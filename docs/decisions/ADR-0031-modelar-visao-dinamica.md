@@ -1,8 +1,10 @@
 # ADR-0031 — Modelar: visão `dynamic` (parâmetros → Calcular → mapa, tabela e gráfico)
 
-Data: 15/12/2026. Situação: **PROPOSED** (verificação em navegador registrada abaixo; sem validação
+Data: 15/12/2026. Situação: **ACCEPTED** (verificação em navegador registrada abaixo; sem validação
 de engenharia). Usa o motor do [ADR-0029](ADR-0029-motor-no-navegador-pyodide.md) e a política do
 [ADR-0030](ADR-0030-es-no-portal-como-demonstracao.md).
+
+Aceito pelo responsável em 27/12/2026; a conferência visual será feita ao final.
 
 ## Decisão
 

@@ -87,7 +87,7 @@
   map.dragging.enable();
   map.getContainer().addEventListener("mouseenter", () => map.scrollWheelZoom.enable());
 
-  // Expose the existing Leaflet map to the local-scenario overlay.
+  // Expose the existing Leaflet map to the other scripts.
   window.GeoInfraMap = map;
   window.dispatchEvent(new CustomEvent("geoinfra:map-ready", { detail: { map } }));
   const baseTiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {

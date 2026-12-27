@@ -124,21 +124,6 @@
       </div>
     </details>
 
-    <details class="map-layer-section">
-      <summary><span>Cenários</span><small><span class="map-active-count" data-count-for="cenarios" aria-live="polite">0 ativadas</span></small></summary>
-      <div class="map-layer-section-body">
-        <label class="map-layer-toggle" for="layer-local-scenarios">
-          <input id="layer-local-scenarios" type="checkbox">
-          <span class="layer-symbol" style="background:#4778c7"></span>
-          <span class="map-layer-copy"><strong>Pontos do cenário local</strong><small>Origem e destino selecionados</small></span>
-        </label>
-        <label class="map-filter-label" for="local-scenario-select">Cenário a visualizar</label>
-        <select id="local-scenario-select" class="map-select"><option value="">Carregando biblioteca...</option></select>
-        <p id="map-scenario-status" class="map-scenario-status" aria-live="polite">Ative para visualizar pontos de cenários salvos neste navegador.</p>
-        <a class="map-catalog-link" href="{{ "cenarios/" | relURL }}">Abrir construtor de cenários <span>↗</span></a>
-      </div>
-    </details>
-
     <details class="map-layer-section map-derived-section" id="derived-section" data-pilots-url="{{ "data/derived/pilots.geojson" | relURL }}" data-od-url="{{ "data/derived/od-examples.geojson" | relURL }}">
       <summary><span>Resultados derivados</span><small><span class="map-active-count" data-count-for="derivados" aria-live="polite">0 ativadas</span></small></summary>
       <div class="map-layer-section-body">
@@ -160,7 +145,7 @@
       <strong>Estado da camada</strong>
       <p id="map-status">Inicializando mapa e consultando os metadados da EPE...</p>
     </div>
-    <a class="map-catalog-link" href="{{ "dados-geoespaciais/" | relURL }}">Consultar ficha da fonte <span>↗</span></a>
+    <a class="map-catalog-link" href="#fontes-e-camadas-registradas">Consultar ficha da fonte <span>↗</span></a>
   </aside>
 
   <div class="map-stage">
@@ -202,11 +187,6 @@
         <strong>Resultados derivados</strong>
         <span><i class="legend-line legend-derived"></i> Alternativa de triagem (tracejada)</span>
         <span><i class="legend-node legend-derived-point"></i> Origem ou destino do exemplo</span>
-      </div>
-      <div class="legend-group" data-legend-id="scenarios">
-        <strong>Cenários locais</strong>
-        <span><i class="legend-node legend-scenario-origin"></i> Origem</span>
-        <span><i class="legend-node legend-scenario-destination"></i> Destino</span>
       </div>
     </div>
     <div class="map-stage-bottom"><span>BASE: OPENSTREETMAP</span><span>FONTES: EPE · ANP · DNIT · ANTAQ (espelho histórico) · DERIVADOS: GEOINFRA</span></div>

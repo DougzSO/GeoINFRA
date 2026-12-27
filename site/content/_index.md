@@ -1,6 +1,7 @@
----
-title: "GeoINFRA"
-description: "Dados, infraestrutura e inteligência logística para CO₂."
----
++++
+title = "Rotas de CO₂"
+description = "Marque origem e destino no mapa e compare modais de transporte de CO₂ por custo, distância e tempo."
+modelPage = true
++++
 
-O GeoINFRA reúne pesquisa, dados geoespaciais e métodos para explorar alternativas logísticas multimodais de transporte de fluidos, com foco inicial em CO₂ com contaminantes.
+{{< modelar >}}
