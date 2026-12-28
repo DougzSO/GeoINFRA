@@ -1,0 +1,37 @@
+{{- $m7 := hugo.Data.m7 -}}
+<figure class="m7-figures">
+  {{ range $m7.curves }}
+    <img src="{{ printf "images/m7/%s" .file | relURL }}" alt="{{ .label }}" width="720" height="380" loading="lazy">
+  {{ end }}
+</figure>
+
+<h3>A partir de que distância a ordem muda</h3>
+<table>
+  <thead><tr><th>Mt/ano</th><th>Mais barato abaixo</th><th>Mais barato acima</th><th>km</th><th>Fora do domínio da fonte</th></tr></thead>
+  <tbody>
+    {{ range $m7.crossings }}
+      <tr><td>{{ .flow }}</td><td>{{ .below }}</td><td>{{ .above }}</td><td>{{ .km }}</td><td>{{ if .out_of_domain }}sim{{ else }}não{{ end }}</td></tr>
+    {{ end }}
+  </tbody>
+</table>
+
+<h3>Quanto o custo muda com cada hipótese</h3>
+<p>Um fator por vez, para 1 Mt de CO₂ por ano.</p>
+<figure class="m7-figures">
+  {{ range $m7.tornados }}
+    <img src="{{ printf "images/m7/%s" .file | relURL }}" alt="{{ .label }}" width="760" loading="lazy">
+  {{ end }}
+</figure>
+<p>Para caminhão e trem, entre os fatores com faixa, só a liquefação muda o custo por tonelada:</p>
+<ul>
+  {{ range $m7.other_modes }}
+    <li>{{ .mode }}, {{ .km }} km: {{ .base }} USD/t, dos quais {{ .liquefaction }} são liquefação.</li>
+  {{ end }}
+</ul>
+
+<p>Ficaram fora da análise:</p>
+<ul>
+  {{ range $m7.excluded }}
+    <li>{{ .factor }}: {{ .reason }}.</li>
+  {{ end }}
+</ul>

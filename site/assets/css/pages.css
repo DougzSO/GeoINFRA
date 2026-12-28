@@ -1095,3 +1095,4 @@
 .modelar-compare-table thead th.is-best,.modelar-compare-table td.is-best{background:#e3f4f7}
 
 .modelar[data-active-view="od"] :is(.modelar-pilot,.modelar-pilot-info,.modelar-warning-line){display:none}
+.m7-figures{margin:1.5rem 0}.m7-figures img{display:block;width:100%;max-width:760px;height:auto;margin:0 0 1rem}

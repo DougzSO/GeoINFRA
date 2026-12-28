@@ -1,5 +1,8 @@
 """M7: curves, breakeven distances and tornado."""
 
+import importlib.util
+from pathlib import Path
+
 import pytest
 
 from geoinfra import sensitivity as s
@@ -45,3 +48,18 @@ def test_tornado_orders_bars_and_skips_factors_of_other_modes() -> None:
     road = s.tornado("road", 1e6, 200.0, factors)
     assert [b["factor"] for b in road["bars"]] == ["flow"]
     assert road["bars"][0]["swing"] == pytest.approx(0.0)  # linear unit rate
+
+
+def test_the_portal_copy_is_what_the_script_generates(tmp_path) -> None:
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "build_sensitivity", root / "scripts" / "build_sensitivity.py"
+    )
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    script.generate(tmp_path / "docs", tmp_path / "site")
+    made = sorted(p for p in (tmp_path / "site").rglob("*") if p.is_file())
+    assert len(made) == 6  # m7.json, three curve figures and two tornados
+    for path in made:
+        committed = root / "site" / path.relative_to(tmp_path / "site")
+        assert committed.read_text(encoding="utf-8") == path.read_text(encoding="utf-8")

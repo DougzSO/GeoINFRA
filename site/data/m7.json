@@ -1,0 +1,185 @@
+{
+ "curves": [
+  {
+   "file": "curvas-200kt.svg",
+   "label": "LCOT por distância, 0,2 Mt/ano"
+  },
+  {
+   "file": "curvas-1000kt.svg",
+   "label": "LCOT por distância, 1,0 Mt/ano"
+  },
+  {
+   "file": "curvas-3000kt.svg",
+   "label": "LCOT por distância, 3,0 Mt/ano"
+  }
+ ],
+ "crossings": [
+  {
+   "flow": "0,2",
+   "below": "duto",
+   "above": "caminhão",
+   "km": "66",
+   "out_of_domain": true
+  },
+  {
+   "flow": "0,2",
+   "below": "duto",
+   "above": "ferrovia",
+   "km": "53",
+   "out_of_domain": true
+  },
+  {
+   "flow": "0,2",
+   "below": "duto",
+   "above": "navio",
+   "km": "73",
+   "out_of_domain": true
+  },
+  {
+   "flow": "0,2",
+   "below": "caminhão",
+   "above": "ferrovia",
+   "km": "30",
+   "out_of_domain": false
+  },
+  {
+   "flow": "0,2",
+   "below": "caminhão",
+   "above": "navio",
+   "km": "82",
+   "out_of_domain": true
+  },
+  {
+   "flow": "0,2",
+   "below": "ferrovia",
+   "above": "navio",
+   "km": "170",
+   "out_of_domain": true
+  },
+  {
+   "flow": "1,0",
+   "below": "duto",
+   "above": "ferrovia",
+   "km": "208",
+   "out_of_domain": false
+  },
+  {
+   "flow": "1,0",
+   "below": "duto",
+   "above": "navio",
+   "km": "191",
+   "out_of_domain": true
+  },
+  {
+   "flow": "1,0",
+   "below": "caminhão",
+   "above": "ferrovia",
+   "km": "30",
+   "out_of_domain": false
+  },
+  {
+   "flow": "1,0",
+   "below": "caminhão",
+   "above": "navio",
+   "km": "82",
+   "out_of_domain": true
+  },
+  {
+   "flow": "1,0",
+   "below": "ferrovia",
+   "above": "navio",
+   "km": "170",
+   "out_of_domain": true
+  },
+  {
+   "flow": "3,0",
+   "below": "duto",
+   "above": "navio",
+   "km": "378",
+   "out_of_domain": false
+  },
+  {
+   "flow": "3,0",
+   "below": "caminhão",
+   "above": "ferrovia",
+   "km": "30",
+   "out_of_domain": false
+  },
+  {
+   "flow": "3,0",
+   "below": "caminhão",
+   "above": "navio",
+   "km": "82",
+   "out_of_domain": true
+  },
+  {
+   "flow": "3,0",
+   "below": "ferrovia",
+   "above": "navio",
+   "km": "170",
+   "out_of_domain": true
+  }
+ ],
+ "tornados": [
+  {
+   "file": "tornado-pipeline-1000kt-100km.svg",
+   "label": "Sensibilidade do duto, 1,0 Mt/ano, 100 km"
+  },
+  {
+   "file": "tornado-pipeline-1000kt-300km.svg",
+   "label": "Sensibilidade do duto, 1,0 Mt/ano, 300 km"
+  }
+ ],
+ "other_modes": [
+  {
+   "mode": "caminhão",
+   "km": "100",
+   "base": "22,10",
+   "liquefaction": "7,89"
+  },
+  {
+   "mode": "ferrovia",
+   "km": "100",
+   "base": "16,08",
+   "liquefaction": "7,89"
+  },
+  {
+   "mode": "caminhão",
+   "km": "300",
+   "base": "50,51",
+   "liquefaction": "7,89"
+  },
+  {
+   "mode": "ferrovia",
+   "km": "300",
+   "base": "27,34",
+   "liquefaction": "7,89"
+  }
+ ],
+ "excluded": [
+  {
+   "factor": "taxa de desconto (PIPE-CRF)",
+   "reason": "sem faixa com fonte"
+  },
+  {
+   "factor": "energia e compressão",
+   "reason": "não estão no modelo de custo"
+  },
+  {
+   "factor": "câmbio",
+   "reason": "saída em USD; só a série do navio (EUR) e a harmonização dependem dele"
+  },
+  {
+   "factor": "uso de faixa existente (ADR-0024)",
+   "reason": "sem faixa com fonte"
+  },
+  {
+   "factor": "tarifas de caminhão, ferrovia e navio",
+   "reason": "fonte dá um valor único"
+  },
+  {
+   "factor": "fator de localização Brasil (PIPE-FL)",
+   "reason": "sem faixa com fonte"
+  }
+ ]
+}

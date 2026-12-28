@@ -31,6 +31,12 @@ O duto desvia de terras indígenas, territórios quilombolas e unidades de conse
 
 Os valores vêm de estudos estrangeiros, convertidos por índices dos Estados Unidos e da Europa; o fator de localização do Brasil é 1,0. São **hipóteses**, não custos de projeto brasileiro.
 
+## Curvas e sensibilidade
+
+Custo por tonelada em função da distância, com os mesmos preços do mapa, em USD de 2024. São custos de literatura estrangeira e **os modais não têm o mesmo escopo**: o duto não inclui compressão; caminhão, trem e navio incluem liquefação, mas não terminais. A comparação entre modais é indicativa.
+
+{{< m7 >}}
+
 ## O que os resultados não dizem
 
 - Nenhuma rota é aprovada, operacional ou validada em engenharia.

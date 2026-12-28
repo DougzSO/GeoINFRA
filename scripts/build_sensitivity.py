@@ -1,6 +1,7 @@
 """M7 outputs: LCOT curves, breakeven distances and tornado tables and figures.
 
-Writes ``docs/results/m7``. The flows, distances and reference cases below are
+Writes ``docs/results/m7`` and the copy the portal shows (``site/data/m7.json`` and
+``site/static/images/m7``). The flows, distances and reference cases below are
 illustrative choices of this report, not project data.
 """
 
@@ -9,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import json
 import math
 import sys
 from collections.abc import Sequence
@@ -280,7 +282,53 @@ def report(
     return "\n".join(lines) + "\n"
 
 
-def generate(out: Path) -> dict[str, int]:
+def portal_data(
+    found: Sequence[dict[str, Any]], results: Sequence[dict[str, Any]]
+) -> dict[str, Any]:
+    """What the "Como calculamos" page shows: the 1 Mt/yr case and all crossings."""
+    case = [r for r in results if r["annual_t"] == 1_000_000.0]
+    return {
+        "curves": [
+            {
+                "file": f"curvas-{int(t / 1000)}kt.svg",
+                "label": f"LCOT por distância, {num(t / 1e6, 1)} Mt/ano",
+            }
+            for t in FLOWS
+        ],
+        "crossings": [
+            {
+                "flow": num(f["annual_t"] / 1e6, 1),
+                "below": NAMES[f["cheaper_below"]],
+                "above": NAMES[f["cheaper_above"]],
+                "km": num(f["km"], 0),
+                "out_of_domain": f["out_of_domain"],
+            }
+            for f in found
+        ],
+        "tornados": [
+            {
+                "file": f"tornado-pipeline-1000kt-{int(r['km'])}km.svg",
+                "label": f"Sensibilidade do duto, 1,0 Mt/ano, {r['km']:.0f} km",
+            }
+            for r in case
+            if r["mode"] == "pipeline"
+        ],
+        "other_modes": [
+            {
+                "mode": NAMES[r["mode"]],
+                "km": f"{r['km']:.0f}",
+                "base": num(r["lcot"]),
+                "liquefaction": num(b["swing"]),
+            }
+            for r in case
+            for b in r["bars"]
+            if r["mode"] != "pipeline" and b["factor"] == "liquefação na cadeia"
+        ],
+        "excluded": [{"factor": name, "reason": why} for name, why in EXCLUDED],
+    }
+
+
+def generate(out: Path, site: Path | None = None) -> dict[str, int]:
     out.mkdir(parents=True, exist_ok=True)
     supply = supply_total()
     rows = lcot_curves(FLOWS, KMS)
@@ -309,13 +357,29 @@ def generate(out: Path) -> dict[str, int]:
         files[name] = figure_tornado(r)
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8", newline="\n")
+    if site is not None:
+        data = portal_data(found, results)
+        images = site / "static" / "images" / "m7"
+        images.mkdir(parents=True, exist_ok=True)
+        for figure in data["curves"] + data["tornados"]:
+            (images / figure["file"]).write_text(
+                files[figure["file"]], encoding="utf-8", newline="\n"
+            )
+        (site / "data").mkdir(parents=True, exist_ok=True)
+        (site / "data" / "m7.json").write_text(
+            json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
     return {"rows": len(rows), "crossings": len(found), "files": len(files)}
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT)
-    print(generate(parser.parse_args(argv).out))
+    parser.add_argument("--site", type=Path, default=ROOT / "site")
+    args = parser.parse_args(argv)
+    print(generate(args.out, args.site))
     return 0
 
 
