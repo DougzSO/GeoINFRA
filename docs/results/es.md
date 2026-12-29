@@ -3,8 +3,8 @@
 > Gerado por `scripts/build_results_summary.py`. Não editar à mão: rode o script de novo.
 > Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.
 
-Data de geração: 2026-12-16
-Commit do código: 8091b46 (com alterações locais)
+Data de geração: 2026-12-29
+Commit do código: 9b682ec
 Hash do contrato do piloto (`pilot.yaml`, JSON canônico): `e9ec63931541ba86`
 Configurações executadas: a · opções: `{"multiple_optima_check": false}`
 Parâmetros de custo: PIPE-CRF 0,1500 · PIPE-OM 0,0250 (a divisão CAPEX/OPEX deriva do custo da rede com estes dois valores; não é saída separada do motor)
@@ -94,4 +94,4 @@ Usinas que mudam de decisão (duto, caminhão ou não atendida) ao ligar ou desl
 
 | Preset | Alt. | Solução (s) | Folga MIP |
 |---|---|---|---|
-| corridors-8E | a | 0,03 | 0,0e+00 |
+| corridors-8E | a | 0,01 | 0,0e+00 |

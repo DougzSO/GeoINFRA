@@ -3,8 +3,8 @@
 > Gerado por `scripts/build_results_summary.py`. Não editar à mão: rode o script de novo.
 > Alternativas de triagem exploratória; não são rotas aprovadas, viabilidade nem engenharia.
 
-Data de geração: 2026-12-16
-Commit do código: 8091b46 (com alterações locais)
+Data de geração: 2026-12-29
+Commit do código: 9b682ec
 Hash do contrato do piloto (`pilot.yaml`, JSON canônico): `873f5a6219960481`
 Configurações executadas: b, c, d, e · opções: `{"multiple_optima_check": false, "shortfall_penalty_per_kt": 1000000}`
 Parâmetros de custo: PIPE-CRF 0,1500 · PIPE-OM 0,0250 (a divisão CAPEX/OPEX deriva do custo da rede com estes dois valores; não é saída separada do motor)
@@ -182,23 +182,23 @@ Usinas que mudam de decisão (duto, caminhão ou não atendida) ao ligar ou desl
 
 | Preset | Alt. | Solução (s) | Folga MIP |
 |---|---|---|---|
-| W1-ibge | b | 0,08 | 0,0e+00 |
-| W1-ibge | c | 9,51 | 2,0e-15 |
-| W1-ibge | d | 4,03 | 0,0e+00 |
+| W1-ibge | b | 0,07 | 0,0e+00 |
+| W1-ibge | c | 9,52 | 2,0e-15 |
+| W1-ibge | d | 3,97 | 0,0e+00 |
 | W1-ibge | e | 0,00 | 0,0e+00 |
-| W2-ibge | b | 4,91 | 0,0e+00 |
-| W2-ibge | c | 5,70 | 8,7e-08 |
-| W2-ibge | d | 0,61 | 0,0e+00 |
+| W2-ibge | b | 4,77 | 0,0e+00 |
+| W2-ibge | c | 6,45 | 8,7e-08 |
+| W2-ibge | d | 0,68 | 0,0e+00 |
 | W2-ibge | e | 0,00 | 0,0e+00 |
-| W3-ibge | b | 7,58 | 0,0e+00 |
-| W3-ibge | c | 10,61 | 9,8e-16 |
-| W3-ibge | d | 1,70 | 0,0e+00 |
+| W3-ibge | b | 7,41 | 0,0e+00 |
+| W3-ibge | c | 10,38 | 9,8e-16 |
+| W3-ibge | d | 1,53 | 0,0e+00 |
 | W3-ibge | e | 0,00 | 0,0e+00 |
-| P-ana | b | 2,25 | 0,0e+00 |
-| P-ana | c | 10,63 | 1,7e-15 |
-| P-ana | d | 0,85 | 0,0e+00 |
+| P-ana | b | 2,01 | 0,0e+00 |
+| P-ana | c | 10,26 | 1,7e-15 |
+| P-ana | d | 1,21 | 0,0e+00 |
 | P-ana | e | 0,00 | 0,0e+00 |
 | W2-ibge-sensitivity-r2 | b | 0,03 | 0,0e+00 |
-| W2-ibge-sensitivity-r2 | c | 2,59 | 0,0e+00 |
+| W2-ibge-sensitivity-r2 | c | 2,53 | 0,0e+00 |
 | W2-ibge-sensitivity-r2 | d | 0,03 | 0,0e+00 |
 | W2-ibge-sensitivity-r2 | e | 0,00 | 0,0e+00 |
