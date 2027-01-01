@@ -518,6 +518,31 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
   As menções a `PROPOSED` nas seções anteriores são o estado daquela data.
 - Autorizada a simplificação do portal (branch `feat/portal-rotas`).
 
+## 27 a 29/12/2026 (publicado em `main`, HEAD `05e74dd`)
+
+| Entrega | Commit | Decisão |
+|---|---|---|
+| Menu de 3 páginas, rota de dois pontos como início, página de método curta; ADRs pendentes aceitos | `c404c4d` | — |
+| Scripts avulsos de SP1b e SP2 arquivados | `e236cf0` | — |
+| Duto contorna áreas restritas, reaproveitando corredores existentes | `87d0085` | ADR-0042 (aceito em 27/12) |
+| Comparação lado a lado das rotas, vazão de equilíbrio do duto e faixa de custo | `a2a5c0a` | — |
+| Curvas de custo e sensibilidade M7 na página de método | `01204ed` | — |
+| Portal adaptado a celular, notebook e telas grandes | `9b682ec` | — |
+| Tabelas de resultados de SP e ES regeneradas | `05e74dd` | — |
+
+- O "Próximos passos" de 26/12 está parcialmente superado: o M7 já está no portal (`01204ed`) e o tempo de
+  transporte já foi aceito (ADR-0041). Lista atual em [backlog](docs/research/backlog-pos-ferias.md).
+- As 8 branches locais (`chore/cleanup`, `chore/data-root`, `feat/areas-restritas`, `feat/comparacao-modais`,
+  `feat/m7-portal`, `feat/portal-rotas`, `feat/responsive`, `feat/transit-time`) já estão em `main`; `main` é igual
+  a `origin/main`. Nenhuma foi apagada.
+- **Verificações (01/01/2027):** `pytest`: 834 aprovados, 1 pulado (958 s); `ruff check src scripts tests`: sem
+  erros; `hugo --minify` em `site/`: build concluído (7 páginas, 293 arquivos estáticos; saída fora do repositório);
+  `ruff format --check`: 27 arquivos fora do padrão (eram 13 em 14/12), sem correção aplicada.
+- **Pendências:** conferência visual em navegador (Modelar dinâmico, tempo de transporte, rota com áreas
+  restritas, layout responsivo; os testes `tests/smoke` seguem pulados, sem Playwright); envio das consultas
+  `NOT_SENT` (Petrobras, CPLA, CECAV, produtores, ANP); M8 (Relatório Técnico 1, 29/03/2027). Segue sem rota
+  aprovada, sem custo brasileiro validado e sem a capacidade da REPLAN e a especificação do CO₂.
+
 ## Verificações (14/12/2026)
 
 - `pytest`: 376 aprovados; `ruff check src scripts tests`: sem erros; build do
