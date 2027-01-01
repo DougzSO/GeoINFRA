@@ -538,8 +538,9 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
 - **Verificações (01/01/2027):** `pytest`: 834 aprovados, 1 pulado (958 s); `ruff check src scripts tests`: sem
   erros; `hugo --minify` em `site/`: build concluído (7 páginas, 293 arquivos estáticos; saída fora do repositório);
   `ruff format --check`: 27 arquivos fora do padrão (eram 13 em 14/12), sem correção aplicada.
-- **Pendências:** conferência visual em navegador (Modelar dinâmico, tempo de transporte, rota com áreas
-  restritas, layout responsivo; os testes `tests/smoke` seguem pulados, sem Playwright); envio das consultas
+- **Conferência visual:** o autor aprovou o visual do portal em 29/12/2026 (informado em 01/01/2027; a
+  aprovação consta do rascunho do RT1). Os testes `tests/smoke` seguem pulados, sem Playwright.
+- **Pendências:** envio das consultas
   `NOT_SENT` (Petrobras, CPLA, CECAV, produtores, ANP); M8 (Relatório Técnico 1, 29/03/2027). Segue sem rota
   aprovada, sem custo brasileiro validado e sem a capacidade da REPLAN e a especificação do CO₂.
 
