@@ -639,6 +639,13 @@ fields are destinations; all corridors are `HYPOTHETICAL`. `S_perm` is diagnosti
 - **Results:** `python scripts/build_results_summary.py` regenerates `docs/results/` and, when the private inputs
   exist, `data/private/sp/briefing-petrobras.md` (never versioned). The test `tests/test_results_docs.py`
   regenerates twice and compares with the committed files.
+- **Solver version:** the committed tables in `docs/results/` were produced with SciPy 1.17.1 (HiGHS through
+  `scipy.optimize.milp`), and `pyproject.toml` requires `scipy>=1.17.1,<2` in the `dev` and `optimize` extras.
+  With SciPy 1.17.0 the same inputs returned a non-zero MIP gap (8.73e-08) for a case that 1.17.1 reports as exact,
+  so the reproduction test failed outside the project environment (`.venv`). The test now treats a reported gap
+  below 1e-12 as zero (floating-point noise of the solver build, `stable()` in `scripts/build_results_summary.py`)
+  and still compares every larger gap. A version above 1.17.1 is not guaranteed to give identical tables: if the
+  test fails after an upgrade, regenerate the results and record the new version here.
 - **Provenance:** every technical value needs source, unit, reference date and scope; no invented CAPEX, OPEX,
   fluid specification or asset property.
 - **Uncertainty:** licences of several public layers are not verified; reference dates are missing for some;

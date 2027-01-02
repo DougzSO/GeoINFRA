@@ -173,3 +173,15 @@ def test_results_are_current_and_reproduce_in_two_runs(tmp_path: Path) -> None:
             assert (
                 figure.read_bytes() == (RESULTS / "figures" / figure.name).read_bytes()
             )
+
+
+def test_stable_ignores_solver_gap_noise_but_keeps_real_gaps() -> None:
+    import build_results_summary as build
+
+    head = "pilot,mip_gap,solve_s"
+    a = build.stable(f"{head}\nsp,1.97e-15,1.0\nsp,8.73e-08,2.0", "csv")
+    b = build.stable(f"{head}\nsp,0.00e+00,9.0\nsp,8.73e-08,3.0", "csv")
+    assert a == b
+    assert "8.73e-08" in a
+    assert build.stable("gap 2,0e-15", "md") == build.stable("gap 0,0e+00", "md")
+    assert build.stable("gap 8,7e-08", "md") != build.stable("gap 0,0e+00", "md")

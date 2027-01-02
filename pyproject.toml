@@ -20,7 +20,7 @@ dev = [
     "ruff>=0.11,<1",
     "mypy>=1.15,<2",
     "numpy>=2,<3",
-    "scipy>=1.13,<2",
+    "scipy>=1.17.1,<2",  # 1.17.0 changes the HiGHS MIP gap; docs/results reproduce only from 1.17.1
     "playwright>=1.40,<2",  # browser smoke test of the Modelar page (tests/smoke)
 ]
 geo = [
@@ -33,7 +33,7 @@ geo = [
 
 optimize = [
     "numpy>=2,<3",
-    "scipy>=1.13,<2",  # scipy.optimize.milp (HiGHS) for geoinfra.netopt
+    "scipy>=1.17.1,<2",  # scipy.optimize.milp (HiGHS) for geoinfra.netopt; docs/results reproduce from 1.17.1
 ]
 
 [project.scripts]

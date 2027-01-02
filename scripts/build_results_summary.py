@@ -36,6 +36,7 @@ import csv
 import datetime as dt
 import io
 import json
+import re
 import statistics
 import subprocess
 import sys
@@ -827,15 +828,30 @@ def results_markdown(
     return "\n".join(lines) + "\n"
 
 
+def _gap_noise_to_zero(value: str) -> str:
+    """A MIP gap below 1e-12 is floating-point noise of the solver build, not a gap."""
+    try:
+        return "0.00e+00" if abs(float(value.replace(",", "."))) < 1e-12 else value
+    except ValueError:
+        return value
+
+
 def stable(text: str, kind: str) -> str:
-    """The text without its volatile parts: date, commit and solver wall-clock."""
+    """The text without its volatile parts: date, commit, solver wall-clock and gap noise."""
     if kind == "csv":
         reader = list(csv.reader(io.StringIO(text)))
         index = reader[0].index("solve_s")
+        gap = reader[0].index("mip_gap")
         return "\n".join(
-            ",".join(c for i, c in enumerate(row) if i != index) for row in reader
+            ",".join(
+                _gap_noise_to_zero(c) if i == gap and n else c
+                for i, c in enumerate(row)
+                if i != index
+            )
+            for n, row in enumerate(reader)
         )
     text = text.split(VOLATILE_MARK)[0]
+    text = re.sub(r"\b\d,\de-(?:1[2-9]|[2-9]\d)\b", "0,0e+00", text)
     return "\n".join(
         line
         for line in text.splitlines()
