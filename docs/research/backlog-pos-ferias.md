@@ -55,3 +55,18 @@ não foi verificada aqui. Comparar com o teto, e não com o centro da faixa, nã
 Portanto o fator segue em 1,0 e fora da sensibilidade. O que a NT permite, sem inventar, é usar US$ 79,67 por
 metro-polegada (gasodutos brasileiros, jul/2019, com a incerteza acima) como faixa de **comparação** do CAPEX de duto do
 M7, rotulada como HIPÓTESE. Aplicar isso é decisão do responsável.
+
+## Implementado em 02/01/2027, aguardando aceite
+
+- [ADR-0043](../decisions/ADR-0043-referencia-brasileira-de-gasoduto.md): linha de referência brasileira de gasoduto no M7.
+- [ADR-0044](../decisions/ADR-0044-pontos-reais-no-mapa-da-rota.md): pontos reais no mapa da rota entre dois pontos.
+
+## Ainda aberto (levantado em 02/01/2027)
+
+- M7: taxa de desconto (7,63% a.a. da ANP, HIPÓTESE), tarifas de transporte, câmbio e uso de faixa existente seguem fora
+  da sensibilidade; decisão de 02/01/2027: não incluir a taxa de desconto por ora.
+- Origem-destino, fase 2: projeção Albers em JavaScript, cobrança por travessia, validação contra a superfície de 500 m
+  de SP, terminais elegíveis.
+- Pontos reais: camada 1375 (campos de petróleo), gasodutos existentes da EPE e unidades de conservação.
+- Produtos por sumidouro e por componente conectado (roadmap v2, seção 11.2): dependem de L1 e L6.
+

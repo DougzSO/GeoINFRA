@@ -191,6 +191,34 @@ def test_od_view_three_pairs(site: str) -> None:
                 page.locator("[data-od=chart-distance] circle.dyn-point").count()
                 == rows
             )
+            # real points near the ends and the route (ADR-0044): box, notes, switches
+            if rows:
+                box = page.locator("[data-od=context]")
+                assert box.is_visible(), f"{name}: no context box after Calcular"
+                box_text = box.inner_text()
+                assert "não significa estar conectado" in box_text, box_text
+                assert "não é oferta capturável" in box_text, box_text
+                assert page.locator("[data-ctx-group]").count() == 5
+                assert page.input_value("[data-od-ctx=near]") == "10"
+                assert page.input_value("[data-od-ctx=corridor]") == "2"
+                assert not any(bad in box_text for bad in BAD_TEXT), box_text[:300]
+                if name == "litoral-interior":  # Santos: ports near the origin
+                    # the map is drawn on a canvas, so the count comes from the summary line
+                    def points() -> int:
+                        text = page.locator("[data-od=context] p").first.inner_text()
+                        found = re.match(r"(\d+) ponto", text)
+                        assert found, text
+                        return int(found.group(1))
+
+                    shown_points = points()
+                    assert shown_points > 0, "Santos has ports within 10 km"
+                    page.locator("[data-ctx-group=port]").uncheck()
+                    assert points() < shown_points
+                    page.locator("[data-ctx-group=port]").check()
+                    assert points() == shown_points
+                # moving an end hides the points of the previous calculation
+                page.click("[data-od=clear]")
+                assert page.locator("[data-od=context]").is_hidden()
             report.append((name, rows, len(reasons), match.group(1), state))
         browser.close()
     print("\n--- OD smoke: par | alternativas | motivos | rota (ms) | estado ---")

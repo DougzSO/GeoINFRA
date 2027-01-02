@@ -574,6 +574,17 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
 - **`GEOINFRA_DATA_ROOT`:** documentada na seção 2 do [METHODOLOGY](docs/METHODOLOGY.md) (README já tinha).
 - **`ruff format`:** 27 arquivos de `src`, `scripts` e `tests` reformatados (só estilo); `ruff format --check` passa em
   197 arquivos e `ruff check` sem erros.
+- **Referência brasileira de gasoduto no M7** ([ADR-0043](docs/decisions/ADR-0043-referencia-brasileira-de-gasoduto.md),
+  `ACCEPTED`): linha de comparação com US$ 79,67 por metro-polegada (NT 015/2019-SIM, gás natural), corrigida para USD de
+  2024 e aplicada a uma grade **ilustrativa** de diâmetros (sem diâmetro padrão). Fora do motor, do tornado e do
+  `cost-parameters.json`: nenhum resultado existente mudou. Em 1 Mt/ano e 100 km o modelo central equivale a um gasoduto
+  brasileiro de cerca de 5,7 polegadas. Saída em `docs/results/m7/referencia-brasileira.csv`, README do M7 e página de
+  método.
+- **Pontos reais no mapa da rota** ([ADR-0044](docs/decisions/ADR-0044-pontos-reais-no-mapa-da-rota.md), `ACCEPTED`):
+  após o Calcular, aparecem a até 10 km da origem e do destino e a até 2 km do traçado (HIPÓTESES editáveis) as
+  unidades emissoras do IPR (camadas 2 a 6, cópia local de 13/12/2026, sem novo download) e os terminais que o motor já
+  usa. 3.076 pontos em 300 KB (`site/static/data/od/context.json`). Emissão bruta não é oferta capturável, nenhum valor
+  de emissão é publicado e proximidade não é conexão. Testes: JS, Python e smoke.
 - **HEAD de 01/01/2027:** a seção de 01/01 cita `219411a`; o commit posterior `8fb3451` só acrescentou esta documentação.
 
 ## Verificações (14/12/2026)

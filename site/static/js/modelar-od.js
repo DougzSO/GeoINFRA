@@ -4,6 +4,7 @@
 // Loading the view calculates nothing; nothing is restored on F5.
 (() => {
   const core = window.ModelarOdCore;
+  const ctx = window.ModelarOdContext; // real points near the ends and the route (ADR-0044)
   const OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
   const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const BRAZIL = [[-33.8, -73.9], [5.3, -34.7]];
@@ -99,6 +100,7 @@
     const calc = el("button", { type: "button", class: "dyn-calc", "data-od": "calc", disabled: true, text: "Calcular" });
     const clear = el("button", { type: "button", "data-od": "clear", text: "Limpar pontos" });
     const mapBox = el("div", { class: "modelar-map dyn-map", "data-od": "map", role: "region", "aria-label": "Mapa: clique para marcar a origem e o destino" });
+    const ctxBox = el("div", { class: "dyn-context", "data-od": "context", hidden: true });
     const results = el("div", { class: "dyn-results", "data-od": "results" });
     const savedBox = el("div", { "data-od": "saved" });
     const exportBox = el("div", { class: "dyn-export", hidden: true },
@@ -111,7 +113,7 @@
       el("div", { class: "dyn-main" },
         el("p", { class: "dyn-notice", role: "note", text: "Triagem em grade nacional de 1 km. O duto desvia de terras indígenas, quilombos e unidades de conservação, salvo onde já há duto, ferrovia ou rodovia. Superfície de custo com o preset W1: HIPÓTESE, definido para o SP e não calibrado para o Brasil. Caminhão no grafo rodoviário IBGE BC250; ferrovia na malha IBGE BC250 (a malha ANTT não é roteável); navio por distância na rede marítima de 5 km (sem calado nem rota). Terminal ou porto a menos da distância máxima é um filtro em linha reta, não prova de ligação nem de manuseio de CO₂. Não é rota validada, orçamento nem parecer de viabilidade." }),
         el("div", { class: "dyn-bar" }, calc, clear, state),
-        mapBox, results, exportBox,
+        mapBox, ctxBox, results, exportBox,
         el("h3", { text: "Execuções salvas" }), el("div", { class: "dyn-savebar" }, saveName, saveBtn), savedBox)));
 
     const map = L.map(mapBox, { preferCanvas: true });
@@ -122,6 +124,11 @@
     map.createPane("alternatives").style.zIndex = 420;
     const altLayer = L.layerGroup().addTo(map);
     const pointLayer = L.layerGroup().addTo(map);
+    map.createPane("context").style.zIndex = 430;
+    const ctxLayer = L.layerGroup().addTo(map);
+    let contextData = null; // context.json, loaded at start; a failure only hides the points
+    let ctxStale = false; // the points belong to the last calculation: hidden once an end moves
+    const ctxOptions = { nearKm: ctx.DEFAULTS.nearKm, corridorKm: ctx.DEFAULTS.corridorKm, groups: new Set() };
 
     /* ---------- controls ---------- */
     const slug = (text) => String(text).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
@@ -186,7 +193,7 @@
       values.include_liquefaction = inputs.include_liquefaction.checked;
       const pair = (name) => { const lon = n(`${name}-lon`), lat = n(`${name}-lat`); return lon !== null && lat !== null ? [lon, lat] : null; };
       const o = pair("origin"), d = pair("dest");
-      if (JSON.stringify(o) !== JSON.stringify(origin) || JSON.stringify(d) !== JSON.stringify(dest)) { origin = o; dest = d; drawPoints(false); }
+      if (JSON.stringify(o) !== JSON.stringify(origin) || JSON.stringify(d) !== JSON.stringify(dest)) { origin = o; dest = d; ctxStale = true; drawContext(); drawPoints(false); }
     };
     function syncCoordInputs() {
       const set = (id, v) => { if (inputs[id]) inputs[id].value = v === null ? "" : String(v); };
@@ -224,7 +231,7 @@
       [[origin, "O", "#0b3a66"], [dest, "D", "#b91c1c"]].forEach(([p, label, color]) => {
         if (!p) return;
         const marker = L.marker([p[1], p[0]], { icon: dot(label === "O" ? "Origem" : "Destino", color), draggable: true, keyboard: false, title: label === "O" ? "Origem" : "Destino" }).addTo(pointLayer);
-        marker.on("dragend", () => { const { lat, lng } = marker.getLatLng(); (label === "O" ? (origin = [lng, lat]) : (dest = [lng, lat])); syncCoordInputs(); touch(); });
+        marker.on("dragend", () => { const { lat, lng } = marker.getLatLng(); (label === "O" ? (origin = [lng, lat]) : (dest = [lng, lat])); ctxStale = true; drawContext(); syncCoordInputs(); touch(); });
       });
       if (sync) syncCoordInputs();
       touch();
@@ -235,9 +242,11 @@
       if (!origin) origin = p;
       else if (!dest) dest = p;
       else { origin = p; dest = null; }
+      ctxStale = true;
+      drawContext(); // a popup would swallow the click that places the next end
       drawPoints();
     });
-    clear.addEventListener("click", () => { origin = null; dest = null; drawPoints(); });
+    clear.addEventListener("click", () => { origin = null; dest = null; ctxStale = true; drawContext(); drawPoints(); });
 
     /* ---------- calculation ---------- */
     const proxyRates = () => {
@@ -328,6 +337,7 @@
         console.info(`[od] cálculo de rota ${number(routeMs, 0)} ms; custos ${number(timings.pricing_ms, 0)} ms; total ${number(totalMs, 0)} ms`, timings.route_detail);
         shown.clear();
         alternatives.forEach((a) => shown.add(a.id));
+        ctxStale = false;
         render();
         state.textContent = alternatives.length
           ? `${alternatives.length} alternativa(s) em ${number(totalMs, 0)} ms (rotas ${number(routeMs, 0)} ms, custos ${number(timings.pricing_ms, 0)} ms).`
@@ -345,8 +355,59 @@
 
     /* ---------- output ---------- */
     const kmCell = (a, m) => number(a.price.km_by_mode[m] || 0, 0);
+    /* ---------- real points near the ends and the route (ADR-0044) ---------- */
+    function contextPopup(p, group) {
+      return el("div", { class: "dyn-context-popup" },
+        el("strong", { text: p.name }),
+        el("div", { text: [p.detail, p.place].filter(Boolean).join(" · ") }),
+        el("div", { class: "dyn-hint", text: p.why.map(ctx.whyText).join("; ") }),
+        el("div", { class: "dyn-hint", text: `Fonte: ${p.source}.` }),
+        group.kind === "emitter" ? el("div", { class: "dyn-warn", text: ctx.EMITTER_NOTE }) : null,
+        el("div", { class: "dyn-hint", text: ctx.PROXIMITY_NOTE }));
+    }
+    function drawContext() {
+      ctxLayer.clearLayers();
+      if (!contextData || !run || ctxStale) { ctxBox.hidden = true; return; }
+      const groups = Object.fromEntries(contextData.groups.map((g) => [g.id, g]));
+      const lines = [];
+      run.result.alternatives.filter((a) => shown.has(a.id)).forEach((a) => a.legs.forEach((leg) => { if (leg.coords && leg.coords.length > 1) lines.push(leg.coords); }));
+      const picked = ctx.select(contextData, { origin: run.request.origin, dest: run.request.dest, lines, nearKm: ctxOptions.nearKm, corridorKm: ctxOptions.corridorKm, groups: ctxOptions.groups });
+      picked.points.forEach((p) => {
+        const g = groups[p.group];
+        L.circleMarker([p.lat, p.lon], { pane: "context", radius: 5, color: "#ffffff", weight: 1, fillColor: g.color, fillOpacity: 0.95 })
+          .bindPopup(() => contextPopup(p, g), { maxWidth: 300 }).bindTooltip(`${p.name} · ${g.label}`).addTo(ctxLayer);
+      });
+      const counts = {};
+      picked.points.forEach((p) => { counts[p.group] = (counts[p.group] || 0) + 1; });
+      ctxBox.hidden = false;
+      ctxBox.replaceChildren(
+        el("h3", { text: "Pontos reais próximos" }),
+        el("p", { class: "dyn-hint", text: `${picked.total} ponto(s) até ${number(ctxOptions.nearKm, 0)} km em linha reta da origem e do destino ou até ${number(ctxOptions.corridorKm, 0)} km do traçado mostrado${picked.truncated ? `; mostrando os ${picked.points.length} mais próximos` : ""}. ${ctx.PROXIMITY_NOTE}` }),
+        contextControls(counts),
+        el("p", { class: "dyn-warn", text: `${ctx.EMITTER_NOTE} Fontes: ${contextData.citations.ipr} ${contextData.citations.terminals}` }));
+    }
+    function contextControls(counts) {
+      const radius = (id, label, key, max) => {
+        const input = el("input", { type: "number", id: `od-ctx-${id}`, min: 0, max, step: 1, "data-od-ctx": id });
+        input.value = ctxOptions[key];
+        input.addEventListener("change", () => {
+          const v = Number(input.value);
+          ctxOptions[key] = Number.isFinite(v) && v >= 0 ? Math.min(v, max) : ctx.DEFAULTS[key];
+          drawContext();
+        });
+        return el("label", { for: input.id }, `${label} `, input, " km ", badge("HIPÓTESE"));
+      };
+      const toggles = contextData.groups.map((g) => {
+        const box = el("input", { type: "checkbox", checked: ctxOptions.groups.has(g.id), "aria-label": g.label, "data-ctx-group": g.id });
+        box.addEventListener("change", () => { box.checked ? ctxOptions.groups.add(g.id) : ctxOptions.groups.delete(g.id); drawContext(); });
+        return el("label", { class: "modelar-key" }, box, el("i", { style: `background:${g.color}` }), ` ${g.label} (${counts[g.id] || 0})`);
+      });
+      return el("div", { class: "dyn-keys" }, radius("near", "Raio em torno da origem e do destino", "nearKm", 200), radius("corridor", "Faixa ao longo do traçado", "corridorKm", 50), ...toggles);
+    }
+
     function drawMap() {
       altLayer.clearLayers();
+      drawContext();
       if (!run) return;
       const bounds = [];
       run.result.alternatives.filter((a) => shown.has(a.id)).forEach((a) => {
@@ -486,6 +547,7 @@
       run = { request: record.request, fingerprint: core.fingerprint(record.request), result: record.result, timings: record.timings };
       shown.clear();
       run.result.alternatives.forEach((a) => shown.add(a.id));
+      ctxStale = false;
       drawPoints();
       render();
       state.textContent = `Execução salva “${record.name}” carregada.`;
@@ -528,6 +590,17 @@
     buildPanel();
     drawPoints();
     renderSaved();
+    (async () => {
+      try {
+        const response = await window.GeoInfraFetch.fetchRetry((u) => fetch(u), new URL("context.json", dataBase));
+        if (!response.ok) throw new Error(`context.json: HTTP ${response.status}`);
+        contextData = await response.json();
+        contextData.groups.forEach((g) => ctxOptions.groups.add(g.id));
+        if (live() && run) drawContext();
+      } catch (error) {
+        console.warn(`[od] pontos reais indisponíveis: ${error.message}`);
+      }
+    })();
     (async () => {
       try {
         const response = await window.GeoInfraFetch.fetchRetry((u) => fetch(u), new URL("cost-parameters.json", engineBase));

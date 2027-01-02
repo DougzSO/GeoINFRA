@@ -1,0 +1,51 @@
+{
+  "schema": "geoinfra.od.context_manifest/1",
+  "snapshot": "2026-12-13",
+  "ipr_service": "https://services.arcgis.com/vEVoKw4XKeMwoN40/arcgis/rest/services/Database_05_set_publico_WFL1/FeatureServer",
+  "ipr_layers": {
+    "2": {
+      "records": 221,
+      "kept": 220,
+      "dropped": 1,
+      "retrieved_at": "2026-12-13T19:39:36+00:00"
+    },
+    "3": {
+      "records": 238,
+      "kept": 238,
+      "dropped": 0,
+      "retrieved_at": "2026-12-13T19:39:37+00:00"
+    },
+    "4": {
+      "records": 445,
+      "kept": 445,
+      "dropped": 0,
+      "retrieved_at": "2026-12-13T19:39:37+00:00"
+    },
+    "5": {
+      "records": 405,
+      "kept": 405,
+      "dropped": 0,
+      "retrieved_at": "2026-12-13T19:39:38+00:00"
+    },
+    "6": {
+      "records": 212,
+      "kept": 212,
+      "dropped": 0,
+      "retrieved_at": "2026-12-13T19:39:39+00:00"
+    }
+  },
+  "emitters": 1520,
+  "terminals": 1556,
+  "terminals_dropped_outside_brazil": 66,
+  "counts_by_group": {
+    "emitter_industry": 458,
+    "emitter_biofuel": 445,
+    "emitter_energy": 617,
+    "port": 1113,
+    "rail_terminal": 443
+  },
+  "licence_note": "IPR/PUCRS: uso não comercial com citação; decisão do responsável de 13/12/2026 autoriza o uso no portal (docs/data/ipr-ccus-platform.md). Nenhum valor de emissão é publicado.",
+  "output": "site/static/data/od/context.json",
+  "output_sha256": "2241b0be02848c0a16d12ad575f3ea6828b12a974d20440f74a6997f6bfa0073",
+  "output_bytes": 300718
+}

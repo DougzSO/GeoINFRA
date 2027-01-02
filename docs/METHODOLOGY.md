@@ -356,6 +356,11 @@ parameters are shown as "não incluído", never as zero.
   from the BCB, stored with SHA-256 in `data/assumptions/cost-indices.json`); the original value always stays
   visible; the default target is USD of 2024, the last complete year. Brazil location factor 1.0, HIPÓTESE.
   These are US-index conversions of literature costs, not Brazilian project costs.
+- **Brazilian gas-pipeline comparison line** ([ADR-0043](decisions/ADR-0043-referencia-brasileira-de-gasoduto.md),
+  `ACCEPTED`): US$ 79.67 per metre-inch (ANP NT 015/2019-SIM, July 2019, 11 gas pipelines, declared costs, standard
+  deviation 28.16) turned into cost per km for an **illustrative** diameter, inflated with the CPI-U, and set beside the
+  model pipeline in `docs/results/m7/`. It is not a location factor, not a CO2 cost, has no default diameter and enters
+  neither the engine nor the tornado.
 - **Truck liquefaction** ([ADR-0038](decisions/ADR-0038-escopo-por-modal-e-liquefacao.md)): option on by
   default, 5.3 EUR/t of 2009 (Zero Emissions Platform, 2011), a value of the **ship** chain in Europe applied
   to the truck, labelled "transferência de contexto" (origin LITERATURA), with no scale effect. It is deflated
@@ -567,6 +572,15 @@ page shows both under **Resultados derivados**, in dashed violet lines that neve
 data, with a badge in every popup and a link back to the Modelar. They are **derived screening results**: no value
 in them is an observation of infrastructure, a route, or a CO₂-ready asset. The BRIEFING and the case studies take
 their numbers from `docs/results/` only (tested).
+
+### 10A.9A Real points near the route
+
+After Calcular, the map shows known real points near the origin, the destination and the route
+([ADR-0044](decisions/ADR-0044-pontos-reais-no-mapa-da-rota.md), `ACCEPTED`): 1,521 IPR/PUCRS emitting units (layers 2
+to 6, snapshot of 13/12/2026) and the 1,556 terminals the engine already uses, in `site/static/data/od/context.json`.
+A point is shown when it is within 10 km in a straight line of an end or within 2 km of the route drawn (both
+HIPÓTESE, editable, outside the cost calculation). An emitting unit is a gross emission point, **not** a capturable
+supply, and no emission value is published (IPR-EMIS-001); a point near the route is **not** connected to it.
 
 ### 10A.10 Limitations
 
