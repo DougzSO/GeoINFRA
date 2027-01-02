@@ -544,6 +544,23 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
   `NOT_SENT` (Petrobras, CPLA, CECAV, produtores, ANP); M8 (Relatório Técnico 1, 29/03/2027). Segue sem rota
   aprovada, sem custo brasileiro validado e sem a capacidade da REPLAN e a especificação do CO₂.
 
+## 01/01/2027 (publicado em `main`, HEAD `219411a`)
+
+- **Reprodução dos resultados:** o teste `test_results_are_current_and_reproduce_in_two_runs` falhava fora do `.venv`.
+  Com SciPy 1.17.0 o HiGHS devolve gap de MIP de 8,73e-08 onde o 1.17.1 (o do `.venv`) devolve exato. O `pyproject.toml`
+  passou a exigir `scipy>=1.17.1,<2` (extras `dev` e `optimize`), e o `stable()` trata gap abaixo de 1e-12 como zero
+  (ruído de ponto flutuante). Registro na seção 13 do [METHODOLOGY](docs/METHODOLOGY.md). Rodar os testes sempre com
+  `.venv\Scripts\python.exe`.
+- **Fator de localização Brasil:** sem valor aberto, atual e específico para duto de CO₂; segue 1,0 e fora da
+  sensibilidade do M7. Candidata, ainda **não validada** (a NT original não foi lida): razão de 1,13 do custo médio de
+  gasodutos brasileiros (NT 15/2019 da ANP, via GO Associados) sobre o teto do parâmetro dos EUA. Fontes e limites no
+  [backlog](docs/research/backlog-pos-ferias.md). Decisão do responsável: manter 1,0 ou abrir faixa.
+- **Pendências fechadas no backlog:** M7 no portal, aceites de ADR, validação visual e merge das branches. No plano v3
+  (fora do repositório; backup `.bak-01-01-2027-pre-fechamento`): M0 a M7 confirmados, M7 segue parcial e M8 em andamento.
+- **Verificações:** `pytest` 835 aprovados e 1 pulado (922 s); `ruff check src scripts tests` sem erros; `hugo --minify`
+  concluído; CI "Quality checks" aprovado. Portal não alterado, sem novo deploy.
+- **Pendências:** as mesmas de 29/12/2026 (consultas `NOT_SENT`, M8, capacidade da REPLAN e especificação do CO₂).
+
 ## Verificações (14/12/2026)
 
 - `pytest`: 376 aprovados; `ruff check src scripts tests`: sem erros; build do
