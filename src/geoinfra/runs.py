@@ -6,9 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-ALLOWED_RUN_STATUSES = {
-    "not_executed", "running", "completed", "failed", "cancelled"
-}
+ALLOWED_RUN_STATUSES = {"not_executed", "running", "completed", "failed", "cancelled"}
 
 
 def load_run(path: Path) -> dict[str, Any]:
@@ -32,9 +30,7 @@ def validate_run(payload: dict[str, Any]) -> list[str]:
     status = payload.get("status")
     if isinstance(status, str) and status not in ALLOWED_RUN_STATUSES:
         errors.append(
-            "status must be one of: "
-            + ", ".join(sorted(ALLOWED_RUN_STATUSES))
-            + "."
+            "status must be one of: " + ", ".join(sorted(ALLOWED_RUN_STATUSES)) + "."
         )
     snapshot = payload.get("inputs_snapshot")
     if not isinstance(snapshot, dict):

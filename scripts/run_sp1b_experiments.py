@@ -522,8 +522,7 @@ def main() -> None:
         "scenarios": SCENARIOS,
         "units": len(model.plants),
         "inputs_sha256": {
-            logical_name(p): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in inputs
+            logical_name(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs
         },
         "wall_seconds": round(time.time() - started),
     }

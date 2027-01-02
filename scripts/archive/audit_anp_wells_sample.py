@@ -245,15 +245,23 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=None)
     args = parser.parse_args()
 
-    zips = [args.shapefile_zip] if args.shapefile_zip else sorted(
-        args.directory.glob("anp-wells-shapefile-limit-*.zip"),
-        key=lambda path: path.stat().st_mtime,
-        reverse=True,
+    zips = (
+        [args.shapefile_zip]
+        if args.shapefile_zip
+        else sorted(
+            args.directory.glob("anp-wells-shapefile-limit-*.zip"),
+            key=lambda path: path.stat().st_mtime,
+            reverse=True,
+        )
     )
-    csvs = [args.csv] if args.csv else sorted(
-        args.directory.glob("anp-situacao-pocos-*.csv"),
-        key=lambda path: path.stat().st_mtime,
-        reverse=True,
+    csvs = (
+        [args.csv]
+        if args.csv
+        else sorted(
+            args.directory.glob("anp-situacao-pocos-*.csv"),
+            key=lambda path: path.stat().st_mtime,
+            reverse=True,
+        )
     )
     if not zips or not zips[0] or not zips[0].is_file():
         raise SystemExit(f"ZIP de poços não encontrado em: {args.directory}")

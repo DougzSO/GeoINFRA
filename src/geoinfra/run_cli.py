@@ -21,10 +21,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}")
         return 1
-    print(
-        f"Run record structurally valid: {payload['run_id']} "
-        f"({payload['status']})."
-    )
+    print(f"Run record structurally valid: {payload['run_id']} ({payload['status']}).")
     print("Structural validation only; no route or engineering result was verified.")
     return 0
 

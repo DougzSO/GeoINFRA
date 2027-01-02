@@ -47,9 +47,7 @@ def shortest_path(
         directed = edge.get("directed")
         identifiers = (edge_id, from_node, to_node)
         if not all(isinstance(value, str) and value for value in identifiers):
-            raise ValueError(
-                f"edge[{index}] requires edge_id, from_node and to_node."
-            )
+            raise ValueError(f"edge[{index}] requires edge_id, from_node and to_node.")
         if edge_id in seen_edge_ids:
             raise ValueError(f"Duplicate edge_id: {edge_id}.")
         seen_edge_ids.add(edge_id)

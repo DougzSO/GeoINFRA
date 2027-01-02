@@ -15,12 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WFS_URL = "https://gishub.anp.gov.br/geoserver/BD_ANP/ows"
 TYPE_NAME = "BD_ANP:POCOS_SIRGAS"
 DEFAULT_REPORT = (
-    ROOT
-    / "data"
-    / "samples"
-    / "_local"
-    / "anp_wells"
-    / "anp-wfs-probe.json"
+    ROOT / "data" / "samples" / "_local" / "anp_wells" / "anp-wfs-probe.json"
 )
 USER_AGENT = "GeoINFRA/0.3 (ANP WFS metadata/feature probe)"
 
@@ -66,9 +61,7 @@ def read_schema() -> dict[str, Any]:
         item["name"] for item in fields if "TITULAR" in item["name"].upper()
     ]
     status_fields = [
-        item["name"]
-        for item in fields
-        if "SITUACAO" in normalize(item["name"])
+        item["name"] for item in fields if "SITUACAO" in normalize(item["name"])
     ]
     return {
         "http_status": response.status_code,
@@ -130,16 +123,14 @@ def test_public_filter(field_name: str) -> dict[str, Any]:
         "feature_count": len(features),
         "only_public_values_returned": True,
         "returned_titularidade_values": values,
-        "sample_property_names": sorted(
-            (features[0].get("properties") or {}).keys()
-        ) if features else [],
+        "sample_property_names": sorted((features[0].get("properties") or {}).keys())
+        if features
+        else [],
         "sample_geometry_type": (
             features[0].get("geometry", {}).get("type") if features else None
         ),
         "sample_coordinates": (
-            features[0].get("geometry", {}).get("coordinates")
-            if features
-            else None
+            features[0].get("geometry", {}).get("coordinates") if features else None
         ),
     }
 
@@ -184,8 +175,7 @@ def main() -> int:
     print(f"Campo usado no CQL: {field_name}")
     print(f"GetFeature GeoJSON: {feature_test['feature_count']} feições de amostra")
     print(
-        "Somente titularidade pública: "
-        f"{feature_test['only_public_values_returned']}"
+        f"Somente titularidade pública: {feature_test['only_public_values_returned']}"
     )
     print(f"Campos de atributos: {feature_test['sample_property_names']}")
     print(f"Relatório: {args.report}")

@@ -75,10 +75,7 @@ def test_cost_parameters_served_to_the_page_are_the_source_file() -> None:
     expected = source.read_bytes().replace(b"\r\n", b"\n")  # repository stores LF
     assert served.read_bytes().replace(b"\r\n", b"\n") == expected
     manifest = json.loads((ENGINE / "engine.json").read_text(encoding="utf-8"))
-    assert (
-        manifest["cost_parameters"]["sha256"]
-        == hashlib.sha256(expected).hexdigest()
-    )
+    assert manifest["cost_parameters"]["sha256"] == hashlib.sha256(expected).hexdigest()
 
 
 def test_sp_portal_graphs_exist_for_every_preset_the_panel_offers() -> None:

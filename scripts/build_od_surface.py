@@ -39,8 +39,12 @@ SLOPE_FULL = 45.0
 # Byte encoding: 1..127 = multiplier 1..5 of W1; adding FLAG marks a restricted cell.
 BASE_STEPS = 126  # q-1 spans 0..126 for the W1 penalty 0..4
 FLAG = 127
-W_RESTRICTED = 30.0  # HYPOTHESIS: value tested for indigenous and quilombola land in the pilots
-RESTRICTED_SHARE = 0.5  # a cell is restricted when half of it or more is inside the areas
+W_RESTRICTED = (
+    30.0  # HYPOTHESIS: value tested for indigenous and quilombola land in the pilots
+)
+RESTRICTED_SHARE = (
+    0.5  # a cell is restricted when half of it or more is inside the areas
+)
 
 
 def project(geoms) -> np.ndarray:

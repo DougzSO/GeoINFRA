@@ -175,8 +175,16 @@ def plan(only: set[str]) -> list[dict]:
         )
     if want("territorios"):
         for lid, layer, desc in (
-            ("ibge_indigenous_land", "qg_2022_610_terraindigena__v02", "Terras indigenas, Censo 2022"),
-            ("ibge_quilombola", "qg_2022_620_territorioquilombola__v02", "Territorios quilombolas, Censo 2022"),
+            (
+                "ibge_indigenous_land",
+                "qg_2022_610_terraindigena__v02",
+                "Terras indigenas, Censo 2022",
+            ),
+            (
+                "ibge_quilombola",
+                "qg_2022_620_territorioquilombola__v02",
+                "Territorios quilombolas, Censo 2022",
+            ),
         ):
             jobs.append(
                 entry(

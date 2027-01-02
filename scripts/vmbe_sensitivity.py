@@ -66,9 +66,7 @@ def joint_weights(
     factors = np.exp(rng.uniform(np.log(low), np.log(high), len(base)))
     weights = {k: v * f for (k, v), f in zip(base.items(), factors, strict=True)}
     for family in FAMILIES:
-        for name, value in zip(
-            family, sorted(weights[n] for n in family), strict=True
-        ):
+        for name, value in zip(family, sorted(weights[n] for n in family), strict=True):
             weights[name] = value
     return weights
 
@@ -226,9 +224,7 @@ def main() -> None:
     for index, name in enumerate(base, start=1):
         for factor in (LOW, HIGH):
             weights = {**base, name: base[name] * factor}
-            for row in compare(
-                paths(context, parameters, weights), reference, buffers
-            ):
+            for row in compare(paths(context, parameters, weights), reference, buffers):
                 single.append({"weight": name, "multiplier": factor, **row})
         write(VMBE / "sensitivity_oat.csv", single)
         print(f"OAT {index}/{len(base)} {name}", flush=True)

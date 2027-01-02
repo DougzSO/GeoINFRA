@@ -160,8 +160,7 @@ def main() -> None:
         "policy": P,
         "ibge_and_ana_reproduce_recorded_networks": True,
         "inputs_sha256": {
-            logical_name(f): hashlib.sha256(f.read_bytes()).hexdigest()
-            for f in inputs
+            logical_name(f): hashlib.sha256(f.read_bytes()).hexdigest() for f in inputs
         },
         "wall_seconds": round(time.time() - started),
     }

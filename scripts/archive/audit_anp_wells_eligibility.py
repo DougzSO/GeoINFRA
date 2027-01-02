@@ -74,8 +74,7 @@ def distribution(records: list[dict[str, Any]], field: str) -> dict[str, Any]:
         "empty": len(values) - len(nonempty),
         "unique_non_empty": len(counts),
         "values": [
-            {"value": value, "count": count}
-            for value, count in counts.most_common()
+            {"value": value, "count": count} for value, count in counts.most_common()
         ],
     }
 
@@ -85,9 +84,7 @@ def uniqueness(records: list[dict[str, Any]], field: str) -> dict[str, Any]:
     nonempty = [value for value in values if value]
     counts = Counter(nonempty)
     duplicates = [
-        {"value": value, "count": count}
-        for value, count in counts.items()
-        if count > 1
+        {"value": value, "count": count} for value, count in counts.items() if count > 1
     ]
     return {
         "non_empty": len(nonempty),
@@ -205,13 +202,10 @@ def main() -> int:
         normalized_titles[normalize_value(item["value"])] += int(item["count"])
     known_public = normalized_titles.get("PUBLICO", 0)
     known_confidential = normalized_titles.get("CONFIDENCIAL", 0)
-    unknown_title_count = (
-        titularidade.get("empty", 0)
-        + sum(
-            count
-            for value, count in normalized_titles.items()
-            if value not in {"PUBLICO", "CONFIDENCIAL"}
-        )
+    unknown_title_count = titularidade.get("empty", 0) + sum(
+        count
+        for value, count in normalized_titles.items()
+        if value not in {"PUBLICO", "CONFIDENCIAL"}
     )
 
     report = {
@@ -247,14 +241,22 @@ def main() -> int:
         },
         "limitations": [
             "No records were joined, transformed, filtered, or published.",
-            ("CADASTRO is treated as a candidate permanent asset key "
-             "based on ANP metadata; uniqueness is measured here."),
-            ("POCO-to-Nome_poço_anp is a normalized name match, "
-             "not a permanent-ID join."),
-            ("The TITULARIDA DBF field's equivalence to TITULARIDADE "
-             "must be confirmed before filtering or publication."),
-            ("No well was classified as a CO2 source, sink, producer, "
-             "or injector by this audit."),
+            (
+                "CADASTRO is treated as a candidate permanent asset key "
+                "based on ANP metadata; uniqueness is measured here."
+            ),
+            (
+                "POCO-to-Nome_poço_anp is a normalized name match, "
+                "not a permanent-ID join."
+            ),
+            (
+                "The TITULARIDA DBF field's equivalence to TITULARIDADE "
+                "must be confirmed before filtering or publication."
+            ),
+            (
+                "No well was classified as a CO2 source, sink, producer, "
+                "or injector by this audit."
+            ),
         ],
     }
     args.report.parent.mkdir(parents=True, exist_ok=True)

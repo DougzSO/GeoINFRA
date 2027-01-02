@@ -1368,9 +1368,7 @@ def write_outputs(res: dict) -> None:
         "checks": {
             s: sum(c["status"] == s for c in checks) for s in ("pass", "fail", "info")
         },
-        "inputs_sha256": {
-            logical_name(p): sha256_file(p) for p in inputs
-        },
+        "inputs_sha256": {logical_name(p): sha256_file(p) for p in inputs},
         "code_sha256": {
             str(p.relative_to(ROOT)).replace("\\", "/"): sha256_file(p) for p in code
         },

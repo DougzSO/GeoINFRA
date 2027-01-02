@@ -621,10 +621,20 @@ def test_map_and_tabs_survive_reload_tab_switches_and_pilot_switches(
     for turn in range(3):
         page.locator(".modelar-view-tabs button[data-view=corridors]").click()
         _assert_view_mounted(session, "es", "corridors")
-        assert page.locator(".modelar-view-tabs button[data-view=corridors]").get_attribute("aria-pressed") == "true", turn
+        assert (
+            page.locator(
+                ".modelar-view-tabs button[data-view=corridors]"
+            ).get_attribute("aria-pressed")
+            == "true"
+        ), turn
         page.locator(".modelar-view-tabs button[data-view=dynamic]").click()
         _assert_view_mounted(session, "es", "dynamic")
-        assert page.locator(".modelar-view-tabs button[data-view=dynamic]").get_attribute("aria-pressed") == "true", turn
+        assert (
+            page.locator(".modelar-view-tabs button[data-view=dynamic]").get_attribute(
+                "aria-pressed"
+            )
+            == "true"
+        ), turn
     for target in ("sp", "es", "sp"):
         page.select_option("#modelar-pilot-select", target)
         _assert_view_mounted(session, target, "dynamic")

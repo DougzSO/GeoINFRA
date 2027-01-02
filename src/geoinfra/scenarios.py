@@ -106,9 +106,7 @@ def validate_scenario(payload: dict[str, Any]) -> list[str]:
             flow_value, (int, float)
         )
         if invalid_flow or not math.isfinite(float(flow_value)) or flow_value <= 0:
-            errors.append(
-                "fluid.flow_rate.value must be a positive number or null."
-            )
+            errors.append("fluid.flow_rate.value must be a positive number or null.")
         if not isinstance(flow.get("unit"), str) or not flow["unit"].strip():
             errors.append(
                 "fluid.flow_rate.unit is required when a flow rate is supplied."
@@ -152,8 +150,7 @@ def validate_scenario(payload: dict[str, Any]) -> list[str]:
         )
         if invalid_latitude:
             errors.append(
-                f"{field}.coordinates.latitude must be finite and "
-                "between -90 and 90."
+                f"{field}.coordinates.latitude must be finite and between -90 and 90."
             )
         if invalid_longitude:
             errors.append(
@@ -175,13 +172,11 @@ def validate_scenario(payload: dict[str, Any]) -> list[str]:
         for field in ("origin", "destination"):
             endpoint = payload.get(field)
             endpoint_missing = not isinstance(endpoint, dict)
-            label_missing = endpoint_missing or not str(
-                endpoint.get("label", "")
-            ).strip()
+            label_missing = (
+                endpoint_missing or not str(endpoint.get("label", "")).strip()
+            )
             if label_missing:
-                errors.append(
-                    f"{field}.label is required for ready_for_evaluation."
-                )
+                errors.append(f"{field}.label is required for ready_for_evaluation.")
         if phase == "unspecified":
             errors.append("fluid.phase must be specified before evaluation.")
         if flow_value is None:

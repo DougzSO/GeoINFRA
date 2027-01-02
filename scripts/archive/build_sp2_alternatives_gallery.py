@@ -309,7 +309,9 @@ def main() -> None:
                 "scenario_runs": run_meta,
                 "cartographic_approval": "not given; pending the project lead's visual review",
                 "code": {
-                    "scripts/archive/build_sp2_alternatives_gallery.py": sha(Path(__file__)),
+                    "scripts/archive/build_sp2_alternatives_gallery.py": sha(
+                        Path(__file__)
+                    ),
                     "scripts/run_sp2_alternatives_validation.py (draw_map)": sha(
                         ROOT / "scripts/run_sp2_alternatives_validation.py"
                     ),

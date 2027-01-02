@@ -48,9 +48,7 @@ def validate_parameter_record(record: dict[str, Any]) -> list[str]:
         errors.append("lower_bound must be finite numeric or null.")
     if invalid_upper:
         errors.append("upper_bound must be finite numeric or null.")
-    numeric_bounds = isinstance(lower, (int, float)) and isinstance(
-        upper, (int, float)
-    )
+    numeric_bounds = isinstance(lower, (int, float)) and isinstance(upper, (int, float))
     if numeric_bounds and lower > upper:
         errors.append("lower_bound cannot exceed upper_bound.")
     currency = record.get("currency")

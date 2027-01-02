@@ -151,7 +151,9 @@ def read_cell_routes(pilot: dict, preset: dict):
             row = catalogue.get("|".join(parts))
             routes.append(
                 cg.Route(
-                    route_id=f"{source}|{target}|{alt}" if several else f"{source}|{alt}",
+                    route_id=f"{source}|{target}|{alt}"
+                    if several
+                    else f"{source}|{alt}",
                     source_id=source,
                     destination_id=target,
                     alternative=alt,

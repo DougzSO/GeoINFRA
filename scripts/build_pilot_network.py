@@ -345,9 +345,7 @@ def main() -> None:
         "--output", type=Path, default=ROOT / "data" / "networks" / "pilot_es"
     )
     args = parser.parse_args()
-    snapshot = (
-        args.snapshot or sorted(data_path("data/raw/ipr_ccus").iterdir())[-1]
-    )
+    snapshot = args.snapshot or sorted(data_path("data/raw/ipr_ccus").iterdir())[-1]
     tables = build(snapshot)
     args.output.mkdir(parents=True, exist_ok=True)
     for name, rows in tables.items():

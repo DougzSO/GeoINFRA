@@ -383,8 +383,7 @@ def main() -> None:
         "units": len(model.plants),
         "excluded_in_test": EXCLUDED,
         "inputs_sha256": {
-            logical_name(f): hashlib.sha256(f.read_bytes()).hexdigest()
-            for f in inputs
+            logical_name(f): hashlib.sha256(f.read_bytes()).hexdigest() for f in inputs
         },
         "wall_seconds": math.ceil(time.time() - started),
     }

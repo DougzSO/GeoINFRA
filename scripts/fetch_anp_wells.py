@@ -178,9 +178,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     args = parse_args()
     if not 1 <= args.limit <= MAX_DOCUMENTED_FEATURES:
-        raise SystemExit(
-            f"--limit deve estar entre 1 e {MAX_DOCUMENTED_FEATURES}."
-        )
+        raise SystemExit(f"--limit deve estar entre 1 e {MAX_DOCUMENTED_FEATURES}.")
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     print(f"Saída local: {output_dir}")

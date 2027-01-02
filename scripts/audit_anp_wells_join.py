@@ -266,9 +266,7 @@ def main() -> int:
         )
         shx_bytes = archive.read(shx_name) if shx_name else None
         shx_records = (
-            (len(shx_bytes) - 100) // 8
-            if shx_bytes and len(shx_bytes) >= 100
-            else None
+            (len(shx_bytes) - 100) // 8 if shx_bytes and len(shx_bytes) >= 100 else None
         )
 
     csv_fields, csv_rows, csv_encoding = read_csv_rows(args.csv)

@@ -212,9 +212,7 @@ def main() -> None:
         default=ROOT / "docs" / "research" / "pilot-region-indicators.csv",
     )
     args = parser.parse_args()
-    snapshot = (
-        args.snapshot or sorted(data_path("data/raw/ipr_ccus").iterdir())[-1]
-    )
+    snapshot = args.snapshot or sorted(data_path("data/raw/ipr_ccus").iterdir())[-1]
 
     rows = build_rows(snapshot)
     with args.output.open("w", encoding="utf-8", newline="") as stream:
