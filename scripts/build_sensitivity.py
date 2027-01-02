@@ -20,7 +20,15 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from geoinfra.sensitivity import Factor, crossings, lcot_curves, tornado  # noqa: E402
+from geoinfra.costs.brazil_reference import BrazilReference  # noqa: E402
+from geoinfra.costs.harmonize import Indices  # noqa: E402
+from geoinfra.sensitivity import (  # noqa: E402
+    Factor,
+    chain_cost,
+    crossings,
+    lcot_curves,
+    tornado,
+)
 
 OUT = ROOT / "docs" / "results" / "m7"
 BALANCE = ROOT / "data" / "supply" / "sp1c" / "sp2_balance.csv"
@@ -212,10 +220,63 @@ def figure_tornado(result: dict[str, Any]) -> str:
     return svg(760, bottom + 48, title, body)
 
 
+BRAZIL_KM = 100.0
+
+
+def brazil_reference_rows() -> list[dict[str, Any]]:
+    """Model pipeline CAPEX per km against the Brazilian gas-pipeline line (ADR-0043).
+
+    Comparison only: nothing here feeds the engine or the tornado. The LCOT of the
+    pipeline is the annualised CAPEX (plus O&M) over the flow, so it scales with the
+    CAPEX per km; "lcot_if_reference" keeps every other parameter of the central case.
+    """
+    reference = BrazilReference.load()
+    indices = Indices.load()
+    rows: list[dict[str, Any]] = []
+    for annual_t in FLOWS:
+        model = {
+            v: chain_cost("pipeline", annual_t, BRAZIL_KM, {"variant": v})
+            for v in ("low", "central", "high")
+        }
+        capex_km = {v: m["capex"] / m["km_total"] for v, m in model.items()}
+        year = model["central"]["basis"]["year"]
+        equivalent = reference.equivalent_diameter_in(
+            capex_km["central"], indices, year
+        )
+        for diameter in reference.illustrative_diameters_in:
+            mean = reference.capex_per_km(diameter, indices, year)
+            rows.append(
+                {
+                    "annual_t": annual_t,
+                    "km": BRAZIL_KM,
+                    "diameter_in": diameter,
+                    "year": year,
+                    "reference_usd_per_km": mean,
+                    "reference_low_usd_per_km": reference.capex_per_km(
+                        diameter, indices, year, spread=-1.0
+                    ),
+                    "reference_high_usd_per_km": reference.capex_per_km(
+                        diameter, indices, year, spread=1.0
+                    ),
+                    "model_low_usd_per_km": capex_km["low"],
+                    "model_central_usd_per_km": capex_km["central"],
+                    "model_high_usd_per_km": capex_km["high"],
+                    "ratio_to_central": mean / capex_km["central"],
+                    "lcot_central": model["central"]["lcot"],
+                    "lcot_if_reference": model["central"]["lcot"]
+                    * mean
+                    / capex_km["central"],
+                    "equivalent_diameter_in": equivalent,
+                }
+            )
+    return rows
+
+
 def report(
     rows: Sequence[dict[str, Any]],
     found: Sequence[dict[str, Any]],
     results: Sequence[dict[str, Any]],
+    reference_rows: Sequence[dict[str, Any]] = (),
 ) -> str:
     year, currency = rows[0]["year"], rows[0]["currency"]
     lines = [
@@ -277,13 +338,64 @@ def report(
             for b in r["bars"]
         ]
         lines += ["", f"![tornado]({stem}.svg)", ""]
+    if reference_rows:
+        lines += reference_section(reference_rows)
     lines += ["## Fora da sensibilidade", "", "| Fator | Motivo |", "|---|---|"]
     lines += [f"| {name} | {why} |" for name, why in EXCLUDED]
     return "\n".join(lines) + "\n"
 
 
+def reference_section(rows: Sequence[dict[str, Any]]) -> list[str]:
+    year = rows[0]["year"]
+    lines = [
+        "## Referência brasileira de gasoduto (comparação, fora do tornado)",
+        "",
+        "US$ 79,67 por metro-polegada (ANP, Nota Técnica 015/2019-SIM, jul/2019, "
+        "11 gasodutos, desvio-padrão 28,16), corrigido para "
+        f"{year} pelo CPI dos EUA. É custo **declarado de gasoduto**, não de duto "
+        "de CO₂ em fase densa, e não é fator de localização. O diâmetro não tem "
+        "valor padrão: a grade abaixo é ilustrativa, não dimensionamento. A faixa "
+        "é mais ou menos um desvio-padrão da fonte, não um intervalo de confiança. "
+        f"O custo por km do modelo é o de {num(BRAZIL_KM, 0)} km, em USD de {year}.",
+        "",
+        "| Vazão (Mt/ano) | Diâmetro (pol) | Referência (mil USD/km) | Faixa ±1 desvio "
+        "| Modelo baixo / central / alto (mil USD/km) | Razão ao central "
+        "| LCOT se fosse a referência (USD/t) |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        lines.append(
+            f"| {num(r['annual_t'] / 1e6, 1)} | {num(r['diameter_in'], 0)} | "
+            f"{num(r['reference_usd_per_km'] / 1e3, 0)} | "
+            f"{num(r['reference_low_usd_per_km'] / 1e3, 0)} a "
+            f"{num(r['reference_high_usd_per_km'] / 1e3, 0)} | "
+            f"{num(r['model_low_usd_per_km'] / 1e3, 0)} / "
+            f"{num(r['model_central_usd_per_km'] / 1e3, 0)} / "
+            f"{num(r['model_high_usd_per_km'] / 1e3, 0)} | "
+            f"{num(r['ratio_to_central'], 2)} | "
+            f"{num(r['lcot_if_reference'])} (central {num(r['lcot_central'])}) |"
+        )
+    lines += [
+        "",
+        "O diâmetro em que a referência brasileira custa por km o mesmo que o "
+        "modelo central é o **diâmetro equivalente**: "
+        + "; ".join(
+            f"{num(f / 1e6, 1)} Mt/ano, {num(eq, 1)} pol"
+            for f, eq in {
+                r["annual_t"]: r["equivalent_diameter_in"] for r in rows
+            }.items()
+        )
+        + ". Um diâmetro real de duto de CO₂ acima desse valor põe a referência "
+        "acima do modelo central.",
+        "",
+    ]
+    return lines
+
+
 def portal_data(
-    found: Sequence[dict[str, Any]], results: Sequence[dict[str, Any]]
+    found: Sequence[dict[str, Any]],
+    results: Sequence[dict[str, Any]],
+    reference_rows: Sequence[dict[str, Any]] = (),
 ) -> dict[str, Any]:
     """What the "Como calculamos" page shows: the 1 Mt/yr case and all crossings."""
     case = [r for r in results if r["annual_t"] == 1_000_000.0]
@@ -325,6 +437,30 @@ def portal_data(
             if r["mode"] != "pipeline" and b["factor"] == "liquefação na cadeia"
         ],
         "excluded": [{"factor": name, "reason": why} for name, why in EXCLUDED],
+        "brazil_reference": [
+            {
+                "diameter": num(r["diameter_in"], 0),
+                "reference": num(r["reference_usd_per_km"] / 1e3, 0),
+                "low": num(r["reference_low_usd_per_km"] / 1e3, 0),
+                "high": num(r["reference_high_usd_per_km"] / 1e3, 0),
+                "model": num(r["model_central_usd_per_km"] / 1e3, 0),
+                "ratio": num(r["ratio_to_central"], 2),
+                "lcot": num(r["lcot_if_reference"]),
+            }
+            for r in reference_rows
+            if r["annual_t"] == 1_000_000.0
+        ],
+        "brazil_reference_equivalent": num(
+            next(
+                (
+                    r["equivalent_diameter_in"]
+                    for r in reference_rows
+                    if r["annual_t"] == 1_000_000.0
+                ),
+                0.0,
+            ),
+            1,
+        ),
     }
 
 
@@ -333,6 +469,7 @@ def generate(out: Path, site: Path | None = None) -> dict[str, int]:
     supply = supply_total()
     rows = lcot_curves(FLOWS, KMS)
     found = crossings(rows)
+    reference_rows = brazil_reference_rows()
     results = [
         tornado(mode, flow, km, factors(supply))
         for flow in FLOWS[1:]
@@ -348,7 +485,8 @@ def generate(out: Path, site: Path | None = None) -> dict[str, int]:
                 for b in r["bars"]
             ]
         ),
-        "README.md": report(rows, found, results),
+        "referencia-brasileira.csv": csv_text(reference_rows),
+        "README.md": report(rows, found, results, reference_rows),
     }
     for annual_t in FLOWS:
         files[f"curvas-{int(annual_t / 1000)}kt.svg"] = figure_curves(rows, annual_t)
@@ -358,7 +496,7 @@ def generate(out: Path, site: Path | None = None) -> dict[str, int]:
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8", newline="\n")
     if site is not None:
-        data = portal_data(found, results)
+        data = portal_data(found, results, reference_rows)
         images = site / "static" / "images" / "m7"
         images.mkdir(parents=True, exist_ok=True)
         for figure in data["curves"] + data["tornados"]:

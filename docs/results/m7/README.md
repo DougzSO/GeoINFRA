@@ -151,6 +151,27 @@ Interpoladas numa grade de 20 km. Um par que não aparece não se cruza entre 20
 
 ![tornado](tornado-rail-3000kt-300km.svg)
 
+## Referência brasileira de gasoduto (comparação, fora do tornado)
+
+US$ 79,67 por metro-polegada (ANP, Nota Técnica 015/2019-SIM, jul/2019, 11 gasodutos, desvio-padrão 28,16), corrigido para 2024 pelo CPI dos EUA. É custo **declarado de gasoduto**, não de duto de CO₂ em fase densa, e não é fator de localização. O diâmetro não tem valor padrão: a grade abaixo é ilustrativa, não dimensionamento. A faixa é mais ou menos um desvio-padrão da fonte, não um intervalo de confiança. O custo por km do modelo é o de 100 km, em USD de 2024.
+
+| Vazão (Mt/ano) | Diâmetro (pol) | Referência (mil USD/km) | Faixa ±1 desvio | Modelo baixo / central / alto (mil USD/km) | Razão ao central | LCOT se fosse a referência (USD/t) |
+|---|---|---|---|---|---|---|
+| 0,2 | 6 | 587 | 379 a 794 | 177 / 315 / 408 | 1,86 | 51,32 (central 27,57) |
+| 0,2 | 8 | 782 | 506 a 1.058 | 177 / 315 / 408 | 2,48 | 68,43 (central 27,57) |
+| 0,2 | 12 | 1.173 | 758 a 1.588 | 177 / 315 / 408 | 3,72 | 102,64 (central 27,57) |
+| 0,2 | 16 | 1.564 | 1.011 a 2.117 | 177 / 315 / 408 | 4,96 | 136,86 (central 27,57) |
+| 1,0 | 6 | 587 | 379 a 794 | 311 / 553 / 912 | 1,06 | 10,26 (central 9,68) |
+| 1,0 | 8 | 782 | 506 a 1.058 | 311 / 553 / 912 | 1,41 | 13,69 (central 9,68) |
+| 1,0 | 12 | 1.173 | 758 a 1.588 | 311 / 553 / 912 | 2,12 | 20,53 (central 9,68) |
+| 1,0 | 16 | 1.564 | 1.011 a 2.117 | 311 / 553 / 912 | 2,83 | 27,37 (central 9,68) |
+| 3,0 | 6 | 587 | 379 a 794 | 456 / 813 / 1.579 | 0,72 | 3,42 (central 4,74) |
+| 3,0 | 8 | 782 | 506 a 1.058 | 456 / 813 / 1.579 | 0,96 | 4,56 (central 4,74) |
+| 3,0 | 12 | 1.173 | 758 a 1.588 | 456 / 813 / 1.579 | 1,44 | 6,84 (central 4,74) |
+| 3,0 | 16 | 1.564 | 1.011 a 2.117 | 456 / 813 / 1.579 | 1,92 | 9,12 (central 4,74) |
+
+O diâmetro em que a referência brasileira custa por km o mesmo que o modelo central é o **diâmetro equivalente**: 0,2 Mt/ano, 3,2 pol; 1,0 Mt/ano, 5,7 pol; 3,0 Mt/ano, 8,3 pol. Um diâmetro real de duto de CO₂ acima desse valor põe a referência acima do modelo central.
+
 ## Fora da sensibilidade
 
 | Fator | Motivo |

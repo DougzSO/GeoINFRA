@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "note": "Referência brasileira de custo de gasoduto (ADR-0043). É uma linha de COMPARAÇÃO do CAPEX do duto no M7, fora do motor de custos e fora do tornado: não altera nenhum resultado. Vale para gás natural e derivados, não para CO₂ em fase densa. Não é fator de localização nem custo brasileiro validado.",
+  "accessed": "2027-01-02",
+  "origin": "LITERATURA (Brasil); a transferência para CO₂ é HIPÓTESE",
+  "source_ref": "AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS (Brasil). Superintendência de Infraestrutura e Movimentação. Análise estatística de custos de implantação de oleodutos e gasodutos no Brasil. Nota Técnica nº 015/2019-SIM. Rio de Janeiro: ANP, 19 set. 2019. Disponível em: https://www.gov.br/anp/pt-br/assuntos/movimentacao-estocagem-e-comercializacao-de-gas-natural/estudos-e-notas-tecnicas/ibgn/nt-15-2019-analise-estatistica-custo-dutos.pdf. Acesso em: 2 jan. 2027.",
+  "source_url": "https://www.gov.br/anp/pt-br/assuntos/movimentacao-estocagem-e-comercializacao-de-gas-natural/estudos-e-notas-tecnicas/ibgn/nt-15-2019-analise-estatistica-custo-dutos.pdf",
+  "currency": "USD",
+  "base_year": 2019,
+  "unit": "USD por metro-polegada (m.pol): custo total / (comprimento em m x diâmetro em pol)",
+  "statistics": {
+    "mean_without_outliers": { "value": 79.67, "sd": 28.16, "n": 11, "note": "Tabela 6 da NT; exclui GASCOM, Lateral-Cuiabá e Guapimirim-Comperj." },
+    "mean_all": { "value": 79.42, "sd": 45.53, "n": 14, "note": "Tabela 5 da NT." }
+  },
+  "method_in_source": "Custos declarados nos cronogramas físico-financeiros de processos de autorização (2004 a 2019), atualizados a jul/2019 pelo IGP-M e convertidos a R$ 4,00/US$ (câmbio de ago/2019). A própria NT reconhece limitação de acurácia pela natureza declaratória dos dados.",
+  "diameter_in": null,
+  "diameter_note": "Sem padrão: o diâmetro de um duto de CO₂ em fase densa a 1 Mt/ano não tem fonte registrada. O relatório usa uma grade ILUSTRATIVA de diâmetros, que não é dimensionamento.",
+  "illustrative_diameters_in": [6, 8, 12, 16]
+}

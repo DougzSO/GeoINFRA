@@ -29,6 +29,20 @@
   {{ end }}
 </ul>
 
+{{- with $m7.brazil_reference }}
+<h3>Comparação com um gasoduto brasileiro</h3>
+<p>Referência de custo declarado de gasodutos no Brasil (ANP, Nota Técnica 015/2019-SIM): US$ 79,67 por metro-polegada, corrigido para USD de 2024. É gás natural, não CO₂ em fase densa, e não é fator de localização. O diâmetro de um duto de CO₂ a 1 Mt/ano não tem fonte registrada, então os diâmetros abaixo são ilustrativos. Para 1 Mt/ano e 100 km; custo por km em mil USD.</p>
+<table>
+  <thead><tr><th>Diâmetro (pol)</th><th>Referência brasileira</th><th>Faixa ±1 desvio-padrão da fonte</th><th>Modelo (central)</th><th>Razão</th><th>LCOT se fosse a referência (USD/t)</th></tr></thead>
+  <tbody>
+    {{ range . }}
+      <tr><td>{{ .diameter }}</td><td>{{ .reference }}</td><td>{{ .low }} a {{ .high }}</td><td>{{ .model }}</td><td>{{ .ratio }}</td><td>{{ .lcot }}</td></tr>
+    {{ end }}
+  </tbody>
+</table>
+<p>O modelo central equivale a um gasoduto brasileiro de cerca de {{ $m7.brazil_reference_equivalent }} polegadas. A referência é uma comparação: não altera nenhum resultado do Modelar.</p>
+{{- end }}
+
 <p>Ficaram fora da análise:</p>
 <ul>
   {{ range $m7.excluded }}

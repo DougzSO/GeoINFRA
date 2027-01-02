@@ -181,5 +181,44 @@
    "factor": "fator de localização Brasil (PIPE-FL)",
    "reason": "sem faixa com fonte"
   }
- ]
+ ],
+ "brazil_reference": [
+  {
+   "diameter": "6",
+   "reference": "587",
+   "low": "379",
+   "high": "794",
+   "model": "553",
+   "ratio": "1,06",
+   "lcot": "10,26"
+  },
+  {
+   "diameter": "8",
+   "reference": "782",
+   "low": "506",
+   "high": "1.058",
+   "model": "553",
+   "ratio": "1,41",
+   "lcot": "13,69"
+  },
+  {
+   "diameter": "12",
+   "reference": "1.173",
+   "low": "758",
+   "high": "1.588",
+   "model": "553",
+   "ratio": "2,12",
+   "lcot": "20,53"
+  },
+  {
+   "diameter": "16",
+   "reference": "1.564",
+   "low": "1.011",
+   "high": "2.117",
+   "model": "553",
+   "ratio": "2,83",
+   "lcot": "27,37"
+  }
+ ],
+ "brazil_reference_equivalent": "5,7"
 }
