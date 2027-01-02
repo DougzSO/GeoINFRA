@@ -539,7 +539,7 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
   erros; `hugo --minify` em `site/`: build concluído (7 páginas, 293 arquivos estáticos; saída fora do repositório);
   `ruff format --check`: 27 arquivos fora do padrão (eram 13 em 14/12), sem correção aplicada.
 - **Conferência visual:** o autor aprovou o visual do portal em 29/12/2026 (informado em 01/01/2027; a
-  aprovação consta do rascunho do RT1). Os testes `tests/smoke` seguem pulados, sem Playwright.
+  aprovação consta do rascunho do RT1). Os testes `tests/smoke` estavam pulados; em 02/01/2027 rodaram com Playwright 1.63.0 e Chromium (já instalados): 15 aprovados.
 - **Pendências:** envio das consultas
   `NOT_SENT` (Petrobras, CPLA, CECAV, produtores, ANP); M8 (Relatório Técnico 1, 29/03/2027). Segue sem rota
   aprovada, sem custo brasileiro validado e sem a capacidade da REPLAN e a especificação do CO₂.
@@ -552,14 +552,29 @@ Ruff check limpo nos arquivos novos; build do Hugo concluído.
   (ruído de ponto flutuante). Registro na seção 13 do [METHODOLOGY](docs/METHODOLOGY.md). Rodar os testes sempre com
   `.venv\Scripts\python.exe`.
 - **Fator de localização Brasil:** sem valor aberto, atual e específico para duto de CO₂; segue 1,0 e fora da
-  sensibilidade do M7. Candidata, ainda **não validada** (a NT original não foi lida): razão de 1,13 do custo médio de
-  gasodutos brasileiros (NT 15/2019 da ANP, via GO Associados) sobre o teto do parâmetro dos EUA. Fontes e limites no
-  [backlog](docs/research/backlog-pos-ferias.md). Decisão do responsável: manter 1,0 ou abrir faixa.
+  sensibilidade do M7. A NT 015/2019-SIM da ANP foi lida no original (02/01/2027): traz só o custo brasileiro (gasodutos, média de US$ 79,67 por
+  metro-polegada, jul/2019, n = 11, desvio-padrão 28,16), sem comparação com os EUA; a razão de 1,13 é da GO Associados
+  contra o teto de uma faixa, **não é fator de localização**. Fontes e limites no
+  [backlog](docs/research/backlog-pos-ferias.md). Decisão do responsável: usar US$ 79,67 como comparação do CAPEX de
+  duto no M7 (HIPÓTESE) ou manter tudo em 1,0.
 - **Pendências fechadas no backlog:** M7 no portal, aceites de ADR, validação visual e merge das branches. No plano v3
   (fora do repositório; backup `.bak-01-01-2027-pre-fechamento`): M0 a M7 confirmados, M7 segue parcial e M8 em andamento.
 - **Verificações:** `pytest` 835 aprovados e 1 pulado (922 s); `ruff check src scripts tests` sem erros; `hugo --minify`
   concluído; CI "Quality checks" aprovado. Portal não alterado, sem novo deploy.
 - **Pendências:** as mesmas de 29/12/2026 (consultas `NOT_SENT`, M8, capacidade da REPLAN e especificação do CO₂).
+
+## 02/01/2027
+
+- **NT 015/2019-SIM da ANP lida no original** (19/09/2019): gasodutos, média de US$ 79,42 por metro-polegada (n = 14) e
+  US$ 79,67 sem 3 valores atípicos (n = 11); custos declarados, atualizados pelo IGP-M a jul/2019 e convertidos a
+  R$ 4,00/US$. Não é fator de localização (ver a seção de 01/01/2027 e o
+  [backlog](docs/research/backlog-pos-ferias.md)).
+- **`tests/smoke`:** 15 aprovados (278 s) com Playwright 1.63.0 e Chromium, que já estavam no `.venv`; nenhuma dependência
+  foi instalada.
+- **`GEOINFRA_DATA_ROOT`:** documentada na seção 2 do [METHODOLOGY](docs/METHODOLOGY.md) (README já tinha).
+- **`ruff format`:** 27 arquivos de `src`, `scripts` e `tests` reformatados (só estilo); `ruff format --check` passa em
+  197 arquivos e `ruff check` sem erros.
+- **HEAD de 01/01/2027:** a seção de 01/01 cita `219411a`; o commit posterior `8fb3451` só acrescentou esta documentação.
 
 ## Verificações (14/12/2026)
 

@@ -67,6 +67,13 @@ The repository is public: anything tracked is published. Raw data are never edit
 invalid polygons) happen in memory. Every technical value needs source, unit, reference date and scope;
 SHA-256 manifests cover raw files and derived outputs.
 
+**Raw data root (`GEOINFRA_DATA_ROOT`).** The raw downloads are outside the repository. Tracked files keep naming them
+`data/raw/...`, a logical name that `src/geoinfra/paths.py` resolves to `$GEOINFRA_DATA_ROOT/raw/...`. The variable is
+set per user (PowerShell: `[Environment]::SetEnvironmentVariable('GEOINFRA_DATA_ROOT', '<folder>', 'User')`, then open a
+new terminal); see the README. There is no fallback folder: without the variable, tests that need raw data are skipped
+and scripts that read it fail with the variable name in the error, so a run can never silently read another folder.
+Raw data stay read-only, as above. Derived and intermediate products are not affected and stay under `data/`.
+
 **Collection.** `scripts/fetch_*.py` and `scripts/snapshot_ipr_layers.py` download; `scripts/register_sp1a.py`
 and `src/geoinfra/geojson_qc.py` validate and register each layer (source, endpoint, date, terms, counts,
 hashes, limits). The SP-1A records are the

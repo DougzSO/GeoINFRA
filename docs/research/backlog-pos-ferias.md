@@ -8,7 +8,7 @@ Não substitui o plano v3 (fora do repositório) nem o `STATUS.md`. Lista o que 
 |---|---|---|
 | M7 no portal | **feito em 28/12/2026 (`01204ed`)** | aprovado visualmente pelo autor em 29/12/2026 |
 | M7, faixas | fontes buscadas em 27/12/2026 (taxa de desconto) e 01/01/2027 (fator de localização); ver seções abaixo | buscado; aplicar à sensibilidade depende de decisão do responsável |
-| Teste no navegador | instalar Playwright e rodar `tests/smoke` | hoje são pulados; instalar dependência pede autorização |
+| Teste no navegador | **feito em 02/01/2027**: Playwright 1.63.0 e Chromium já estavam no `.venv`; `tests/smoke`: 15 aprovados (278 s) | os testes só são pulados se o site não estiver construído em `site/public` |
 | Tempo de transporte | **feito**: ADR-0041 aceito em 27/12/2026; visual aprovado em 29/12/2026 | falta fonte brasileira e valores editáveis |
 | Raiz dos dados | documentada no `README.md` e no `STATUS.md`; falta METHODOLOGY e `.env.example` | o `.env.example` está bloqueado para o assistente |
 
@@ -41,12 +41,17 @@ sensibilidade do M7 (ADR-0023, item 2). O que foi encontrado, por ordem de utili
 
 | Fonte | O que traz | Limite | Uso |
 |---|---|---|---|
-| ANP, Nota Técnica 15/2019-SIM, citada pela GO Associados (CP 11/2026, anexo 4, p. 4 e 38: [PDF](https://www.gov.br/anp/pt-br/assuntos/consultas-e-audiencias-publicas/consulta-audiencia-publica/2026/arquivos/cp-11-2026/nts-anexo-4-relatorio-consultoria-go.pdf)) | custo médio de gasodutos brasileiros de US$ 61,11 por metro-polegada (preços de 2005), cerca de 13% acima do teto de US$ 54 por metro-polegada do parâmetro de referência dos EUA (faixa US$ 22 a 54) | gás natural, não CO₂; vem de documento de terceiro (consultoria contratada pela NTS) que cita a ANP; a NT 15/2019 em si **não foi lida**; razão contra o teto, não contra a média dos EUA | candidata a faixa de sensibilidade (HIPÓTESE), após ler a NT original |
+| ANP, Nota Técnica 015/2019-SIM, 19/09/2019, *Análise estatística de custos de implantação de oleodutos e gasodutos no Brasil* ([PDF](https://www.gov.br/anp/pt-br/assuntos/movimentacao-estocagem-e-comercializacao-de-gas-natural/estudos-e-notas-tecnicas/ibgn/nt-15-2019-analise-estatistica-custo-dutos.pdf)), **lida no original em 02/01/2027** | 14 gasodutos autorizados de 2004 a 2019: média de US$ 79,42 por metro-polegada (desvio-padrão 45,53); sem 3 valores atípicos (GASCOM, Lateral-Cuiabá, Guapimirim-Comperj), n = 11: US$ 79,67 (desvio-padrão 28,16). Base: custos declarados nos cronogramas físico-financeiros, atualizados a jul/2019 pelo IGP-M e convertidos a R$ 4,00/US$ | dados declarados, com limitação de acurácia reconhecida pela própria nota; gás natural e derivados, não CO₂; dispersão de 35% a 57% da média; valor em US$ depende do câmbio fixo de R$ 4,00; **não traz fator de localização** nem compara com os EUA | referência brasileira de custo unitário de duto (HIPÓTESE para CO₂), não fator |
 | Aspen Richardson, *International Construction Cost Factor Location Manual* (2003), via capítulo de custo de capital e repositório GreenEarthX | Brasil 1,14 contra Costa do Golfo dos EUA = 1,00 | dado de 2003; instalação de processo químico, não duto; só fonte secundária vista, manual original não acessado | apenas ordem de grandeza; não usar como valor |
 | GO Associados (mesmo anexo, p. 37-38) | cita o "Custo Brasil" (FIESP: +25,4% no preço de bens industriais, 2008-2019) | indicador de bens industriais, não de construção de duto | não usar |
 
 A afirmação, vista em resumo de busca, de que fatores de localização típicos ficam entre 20% e 40% **não foi localizada**
 no texto do anexo lido; não registrar como fonte.
 
-Decisão pendente do responsável: manter 1,0 (padrão atual) ou abrir uma faixa de sensibilidade com a razão de 1,13, depois
-de ler a NT 15/2019 na ANP. Nenhuma das fontes vale como custo brasileiro validado.
+Leitura do original (02/01/2027): a razão de 1,13 **não é um fator de localização**. A NT 15/2019 mede só o Brasil; o
+"13% acima do teto" vem da consultoria GO Associados, que deflaciona US$ 79,67 (jul/2019) para US$ 61,11 (dez/2005) pelo
+CPI dos EUA e compara com o **teto** (US$ 54) de uma faixa de US$ 22 a 54 usada pela ANP no RCM da NTS; a origem dessa faixa
+não foi verificada aqui. Comparar com o teto, e não com o centro da faixa, não dá razão contra o custo típico dos EUA.
+Portanto o fator segue em 1,0 e fora da sensibilidade. O que a NT permite, sem inventar, é usar US$ 79,67 por
+metro-polegada (gasodutos brasileiros, jul/2019, com a incerteza acima) como faixa de **comparação** do CAPEX de duto do
+M7, rotulada como HIPÓTESE. Aplicar isso é decisão do responsável.
